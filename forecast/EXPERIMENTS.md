@@ -96,6 +96,15 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Observation.** `tools/build_signals.py` drops some `FALSE:` rows on purpose (timing-only misses whose model shipped soon after: "Opus 5 ships 7/16", the McAteer call, the pitch-deck story). They are false alarms about a date and are not counted in the false-alarm rate, which sits on its floor of 0.01.
 - **Question.** Should a missed dated call count as a false alarm for its class? Decide with E7's tabulation; no change before.
 
+### E11. Corroboration breadth: several independent accounts on one sighting — `needs code` (proposed 2026-11-29; **not approved by Jacob; do not code or run until he says so**)
+- **Hypothesis.** A sighting reported by several accounts that each claim their own access is more likely to be followed by a release, and sooner, than the same sighting from one account.
+- **Mechanism.** A wider A/B or partner test reaches more users, and wider tests come later in a release cycle. Today the signal layer keeps one sighting per class per family, so the 11-23 Opus routing report counts the same with one tester or with five (LEARNINGS 2026-11-25 afternoon: more testers and a regrade to B both moved nothing).
+- **Evidence.** None tabulated. The 2026-09/10 routing waves had several testers and ended as Fable 5.2 under other names; the current Opus wave has at least four named testers and one denial; a Sonnet wave has five accounts and no row.
+- **Collect first.** For every resolved `AB_ROUTING`, `EAP_PARTNER` and `TIPSTER` row, count the accounts that claimed first-hand access within 7 days of `first_seen_date` (from the row notes and the vault's Sightings files), and tabulate lead time against that count. Relays do not count. Fewer than about ten resolved rows with a count is too few to fit anything.
+- **Variant, if approved.** One `Config` flag, default off (signal layer, so rule 4 applies and any adoption is provisional): the likelihood ratio of a `report`-class sighting is raised by one pre-declared factor when three or more first-hand accounts are recorded. The factor is to be written here before any run.
+- **Risks to state.** Accounts in one wave are not independent (they quote each other and may share one route); counting them invites the row-multiplication the hygiene rules exist to stop; the count is collected after the fact for old rows.
+- **Status.** Offered to Jacob; no answer yet. It is not `ready` and the queue rules do not select it.
+
 ## Voice-model forecast: assumptions held open (`voice.py`, `data/voice_params.json`)
 
 Added 2026-11-10 at Jacob's request. None of these can be backtested: the event has not happened, and the reference class is seven launches at other labs. They are assumptions, stated so they can be judged. Changing one is a model change (bump `MODEL_VERSION` in `voice.py`, log it here) and, like E1, a decision for Jacob. Status of all six: `tracking`. V7 was opened and decided on 2026-11-17.

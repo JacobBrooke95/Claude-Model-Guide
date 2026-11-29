@@ -1750,3 +1750,111 @@ date,source_id,kind,url,status,result,detail
 2026-11-28,competitors,manual,https://x.ai/news,,error,"x.ai/news: 403 (Cloudflare), ninth day"
 2026-11-28,press,manual,https://investors.anthropic.com/,,error,"investors.anthropic.com: proxy could not connect (502 connect_unreachable), ninth day"
 2026-11-28,markets,manual,https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXCLAUDE-OPUS56,,nothing,"Kalshi KXCLAUDE-OPUS56 read by hand 11:44 UTC (not a model input): before Dec 1 last 6c (bid 5/ask 8; 5,851 contracts, +5 in 24h; was 11c), before Dec 16 86c (bid 81/ask 84; 1,431, no trade in 24h), before Jan 1 93c (bid 92/ask 93; 2,910, +56; was 97c). Polymarket Opus 5.6+ fell: Nov 30 9.5% -> 5.5%, Dec 15 87% -> 79.5%, Dec 31 96% -> 92.5%; new daily and weekly December rungs opened (thin, most under $500). Nothing public explains the fall beyond legit_api's 11-27 claim that the test ended and four more days with no artifact"
+2026-11-29,anthropic_news,tokens,https://www.anthropic.com/news,200,nothing,
+2026-11-29,docs_release_notes,tokens,https://platform.claude.com/docs/en/release-notes/overview,200,nothing,
+2026-11-29,docs_models_overview,tokens,https://platform.claude.com/docs/en/about-claude/models/overview,200,nothing,
+2026-11-29,docs_deprecations,tokens,https://platform.claude.com/docs/en/about-claude/model-deprecations,200,nothing,
+2026-11-29,docs_pricing,tokens,https://platform.claude.com/docs/en/about-claude/pricing,200,nothing,
+2026-11-29,support_release_notes,tokens,https://support.claude.com/en/articles/12138966-release-notes,200,nothing,
+2026-11-29,page_opus,tokens,https://www.anthropic.com/claude/opus,200,nothing,
+2026-11-29,page_sonnet,tokens,https://www.anthropic.com/claude/sonnet,200,nothing,
+2026-11-29,page_haiku,tokens,https://www.anthropic.com/claude/haiku,200,nothing,
+2026-11-29,page_fable,tokens,https://www.anthropic.com/claude/fable,200,nothing,
+2026-11-29,page_mythos,tokens,https://www.anthropic.com/claude/mythos,200,nothing,
+2026-11-29,anthropic_system_cards,tokens,https://www.anthropic.com/system-cards,200,nothing,
+2026-11-29,litellm_prices,tokens,https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json,200,nothing,
+2026-11-29,openrouter_models,tokens,https://openrouter.ai/api/v1/models,200,nothing,
+2026-11-29,npm_claude_code,tokens,https://registry.npmjs.org/@anthropic-ai/claude-code/latest,200,nothing,
+2026-11-29,npm_anthropic_sdk,tokens,https://registry.npmjs.org/@anthropic-ai/sdk/latest,200,nothing,
+2026-11-29,bedrock,tokens,https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html,200,nothing,
+2026-11-29,vertex,tokens,https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude,200,nothing,
+2026-11-29,azure_foundry,tokens,https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure,200,nothing,
+2026-11-29,bench_artificial_analysis,tokens,https://artificialanalysis.ai/models,200,nothing,
+2026-11-29,testingcatalog_anthropic,tokens,https://www.testingcatalog.com/tag/anthropic/,200,nothing,
+2026-11-29,the_information,headlines,https://www.theinformation.com/feed,200,changed,"added: 2026-11-28 | With ‘Lotto Ticket’ Fortunes, a Scramble to Manage Anthropic Employees’ Wealth | https://www.theinformation.com/articles/lotto-ticket-fortunes-scramble-manage-anthropic-employees-wealth"
+2026-11-29,voice_docs_index,voice_terms,https://platform.claude.com/llms.txt,200,nothing,
+2026-11-29,voice_docs_models,voice_terms,https://platform.claude.com/docs/en/about-claude/models/overview,200,nothing,
+2026-11-29,voice_docs_release_notes,voice_terms,https://platform.claude.com/docs/en/release-notes/overview,200,nothing,
+2026-11-29,voice_docs_pricing,voice_terms,https://platform.claude.com/docs/en/about-claude/pricing,200,nothing,
+2026-11-29,voice_anthropic_news,voice_terms,https://www.anthropic.com/news,200,nothing,
+2026-11-29,voice_support_release_notes,voice_terms,https://support.claude.com/en/articles/12138966-release-notes,200,nothing,
+2026-11-29,voice_support_voice_mode,voice_page,https://support.claude.com/en/articles/11101966-use-voice-mode,200,nothing,
+2026-11-29,voice_support_recordings,voice_page,https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic,200,nothing,
+2026-11-29,voice_claude_code_dictation,voice_page,https://code.claude.com/docs/en/voice-dictation.md,200,nothing,
+2026-11-29,voice_jobs,voice_jobs,https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true,200,nothing,
+2026-11-29,voice_litellm,voice_catalog,https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json,200,nothing,
+2026-11-29,voice_openrouter,voice_catalog,https://openrouter.ai/api/v1/models,200,nothing,
+2026-11-29,voice_testingcatalog,voice_links,https://www.testingcatalog.com/tag/anthropic/,200,nothing,
+2026-11-29,voice_text_voice_mode,voice_text,https://support.claude.com/en/articles/11101966-use-voice-mode,200,nothing,
+2026-11-29,voice_text_recordings,voice_text,https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic,200,nothing,
+2026-11-29,voice_text_dictation_mobile,voice_text,https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile,200,nothing,
+2026-11-29,voice_text_meetings,voice_text,https://support.claude.com/en/articles/18325154-use-claude-meetings,200,nothing,
+2026-11-29,voice_text_claude_code_dictation,voice_text,https://code.claude.com/docs/en/voice-dictation.md,200,nothing,
+2026-11-29,voice_privacy_training_line,voice_sentence,https://privacy.claude.com/en/articles/10067979-how-does-anthropic-process-my-voice-data,200,nothing,
+2026-11-29,voice_models_modality_line,voice_sentence,https://platform.claude.com/docs/en/about-claude/models/overview.md,200,nothing,
+2026-11-29,voice_docs_index_lines,voice_lines,https://platform.claude.com/llms.txt,200,nothing,
+2026-11-29,voice_pricing_lines,voice_lines,https://platform.claude.com/docs/en/about-claude/pricing.md,200,nothing,
+2026-11-29,voice_sdk_python_changelog,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md,200,nothing,
+2026-11-29,voice_sdk_python_api,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/api.md,200,nothing,
+2026-11-29,voice_sdk_typescript_changelog,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md,200,nothing,
+2026-11-29,voice_sdk_typescript_api,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/api.md,200,nothing,
+2026-11-29,voice_job_ids,voice_job_ids,https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true,200,nothing,
+2026-11-29,voice_bedrock_opus_5_5,voice_bedrock,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.md,200,nothing,
+2026-11-29,voice_bedrock_sonnet_5_5,voice_bedrock,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.md,200,nothing,
+2026-11-29,voice_bedrock_fable_5_2,voice_bedrock,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md,200,nothing,
+2026-11-29,probe_opus_5-6_news,probe,https://www.anthropic.com/news/claude-opus-5-6,404,nothing,
+2026-11-29,probe_opus_5-6_card,probe,https://www.anthropic.com/claude-opus-5-6-system-card,404,nothing,
+2026-11-29,probe_opus_6_news,probe,https://www.anthropic.com/news/claude-opus-6,404,nothing,
+2026-11-29,probe_opus_6_card,probe,https://www.anthropic.com/claude-opus-6-system-card,404,nothing,
+2026-11-29,probe_sonnet_5-6_news,probe,https://www.anthropic.com/news/claude-sonnet-5-6,404,nothing,
+2026-11-29,probe_sonnet_5-6_card,probe,https://www.anthropic.com/claude-sonnet-5-6-system-card,404,nothing,
+2026-11-29,probe_sonnet_6_news,probe,https://www.anthropic.com/news/claude-sonnet-6,404,nothing,
+2026-11-29,probe_sonnet_6_card,probe,https://www.anthropic.com/claude-sonnet-6-system-card,404,nothing,
+2026-11-29,probe_haiku_6_news,probe,https://www.anthropic.com/news/claude-haiku-6,404,nothing,
+2026-11-29,probe_haiku_6_card,probe,https://www.anthropic.com/claude-haiku-6-system-card,404,nothing,
+2026-11-29,probe_haiku_5-6_news,probe,https://www.anthropic.com/news/claude-haiku-5-6,404,nothing,
+2026-11-29,probe_haiku_5-6_card,probe,https://www.anthropic.com/claude-haiku-5-6-system-card,404,nothing,
+2026-11-29,probe_fable_5-3_news,probe,https://www.anthropic.com/news/claude-fable-5-3,404,nothing,
+2026-11-29,probe_fable_5-3_card,probe,https://www.anthropic.com/claude-fable-5-3-system-card,404,nothing,
+2026-11-29,probe_fable_6_news,probe,https://www.anthropic.com/news/claude-fable-6,404,nothing,
+2026-11-29,probe_fable_6_card,probe,https://www.anthropic.com/claude-fable-6-system-card,404,nothing,
+2026-11-29,probe_fable_5-5_news,probe,https://www.anthropic.com/news/claude-fable-5-5,404,nothing,
+2026-11-29,probe_fable_5-5_card,probe,https://www.anthropic.com/claude-fable-5-5-system-card,404,nothing,
+2026-11-29,probe_mythos_5-3_news,probe,https://www.anthropic.com/news/claude-mythos-5-3,404,nothing,
+2026-11-29,probe_mythos_5-3_card,probe,https://www.anthropic.com/claude-mythos-5-3-system-card,404,nothing,
+2026-11-29,probe_mythos_6_news,probe,https://www.anthropic.com/news/claude-mythos-6,404,nothing,
+2026-11-29,probe_mythos_6_card,probe,https://www.anthropic.com/claude-mythos-6-system-card,404,nothing,
+2026-11-29,probe_mythos_5-5_news,probe,https://www.anthropic.com/news/claude-mythos-5-5,404,nothing,
+2026-11-29,probe_mythos_5-5_card,probe,https://www.anthropic.com/claude-mythos-5-5-system-card,404,nothing,
+2026-11-29,probe_fable_mythos_5-3_page,probe,https://www.anthropic.com/claude-fable-and-mythos-5-3,404,nothing,
+2026-11-29,probe_fable_mythos_5-3_card,probe,https://www.anthropic.com/claude-fable-5-3-mythos-5-3-system-card,404,nothing,
+2026-11-29,probe_fable_mythos_5-5_page,probe,https://www.anthropic.com/claude-fable-and-mythos-5-5,404,nothing,
+2026-11-29,probe_fable_mythos_5-5_card,probe,https://www.anthropic.com/claude-fable-5-5-mythos-5-5-system-card,404,nothing,
+2026-11-29,probe_fable_mythos_6_page,probe,https://www.anthropic.com/claude-fable-and-mythos-6,404,nothing,
+2026-11-29,probe_fable_mythos_6_card,probe,https://www.anthropic.com/claude-fable-6-mythos-6-system-card,404,nothing,
+2026-11-29,probe_voice_page,probe,https://www.anthropic.com/claude/voice,404,nothing,
+2026-11-29,probe_voice_news,probe,https://www.anthropic.com/news/claude-voice,404,nothing,
+2026-11-29,npm_claude_code,manual,https://registry.npmjs.org/@anthropic-ai/claude-code,,nothing,"registry read 11:42 UTC 11-29: latest still 2.1.332 (published 2026-11-24 22:06 UTC; stable 2.1.326; next 2.1.332); claude-agent-sdk 0.3.332 (11-24 22:09 UTC). No build since the one unpacked and grepped on 11-25 (no opus-5-6, sonnet-5-6, opus-next or -eap string), so nothing new to unpack; fifth day without a build"
+2026-11-29,npm_anthropic_sdk,manual,https://registry.npmjs.org/@anthropic-ai/sdk,,nothing,"registry read 11:42 UTC: @anthropic-ai/sdk latest still 1.14.0 (2026-11-24 21:07 UTC; alpha 0.34.0-alpha.0); PyPI anthropic 2.14.0 (11-24 21:01 UTC), claude-agent-sdk 0.2.189 (11-25 02:21 UTC). No new build"
+2026-11-29,anthropic_news,manual,https://www.anthropic.com/claude/opus,,nothing,"hand check 11:42 UTC with controls: /news/claude-opus-5-6 404 (control opus-9-9 404, same 78,148 bytes); /news/claude-sonnet-5-6 404 (control sonnet-9-9 404, same 78,152 bytes); /news/claude-opus-6 and /news/claude-fable-5-3 404; /claude-opus-5-6-system-card and /claude-sonnet-5-6-system-card 307 to /document/<slug>, identical for controls opus-9-9 and sonnet-9-9; platform docs models/claude-opus-5-6.md 404 as control. /claude/opus heading 'Claude Opus 5.5' (77 mentions, no 5.6 or 6); /claude/sonnet 'Claude Sonnet 5.5' (no 5.6). Newsroom: newest dated items Nov 20 (IPO close) and a Nov 25 research post (Messages API to Rust); no model post"
+2026-11-29,docs_release_notes,manual,https://platform.claude.com/docs/en/release-notes/overview,,nothing,"release notes .md opened 11:42 UTC: newest entry November 23, 2026 (unchanged), no 5-6 string; models overview ids: claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5 only; deprecations and pricing .md: no 5.6 name; support release notes newest November 24, no Opus/Sonnet 5.6, no new selector article"
+2026-11-29,testingcatalog_anthropic,manual,https://www.testingcatalog.com/rss/,,nothing,"RSS opened 11:43 UTC: newest item still 11-27 13:23 UTC (Google Antigravity Bundles); no Anthropic article since 11-26 (Google Drive file browser); no follow-up to the 11-25 Opus 5.6 article, no voice item"
+2026-11-29,the_information,manual,https://www.theinformation.com/feed,,nothing,"feed, headlines only (articles paywalled): the one new Anthropic item is 'With Lotto Ticket Fortunes, a Scramble to Manage Anthropic Employees Wealth' (11-28), a corporate story; no model or voice item"
+2026-11-29,x_tipsters,manual,https://x.com/legit_api/status/2126793229358059886,,nothing,"x.com profile pages (logged-out HTML) opened 11:43 UTC: synthwavedd, lyraxana, btibor91, kimmonismus, chetaslua, legit_api, marcthecreatorr, TokenGremlin, testingcatalog; three status threads and four images opened. Same A/B event, no artifact, NO ROW: legit_api 11-28 21:39 UTC 'Anthropic has added a new Opus Next ckpt in stealth testing ... JV of 30 on xhigh, this one has double that (60) ... they usually raise these effort levels for the final ckpts before a public release' (screenshots opened: the picker reads 'Opus 5.5 Extra' and the model prints 60; the other reads 'Sonnet 5.5 Extra' and prints 30; a self-reported number, not a model string; chetaslua replies 'my opus stopped getting routed 2 days ago'). Sonnet (no row, owner question): chetaslua 11-28 13:31 UTC 'Anthropic is testing a new Sonnet ... 64k -> 128k output tokens when you get routed' (screenshot opened: label 'Sonnet 5.5', a third-party plugin line 'GREY-ROUTED (64k->128k out)', the model says its knowledge stops around June 2026); marcthecreatorr 11-28 16:11 'Sonnet 5.6/Next vs Gemini 4 Neon' demo; TokenGremlin 11-28/29 'Sonnet 5.6 > Opus 5.5, Opus 5.6 > Fable 5.2'. Fable (no row, new owner question): synthwavedd 11-28 16:55 UTC 'With Sonnet-Next and Opus-Next in mind, Fable-Next is going to be a hydrogen bomb ... The Gemini Krypton + Neon RL vs Fable-Next showdown is going to be generational next month' - an expectation with no artifact and no claim of a test. lyra, Tibor Blaho, kimmonismus, TestingCatalog: nothing on Claude models"
+2026-11-29,press,manual,,,nothing,"weekly-depth searches 11:46 UTC: extended search for ""Opus 5.6"" (mindstudio, nacionale, dev.to, cryptobriefing, emergent, cellcog, claudefolio, kie.ai: relays of the same test reports, none with its own source, all say no official announcement); Sonnet 5.6 / Sonnet Next / Fable 5.3 / Claude 6: nothing from November; Reuters/Bloomberg/The Information/The Verge next-model search: nothing newer than the 11-09 launch coverage. Hacker News (algolia, five queries): one comment 11-29 mentioning Opus 5.6, no new story since 11-26"
+2026-11-29,press,manual,https://investors.anthropic.com/,,error,"investors.anthropic.com: no connection (curl 000), tenth day"
+2026-11-29,vault,manual,,,nothing,"read-only 11:45 UTC (recent changes under 2-Areas/Claude-Rumors): no change since the owner's 11-25 17:34 UTC note (Sightings/2026-11-25-Opus-5.6-AB-Test-Reports.md); no instrument run since 11-08; forecast-weekly folder holds four notes, newest 11-22"
+2026-11-29,devin_cli,manual,,,skipped,desk paused since 11-09; twenty-first day blind; no relay quoting a build found
+2026-11-29,cursor,manual,,,skipped,desk paused; no relay found
+2026-11-29,copilot,manual,,,skipped,desk paused; no relay found
+2026-11-29,bench_livebench,manual,https://github.com/LiveBench/LiveBench,,nothing,shallow clone 11:47 UTC: newest commit 2026-10-17; no Claude name in the subject
+2026-11-29,openrouter_models,manual,https://openrouter.ai/api/v1/models,,nothing,"hand read 11:42 UTC: newest anthropic id claude-fable-5.2 (created 2026-11-09), no Claude entry with an audio modality; newest entry of any lab 11-26 (inclusionai); LiteLLM price file: no 5-6, opus-6, fable-5-3, -next or claude-*-eap key"
+2026-11-29,voice_press,manual,,,nothing,"web search (voice model, speech-to-speech, audio model, realtime, November 2026): newest coverage is the July 23-28 voice-mode update; nothing from November"
+2026-11-29,voice_vertex,manual,https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude/fable-5-2,,nothing,"11:45 UTC: Fable 5.2 card 'Inputs: Text, Image, PDF / Outputs: Text'; the page's five 'audio' strings are navigation for Google's own products"
+2026-11-29,voice_foundry,manual,https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-from-partners,,nothing,"11:45 UTC: Claude rows 'Input: text, image, and code'; the one 'audio' on the page is the Phi-4-multimodal row"
+2026-11-29,voice_app_store,manual,https://apps.apple.com/us/app/claude-by-anthropic/id6473753684,,nothing,"11:45 UTC: newest version still 1.261123.51 (2026-11-25 06:42 UTC per the iTunes lookup), generic notes; no voice text"
+2026-11-29,voice_subprocessors,manual,,,skipped,"trust.anthropic.com/subprocessors returns a 7 KB script shell (HTTP 200), no vendor names; fourteenth run unreadable"
+2026-11-29,competitors,manual,https://developers.openai.com/api/docs/changelog,,nothing,"Feeds read directly 11:44 UTC. OpenAI news RSS (200): newest 11-24, research and customer posts; OpenAI API changelog (200): newest Nov 24 (chat-latest snapshot). DeepMind RSS (200): newest 11-24, no model since Gemini 4 Neon 11-18; Google AI RSS newest 11-24; Gemini API release notes newest November 19, 2026 (Genie 4). No new text-model release, no row"
+2026-11-29,competitors,manual,https://www.alibabacloud.com/help/en/model-studio/newly-released-models,,nothing,"Mistral news (200): newest November 5, 2026. DeepSeek change log (200): newest 2026-11-13. Meta AI blog (200): no November 2026 date on the page. Alibaba Model Studio (200, last updated Nov 26, 2026): unchanged since 11-28. xAI docs release notes (200): newest dated text November 19, 2026. Moonshot and Z.ai docs pages: no dated release text readable"
+2026-11-29,competitors,manual,https://x.ai/news,,error,"x.ai/news: 403 (Cloudflare), tenth day"
+2026-11-29,markets,manual,https://api.elections.kalshi.com/trade-api/v2/markets?event_ticker=KXCLAUDE-OPUS56,,nothing,"Kalshi KXCLAUDE-OPUS56 read by hand 11:44 UTC (not a model input): before Dec 1 last 6c (bid 0/ask 8; 5,851 contracts, none in 24h), before Dec 16 78c (bid 78/ask 83; 1,497, +66; was 86c), before Jan 1 91c (bid 88/ask 92; 2,920, +10; was 93c)"
