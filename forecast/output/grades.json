@@ -145,6 +145,14 @@
   },
   {
    "as_of": "2026-10-30",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3841,
+   "p_market": 0.56
+  },
+  {
+   "as_of": "2026-10-30",
    "target": "sonnet",
    "checkpoint": "2026-10-31",
    "y": 0,
@@ -153,10 +161,26 @@
   },
   {
    "as_of": "2026-10-30",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1545,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-10-30",
    "target": "haiku",
    "checkpoint": "2026-10-31",
    "y": 0,
    "p_model": 0.0004,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-10-30",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0354,
    "p_market": null
   },
   {
@@ -385,6 +409,30 @@
   },
   {
    "as_of": "2026-11-01",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3712,
+   "p_market": 0.66
+  },
+  {
+   "as_of": "2026-11-01",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1519,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-01",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0372,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-01",
    "target": "fable",
    "checkpoint": "2026-11-30",
    "y": 1,
@@ -605,6 +653,30 @@
    "checkpoint": "2027-05-31",
    "y": 1,
    "p_model": 1.0,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-02",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3627,
+   "p_market": 0.66
+  },
+  {
+   "as_of": "2026-11-02",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1439,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-02",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0314,
    "p_market": null
   },
   {
@@ -833,6 +905,30 @@
   },
   {
    "as_of": "2026-11-08",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3197,
+   "p_market": 0.58
+  },
+  {
+   "as_of": "2026-11-08",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1221,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-08",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.032,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-08",
    "target": "fable",
    "checkpoint": "2026-11-30",
    "y": 1,
@@ -1054,13 +1150,1133 @@
    "y": 1,
    "p_model": 1.0,
    "p_market": null
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3339,
+   "p_market": 0.515
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.117,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0163,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0355,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0375,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3582,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-10",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.4425,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2952,
+   "p_market": 0.39
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1059,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0213,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0384,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0421,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3236,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-12",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.4081,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.285,
+   "p_market": 0.335
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0994,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0126,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0318,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.038,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3099,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-13",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3864,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2814,
+   "p_market": 0.36
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0948,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0136,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0345,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0383,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3076,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-14",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3818,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.274,
+   "p_market": 0.35
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0955,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0132,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0295,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0385,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2987,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-15",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3741,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2714,
+   "p_market": 0.32
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0915,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0129,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0315,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0384,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2968,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-16",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3694,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2576,
+   "p_market": 0.295
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0838,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0128,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0289,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0362,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2817,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-17",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3503,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2249,
+   "p_market": 0.295
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.074,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0101,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0242,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.031,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2463,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-18",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.3091,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2156,
+   "p_market": 0.235
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0687,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.01,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0245,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0306,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2372,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-19",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2967,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1936,
+   "p_market": 0.175
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0613,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0083,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0219,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0262,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.213,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-20",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2674,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1783,
+   "p_market": 0.135
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0582,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0083,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0229,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0283,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1993,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-21",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2522,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1682,
+   "p_market": 0.15
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0557,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0079,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0226,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0287,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1896,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-22",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2407,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1581,
+   "p_market": 0.15
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0538,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0095,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0244,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0281,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1802,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-23",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.2317,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1369,
+   "p_market": 0.155
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0434,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.006,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0179,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0208,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1536,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-24",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1952,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1173,
+   "p_market": 0.055
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0299,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0036,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0105,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0126,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1275,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-25",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1567,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0941,
+   "p_market": 0.105
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0234,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0024,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0078,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0102,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1022,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-26",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1254,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0782,
+   "p_market": 0.095
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0192,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0021,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0071,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0092,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0857,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-27",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.1051,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0653,
+   "p_market": 0.055
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0165,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0023,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0071,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0085,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0725,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-28",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.09,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0564,
+   "p_market": 0.075
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0147,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0019,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0063,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0085,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0634,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-29",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0789,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "opus",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.045,
+   "p_market": 0.045
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "sonnet",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0122,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "haiku",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.002,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "fable",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0068,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "mythos",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0082,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "frontier",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0522,
+   "p_market": null
+  },
+  {
+   "as_of": "2026-11-30",
+   "target": "any",
+   "checkpoint": "2026-11-30",
+   "y": 0,
+   "p_model": 0.0657,
+   "p_market": null
   }
  ],
  "summary": {
-  "n": 59,
-  "brier_model": 0.06249570016949152,
-  "n_market": 10,
-  "brier_model_on_market": 0.18547351599999998,
-  "brier_market": 0.010042700000000003
+  "n": 171,
+  "brier_model": 0.030820315789473682,
+  "n_market": 34,
+  "brier_model_on_market": 0.09483867029411763,
+  "brier_market": 0.08489932352941178
  }
 }

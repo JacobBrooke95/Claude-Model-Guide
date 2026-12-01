@@ -15,6 +15,13 @@ A lesson is not a model change. A lesson that implies one becomes a backlog entr
 7. **A release-day run takes the next day as its origin.** `daily.py` does this; do not override it.
 8. **An unmapped target is invisible to the model.** A new `UNRELEASED …` row must be added to `LIVE` in `tools/build_signals.py`.
 
+## 2026-12-01 — The CEO's own site is a first-party channel the sweep does not watch
+
+On 11-30 the run wrote "cause not found" for a 14-point drop on the mid-December Opus rungs. That day Dario Amodei had posted "We Must Pace the Frontier, Part 2" on darioamodei.com (on HN by 13:35 UTC). It says Anthropic "recently paused the general release of new frontier models (pushing back some model launches)" and delayed next-model pretraining to January. On 12-01 the year-end Opus rungs fell another 15 points. Neither `sweep.py` nor the hand list covers that site, and The Information's headline relayed the essay only after the 11-30 run.
+
+- **Check https://www.darioamodei.com/ by hand each day** (the `/post/` and `/essay/` links) and log it as `exec_statement`.
+- **A first-party statement against near-term timing has no place in the family signal layer.** Every class there counts toward a release. Do not log such a statement as an `UNRELEASED` row. Put it in the sweep log and the note, and leave the question of a counter class to Jacob.
+
 ## 2026-11-25 (afternoon) — A tipster post is the top of a thread; open the thread and the accounts it names
 
 The morning run logged leo's post and wrote "replies not opened; other accounts not readable". Five hours later Jacob asked about "new rumors" (TestingCatalog's 16:31 UTC article). Everything the article cites except its own text already existed when the morning run ran: four posts 15 to 22 hours old (chetaslua's screenshot and counts, Legit, Marcel, Berman's denial), a TokenGremlin post of 11-09 claiming the same test, and an Axios scoop of 11-24. What follows:

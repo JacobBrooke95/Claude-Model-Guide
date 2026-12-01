@@ -1,31 +1,32 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "generated_by": "tools/scorecard.py",
  "primary_max_lead_days": 92,
  "unit": "block = one family within one inter-release interval; n_blocks is the sample size",
  "min_blocks_for_claims": 8,
  "primary": {
-  "n_rows": 27,
-  "n_questions": 11,
-  "n_blocks": 4,
-  "brier_model": 0.026107362265624996,
-  "logloss_model": 0.0889453149234365,
+  "n_rows": 139,
+  "n_questions": 14,
+  "n_blocks": 5,
+  "brier_model": 0.028800998310119043,
+  "logloss_model": 0.1118420137246042,
   "per_block": {
    "fable+mythos, after 2026-09-01": 0.10429148906249999,
-   "haiku, after 2026-10-07": 1.6e-07,
-   "opus, after 2026-09-22": 0.00012996,
-   "sonnet, after 2026-09-28": 7.84e-06
+   "fable+mythos, after 2026-11-09": 0.0006069128571428572,
+   "haiku, after 2026-10-07": 0.00022526292857142854,
+   "opus, after 2026-09-22": 0.03403261558333333,
+   "sonnet, after 2026-09-28": 0.004848711119047619
   },
-  "raw_row_brier_model": 0.12031289777777777
+  "raw_row_brier_model": 0.034758819640287764
  },
  "vs_market": {
-  "n_rows": 10,
-  "n_questions": 4,
+  "n_rows": 34,
+  "n_questions": 5,
   "n_blocks": 2,
-  "brier_model": 0.07735320166666668,
-  "brier_baseline": 0.004972916666666668,
-  "logloss_model": 0.22605238659751187,
-  "logloss_baseline": 0.059055990975473496,
+  "brier_model": 0.09430452945833334,
+  "brier_baseline": 0.04572744047619048,
+  "logloss_model": 0.29142689684682266,
+  "logloss_baseline": 0.16714300226240414,
   "blocks_model_better": 1,
   "blocks_baseline_better": 1,
   "per_block": {
@@ -34,102 +35,106 @@
     "baseline": 0.008345833333333335
    },
    "opus, after 2026-09-22": {
-    "model": 0.00012996,
-    "baseline": 0.0016
+    "model": 0.03403261558333333,
+    "baseline": 0.08310904761904762
    }
   },
-  "raw_row_brier_model": 0.18547351599999998,
-  "raw_row_brier_baseline": 0.010042700000000003
+  "raw_row_brier_model": 0.09483867029411763,
+  "raw_row_brier_baseline": 0.08489932352941178
  },
  "vs_ewma": {
-  "n_rows": 3,
-  "n_questions": 3,
+  "n_rows": 75,
+  "n_questions": 6,
   "n_blocks": 3,
-  "brier_model": 4.598666666666667e-05,
-  "brier_baseline": 0.00027444162649037455,
-  "logloss_model": 0.004889828487784016,
-  "logloss_baseline": 0.011189003929070624,
-  "blocks_model_better": 2,
-  "blocks_baseline_better": 1,
+  "brier_model": 0.013035529876984127,
+  "brier_baseline": 0.03135871519301461,
+  "logloss_model": 0.06551483962533887,
+  "logloss_baseline": 0.10486333437565143,
+  "blocks_model_better": 1,
+  "blocks_baseline_better": 2,
   "per_block": {
    "haiku, after 2026-10-07": {
-    "model": 1.6e-07,
-    "baseline": 8.070996178574227e-20
+    "model": 0.00022526292857142854,
+    "baseline": 3.2426521308989176e-16
    },
    "opus, after 2026-09-22": {
-    "model": 0.00012996,
-    "baseline": 0.0008007641367993903
+    "model": 0.03403261558333333,
+    "baseline": 0.08981321803262564
    },
    "sonnet, after 2026-09-28": {
-    "model": 7.84e-06,
-    "baseline": 2.2560742671733235e-05
+    "model": 0.004848711119047619,
+    "baseline": 0.004262927546417869
    }
   },
-  "raw_row_brier_model": 4.598666666666667e-05,
-  "raw_row_brier_baseline": 0.00027444162649037455
+  "raw_row_brier_model": 0.020736143333333328,
+  "raw_row_brier_baseline": 0.05156419870276849
  },
  "vs_climatology": {
-  "n_rows": 27,
-  "n_questions": 11,
-  "n_blocks": 4,
-  "brier_model": 0.026107362265624996,
-  "brier_baseline": 0.03717796224717682,
-  "logloss_model": 0.0889453149234365,
-  "logloss_baseline": 0.11144618387064115,
+  "n_rows": 139,
+  "n_questions": 14,
+  "n_blocks": 5,
+  "brier_model": 0.028800998310119043,
+  "brier_baseline": 0.038357867217630154,
+  "logloss_model": 0.1118420137246042,
+  "logloss_baseline": 0.14209447965554234,
   "blocks_model_better": 4,
-  "blocks_baseline_better": 0,
+  "blocks_baseline_better": 1,
   "per_block": {
    "fable+mythos, after 2026-09-01": {
     "model": 0.10429148906249999,
     "baseline": 0.14804310656315328
    },
+   "fable+mythos, after 2026-11-09": {
+    "model": 0.0006069128571428572,
+    "baseline": 0.015913344089313254
+   },
    "haiku, after 2026-10-07": {
-    "model": 1.6e-07,
-    "baseline": 5.316840277777778e-05
+    "model": 0.00022526292857142854,
+    "baseline": 0.0017588424817449118
    },
    "opus, after 2026-09-22": {
-    "model": 0.00012996,
-    "baseline": 0.0003077870113881194
+    "model": 0.03403261558333333,
+    "baseline": 0.013037021476969668
    },
    "sonnet, after 2026-09-28": {
-    "model": 7.84e-06,
-    "baseline": 0.0003077870113881194
+    "model": 0.004848711119047619,
+    "baseline": 0.013037021476969668
    }
   },
-  "raw_row_brier_model": 0.12031289777777777,
-  "raw_row_brier_baseline": 0.17536757334881073
+  "raw_row_brier_model": 0.034758819640287764,
+  "raw_row_brier_baseline": 0.046218107653037334
  },
  "by_version": {
   "v3c-post-review": {
-   "n_rows": 9,
+   "n_rows": 12,
    "n_blocks": 4,
-   "brier_model": 0.03978538583333334
+   "brier_model": 0.06135016833333334
   },
   "v3d": {
-   "n_rows": 6,
-   "n_blocks": 1,
-   "brier_model": 0.11868170166666665
+   "n_rows": 9,
+   "n_blocks": 4,
+   "brier_model": 0.07023214791666667
   },
   "v3e": {
-   "n_rows": 12,
-   "n_blocks": 1,
-   "brier_model": 0.13184988083333332
+   "n_rows": 118,
+   "n_blocks": 5,
+   "brier_model": 0.03853134916095237
   }
  },
  "by_lead": {
   "0-30d": {
-   "n_rows": 11,
-   "n_blocks": 4,
-   "brier_model": 0.028244714999999997,
-   "brier_market": 0.007408687500000003,
-   "brier_clim": 0.06571036467401171
+   "n_rows": 120,
+   "n_blocks": 5,
+   "brier_model": 0.03042413608095238,
+   "brier_market": 0.05070487797619048,
+   "brier_clim": 0.06101991845951922
   },
   "31-92d": {
-   "n_rows": 16,
-   "n_blocks": 1,
-   "brier_model": 0.16287816375,
-   "brier_market": 0.008088874999999999,
-   "brier_clim": 0.1746671489482243
+   "n_rows": 19,
+   "n_blocks": 4,
+   "brier_model": 0.0838835959375,
+   "brier_market": 0.16084443750000002,
+   "brier_clim": 0.0833597879468908
   }
  },
  "long_dated": {
@@ -141,17 +146,24 @@
  "calibration": [
   {
    "bucket": "0%\u201310%",
-   "n_rows": 5,
-   "n_blocks": 4,
-   "mean_p": 0.0066375,
+   "n_rows": 92,
+   "n_blocks": 5,
+   "mean_p": 0.03186168421052631,
+   "observed": 0.0
+  },
+  {
+   "bucket": "10%\u201330%",
+   "n_rows": 20,
+   "n_blocks": 2,
+   "mean_p": 0.17547142857142856,
    "observed": 0.0
   },
   {
    "bucket": "30%\u201370%",
-   "n_rows": 13,
-   "n_blocks": 1,
-   "mean_p": 0.5464461538461538,
-   "observed": 1.0
+   "n_rows": 18,
+   "n_blocks": 2,
+   "mean_p": 0.4503830769230769,
+   "observed": 0.5
   },
   {
    "bucket": "70%\u201390%",
@@ -162,12 +174,12 @@
   }
  ],
  "blend_curve": {
-  "w_market=0.00": 0.07735320166666668,
-  "w_market=0.25": 0.04213021635937767,
-  "w_market=0.50": 0.02080246318110352,
-  "w_market=0.75": 0.009832935416091664,
-  "w_market=0.90": 0.006405508475447571,
-  "w_market=1.00": 0.00497291666666667
+  "w_market=0.00": 0.09430452945833334,
+  "w_market=0.25": 0.06377898409667293,
+  "w_market=0.50": 0.04811098146120535,
+  "w_market=0.75": 0.0436061070253473,
+  "w_market=0.90": 0.04432847982212194,
+  "w_market=1.00": 0.045727440476190484
  },
  "blend_curve_n_blocks": 2,
  "name_calls": [
@@ -191,9 +203,9 @@
   }
  ],
  "voice": {
-  "n_logged_rows": 240,
-  "n_snapshots": 20,
-  "n_open_rows": 240,
+  "n_logged_rows": 252,
+  "n_snapshots": 21,
+  "n_open_rows": 252,
   "n_resolved_rows": 0,
   "first_checkpoint": "2026-12-31",
   "resolutions": {
