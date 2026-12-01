@@ -76,6 +76,21 @@ def delta(log, as_of, target, checkpoint, now, col):
     return f" {'▲' if d > 0 else '▼'}{Decimal(abs(d)).quantize(Decimal(1), rounding=ROUND_HALF_UP)}"
 
 
+def overlays(F):
+    """{family: {by, median, q10, q90}} for judgement overlays: the snapshot's own block, else the
+    overlay_log.csv rows for its origin (a snapshot frozen before overlays existed)."""
+    out = {o["family"]: dict(by=o["curve"]["by"], median=o["curve"]["median"], q10=o["curve"]["q10"], q90=o["curve"]["q90"])
+           for o in (F.get("overlays") or {}).values()}
+    p = os.path.join(ROOT, "overlay_log.csv")
+    if out or not os.path.exists(p):
+        return out
+    for r in csv.DictReader(open(p)):
+        if r["as_of"] == F["as_of"]:
+            o = out.setdefault(r["family"], dict(by={}, median=r["median"], q10=r["q10"], q90=r["q90"]))
+            o["by"][r["checkpoint"]] = float(r["p_overlay"])
+    return out
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     date = args[0] if args else None
@@ -94,12 +109,14 @@ def main(argv):
     T = {f: F["targets"][f]["with_signals"] for f in FAMS if f in F["targets"]}
     c1, c2 = (F.get("checkpoints") or sorted(d for d in next(iter(T.values()))["by"] if d >= F["as_of"]))[:2]
     top = max(T, key=lambda f: (T[f]["by"][c2], T[f]["by"][c1]))
+    OV = overlays(F)
 
     L = []
     if "--heading" in argv:
         L += ["### Claude Forecast", ""]
     L += [f"*{note or 'As of '}{fmt(F['as_of'], by, year=True)} · {F.get('model_version', '')} · [Full forecast →]({URL})*", "",
-          f"**Next most likely: {top.capitalize()} — {pct(T[top]['by'][c2])} by {fmt(c2, by)}, median {fmt(T[top]['median'], by)}**", "",
+          f"**Next most likely: {top.capitalize()} — {pct(T[top]['by'][c2])} by {fmt(c2, by)}, median {fmt(T[top]['median'], by)}**"
+          + (f" *(judgement {pct(OV[top]['by'][c2])})*" if top in OV and OV[top]["by"].get(c2) is not None else ""), "",
           f"| Next | by {fmt(c1, by)} | by {fmt(c2, by)} | Median | 80% window |",
           "|:--|--:|--:|:--|:--|"]
     for f, t in T.items():
@@ -107,6 +124,10 @@ def main(argv):
                  f"| {pct(t['by'][c1])}{delta('forecast_log.csv', F['as_of'], f, c1, t['by'][c1], 'p_model')} "
                  f"| {pct(t['by'][c2])}{delta('forecast_log.csv', F['as_of'], f, c2, t['by'][c2], 'p_model')} "
                  f"| {fmt(t['median'], by, short=True)} | {fmt(t['q10'], by, short=True)} – {fmt(t['q90'], by, short=True)} |")
+        o = OV.get(f)
+        if o and o["by"].get(c1) is not None:   # Markdown has no smaller text: the judgement row is italic and marked ↳
+            L.append(f"| ↳ *judgement* | *{pct(o['by'][c1])}* | *{pct(o['by'].get(c2))}* | *{fmt(o['median'], by, short=True)}* "
+                     f"| *{fmt(o['q10'], by, short=True)} – {fmt(o['q90'], by, short=True)}* |")
 
     V, _ = load("voice_forecast", date)
     A = (V or {}).get("rungs", {}).get("A")

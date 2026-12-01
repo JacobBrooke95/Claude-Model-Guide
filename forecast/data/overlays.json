@@ -1,0 +1,43 @@
+{
+ "_doc": "Judgement overlays: a second, clearly labelled line next to the model's, for evidence the model has no way to count. Defined here as data and applied by tools/overlay.py; they never change the model (v3e) or its numbers. A daily run applies every overlay whose status is active, logs it to overlay_log.csv, grades it separately in SCORECARD.md and checks its lift conditions. A daily run never creates, edits or retires an overlay: only the owner (Jacob) or a session he directs does that, by editing this file. See DAILY_RUNBOOK.md, 'Judgement overlays'.",
+ "overlays": [
+  {
+   "id": "opus-pause-2026-12",
+   "family": "opus",
+   "kind": "judgement",
+   "label": "Opus, judgement (release pause)",
+   "author": "orchestrator, approved by Jacob 2026-12-01",
+   "created": "2026-12-01",
+   "status": "active",
+   "status_history": [
+    {"date": "2026-12-01", "status": "active", "by": "orchestrator, approved by Jacob 2026-12-01 (option 1 of 3: a labelled second line for Opus next to the untouched model line, graded separately)"}
+   ],
+   "retired": null,
+   "reason": "Dario Amodei's essay 'We Must Pace the Frontier, Part 2' (November 2026; on Hacker News 2026-11-30 13:35 UTC) says Anthropic \"recently paused the general release of new frontier models (pushing back some model launches) until we can improve our misuse classifiers\" and \"delayed the pretraining of our next model by at least six weeks, from November to January\". It names no model and gives no end date; Opus 5.6 is the frontier launch the A/B reports and the markets were waiting for, and the model (v3e) has no way to count a first-party statement against a release.",
+   "source_title": "Dario Amodei, We Must Pace the Frontier, Part 2",
+   "source_url": "https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "markets_at_creation": "Polymarket 'Opus 5.6+ by Dec 31' 87.65% -> 72.35%; Kalshi 'before Jan 1' 91c -> 76c (11-30 to 12-01 runs).",
+   "form": {
+    "type": "hazard_multiplier",
+    "multiplier": 0.66,
+    "start": "2026-12-01",
+    "hold_end": "2026-12-31",
+    "decay_days": 30,
+    "decay_end": "2027-01-30",
+    "definition": "On each calendar day d the overlay's daily release hazard is m(d) times the model's: h_overlay(d) = m(d) * h_model(d), where h_model(d) = P(release on d | none before d) from the model's pmf. m(d) = 0.66 from start through hold_end; on the k-th day after hold_end (k = 1..30) m(d) = 0.66 + 0.34 * k / 30, reaching 1 on 2027-01-30; m(d) = 1 before start and after decay_end. The overlay's survival is S_overlay(t) = S_model(t) * prod over days d <= t of (1 - m(d) h_model(d)) / (1 - h_model(d)), so with m = 1 everywhere the overlay equals the model exactly.",
+    "why_this_form": "The model publishes a daily probability mass function (pmf180) and its cumulative curve, so its daily hazard can be read off exactly and nothing else about the model is needed. A pause is a statement about the rate of release while it lasts, not about whether Opus 5.6 exists, so a multiplier on the hazard says what the essay says: fewer releases per day during the hold, the model's own rate again afterwards. One number expresses it, the curve stays monotone and inside [0, 1] for any multiplier in [0, 1], and the model's holiday freeze, weekday profile and signals all carry through unchanged. A time shift would need a pause length the essay does not give; mass moved from December into January would assert a catch-up the essay does not promise. Consequence, stated plainly: after decay_end the overlay's daily hazard equals the model's again, but its cumulative curve does not rejoin the model's; the probability withheld during the hold stays withheld (by a constant survival ratio).",
+    "parameter_note": "The multiplier 0.66 was set to express a judgement, not fitted: applied to the frozen 2026-12-01 model curve (Opus by Dec 31 54.2%) it gives Opus by Dec 31 = 40.1%, the orchestrator's judgement of 'near 40%' approved by Jacob. Nothing was estimated from data. The hold end (2026-12-31) and the 30-day return are also judgements: the essay gives no end date.",
+    "calibration_target": {"origin": "2026-12-01", "checkpoint": "2026-12-31", "target": 0.40, "result": 0.4012}
+   },
+   "scope": "Opus only (the 'opus' target). The 'frontier' and 'any' aggregate targets are not adjusted; they stay model-only.",
+   "applies_to_origins": "Snapshots with as_of on or after 'created', while no Opus release dated on or after 'created' is in data/anthropic_releases.csv.",
+   "lift_conditions": [
+    {"id": "a", "condition": "Opus 5.6 (the next Opus) ships: a release of the family dated on or after 'created' is in data/anthropic_releases.csv.", "automatic": true, "run_action": "The question the overlay adjusts has resolved. tools/overlay.py stops applying it for later origins (the next Opus is a different question) and flags it at the top of the note and the report; the owner marks it retired. The run does not edit this file."},
+    {"id": "b", "condition": "Anthropic announces that the pause is lifted, or that the misuse-classifier work is done (a first-party statement: anthropic.com, the CEO's site, an official account).", "automatic": false, "run_action": "Do NOT edit the overlay. Flag it prominently at the top of the note and of the final report, with the URL and the fetch time, for the owner's review. The overlay keeps being applied until the owner decides."},
+    {"id": "c", "condition": "A first-party or build artifact names Opus 5.6 (a model string in a Claude Code or SDK build, a docs or pricing row, a models-overview entry, a /news page).", "automatic": "partly: tools/overlay.py flags grade A opus rows in data/signals.csv first seen on or after 'created', and an opus entry in data/named_versions.json; the run checks the rest by hand", "run_action": "Do NOT edit the overlay. Flag it prominently at the top of the note and of the final report for the owner's review. The overlay keeps being applied until the owner decides."},
+    {"id": "d", "condition": "Review date 2026-12-31 reached.", "automatic": true, "run_action": "The overlay runs out as defined (multiplier 0.66 to 2026-12-31, back to 1 by 2027-01-30); nothing is extended. From the review date on, the run flags that it needs the owner's decision (retire it, or replace it with a newly approved overlay)."}
+   ],
+   "review_date": "2026-12-31"
+  }
+ ]
+}

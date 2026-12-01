@@ -17,26 +17,26 @@ Dated (for a daily log; the note keeps showing the forecast as it stood that day
 
 ```markdown
 ### Claude Forecast
-<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=2026-11-12" title="Claude release forecast" width="100%" height="260" style="border:0; max-width:720px;" loading="lazy"></iframe>
+<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=2026-11-12" title="Claude release forecast" width="100%" height="275" style="border:0; max-width:720px;" loading="lazy"></iframe>
 ```
 
 Live (always the latest forecast; for a pinned note or a dashboard):
 
 ```markdown
 ### Claude Forecast
-<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html" title="Claude release forecast" width="100%" height="260" style="border:0; max-width:720px;" loading="lazy"></iframe>
+<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html" title="Claude release forecast" width="100%" height="275" style="border:0; max-width:720px;" loading="lazy"></iframe>
 ```
 
 Compact (five rows, no bars, no headline):
 
 ```markdown
-<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=2026-11-12&compact=1" title="Claude release forecast" width="100%" height="190" style="border:0; max-width:720px;" loading="lazy"></iframe>
+<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=2026-11-12&compact=1" title="Claude release forecast" width="100%" height="205" style="border:0; max-width:720px;" loading="lazy"></iframe>
 ```
 
 Dark vault: add `theme=dark`. An iframe cannot see Obsidian's theme, only the operating system's, so `auto` is right only when the two agree.
 
 ```markdown
-<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=2026-11-12&theme=dark" title="Claude release forecast" width="100%" height="260" style="border:0; max-width:720px;" loading="lazy"></iframe>
+<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=2026-11-12&theme=dark" title="Claude release forecast" width="100%" height="275" style="border:0; max-width:720px;" loading="lazy"></iframe>
 ```
 
 ### Size
@@ -45,10 +45,10 @@ Width `100%`, capped at 720px. It is laid out for 360 to 720px.
 
 | Mode | Height to set | Content height measured at 360px | at 600–720px |
 |---|---|---|---|
-| default | **260** | 245 | 210 |
-| `compact=1` | **190** | 176 | 160 |
+| default | **275** | 258 | 223 |
+| `compact=1` | **205** | 190 | 174 |
 
-The height to set is the phone case plus a margin for font differences, so one snippet works on the iMac, the MacBook and the phone with no inner scrollbar. The background is transparent, so the spare space on a wide screen is just a gap. On a note that is only ever read on a desktop, 225 and 175 are enough. `voice=0` does not change these: the last line still carries the link.
+Raised from 260 and 190 on 2026-12-01, when the judgement-overlay row (below) added one short line; the old figures were 245/210 and 176/160. A snippet already pasted at 260 still fits the default at 360px (258), with almost no margin; a compact snippet at 190 is exactly full at 360px and may show a scrollbar with other fonts. The height to set is the phone case plus a margin for font differences, so one snippet works on the iMac, the MacBook and the phone with no inner scrollbar. The background is transparent, so the spare space on a wide screen is just a gap. On a note that is only ever read on a desktop, 240 and 190 are enough. `voice=0` does not change these: the last line still carries the link.
 
 ### Options
 
@@ -73,6 +73,7 @@ The widget finds snapshots from `forecast_log.csv` and `voice_forecast_log.csv`,
 - Percentages are the model's own estimate with signals, the big number on each card of the full page. Market prices and the blend are on the full page only.
 - ▲6 / ▼3 after a number: it moved that many points against the snapshot before it. Shown only for a move of 3 points or more. A large ▼ usually means the family just shipped a model and the row now refers to the one after it.
 - The bar is the 80% window (10th to 90th percentile of the release date) and the tick is the median, on one time axis shared by all rows. Hover, or read the full page, for the dates.
+- **Judgement row.** While a judgement overlay is active (`data/overlays.json`; on 2026-12-01 one for Opus, the release pause), a smaller italic row marked "judgement" sits under its family's row with the overlay's two probabilities, median and 80% window (dashed bar), and the "Next most likely" line adds "(judgement NN%)" when that family is on it. It is not the model: the model's row above it is unchanged, and the overlay is graded separately (`SCORECARD.md`). In the Markdown form the row is italic and starts with ↳, because Markdown has no smaller text.
 - The voice line is rung A (any Anthropic-built speech model with outside access): the two nearest horizons and the median date.
 
 ## Filling in the date from a template
@@ -82,13 +83,13 @@ Put the dated snippet in the daily-note template and let the template write the 
 Obsidian core Templates plugin:
 
 ```markdown
-<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date={{date:YYYY-MM-DD}}" title="Claude release forecast" width="100%" height="260" style="border:0; max-width:720px;" loading="lazy"></iframe>
+<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date={{date:YYYY-MM-DD}}" title="Claude release forecast" width="100%" height="275" style="border:0; max-width:720px;" loading="lazy"></iframe>
 ```
 
 Templater:
 
 ```markdown
-<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=<% tp.date.now("YYYY-MM-DD") %>" title="Claude release forecast" width="100%" height="260" style="border:0; max-width:720px;" loading="lazy"></iframe>
+<iframe src="https://jacobbrooke95.github.io/Claude-Model-Guide/forecast-widget.html?date=<% tp.date.now("YYYY-MM-DD") %>" title="Claude release forecast" width="100%" height="275" style="border:0; max-width:720px;" loading="lazy"></iframe>
 ```
 
 In a note created for another day, use the note's own date instead: `{{date:YYYY-MM-DD}}` is the day the template is inserted, and in Templater `<% tp.file.title %>` works when the file is named `YYYY-MM-DD`.
@@ -133,6 +134,7 @@ To have both, paste the Markdown block and put the iframe above it.
 | the two "by" columns | `checkpoints[0..1]`, then `targets.<family>.with_signals.by[<date>]`. They roll forward when the forecast's checkpoints do. |
 | median, 80% window | `targets.<family>.with_signals.median`, `.q10`, `.q90` |
 | voice line | `rungs.A.by[<date>].final` for the first two `horizons`, `rungs.A.median` |
+| judgement row | the snapshot's `overlays.<id>.curve` (`by`, `median`, `q10`, `q90`); for a snapshot frozen before overlays existed (2026-12-01), the rows of `forecast/overlay_log.csv` for its origin (`p_overlay`, `median`, `q10`, `q90`) |
 | ▲/▼ | the same target and checkpoint in the previous origin of `forecast_log.csv` (`p_model`) or `voice_forecast_log.csv` (`p_final`) |
 
 Rounding and date forms follow `page_template.html`: `(100 * p).toFixed(0)`, and the year is written only when it differs from the as-of year.

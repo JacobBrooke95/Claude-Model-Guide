@@ -182,6 +182,18 @@
   "w_market=1.00": 0.045727440476190484
  },
  "blend_curve_n_blocks": 2,
+ "overlays": {
+  "opus-pause-2026-12": {
+   "family": "opus",
+   "n_logged_rows": 7,
+   "n_origins": 1,
+   "first_origin": "2026-12-01",
+   "n_open_rows": 7,
+   "n_resolved_rows": 0,
+   "n_blocks": 0,
+   "note": "graded separately; in none of the model's numbers"
+  }
+ },
  "name_calls": [
   {
    "model": "Claude Fable 5.2",

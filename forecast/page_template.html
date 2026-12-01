@@ -56,7 +56,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline
 .agg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
 .agg-grid .fam dl { grid-template-columns: repeat(3, auto 1fr); }
 @media (max-width: 560px) { .agg-grid .fam dl { grid-template-columns: auto 1fr; } }
-.fam { border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 10px; padding: 12px 14px; background: linear-gradient(180deg, var(--card-tint), var(--card)); display: grid; gap: 4px; min-width: 0; }
+.fam { align-content: start; border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 10px; padding: 12px 14px; background: linear-gradient(180deg, var(--card-tint), var(--card)); display: grid; gap: 4px; min-width: 0; }
 .fam .fname { font-weight: 600; color: var(--ink-strong); display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
 .fam .last { font-size: .74em; color: var(--ink-muted); font-weight: normal; text-align: right; line-height: 1.3; }
 .fam .big { font-size: 1.9em; font-weight: 300; color: var(--c); line-height: 1.1; font-family: var(--f-data); }
@@ -65,6 +65,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline
 .fam dl .w { grid-column: 1 / -1; text-align: left; } .fam dd.w { margin-bottom: 3px; }
 .fam dd { white-space: nowrap; }
 .fam dt { color: var(--ink-muted); } .fam dd { margin: 0; text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; color: var(--ink); }
+/* judgement overlay (data/overlays.json): a labelled second number, never the model's */
+.fam .judg { font-size: .86em; color: var(--ink-soft); border-left: 3px dashed var(--c); padding-left: 7px; line-height: 1.35; white-space: nowrap; }
+.fam .judg b { font-family: var(--f-data); font-weight: 600; color: var(--ink-strong); font-size: 1.12em; }
+.fam dd.jv, .fam dt.jv { color: var(--ink-soft); font-style: italic; }
+#info-overlay ul.tight li { max-width: 72ch; }
+#info-overlay .tbl table { min-width: 0; width: auto; } #info-overlay table.fit td { white-space: normal; }
 .chip { display: inline-block; font-size: .72em; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-soft); white-space: nowrap; }
 .chip.hot { border-color: var(--coral); color: var(--coral-dark); }
 .chip.cold { border-color: var(--rule); color: var(--ink-muted); }
@@ -84,6 +90,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--coral); outline
 .more-panel li { max-width: 72ch; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .84em; color: var(--ink-soft); margin-top: 8px; }
 .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: var(--c); vertical-align: middle; margin-right: 6px; }
+.legend i.dash { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); }
 .legend i.dot { width: 9px; height: 9px; border-radius: 50%; background: transparent; border: 2px solid var(--c); }
 
 /* tables */
@@ -131,11 +138,12 @@ footer.rf-foot { text-align: center; color: var(--ink-muted); font-size: .85em; 
 
   <section class="rf-card" aria-labelledby="h-now">
     <h2 id="h-now">The <span class="info-tail">forecast&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-now" aria-label="About the forecast"><span aria-hidden="true">i</span></button></span></h2>
-    <div class="info-panel" id="info-now" hidden="until-found"><p>Each card gives the probability that the family's next model is publicly released by the date shown. The big number is the model's own estimate, using cadence, calendar and pre-release signals. The market column is the Polymarket price where a market exists. The blend averages the two in log-odds with equal weight.</p></div>
+    <div class="info-panel" id="info-now" hidden="until-found"><p>Each card gives the probability that the family's next model is publicly released by the date shown. The big number is the model's own estimate, using cadence, calendar and pre-release signals. The market column is the Polymarket price where a market exists. The blend averages the two in log-odds with equal weight.</p><p>A number marked <i>judgement</i> is not the model: it is a labelled adjustment for evidence the model cannot count, defined in <code>data/overlays.json</code> and graded separately. Its (i) gives the reason and the rule.</p></div>
     <div class="fam-grid" id="fam-grid"></div>
+    <div class="info-panel" id="info-overlay" hidden="until-found"></div>
     <div class="agg-grid" id="agg-grid"></div>
     <h3>Cumulative probability, next 120 <span class="info-tail">days&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-cdf" aria-label="About the cumulative probability chart"><span aria-hidden="true">i</span></button></span></h3>
-    <div class="info-panel" id="info-cdf" hidden="until-found"><p>Lines show the model's P(released by date). Circles show Polymarket "released by" prices after a monotone fit, because thin daily rungs are sometimes out of order. Shading marks US election days (even years), Thanksgiving Thursday–Friday and the Dec 20 – Jan 4 freeze, where the model cuts the daily hazard to a quarter.</p></div>
+    <div class="info-panel" id="info-cdf" hidden="until-found"><p>Lines show the model's P(released by date). Circles show Polymarket "released by" prices after a monotone fit, because thin daily rungs are sometimes out of order. Shading marks US election days (even years), Thanksgiving Thursday–Friday and the Dec 20 – Jan 4 freeze, where the model cuts the daily hazard to a quarter. A dashed line is a judgement overlay, not the model: the model's line beside it is unchanged, and the overlay is explained under the (i) on its family's card.</p></div>
     <div class="chart" id="cdf-chart"></div>
     <div class="legend" id="cdf-legend"></div>
   </section>
@@ -265,19 +273,26 @@ const DATA = /*__DATA__*/null;
   // ---------- header ----------
   $("asof").innerHTML = `<span>As of <b>${fmtD(F.as_of)}, 2026</b></span><span>Model <b>${esc(M.model_label)}</b></span><span>Backtest <b>${B.events_total} releases</b>, ${M.n_origins} weekly origins</span><span><a href="${M.repo}">Code and data</a></span>`;
 
+  // ---------- judgement overlays (data/overlays.json; never part of the model) ----------
+  const OVS = DATA.overlays || {};
+  const ovFor = fam => Object.values(OVS).find(o => o.family === fam);
+  const ovAt = (o, iso) => { const i = Math.round((Date.parse(iso) - Date.parse(F.as_of)) / 864e5); return o && i >= 0 && i < o.curve.cdf180.length ? o.curve.cdf180[i] : null; };
+
   // ---------- family cards ----------
   const mk = (fam, date) => (F.markets[fam] || []).find(r => r.date === date);
   $("fam-grid").innerHTML = FAMS.map(f => {
-    const t = F.targets[f].with_signals, last = M.last_release[f];
+    const t = F.targets[f].with_signals, last = M.last_release[f], ov = ovFor(f);
     const m30 = mk(f, C1), m31 = mk(f, C2);
     const hot = t.by[C1] >= 0.5;
     return `<article class="fam" style="--c: var(--${f})">
       <div class="fname">${NAME[f]} <span class="last">last ${esc(last.model.replace("Claude ", "").replace(/^[A-Za-z]+ /, ""))}<br>${fmtS(last.date)}</span></div>
       <div class="lab">P(next release by ${fmtD(C1)})</div>
-      <div class="big">${pct(t.by[C1])}</div>
+      <div class="big">${pct(t.by[C1])}</div>${ov ? `
+      <div class="judg">judgement <span class="info-tail"><b>${pct(ov.curve.by[C1])}</b>&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-overlay" aria-label="About the ${NAME[f]} judgement overlay: reason, source, rule and lift conditions"><span aria-hidden="true">i</span></button></span></div>` : ""}
       <div><span class="chip ${hot ? "hot" : "cold"}">median ${fmtS(t.median)}</span></div>
       <dl>
-        <dt>by ${fmtD(C2)}</dt><dd>${pct(t.by[C2])}</dd>
+        <dt>by ${fmtD(C2)}</dt><dd>${pct(t.by[C2])}</dd>${ov ? `
+        <dt class="jv">judgement ${fmtD(C2)}</dt><dd class="jv">${pct(ov.curve.by[C2])}</dd>` : ""}
         <dt>market ${fmtD(C1)}</dt><dd>${m30 ? pct(m30.market) : "—"}</dd>
         <dt>market ${fmtD(C2)}</dt><dd>${m31 ? pct(m31.market) : "—"}</dd>
         <dt>blend ${fmtD(C2)}</dt><dd>${m31 ? pct(m31.blend) : "—"}</dd>
@@ -292,6 +307,27 @@ const DATA = /*__DATA__*/null;
       <div><span class="chip">median ${fmtS(t.median)}</span></div>
       <dl><dt>next 7 days</dt><dd>${pct(t.p7)}</dd><dt>next 30 days</dt><dd>${pct(t.p30)}</dd><dt>by ${fmtD(C2)}</dt><dd>${pct(t.by[C2])}</dd></dl></article>`;
   }).join("");
+
+  // the overlay's (i) panel: reason, source, rule, numbers beside the model's, lift conditions
+  (function () {
+    const ids = Object.keys(OVS);
+    if (!ids.length) { $("info-overlay").remove(); return; }
+    const SC = DATA.overlay_scores || {};
+    $("info-overlay").innerHTML = ids.map(id => {
+      const o = OVS[id], t = F.targets[o.family].with_signals, fm = o.form, sc = SC[id];
+      const mid15 = Array.from({ length: 40 }, (_, n) => addDays(F.as_of, n + 7)).find(d => d.endsWith("-15") && d < C1);  // the mid-month rung before C1
+      const mid = (mid15 ? [mid15] : []).concat([C1, C2]);
+      const row = d => `<tr><td class="l">by ${fmtD(d)}</td><td class="num">${pct(F.targets[o.family].with_signals.by[d] ?? (t.cdf180[Math.round((Date.parse(d) - Date.parse(F.as_of)) / 864e5)]))}</td><td class="num"><b>${pct(o.curve.by[d] ?? ovAt(o, d))}</b></td></tr>`;
+      return `<p><b>${esc(o.label)}.</b> The model line is unchanged; this line is a judgement, graded separately.</p>` +
+        `<p><b>Why.</b> ${esc(o.reason)} <a href="${esc(o.source_url)}">Source</a>.</p>` +
+        `<p><b>The rule.</b> The model's daily release hazard for ${NAME[o.family]} is multiplied by <span class="num">${fm.multiplier}</span> from ${fmtD(fm.start)} through ${fmtD(fm.hold_end)}, then returns in a straight line to the model's own over ${fm.decay_days} days (back to 1 on ${fmtD(fm.decay_end)}). ${esc(fm.parameter_note)} After the return the daily hazard is the model's again, but probability held back during the pause stays held back, so the line does not rejoin the model's.</p>` +
+        `<div class="tbl"><table class="fit"><thead><tr><th>${NAME[o.family]}</th><th>Model</th><th>Judgement</th></tr></thead><tbody>` +
+        mid.map(row).join("") + `<tr><td class="l">median</td><td class="num">${fmtS(t.median)}</td><td class="num"><b>${fmtS(o.curve.median)}</b></td></tr>` +
+        `<tr><td class="l">80% window</td><td class="num">${fmtS(t.q10)} – ${fmtS(t.q90)}</td><td class="num">${fmtS(o.curve.q10)} – ${fmtS(o.curve.q90)}</td></tr></tbody></table></div>` +
+        `<p><b>When it is lifted or reviewed.</b></p><ul class="tight">${o.lift_conditions.map(c => `<li>(${esc(c.id)}) ${esc(c.condition)}</li>`).join("")}</ul>` +
+        `<p class="tiny">The daily run applies it and flags these conditions; it never edits or retires it. Author: ${esc(o.author)}; created ${fmtD(o.created)}; review ${fmtD(o.review_date)}. ${esc(o.scope || "")} Scorecard: ${sc ? `${sc.n_blocks} resolved block${sc.n_blocks === 1 ? "" : "s"} so far` : "not yet logged"}, kept apart from the model's. ${DATA.overlays_source === "snapshot" ? "" : "This origin's snapshot was frozen before the overlay existed; the line is computed from that frozen model curve."}</p>`;
+    }).join("");
+  })();
 
   // ---------- svg helpers ----------
   function frame(W, H, pad) { return { W, H, pad, iw: W - pad.l - pad.r, ih: H - pad.t - pad.b }; }
@@ -314,10 +350,12 @@ const DATA = /*__DATA__*/null;
     FAMS.forEach(f => {
       const c = F.targets[f].with_signals.cdf180.slice(0, D);
       s += `<polyline fill="none" stroke="${css("--" + f)}" stroke-width="2.4" points="${c.map((p, i) => x(i).toFixed(1) + "," + y(p).toFixed(1)).join(" ")}" />`;
+      const o = ovFor(f);
+      if (o) s += `<polyline fill="none" stroke="${css("--" + f)}" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round" points="${o.curve.cdf180.slice(0, D).map((p, i) => x(i).toFixed(1) + "," + y(p).toFixed(1)).join(" ")}"><title>${esc(o.label)}: ${pct(o.curve.by[C1])} by ${fmtD(C1)} (model ${pct(F.targets[f].with_signals.by[C1])})</title></polyline>`;
       (F.markets[f] || []).forEach(r => { const i = Math.round((Date.parse(r.date) - Date.parse(F.as_of)) / 864e5); if (i >= 0 && i < D) s += `<circle cx="${x(i)}" cy="${y(r.market)}" r="3.6" fill="${css("--card")}" stroke="${css("--" + f)}" stroke-width="1.8"><title>${NAME[f]} market, by ${fmtD(r.date)}: ${pct(r.market)} (model ${pct(r.model)})</title></circle>`; });
     });
     s += `</svg>`; $("cdf-chart").innerHTML = s;
-    $("cdf-legend").innerHTML = FAMS.map(f => `<span style="--c: var(--${f})"><i></i>${NAME[f]}</span>`).join("") + `<span style="--c: var(--ink-muted)"><i class="dot"></i>Polymarket</span>`;
+    $("cdf-legend").innerHTML = FAMS.map(f => `<span style="--c: var(--${f})"><i></i>${NAME[f]}</span>` + (ovFor(f) ? `<span style="--c: var(--${f})"><i class="dash"></i>${esc(ovFor(f).label)}</span>` : "")).join("") + `<span style="--c: var(--ink-muted)"><i class="dot"></i>Polymarket</span>`;
   })();
 
   // ---------- Fable watch ----------
@@ -329,7 +367,8 @@ const DATA = /*__DATA__*/null;
       .filter((r, i, a) => a.indexOf(r) === i);  // a sparse ladder can satisfy two horizons with one rung
     const band = M.watch_band;
     $("watch-cap").innerHTML = "Bars show the model's probability that the release falls on each day, with signals included. The dashed outline is the cadence model alone, with no signals." + (band ? ` The shaded band marks ${esc(band[2])}.` : "");
-    $("fable-lede").innerHTML = `The model puts ${NAME[W]}'s next release at <b>${pct(t.p7)}</b> within 7 days and <b>${pct(t.by[C1])}</b> by ${fmtD(C1)}. The median day is <b>${fmtD(t.median)}</b>. Cadence alone, without the signal layer, gives ${pct(c0.by[C1])} by ${fmtD(C1)}.` + (pick.length ? ` Polymarket is at ${pick.map(r => `${pct(r.market)} by ${fmtD(r.date)}`).join(", ")}.` : "");
+    $("fable-lede").innerHTML = `The model puts ${NAME[W]}'s next release at <b>${pct(t.p7)}</b> within 7 days and <b>${pct(t.by[C1])}</b> by ${fmtD(C1)}. The median day is <b>${fmtD(t.median)}</b>. Cadence alone, without the signal layer, gives ${pct(c0.by[C1])} by ${fmtD(C1)}.` +
+      (ovFor(W) ? ` A judgement overlay (${esc((ovFor(W).label.match(/\(([^)]*)\)/) || [, "judgement"])[1])}), graded separately, puts it at <b>${pct(ovFor(W).curve.by[C1])}</b> by ${fmtD(C1)} and the median at ${fmtD(ovFor(W).curve.median)} (<a href="#info-overlay">why</a>).` : "") + (pick.length ? ` Polymarket is at ${pick.map(r => `${pct(r.market)} by ${fmtD(r.date)}`).join(", ")}.` : "");
     const D = 60, fr = frame(560, 220, { l: 40, r: 10, t: 12, b: 30 });
     const p = t.pmf180.slice(0, D), q = c0.pmf180.slice(0, D), mx = Math.max(...p, ...q) * 1.12;
     const x = i => fr.pad.l + fr.iw * i / D, y = v => fr.pad.t + fr.ih * (1 - v / mx), bw = fr.iw / D;

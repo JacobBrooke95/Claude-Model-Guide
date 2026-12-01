@@ -10,6 +10,10 @@ Order: build signals → pull markets → forecast + frozen snapshot → voice-m
 forecast (voice.py, its own snapshot and log; a failure there never stops the
 run) → grade → scorecard → source ledger → daily note → (Sunday) weekly
 summary → page.
+Judgement overlays (data/overlays.json, tools/overlay.py) ride along: live.py adds
+them under a separate "overlays" key and logs them to overlay_log.csv, the checks
+step prints their lift-condition flags, and the note puts any flag at its top.
+This script never creates, edits or retires an overlay.
 The judgment steps (the sweep, reading sources, logging signals, registering a
 release, the narrative, the day's experiment) are in DAILY_RUNBOOK.md; do
 them before this script, then fill in the note it writes.
@@ -175,6 +179,18 @@ def main(argv):
         sweep_rows = [r for r in csv.DictReader(open("data/raw/sweep_log.csv")) if r["date"] == run_date]
     if not sweep_rows:
         gaps.append("no sweep rows logged for today (run tools/sweep.py run before the forecast)")
+    # judgement overlays (data/overlays.json): applied, never created, edited or retired by this run
+    import overlay as OVL
+    ovl = cur.get("overlays")
+    if ovl is None:                         # a snapshot frozen before overlays existed: computed for display only
+        ovl = OVL.apply_all(cur)
+    for oid, o in ovl.items():
+        c = o["curve"]["cdf180"]
+        if any(b < a - 1e-9 for a, b in zip(c, c[1:])) or min(c) < 0 or max(c) > 1:
+            gaps.append(f"overlay {oid}: curve not monotone or out of range")
+    oflags = OVL.check(run_date)
+    for f in oflags:
+        print(f"overlay [{f['level']}] ({f['cond']}) {f['text']}")
     print("ok" if not (bad or dup) else "PROBLEMS: " + "; ".join(gaps))
 
     step("daily note")
@@ -196,8 +212,11 @@ def main(argv):
         v = prev_by(f, cp)
         return "" if v is None else f"{100 * (cur['targets'][f]['with_signals']['by'][cp] - v):+.0f}"
 
-    L = [f"# Daily forecast {run_date}", "",
-         f"Model {cur['model_version']}, origin {cur['as_of']}"
+    hard = [f for f in oflags if f["level"] == "FLAG"]
+    L = [f"# Daily forecast {run_date}", ""]
+    if hard:
+        L += ["**Judgement overlay flags, for Jacob's review (this run did not edit any overlay):**", ""] + [f"- **{f['text']}**" for f in hard] + [""]
+    L += [f"Model {cur['model_version']}, origin {cur['as_of']}"
          + ("" if made else " (already frozen by an earlier run; no new forecast or log rows today)")
          + f". Markets file: `{mfile}`. Compared with the snapshot of {prev['as_of'] if prev else '—'}.", "",
          f"| Family | P(by {C1}) | Δ pts | P(by {C2}) | Δ pts | Median | 80% window | Market {C1} | Market {C2} |",
@@ -207,6 +226,13 @@ def main(argv):
         m = {r["date"]: r["market"] for r in cur["markets"].get(f, [])}
         L.append(f"| {f.capitalize()} | {t['by'][C1]:.0%} | {delta(f, C1)} | {t['by'][C2]:.0%} | {delta(f, C2)} | {t['median']} | "
                  f"{t['q10']} – {t['q90']} | {format(m[C1], '.0%') if C1 in m else '—'} | {format(m[C2], '.0%') if C2 in m else '—'} |")
+    if ovl:
+        L += ["", "Judgement overlays (not the model; graded separately; `data/overlays.json`, runbook \"Judgement overlays\"). Model first, judgement after the arrow:", "",
+              f"| Overlay | P(by {C1}) | P(by {C2}) | Median | 80% window |", "|---|---|---|---|---|"]
+        for oid, o in ovl.items():
+            t, c = cur["targets"][o["family"]]["with_signals"], o["curve"]
+            L.append(f"| {o['label']} (`{oid}`, ×{o['form']['multiplier']:g} hazard) | {t['by'][C1]:.0%} → {c['by'][C1]:.0%} | {t['by'][C2]:.0%} → {c['by'][C2]:.0%} | "
+                     f"{t['median']} → {c['median']} | {c['q10']} – {c['q90']} |")
     n = {k: sum(1 for r in sweep_rows if r["result"] == k) for k in ("changed", "signal", "release", "nothing", "baseline", "error", "skipped")}
     L += ["", f"**Scorecard.** {scorecard.headline(sc)} Blocks are the sample size; see `SCORECARD.md`.", "",
           f"**Sweep.** {len(sweep_rows)} checks logged today: {n['changed']} changed, {n['signal']} signal, {n['release']} release, "
@@ -259,7 +285,11 @@ def main(argv):
     step("page")
     W.build_page()
 
-    print("\n".join(L[:13]))
+    print("\n".join(L[:13 + (len(hard) + 3 if hard else 0)]))
+    for oid, o in ovl.items():
+        t, c = cur["targets"][o["family"]]["with_signals"], o["curve"]
+        print(f"Overlay {oid} ({o['family']}, judgement): by {C1} {t['by'][C1]:.0%} model / {c['by'][C1]:.0%} judgement; "
+              f"by {C2} {t['by'][C2]:.0%} / {c['by'][C2]:.0%}; median {t['median']} / {c['median']}")
     print(f"\nDone. {'New forecast frozen for ' + origin if made else 'No new forecast (origin ' + origin + ' already frozen)'}."
           f"{' Gaps: ' + '; '.join(gaps) if gaps else ''}")
     return 0

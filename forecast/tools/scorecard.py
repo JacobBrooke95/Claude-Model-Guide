@@ -34,6 +34,11 @@ Baselines, each on the rows where it exists:
   ewma     the site's EWMA model as of the day before the origin (Opus, Sonnet, Haiku)
   clim     base rate: share of past windows of that length that held a release
 
+Judgement overlays (data/overlays.json, overlay_log.csv) are graded in a
+section of their own, per overlay, against the model and the market on the
+same resolved rows, with the same week → question → block averaging. They
+enter none of the model's numbers.
+
 Voice-model questions (voice.py; voice_forecast_log.csv, graded against
 data/voice_resolutions.json) are scored in a section of their own, as one
 block, and enter none of the family numbers above.
@@ -222,6 +227,60 @@ def voice_block(as_of):
     return out
 
 
+def overlay_block(as_of):
+    """Judgement overlays (overlay_log.csv), graded on their own: per overlay, the overlay's Brier beside the
+    model's and the market's on the same resolved rows. Never part of the model's headline."""
+    lp = "overlay_log.csv"
+    if not os.path.exists(lp):
+        return None
+    log = pd.read_csv(lp, parse_dates=["as_of", "checkpoint"]).drop_duplicates(["as_of", "overlay_id", "checkpoint"])
+    if log.empty:
+        return None
+    rel = pd.read_csv("data/anthropic_releases.csv", parse_dates=["date"])
+    fl = pd.read_csv("forecast_log.csv", parse_dates=["as_of", "checkpoint"]).drop_duplicates(["as_of", "target", "checkpoint"])
+    mkt = {(r.as_of, r.target, r.checkpoint): r.p_market for r in fl.itertuples()}
+    today = pd.Timestamp(as_of)
+    out = {}
+    for oid, g in log.groupby("overlay_id", sort=False):
+        rows, n_open = [], 0
+        for _, q in g.iterrows():
+            fam_dates = rel[rel.family == q.family].date
+            if (fam_dates[fam_dates >= q.as_of] <= q.checkpoint).any():
+                y = 1
+            elif q.checkpoint < today:
+                y = 0
+            else:
+                n_open += 1
+                continue
+            prev = fam_dates[fam_dates < q.as_of]
+            clock = "fable+mythos" if q.family in ("fable", "mythos") else q.family
+            pm = mkt.get((q.as_of, q.family, q.checkpoint))
+            rows.append(dict(block=f"{clock}, after {prev.max().date() if len(prev) else 'start'}", target=q.family,
+                             checkpoint=q.checkpoint, y=y, lead=(q.checkpoint - q.as_of).days,
+                             week=f"{q.as_of.isocalendar().year}-W{q.as_of.isocalendar().week:02d}",
+                             p_overlay=float(q.p_overlay), p_model=float(q.p_model),
+                             p_market=(np.nan if pm is None or pd.isna(pm) else float(pm))))
+        o = dict(family=str(g.family.iloc[0]), n_logged_rows=int(len(g)), n_origins=int(g.as_of.nunique()),
+                 first_origin=str(g.as_of.min().date()), n_open_rows=int(n_open), n_resolved_rows=0, n_blocks=0,
+                 note="graded separately; in none of the model's numbers")
+        d = pd.DataFrame(rows)
+        if len(d):
+            d = d[d.lead <= PRIMARY_MAX_LEAD]
+        if len(d):
+            ob, obb = clustered(d, "p_overlay")
+            mb, _ = clustered(d, "p_model")
+            o.update(n_resolved_rows=int(len(d)), n_blocks=int(len(obb)), n_questions=int(d.groupby(["target", "checkpoint"]).ngroups),
+                     brier_overlay=ob, brier_model_same_rows=mb,
+                     logloss_overlay=clustered(d, "p_overlay", logloss)[0], logloss_model_same_rows=clustered(d, "p_model", logloss)[0])
+            dm = d.dropna(subset=["p_market"])
+            if len(dm):
+                o["vs_market"] = dict(n_blocks=int(dm.block.nunique()), n_questions=int(dm.groupby(["target", "checkpoint"]).ngroups),
+                                      brier_overlay=clustered(dm, "p_overlay")[0], brier_model=clustered(dm, "p_model")[0],
+                                      brier_market=clustered(dm, "p_market")[0])
+        out[str(oid)] = o
+    return out
+
+
 def main(as_of):
     df, rel = load_rows(as_of)
     sc = dict(as_of=as_of, generated_by="tools/scorecard.py", primary_max_lead_days=PRIMARY_MAX_LEAD,
@@ -259,6 +318,12 @@ def main(as_of):
             sc["blend_curve"] = {f"w_market={w:.2f}": clustered(mk.assign(p_blend=pool(mk.p_model.values, mk.p_market.values, w)), "p_blend")[0]
                                  for w in (0, .25, .5, .75, .9, 1)}
             sc["blend_curve_n_blocks"] = int(mk.block.nunique())
+    try:
+        ob = overlay_block(as_of)
+        if ob:
+            sc["overlays"] = ob
+    except Exception as e:      # an overlay must never break the model scorecard
+        sc["overlays_error"] = f"{type(e).__name__}: {e}"
     sc["name_calls"] = name_calls(rel)
     try:
         v = voice_block(as_of)
@@ -296,6 +361,8 @@ def headline(sc):
     nc = sc.get("name_calls") or []
     if nc:
         s += f"; name calls {sum(x['top_call_hit'] for x in nc)}/{len(nc)}"
+    for oid, o in (sc.get("overlays") or {}).items():
+        s += f"; judgement overlay {oid}: {o['n_blocks']} blocks" + (f", Brier {_f(o['brier_overlay'])} vs model {_f(o['brier_model_same_rows'])}" if o["n_blocks"] else "")
     return s + "."
 
 
@@ -308,7 +375,7 @@ def render(sc):
          f"Primary set: per-family questions with the checkpoint at most {sc['primary_max_lead_days']} days out. "
          f"Below {sc['min_blocks_for_claims']} blocks, treat every comparison as an anecdote.", ""]
     if "primary" not in sc:
-        return "\n".join(L + ["No resolved questions yet.", ""] + render_voice(sc))
+        return "\n".join(L + ["No resolved questions yet.", ""] + render_overlays(sc) + render_voice(sc))
     p = sc["primary"]
     L += ["## Headline", "",
           "| Comparison | Model | Baseline | Blocks | Blocks model better / worse | Questions | Rows | Log loss model / baseline |",
@@ -321,6 +388,7 @@ def render(sc):
                      f"{v['blocks_model_better']} / {v['blocks_baseline_better']} | {v['n_questions']} | {v['n_rows']} | "
                      f"{_f(v['logloss_model'])} / {_f(v['logloss_baseline'])} |")
     L += ["", "Each row uses only the questions where that baseline has a number, so the model column differs between rows.", ""]
+    L += render_overlays(sc)
     v = sc.get("vs_market")
     if v:
         L += ["## Per block, model vs market", "", "| Block | Model | Market |", "|---|---|---|"]
@@ -352,6 +420,27 @@ def render(sc):
               for t in sc["release_timing"]]
     L += render_voice(sc)
     return "\n".join(L) + "\n"
+
+
+def render_overlays(sc):
+    """Judgement overlays: one line each, graded separately from the model and the market."""
+    ob = sc.get("overlays")
+    if not ob and not sc.get("overlays_error"):
+        return []
+    L = ["## Judgement overlays (graded separately; in none of the model's numbers)", ""]
+    if sc.get("overlays_error"):
+        return L + [f"Could not be scored: {sc['overlays_error']}", ""]
+    for oid, o in ob.items():
+        line = (f"- **`{oid}`** ({o['family']}; `data/overlays.json`): {o['n_logged_rows']} rows logged over {o['n_origins']} origin(s) since {o['first_origin']}; "
+                f"**{o['n_blocks']} blocks** resolved ({o['n_resolved_rows']} rows), {o['n_open_rows']} rows open.")
+        if o["n_blocks"]:
+            line += f" Overlay Brier {_f(o['brier_overlay'])} vs model {_f(o['brier_model_same_rows'])} on the same rows"
+            v = o.get("vs_market")
+            line += (f"; on the {v['n_questions']} questions with a market price: overlay {_f(v['brier_overlay'])}, model {_f(v['brier_model'])}, market {_f(v['brier_market'])}." if v else ".")
+        else:
+            line += " Nothing to grade yet."
+        L.append(line)
+    return L + [""]
 
 
 def tracking_lines():

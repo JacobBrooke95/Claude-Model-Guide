@@ -143,7 +143,27 @@ out["market_file"] = MARKET_FILE
 _sig = [f for f in FAMILIES if out["signals"].get(f)]
 _pool = _sig or FAMILIES
 out["watch"] = max(_pool, key=lambda f: out["targets"][f]["with_signals"]["p30"])
-json.dump(_no_nan(json.loads(json.dumps(out, default=float))), open("output/forecast.json", "w"), indent=1, allow_nan=False)
+_model = _no_nan(json.loads(json.dumps(out, default=float)))
+MODEL_JSON = json.dumps(_model, indent=1, allow_nan=False)   # what this file wrote before overlays existed
+
+# Judgement overlays (data/overlays.json, tools/overlay.py): computed from the finished model output and
+# stored under a separate key. They never feed back into the model. FORECAST_NO_OVERLAYS=1 turns them off.
+OVERLAYS = {}
+if os.environ.get("FORECAST_NO_OVERLAYS") != "1":
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+        import overlay as _ov
+        OVERLAYS = _no_nan(_ov.apply_all(json.loads(MODEL_JSON)))
+    except Exception as e:      # an overlay must never stop the model forecast
+        print(f"!! judgement overlays not applied ({type(e).__name__}: {e}); the model forecast is unaffected")
+        OVERLAYS = {}
+_full = json.loads(MODEL_JSON)
+if OVERLAYS:
+    _full["overlays"] = OVERLAYS
+# the model's own numbers must be byte-identical with and without the overlay block
+if json.dumps({k: v for k, v in _full.items() if k != "overlays"}, indent=1, allow_nan=False) != MODEL_JSON:
+    raise SystemExit("overlay check failed: the model output changed when the overlay block was added")
+open("output/forecast.json", "w").write(json.dumps(_full, indent=1, allow_nan=False))
 
 # forward log (long format): one row per target × checkpoint, with the market
 # price where a Polymarket ladder rung exists for that date. Never edited.
@@ -165,10 +185,17 @@ else:
                     continue
                 wr.writerow([out["as_of"], MODEL_VERSION, k, cp, round(pv, 4),
                              round(mrows[cp], 4) if cp in mrows else "", t["median"], t["q10"], t["q90"]])
+# overlay log (append-only): one row per active overlay x the same checkpoints as above
+if OVERLAYS:
+    _n = _ov.append_log(_full, OVERLAYS)
+    print(f"overlay_log.csv: {_n} row(s) added" if _n else f"overlay_log.csv already has {out['as_of']} - not appending")
 for k in TARGETS:
     a = out["targets"][k]["cadence"]; b = out["targets"][k]["with_signals"]
     print(f"{k:9s} cadence p30={a['p30']:.2f} med={a['median']} | +signals p7={b['p7']:.2f} p30={b['p30']:.2f} "
           f"p90={b['p90']:.2f} med={b['median']} 80%=[{b['q10']}, {b['q90']}] by {CHECKPOINTS[0]}={b['by'][CHECKPOINTS[0]]:.2f} by {CHECKPOINTS[1]}={b['by'][CHECKPOINTS[1]]:.2f}")
+for oid, o in OVERLAYS.items():
+    c = o["curve"]
+    print(f"  overlay {oid} ({o['family']}, judgement): by {CHECKPOINTS[0]}={c['by'][CHECKPOINTS[0]]:.2f} by {CHECKPOINTS[1]}={c['by'][CHECKPOINTS[1]]:.2f} med={c['median']}")
 for fam, rows in out["markets"].items():
     for r in rows:
         if r["date"] in CHECKPOINTS:

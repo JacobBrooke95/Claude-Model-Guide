@@ -42,6 +42,7 @@ a:hover, a:focus-visible { text-decoration: underline; }
 .meta b { color: var(--ink); font-weight: 600; }
 .lead { margin: 3px 0 4px; font-size: 14px; color: var(--ink-strong); text-wrap: balance; }
 .lead b { font-weight: 700; }
+.lead small.jl { font-size: 11px; font-style: italic; color: var(--ink-muted); white-space: nowrap; }
 .fam-c { color: var(--c); color: color-mix(in srgb, var(--c) var(--name-mix), #000); }
 
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
@@ -60,7 +61,13 @@ td.n.hi { font-size: 14px; }
 .track .yr { position: absolute; top: 2px; height: 8px; width: 1px; background: var(--rule); }
 .track .bar { position: absolute; top: 3px; height: 6px; border-radius: 3px; background: var(--c); opacity: .55; }
 .track .bar.open { border-radius: 3px 0 0 3px; }
+.track .bar.judg { background: transparent; opacity: .9; border: 1px dashed var(--c); height: 4px; top: 3px; }
 .track .med { position: absolute; top: 0; height: 12px; width: 3px; margin-left: -1.5px; border-radius: 1.5px; background: var(--c); }
+/* judgement overlay row (forecast/data/overlays.json): smaller, italic, never the model's number */
+tr.judg > * { font-size: 10px; font-weight: 400; font-style: italic; color: var(--ink-muted); padding-top: 0; padding-bottom: 1px; line-height: 1.15; }
+tr.judg td.n { font-weight: 600; color: var(--ink); }
+tbody tr.judg > * { border-top: 0; }
+tr.judg th { font-size: 9.5px; letter-spacing: -.01em; }
 tr.axis > * { border-top: 0; padding-top: 0; padding-bottom: 0; }
 .ticks { position: relative; height: 12px; font-size: 9.5px; color: var(--ink-muted); }
 .ticks span { position: absolute; top: 0; transform: translateX(-50%); }
@@ -153,7 +160,21 @@ tr.axis > * { border-top: 0; padding-top: 0; padding-bottom: 0; }
     return tryNext(0);
   }
 
-  function familyBlock(F, log) {
+  // Judgement overlays: from the snapshot's own "overlays" block, else from forecast/overlay_log.csv rows for its origin
+  // (a snapshot frozen before overlays existed). {family: {label, by: {checkpoint: p}, median, q10, q90}}
+  function overlaysFor(F, olog) {
+    var out = {};
+    Object.keys(F.overlays || {}).forEach(function (k) { var o = F.overlays[k]; out[o.family] = { by: o.curve.by, median: o.curve.median, q10: o.curve.q10, q90: o.curve.q90 }; });
+    if (Object.keys(out).length || !olog) return out;
+    olog.rows.filter(function (r) { return r.as_of === F.as_of; }).forEach(function (r) {
+      var o = out[r.family] || (out[r.family] = { by: {}, median: r.median, q10: r.q10, q90: r.q90 });
+      o.by[r.checkpoint] = parseFloat(r.p_overlay);
+    });
+    return out;
+  }
+
+  function familyBlock(F, log, OV) {
+    OV = OV || {};
     var T = F.targets || {};
     var fams = FAMS.filter(function (f) { return T[f] && T[f].with_signals; });
     if (!fams.length) throw new Error("no family targets");
@@ -178,7 +199,8 @@ tr.axis > * { border-top: 0; padding-top: 0; padding-bottom: 0; }
     }
 
     var h = "";
-    if (!COMPACT) h += '<p class="lead">Next most likely: <b class="fam-c" style="--c: var(--' + top + ')">' + NAME[top] + "</b> — <b>" + pct(p(top, C2)) + "</b> by " + fmtD(C2) + ", median " + fmtD(t(top).median) + "</p>";
+    if (!COMPACT) h += '<p class="lead">Next most likely: <b class="fam-c" style="--c: var(--' + top + ')">' + NAME[top] + "</b> — <b>" + pct(p(top, C2)) + "</b> by " + fmtD(C2) + ", median " + fmtD(t(top).median) +
+      (OV[top] && OV[top].by[C2] != null ? ' <small class="jl">(judgement ' + pct(OV[top].by[C2]) + ")</small>" : "") + "</p>";
     h += '<table><thead><tr><th scope="col">Next</th><th scope="col" class="n">by ' + fmtD(C1) + "</th>" + (C2 !== C1 ? '<th scope="col" class="n">by ' + fmtD(C2) + "</th>" : "") + '<th scope="col">Median</th>' + (COMPACT ? "" : '<th scope="col" class="win">80% window</th>') + "</tr></thead><tbody>";
     fams.forEach(function (f) {
       var w = t(f), open = String(w.q90)[0] === ">" || day(w.q90) - d0 > span;
@@ -194,6 +216,14 @@ tr.axis > * { border-top: 0; padding-top: 0; padding-bottom: 0; }
           (String(w.median)[0] === ">" || day(w.median) - d0 > span ? "" : '<i class="med" style="left:' + x(w.median).toFixed(1) + '%"></i>') + "</div></td>";
       }
       h += "</tr>";
+      var o = OV[f];
+      if (o && o.by[C1] != null) {
+        var ol = x(o.q10), orr = x(o.q90), olab = "judgement (not the model): 80% window " + fmtS(o.q10) + " – " + fmtS(o.q90) + ", median " + fmtS(o.median);
+        h += '<tr class="judg" style="--c: var(--' + f + ')"><th scope="row" title="A labelled judgement overlay, graded separately from the model">judgement</th>' +
+          '<td class="n">' + pct(o.by[C1]) + "</td>" + (C2 !== C1 ? '<td class="n">' + pct(o.by[C2]) + "</td>" : "") + "<td>" + fmtS(o.median) + "</td>" +
+          (COMPACT ? "" : '<td class="win"><div class="track" role="img" aria-label="' + esc(olab) + '" title="' + esc(olab) + '"><i class="bar judg" style="left:' + ol.toFixed(1) + "%;width:" + Math.max(orr - ol, 1.5).toFixed(1) + '%"></i>' +
+            (String(o.median)[0] === ">" || day(o.median) - d0 > span ? "" : '<i class="med" style="opacity:.6;left:' + x(o.median).toFixed(1) + '%"></i>') + "</div></td>") + "</tr>";
+      }
     });
     if (!COMPACT) h += '<tr class="axis" aria-hidden="true"><td colspan="' + (C2 !== C1 ? 4 : 3) + '"></td><td class="win"><div class="ticks"><span class="s" style="left:0">' + MON[m] + "</span>" +
       ticks.map(function (k) { return '<span class="' + (k.minor ? "minor" : "") + '" style="left:' + k.pos.toFixed(1) + '%">' + k.label + "</span>"; }).join("") + "</div></td></tr>";
@@ -216,8 +246,8 @@ tr.axis > * { border-top: 0; padding-top: 0; padding-bottom: 0; }
 
   function fail() { root.innerHTML = '<p class="msg">The forecast could not be loaded just now. ' + LINK + "</p>"; }
 
-  Promise.all([getLog("forecast/forecast_log.csv"), SHOW_VOICE ? getLog("forecast/voice_forecast_log.csv") : null]).then(function (logs) {
-    var flog = logs[0], vlog = logs[1];
+  Promise.all([getLog("forecast/forecast_log.csv"), SHOW_VOICE ? getLog("forecast/voice_forecast_log.csv") : null, getLog("forecast/overlay_log.csv")]).then(function (logs) {
+    var flog = logs[0], vlog = logs[1], olog = logs[2];
     // A dated note from before the first voice forecast has no voice line; without the log, try the date's own file.
     var wantVoice = SHOW_VOICE && !(DATE && vlog && !vlog.origins.some(function (o) { return o <= DATE; }));
     return Promise.all([
@@ -231,7 +261,7 @@ tr.axis > * { border-top: 0; padding-top: 0; padding-bottom: 0; }
         : "<span>Claude releases · as of <b>" + fmtY(F.as_of) + "</b> · " + esc(F.model_version || "") + "</span>";
       // In a dated note the voice line is shown only when it comes from a dated snapshot, never from a later one.
       var v = voice && !(DATE && voice.none) ? voiceLine(voice.data, vlog, F.as_of) : "";
-      root.innerHTML = '<div class="meta">' + meta + "</div>" + familyBlock(F, flog) + '<p class="voice">' + v + " " + LINK + "</p>";
+      root.innerHTML = '<div class="meta">' + meta + "</div>" + familyBlock(F, flog, overlaysFor(F, olog)) + '<p class="voice">' + v + " " + LINK + "</p>";
     });
   }).catch(fail);
 })();

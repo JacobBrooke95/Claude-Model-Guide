@@ -12,6 +12,7 @@ python3 weekly.py                 # weekly-only entry point: forecast, snapshot,
 python3 tools/sweep.py run        # fetch the fixed sources, diff model names against the last run, log every check
 python3 tools/pull_markets.py     # Polymarket + Manifold → data/raw/markets_<date>.csv
 python3 tools/scorecard.py        # forward scorecard → SCORECARD.md, output/scorecard.json
+python3 tools/overlay.py --check DATE   # judgement overlays (data/overlays.json): lift/review flags; --selftest, --show ORIGIN
 python3 tools/build_ledger.py     # source reliability → data/source_ledger.csv
 python3 tools/experiment.py --name X --set field=value   # one model experiment against the live config (see EXPERIMENTS.md)
 python3 live.py 2026-10-30        # live forecast → output/forecast.json, appends forecast_log.csv

@@ -15,6 +15,14 @@ A lesson is not a model change. A lesson that implies one becomes a backlog entr
 7. **A release-day run takes the next day as its origin.** `daily.py` does this; do not override it.
 8. **An unmapped target is invisible to the model.** A new `UNRELEASED …` row must be added to `LIVE` in `tools/build_signals.py`.
 
+## 2026-12-01 (afternoon) — The model has no counter-evidence class; first-party delay statements are handled by overlay until an experiment replaces it
+
+The 12-01 run could not count Amodei's "paused the general release of new frontier models (pushing back some model launches)": every class in the signal layer counts toward a release, so the model stayed at Opus 54% by Dec 31 while the markets fell 15 points. Jacob chose a labelled judgement overlay over a model change or no action: `data/overlays.json` `opus-pause-2026-12`, Opus hazard × 0.66 through 12-31, back to 1 by 2027-01-30 (Opus by Dec 31: model 54%, judgement 40%).
+
+- **A first-party statement against near-term timing goes to Jacob as an overlay proposal, not into the model.** Write the case (quote, URL, fetch time, what the numbers would be) under "Open questions for Jacob". Do not create or edit an overlay yourself.
+- **Report both numbers while an overlay is active**, labelled, and check its lift conditions every day (`tools/overlay.py --check`).
+- **The overlay is a stopgap.** `EXPERIMENTS.md` E12 (a first-party hold signal class) would replace it with a model feature; it is not `ready`, and the reference class is tiny.
+
 ## 2026-12-01 — The CEO's own site is a first-party channel the sweep does not watch
 
 On 11-30 the run wrote "cause not found" for a 14-point drop on the mid-December Opus rungs. That day Dario Amodei had posted "We Must Pace the Frontier, Part 2" on darioamodei.com (on HN by 13:35 UTC). It says Anthropic "recently paused the general release of new frontier models (pushing back some model launches)" and delayed next-model pretraining to January. On 12-01 the year-end Opus rungs fell another 15 points. Neither `sweep.py` nor the hand list covers that site, and The Information's headline relayed the essay only after the 11-30 run.

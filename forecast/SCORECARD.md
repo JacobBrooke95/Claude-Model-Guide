@@ -15,6 +15,10 @@ The bar: beat the market baseline on this log. Scores are Brier (lower is better
 
 Each row uses only the questions where that baseline has a number, so the model column differs between rows.
 
+## Judgement overlays (graded separately; in none of the model's numbers)
+
+- **`opus-pause-2026-12`** (opus; `data/overlays.json`): 7 rows logged over 1 origin(s) since 2026-12-01; **0 blocks** resolved (0 rows), 7 rows open. Nothing to grade yet.
+
 ## Per block, model vs market
 
 | Block | Model | Market |

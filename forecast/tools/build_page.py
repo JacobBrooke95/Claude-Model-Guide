@@ -56,7 +56,23 @@ if V is not None and "tracking" not in V:
         VT = voice.tracking(V["as_of"])
     except Exception as e:                 # informational: never stop the page
         print(f"voice tracking question not shown: {type(e).__name__}: {e}")
-data = dict(forecast=F, backtest=B, registry=R, meta=meta, grades=G, voice=V, voice_tracking=VT)
+# Judgement overlays (data/overlays.json, tools/overlay.py). A snapshot made after overlays existed carries its own
+# block; one frozen before (2026-12-01) gets it computed here from its model curve, for display. The model's
+# numbers are read from the snapshot either way and are never changed.
+OVS, OV_SRC = F.get("overlays"), "snapshot"
+if OVS is None:
+    import sys
+    sys.path.insert(0, HERE)
+    try:
+        import overlay
+        OVS, OV_SRC = overlay.apply_all(F), "computed at page build from the frozen model curve"
+    except Exception as e:                 # never stop the page
+        print(f"judgement overlays not shown: {type(e).__name__}: {e}")
+        OVS = {}
+scp = os.path.join(ROOT, "output/scorecard.json")
+OV_SCORES = (json.load(open(scp)).get("overlays") or {}) if os.path.exists(scp) else {}
+data = dict(forecast=F, backtest=B, registry=R, meta=meta, grades=G, voice=V, voice_tracking=VT,
+            overlays=OVS or {}, overlays_source=OV_SRC, overlay_scores=OV_SCORES)
 blob = json.dumps(data, default=str, separators=(",", ":")).replace("</", "<\\/")
 tpl = open(os.path.join(ROOT, "page_template.html")).read()
 body = tpl.replace("/*__DATA__*/null", blob)
