@@ -100,5 +100,5 @@ All `voice_*` sources are automated and healthy (10/10), except two job-board er
 ## What changed in the sweep, in numbers
 
 - Before: 84 checks per run (22 page sources, 30 voice sources, 32 probes), 32.6 s wall.
-- After: 114 checks (31 new automated sources, 2 blind ones retired), 46.5 s wall in the 12-02 test run. Every new source has its own timeout (40 s for pages, 90 s for git, 60 s for the headless load).
+- After: 114 checks (32 newly automated sources, counting `voice_subprocessors`, which moved from manual; 2 blind ones retired), 46.5 s wall in the 12-02 test run. Every new source has its own timeout (40 s for pages, 90 s for git, 60 s for the headless load).
 - `sweep.py run` now ends with a **source health** block: any automated source that has logged only errors for 3+ days running, and any name-list source that answers 200 but reads no names. That second check would have caught Bedrock and Azure three weeks earlier.
