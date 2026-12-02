@@ -21,7 +21,7 @@ How to read the "fix" column: **auto** = done in `tools/sweep.py` today; **auto-
 | Feed exists but is frozen | 2 | Google Cloud Vertex AI release-notes feeds (newest entries 2026-03-16 and 2026-05-26) |
 | Worker discipline (read by hand, coverage varied by run) | 5 | competitors (now mostly automated), press, x_tipsters, exec_statement, markets interpretation |
 
-Fixed today: the two blind catalogs (replaced), the subprocessor list (headless load), the competitor step (8 feeds/pages; x.ai excepted), LiteLLM and SDK commit history (anonymous git instead of the API), the App Store check, and the DeepSeek "404" (a different URL works). Still needing Jacob: X (API subscription), Reddit (API app), The Information (subscription), LiveBench (a permission rule), and the three desk checks (his machine). No fix exists for x.ai/news (a site block) or investors.anthropic.com (no such host). Press, tipster reading and the market check stay worker steps.
+Fixed today: the two blind catalogs (replaced), the subprocessor list (headless load), the competitor step (8 feeds/pages; x.ai excepted), LiteLLM and SDK commit history (anonymous git instead of the API), the App Store check, and the DeepSeek "404" (a different URL works). Still needing Jacob: X (API subscription), Reddit (API app), The Information (subscription), and the three desk checks (his machine). No fix exists for x.ai/news (a site block) or investors.anthropic.com (no such host). Press, tipster reading and the market check stay worker steps.
 
 ## Tier 1: Anthropic first-party
 
@@ -49,7 +49,7 @@ Fixed today: the two blind catalogs (replaced), the subprocessor list (headless 
 | `claude_code_changelog` (new) | models named in the Claude Code changelog (release-day) | `tokens` (raw) | new | 41 names | auto |
 | `npm_claude_code`, `npm_anthropic_sdk` | version bumps only (metadata has no names) | `tokens` + manual unpack | 10/10 | readable; empty name set is expected | none |
 | `bench_artificial_analysis` | BENCH_TRACKER_LISTING, hours ahead | `tokens` | 10/10 | readable | none |
-| `bench_livebench` | BENCH_TRACKER_LISTING ("melon" commit, 4 d ahead of Fable 5.1) | manual | 4 errors, 7 nothing | `gh api` 403 (repo not attached); anonymous git refused by the session's permission layer on 12-02 | **Jacob**: Jacob's approval to read it was relayed by the orchestrator on 2026-12-02, but the permission layer still refused the read. It needs a permission rule that Jacob sets himself (or the repo attached to the environment). Once allowed, add `("git_livebench", "git_log", "https://github.com/LiveBench/LiveBench")` |
+| `bench_livebench` -> `git_livebench` | BENCH_TRACKER_LISTING ("melon" commit, 4 d ahead of Fable 5.1) | `git_log` (anonymous git, read-only) | manual: 4 errors, 7 nothing | readable from 2026-12-02: Jacob approved read-only access directly in the orchestrating session, and the orchestrator's own read succeeded (a worker's read on a relayed approval had been refused). If a daily worker's read is refused by the permission layer, the health check flags it; the durable fix is a permission rule Jacob sets. | auto; **Jacob** only if refusals recur |
 | `app_store_ios` (new; was `voice_app_store`, manual) | app build/notes; Watch app 12-01 showed here | `app_store` (iTunes lookup API) | manual rows 10/10 | 1.261130.19, released 2026-12-01 18:42 UTC, generic notes | auto. Google Play has no public API (HTML only), not added |
 
 ## Tier 3: clients and early-access strings

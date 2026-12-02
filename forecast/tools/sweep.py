@@ -409,6 +409,7 @@ _AUTO = [
     ("git_litellm_prices", "git_log", "https://github.com/BerriAI/litellm#model_prices_and_context_window.json"),
     ("git_sdk_python", "git_log", "https://github.com/anthropics/anthropic-sdk-python"),
     ("git_sdk_typescript", "git_log", "https://github.com/anthropics/anthropic-sdk-typescript"),
+    ("git_livebench", "git_log", "https://github.com/LiveBench/LiveBench"),  # read-only, approved by Jacob 2026-12-02
     ("git_sdk_python_branches", "git_heads", "https://github.com/anthropics/anthropic-sdk-python"),
     ("git_sdk_typescript_branches", "git_heads", "https://github.com/anthropics/anthropic-sdk-typescript"),
     # --- clients' public model lists and changelogs (a partial stand-in for the paused desk checks; no EAP strings) ---
