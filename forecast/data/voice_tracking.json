@@ -38,10 +38,10 @@
     }
    ],
    "resolution": {
-    "outcome": null,
-    "resolved_date": null,
-    "source_url": null,
-    "what": null,
+    "outcome": "yes",
+    "resolved_date": "2026-12-01",
+    "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+    "what": "Claude for Apple Watch: 'You can now have voice conversations with Claude from your Apple Watch' (support release notes, December 1, 2026; read 2026-12-02 11:43 UTC). A new voice app surface made public, on all plans. Resolves this question only; rungs A-C stay open (no speech model named).",
     "note": "outcome is 'yes' or 'no'. Yes needs a first-party page opened by the run. With nothing by the deadline it grades No on 2027-01-01."
    }
   }

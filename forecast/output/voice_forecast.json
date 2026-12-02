@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-01",
+ "as_of": "2026-12-02",
  "model_version": "voice-v1.1",
  "generated_by": "forecast/voice.py",
  "horizons": [
@@ -17,88 +17,88 @@
    "resolution": null,
    "by": {
     "2026-12-31": {
-     "base": 0.016281257330678534,
-     "signals": 0.13359743608037483,
+     "base": 0.015539753204366846,
+     "signals": 0.12945941711618136,
      "market": null,
      "market_weight": null,
-     "final": 0.13359743608037483,
-     "low": 0.10526206061038862,
-     "high": 0.15818343581305655
+     "final": 0.12945941711618136,
+     "low": 0.1023207577904135,
+     "high": 0.1530108750349215
     },
     "2027-03-31": {
-     "base": 0.07811069211528165,
-     "signals": 0.38024687172238386,
+     "base": 0.07738772060398791,
+     "signals": 0.3782940999700969,
      "market": null,
      "market_weight": null,
-     "final": 0.38024687172238386,
-     "low": 0.27940353110930527,
-     "high": 0.45134095333604834
+     "final": 0.3782940999700969,
+     "low": 0.2782066943549768,
+     "high": 0.4488522658947086
     },
     "2027-06-30": {
-     "base": 0.1386286583640315,
-     "signals": 0.5084097486497083,
+     "base": 0.13792570981041885,
+     "signals": 0.5070982399656146,
      "market": null,
      "market_weight": null,
-     "final": 0.5084097486497083,
-     "low": 0.3594386312327479,
-     "high": 0.596206482985411
+     "final": 0.5070982399656146,
+     "low": 0.35868511240774525,
+     "high": 0.5945640768647145
     },
     "2027-12-31": {
-     "base": 0.2432226830356583,
-     "signals": 0.654696696989516,
+     "base": 0.24255913044352617,
+     "signals": 0.6538151216772152,
      "market": null,
      "market_weight": null,
-     "final": 0.654696696989516,
-     "low": 0.452646367102578,
-     "high": 0.7433597520202334
+     "final": 0.6538151216772152,
+     "low": 0.4520659021623356,
+     "high": 0.7423402037511966
     }
    },
-   "median": "2027-06-23",
-   "q10": "2026-12-20",
-   "q90": "2030-01-30",
-   "median_low": "2027-04-25",
-   "median_high": "2028-04-24",
-   "median_base": "2029-07-26",
+   "median": "2027-06-24",
+   "q10": "2026-12-21",
+   "q90": "2030-02-01",
+   "median_low": "2027-04-27",
+   "median_high": "2028-04-25",
+   "median_base": "2029-07-28",
    "curve": {
-    "2026-12-31": 0.1336,
-    "2027-03-31": 0.3802,
-    "2027-06-30": 0.5084,
-    "2027-09-30": 0.5952,
-    "2027-12-31": 0.6547,
-    "2028-03-31": 0.7065,
-    "2028-06-30": 0.7506,
-    "2028-09-30": 0.7874,
-    "2028-12-31": 0.8147,
-    "2029-03-31": 0.8397,
-    "2029-06-30": 0.862,
-    "2029-09-30": 0.8811,
-    "2029-12-31": 0.8956,
-    "2030-03-31": 0.9091,
-    "2030-06-30": 0.9212,
-    "2030-09-30": 0.9318,
-    "2030-12-31": 0.9399
+    "2026-12-31": 0.1295,
+    "2027-03-31": 0.3783,
+    "2027-06-30": 0.5071,
+    "2027-09-30": 0.5942,
+    "2027-12-31": 0.6538,
+    "2028-03-31": 0.7058,
+    "2028-06-30": 0.7499,
+    "2028-09-30": 0.7868,
+    "2028-12-31": 0.8142,
+    "2029-03-31": 0.8393,
+    "2029-06-30": 0.8616,
+    "2029-09-30": 0.8807,
+    "2029-12-31": 0.8953,
+    "2030-03-31": 0.9088,
+    "2030-06-30": 0.921,
+    "2030-09-30": 0.9316,
+    "2030-12-31": 0.9397
    },
    "statement_alt": {
     "by": {
      "2026-12-31": {
-      "none": 0.05044735246860854,
-      "full": 0.21674751969214112
+      "none": 0.04817994869781872,
+      "full": 0.210738885534544
      },
      "2027-03-31": {
-      "none": 0.2182398954640442,
-      "full": 0.5422538479807235
+      "none": 0.21634244334765862,
+      "full": 0.5402457565925352
      },
      "2027-06-30": {
-      "none": 0.3544179447191117,
-      "full": 0.6624015525803051
+      "none": 0.35282605017311996,
+      "full": 0.6613704297581093
      },
      "2027-12-31": {
-      "none": 0.5402347269226963,
-      "full": 0.769158667056336
+      "none": 0.539069488453807,
+      "full": 0.7685607549006235
      }
     },
-    "median_none": "2027-11-07",
-    "median_full": "2027-03-12"
+    "median_none": "2027-11-08",
+    "median_full": "2027-03-13"
    }
   },
   "B": {
@@ -109,88 +109,88 @@
    "resolution": null,
    "by": {
     "2026-12-31": {
-     "base": 0.011920922406832757,
-     "signals": 0.0970880060324271,
+     "base": 0.011354243453547274,
+     "signals": 0.09386395141002526,
      "market": null,
      "market_weight": null,
-     "final": 0.0970880060324271,
-     "low": 0.07627145133794419,
-     "high": 0.11516931396853382
+     "final": 0.09386395141002526,
+     "low": 0.07397130881518399,
+     "high": 0.11114434233584437
     },
     "2027-03-31": {
-     "base": 0.0634507743696662,
-     "signals": 0.3182618363666057,
+     "base": 0.06278817248062286,
+     "signals": 0.31623388227424715,
      "market": null,
      "market_weight": null,
-     "final": 0.3182618363666057,
-     "low": 0.23491338561877248,
-     "high": 0.3779019401056665
+     "final": 0.31623388227424715,
+     "low": 0.23362560645840097,
+     "high": 0.375328307555089
     },
     "2027-06-30": {
-     "base": 0.12075649688228751,
-     "signals": 0.46024984590692003,
+     "base": 0.12007132995584466,
+     "signals": 0.45878871331773136,
      "market": null,
      "market_weight": null,
-     "final": 0.46024984590692003,
-     "low": 0.3273550036260074,
-     "high": 0.5407181516542108
+     "final": 0.45878871331773136,
+     "low": 0.3264859207730593,
+     "high": 0.5388820203187317
     },
     "2027-12-31": {
-     "base": 0.22742289451559208,
-     "signals": 0.630694323868948,
+     "base": 0.22675643709633092,
+     "signals": 0.6297441268509603,
      "market": null,
      "market_weight": null,
-     "final": 0.630694323868948,
-     "low": 0.43689498912675334,
-     "high": 0.7187706848145602
+     "final": 0.6297441268509603,
+     "low": 0.4362820520180775,
+     "high": 0.7176546241160765
     }
    },
-   "median": "2027-08-03",
-   "q10": "2027-01-02",
-   "q90": "2030-03-03",
-   "median_low": "2027-06-04",
-   "median_high": "2028-05-26",
-   "median_base": "2029-08-26",
+   "median": "2027-08-04",
+   "q10": "2027-01-03",
+   "q90": "2030-03-05",
+   "median_low": "2027-06-05",
+   "median_high": "2028-05-27",
+   "median_base": "2029-08-28",
    "curve": {
-    "2026-12-31": 0.0971,
-    "2027-03-31": 0.3183,
-    "2027-06-30": 0.4602,
-    "2027-09-30": 0.5604,
-    "2027-12-31": 0.6307,
-    "2028-03-31": 0.687,
-    "2028-06-30": 0.7344,
-    "2028-09-30": 0.7741,
-    "2028-12-31": 0.8046,
-    "2029-03-31": 0.8308,
-    "2029-06-30": 0.8541,
-    "2029-09-30": 0.8743,
-    "2029-12-31": 0.8904,
-    "2030-03-31": 0.9043,
-    "2030-06-30": 0.917,
-    "2030-09-30": 0.9281,
-    "2030-12-31": 0.937
+    "2026-12-31": 0.0939,
+    "2027-03-31": 0.3162,
+    "2027-06-30": 0.4588,
+    "2027-09-30": 0.5592,
+    "2027-12-31": 0.6297,
+    "2028-03-31": 0.6862,
+    "2028-06-30": 0.7337,
+    "2028-09-30": 0.7735,
+    "2028-12-31": 0.8041,
+    "2029-03-31": 0.8303,
+    "2029-06-30": 0.8537,
+    "2029-09-30": 0.874,
+    "2029-12-31": 0.8901,
+    "2030-03-31": 0.9041,
+    "2030-06-30": 0.9168,
+    "2030-09-30": 0.9279,
+    "2030-12-31": 0.9368
    },
    "statement_alt": {
     "by": {
      "2026-12-31": {
-      "none": 0.03695530368401534,
-      "full": 0.15722070838083888
+      "none": 0.03521946946014203,
+      "full": 0.15250843335990852
      },
      "2027-03-31": {
-      "none": 0.1783900769918747,
-      "full": 0.4581335957413365
+      "none": 0.17661115057787038,
+      "full": 0.45585661397062394
      },
      "2027-06-30": {
-      "none": 0.31212628180317126,
-      "full": 0.6083734100106688
+      "none": 0.31051505495685866,
+      "full": 0.6070623716786041
      },
      "2027-12-31": {
-      "none": 0.5118805427447317,
-      "full": 0.749508104993165
+      "none": 0.5106600200750975,
+      "full": 0.7488282336268242
      }
     },
-    "median_none": "2027-12-13",
-    "median_full": "2027-04-20"
+    "median_none": "2027-12-14",
+    "median_full": "2027-04-22"
    }
   },
   "C": {
@@ -201,88 +201,88 @@
    "resolution": null,
    "by": {
     "2026-12-31": {
-     "base": 0.011020141043958615,
-     "signals": 0.09031324097869352,
+     "base": 0.01051419611649248,
+     "signals": 0.0874794437583911,
      "market": null,
      "market_weight": null,
-     "final": 0.09031324097869352,
-     "low": 0.0711229769844142,
-     "high": 0.10696734510679971
+     "final": 0.0874794437583911,
+     "low": 0.06910730652496395,
+     "high": 0.10342591425458333
     },
     "2027-03-31": {
-     "base": 0.05425534494408244,
-     "signals": 0.2663683310987291,
+     "base": 0.05373180483625469,
+     "signals": 0.26488142283520216,
      "market": null,
      "market_weight": null,
-     "final": 0.2663683310987291,
-     "low": 0.19597722138564813,
-     "high": 0.3162064468218539
+     "final": 0.26488142283520216,
+     "low": 0.19505191014330595,
+     "high": 0.3143151884813975
     },
     "2027-06-30": {
-     "base": 0.09904141891604894,
-     "signals": 0.3695583282852846,
+     "base": 0.09850520518588274,
+     "signals": 0.36845250338754304,
      "market": null,
      "market_weight": null,
-     "final": 0.3695583282852846,
-     "low": 0.26202036127741374,
-     "high": 0.43370587467013344
+     "final": 0.36845250338754304,
+     "low": 0.2613653495951708,
+     "high": 0.4323199308140817
     },
     "2027-12-31": {
-     "base": 0.1831902260735057,
-     "signals": 0.5078843755710272,
+     "base": 0.18263900126645335,
+     "signals": 0.5070298827065702,
      "market": null,
      "market_weight": null,
-     "final": 0.5078843755710272,
-     "low": 0.3522435436510934,
-     "high": 0.5785473913139003
+     "final": 0.5070298827065702,
+     "low": 0.35168464272282424,
+     "high": 0.5775377583936526
     }
    },
-   "median": "2027-12-14",
-   "q10": "2027-01-05",
-   "q90": "2031-06-16",
-   "median_low": "2027-09-09",
-   "median_high": "2029-01-16",
-   "median_base": "2030-03-23",
+   "median": "2027-12-15",
+   "q10": "2027-01-06",
+   "q90": "2031-06-18",
+   "median_low": "2027-09-11",
+   "median_high": "2029-01-17",
+   "median_base": "2030-03-25",
    "curve": {
-    "2026-12-31": 0.0903,
-    "2027-03-31": 0.2664,
-    "2027-06-30": 0.3696,
-    "2027-09-30": 0.4475,
-    "2027-12-31": 0.5079,
-    "2028-03-31": 0.5625,
-    "2028-06-30": 0.6114,
-    "2028-09-30": 0.6549,
-    "2028-12-31": 0.691,
-    "2029-03-31": 0.7239,
-    "2029-06-30": 0.7542,
-    "2029-09-30": 0.7814,
-    "2029-12-31": 0.8044,
-    "2030-03-31": 0.8253,
-    "2030-06-30": 0.8444,
-    "2030-09-30": 0.8617,
-    "2030-12-31": 0.8764
+    "2026-12-31": 0.0875,
+    "2027-03-31": 0.2649,
+    "2027-06-30": 0.3685,
+    "2027-09-30": 0.4466,
+    "2027-12-31": 0.507,
+    "2028-03-31": 0.5617,
+    "2028-06-30": 0.6107,
+    "2028-09-30": 0.6542,
+    "2028-12-31": 0.6904,
+    "2029-03-31": 0.7234,
+    "2029-06-30": 0.7537,
+    "2029-09-30": 0.7809,
+    "2029-12-31": 0.804,
+    "2030-03-31": 0.8249,
+    "2030-06-30": 0.8441,
+    "2030-09-30": 0.8614,
+    "2030-12-31": 0.8761
    },
    "statement_alt": {
     "by": {
      "2026-12-31": {
-      "none": 0.03414880925078737,
-      "full": 0.1464776727065996
+      "none": 0.03260119587069726,
+      "full": 0.1423576916460849
      },
      "2027-03-31": {
-      "none": 0.15184874563998163,
-      "full": 0.38088791655747684
+      "none": 0.15046337274095237,
+      "full": 0.3792994729294519
      },
      "2027-06-30": {
-      "none": 0.2543483037730293,
-      "full": 0.4847683527975403
+      "none": 0.25310572516500573,
+      "full": 0.48379928161008057
      },
      "2027-12-31": {
-      "none": 0.41141297458335835,
-      "full": 0.6043557765586953
+      "none": 0.4103844569713182,
+      "full": 0.6036753084418232
      }
     },
-    "median_none": "2028-05-08",
-    "median_full": "2027-07-19"
+    "median_none": "2028-05-10",
+    "median_full": "2027-07-20"
    }
   }
  },
@@ -291,9 +291,9 @@
   "events": 7,
   "lab_years": 13.58,
   "anthropic_years": 3.72,
-  "pooled": 0.5522933467741936,
-  "self": 0.13448085419734904,
-  "shrunk": 0.27253051396441147,
+  "pooled": 0.5521820197540819,
+  "self": 0.13438189845474613,
+  "shrunk": 0.2724027681708276,
   "method": "Events per lab-year among labs with a flagship assistant and no speech model of their own yet (data/voice_reference_class.csv), with Anthropic's own run counted as censored. pooled = (events + 0.5) / lab-years. self = 0.5 / Anthropic's own years, the Jeffreys estimate from zero events. The base rate before any signal is the geometric mean of the two: Anthropic has waited far longer than any other lab did, so its own rate is probably below the pooled one, and the data cannot say by how much."
  },
  "hazard": {
@@ -303,29 +303,29 @@
     "V1",
     "V2"
    ],
-   "multiplier": 2.0265376479872454
+   "multiplier": 2.0270793261829145
   },
   "classes": {
    "infra": {
     "signal": "V3",
     "weight": 0.5,
     "last_seen": "2026-10-04",
-    "multiplier_today": 1.433896376481024
+    "multiplier_today": 1.43291627978479
    },
    "client": {
     "signal": "V4",
     "weight": 0.125,
     "last_seen": "2026-10-10",
-    "multiplier_today": 1.0954128727362706
+    "multiplier_today": 1.0952234952409656
    }
   },
-  "prep_multiplier_today": 1.5707085489672075,
-  "annual_hazard_today": 0.8674918813159364,
-  "annual_hazard_base": 0.5522933467741936,
+  "prep_multiplier_today": 1.5693635763335791,
+  "annual_hazard_today": 0.866574349308365,
+  "annual_hazard_base": 0.5521820197540819,
   "dated": []
  },
- "hazard_low": 0.3263427875662472,
- "hazard_high": 1.3625769141425876,
+ "hazard_low": 0.3260783201685472,
+ "hazard_high": 1.35997021998952,
  "statement": {
   "signals": [
    "V9"
@@ -333,7 +333,7 @@
   "weight": 0.5,
   "since": "2026-07-23",
   "expires": "2026-12-31",
-  "days_left": 30,
+  "days_left": 29,
   "url": "https://engadget.com/2221938/claude-voice-mode-just-got-smarter",
   "clock": [
    {
@@ -375,11 +375,17 @@
    },
    "label": "judgement, not a model output",
    "rule": "The latest dated judgement fixes a constant daily rate over the days then left to the deadline (low-hazard days such as the holiday freeze count a quarter, as in the forecasts). Each day that passes with nothing shipped leaves fewer days, so the probability runs down to zero at the deadline. A daily run may replace the judgement with a new dated one and a reason.",
-   "resolution": null,
-   "days_left": 30,
-   "p": 0.2402016040604692,
-   "p_low": 0.16760603741095337,
-   "p_high": 0.3169788078032495,
+   "resolution": {
+    "outcome": "yes",
+    "resolved_date": "2026-12-01",
+    "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+    "what": "Claude for Apple Watch: 'You can now have voice conversations with Claude from your Apple Watch' (support release notes, December 1, 2026; read 2026-12-02 11:43 UTC). A new voice app surface made public, on all plans. Resolves this question only; rungs A-C stay open (no speech model named).",
+    "note": "outcome is 'yes' or 'no'. Yes needs a first-party page opened by the run. With nothing by the deadline it grades No on 2027-01-01."
+   },
+   "days_left": 29,
+   "p": 1.0,
+   "p_low": null,
+   "p_high": null,
    "anchor": {
     "date": "2026-11-17",
     "p": 0.35,
@@ -387,10 +393,25 @@
     "high": 0.45,
     "reason": "Judgement. For: an on-record promise for this year; a recordings opt-in (Oct 4) and a hidden Voice / Preview item (Oct 10); the 2025 voice mode shipped 43 days after its first hidden-interface sighting; three voice help pages edited on Nov 9. Against: nothing in 117 days since the statement; about two material voice updates a year so far (May 2025, June and July 2026), which alone gives about one in five for the time left; the one earlier 'later this year' statement delivered one of its two models; the holiday freeze from Dec 20; dated calls miss late."
    },
-   "state": "open"
+   "state": "resolved yes"
   }
  ],
  "signals": [
+  {
+   "id": "V11",
+   "code": "FIRST_PARTY_DOC",
+   "stage": "context",
+   "cls": "infra",
+   "first_seen": "2026-12-01",
+   "grade": "A",
+   "specific": "no",
+   "status": "open",
+   "verified": "VERIFIED",
+   "url": "https://support.claude.com/en/articles/12138966-release-notes",
+   "headline": "Claude for Apple Watch (12-01): voice conversations with Claude from the watch, on all plans; the voice mode help page drops \"beta\". No speech model is named.",
+   "note": "Support release notes fetched 2026-12-02 11:43 UTC: 'December 1, 2026 ... Claude for Apple Watch. You can now have voice conversations with Claude from your Apple Watch. Claude for Apple Watch is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise).' Help article https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch fetched 11:43 UTC (dateModified 2026-12-01T19:14:28Z): watchOS 26+, settings to change 'the voice, language, speed, or model'. Voice mode article (11101966, last updated 2026-12-01T23:16:37Z; sweep diff voice_text_voice_mode.2026-12-02.diff) now reads 'Voice mode is available to all plans' (was 'a beta feature') and adds the Apple Watch line. Claude iOS 1.261130.19 released 2026-12-01 18:42 UTC. A new voice app surface; whose speech model powers it is not stated, so it resolves no rung (does_not_count: new screens, partner or unstated speech model). It resolves the tracking question voice_update_2026 Yes (counts: 'a new Voice screen or app surface made public'). Context only; it does not change V9.",
+   "expires": ""
+  },
   {
    "id": "V10",
    "code": "FIRST_PARTY_DOC",
@@ -626,14 +647,14 @@
    "first_speech_date": "",
    "model": "none",
    "kind": "",
-   "days": 1358,
+   "days": 1359,
    "status": "censored",
    "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
    "verified": "VERIFIED 2026-11-10: models overview says all current models take text and image input and give text output"
   }
  ],
  "markets": {
-  "file": "data/raw/markets_2026-12-01.csv",
+  "file": "data/raw/markets_2026-12-02.csv",
   "mapped": [],
   "candidates": [],
   "near_misses": [

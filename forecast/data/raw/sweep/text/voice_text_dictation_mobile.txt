@@ -16,9 +16,10 @@ To cancel without sending, tap the "X" icon.
 Your prompt will automatically appear as text in the chat window.
 Claude will respond to your prompt in text format.
 Supported languages Dictation is currently available in these languages:
-English French German Hindi Italian Japanese Korean Portuguese Russian Spanish Turkish Ukrainian Change your language settings To change your speech input language:
-Tap your initials in the upper right corner.
-Select “Speech Input Language.” Choose your preferred language from the dropdown.
+English French German Hindi Italian Japanese Korean Portuguese Russian Spanish Turkish Ukrainian Change your language settings To change your dictation language on Claude for iOS or Android:
+Open the side menu and tap the gear (or your initials or photo) to open Settings.
+On Free, Pro, Max, and Ultra plans, tap “Voice and dictation,” then “Language” under Dictation.
+On Team and Enterprise plans, tap “Voice,” then “Language.” Choose your preferred language.
 Data privacy By default, after converting your speech input to text, we delete your audio recording.
 Your prompt is saved as text in your chat history.
 On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode.

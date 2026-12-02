@@ -1,6 +1,8 @@
 Voice mode allows you to have complete spoken conversations with Claude.
 Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
-Voice mode is a beta feature available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone.
+Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone.
+You can also talk with Claude from your Apple Watch.
+Learn more about Claude for Apple Watch .
 What is voice mode?
 Voice mode transforms how you interact with Claude by:
 Allowing you to speak to Claude and hear Claude's voice responses.
@@ -12,7 +14,7 @@ Start talking and see your prompt automatically populate in the chat input.
 Once you finish telling Claude your prompt, it will respond to continue the conversation.
 Claude will remain in voice mode until you click the “Stop” button in the lower right corner of the chat window:
 On mobile (iOS and Android) Open the Claude app on your device.
-Tap the voice mode icon (sound wave symbol next to the microphone icon) in the text input field:
+Tap the voice mode icon (sound wave symbol next to the microphone icon) in the text input field.
 Choose a voice to personalize your experience.
 Start speaking to begin your conversation.
 Use voice mode Note:
@@ -98,6 +100,8 @@ Frequently asked questions Will my voice conversations be saved?
 Yes, as text.
 The transcript is saved in your chat history just like a typed chat.
 The audio itself isn't kept unless you choose to share it.
+On Apple Watch, your iPhone sharing choice applies.
+With "Ask each time," the watch doesn't ask, so nothing is shared, and any recording is typically deleted within two days.
 Learn more in Share your voice recordings with Anthropic .
 What's the difference between dictation and voice mode?
 Dictation converts your speech to text so you can type prompts by speaking.

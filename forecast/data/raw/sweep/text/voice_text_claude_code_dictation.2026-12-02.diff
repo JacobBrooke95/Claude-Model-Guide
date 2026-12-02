@@ -1,0 +1,7 @@
+--- before
++++ after (2026-12-02)
+@@ -78,2 +78,4 @@
+ Japanese, Chinese, and Thai transcripts count individual words, so they auto-submit in tap mode and in hold mode with `autoSubmit`.
++In [shell mode](https://code.claude.com/docs/en/interactive-mode.md#shell-mode-with-prefix), Claude Code inserts the transcript and waits for you to press `Enter`, both in tap mode and with the `autoSubmit` setting on.
++Requires Claude Code v2.1.333 or later.
+ You tap once to start or resume a recording, and it can stop without a second tap:
