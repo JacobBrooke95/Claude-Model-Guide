@@ -15,6 +15,13 @@ A lesson is not a model change. A lesson that implies one becomes a backlog entr
 7. **A release-day run takes the next day as its origin.** `daily.py` does this; do not override it.
 8. **An unmapped target is invisible to the model.** A new `UNRELEASED …` row must be added to `LIVE` in `tools/build_signals.py`.
 
+## 2026-12-02 (afternoon) — Two "healthy" catalog sources were blind for three weeks; most unreadable sources were access problems, not network ones
+
+- **What happened.** An audit of every source (`SOURCES.md`) found that `bedrock` and `azure_foundry` had logged "nothing" every day since 11-10 while reading **zero** model names: one page is script-rendered, the other is the wrong page. A "nothing" row from a blind source is not a null. Other recurring failures had causes no one had written down: investors.anthropic.com does not exist on public DNS; DeepSeek's "404" was one URL among several that work; the subprocessor list loads fine in plain headless Chromium; LiteLLM's history is readable with anonymous git even though `gh api` is not.
+- **What remains blocked is access, not network**: X and Reddit (bot policy, paid or OAuth APIs), The Information (paywall), x.ai/news (Cloudflare block), LiveBench (session permission rule), and the desk checks (Jacob's machine). Each is listed with who can fix it.
+- **Rules.** (1) Read the `Source health:` block at the end of `sweep.py run` first and put it at the top of the report: it flags 3+ days of errors and any name-list source that reads no names. (2) Before logging a source as unreadable again, check `SOURCES.md`; if the reason there is out of date, fix the entry. (3) A new name-list source must show a non-empty baseline on its first run, or it is not added.
+- **Watch for false names in markup.** On its first run `copilot_models` "found" `claude-fable-5-6`: a GitHub Docs footnote anchor (`fnref-claude-fable-5-6`, the sixth reference to the Fable 5 footnote), not a model. `tokens()` now strips those anchors. Open the page before treating any new id as a sighting.
+
 ## 2026-12-02 — A simulated release must go through `data/models.json`, or the EWMA half of the pool still thinks the family is overdue
 
 - **What happened.** A throwaway simulation of "Opus 5.6 ships 2026-12-01" added the row to `data/anthropic_releases.csv` only. The next-Opus forecast came out at 27% by Dec 31, though cadence alone said 4%. It looked like a model flaw (EXPERIMENTS E13).

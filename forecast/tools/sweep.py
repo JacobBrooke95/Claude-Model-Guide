@@ -1,11 +1,14 @@
 """Daily source sweep: fetch the fixed public pages, diff the model names on
 them against yesterday, and keep a log of every check, including nulls.
 
-    python3 tools/sweep.py run [--date YYYY-MM-DD]     fetch every source, print what changed, log one row each
+    python3 tools/sweep.py run [--date YYYY-MM-DD] [--note TEXT]
+                                                       fetch every source, print what changed, log one row each
+                                                       (--note prefixes each row's detail, e.g. "extra sweep")
     python3 tools/sweep.py voice [--date YYYY-MM-DD]   only the voice-model sources (they are also part of `run`)
     python3 tools/sweep.py note SOURCE_ID RESULT "text" [--date D] [--url U]
                                                        log a check made by hand (RESULT: nothing | signal | release | error | skipped)
     python3 tools/sweep.py status                      last check and last change per source
+    python3 tools/sweep.py health                      automated sources failing 3+ days, or reading no names (also printed by `run`)
     python3 tools/sweep.py list                        the source list
 
 What it does and does not do
@@ -95,9 +98,10 @@ SOURCES = [
     ("openrouter_models", "tokens", "https://openrouter.ai/api/v1/models"),
     ("npm_claude_code", "tokens", "https://registry.npmjs.org/@anthropic-ai/claude-code/latest"),
     ("npm_anthropic_sdk", "tokens", "https://registry.npmjs.org/@anthropic-ai/sdk/latest"),
-    ("bedrock", "tokens", "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html"),
+    # "bedrock" (models-supported.html) and "azure_foundry" (models-sold-directly-by-azure) were retired on 2026-12-02:
+    # both read zero Claude names on every run since 2026-11-10 (script-rendered page; wrong page). Replaced by
+    # bedrock_model_cards and azure_foundry_partners below. Their old log rows stay. See SOURCES.md.
     ("vertex", "tokens", "https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude"),
-    ("azure_foundry", "tokens", "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure"),
     ("bench_artificial_analysis", "tokens", "https://artificialanalysis.ai/models"),
     # --- outlets (grade B/C; a relay, open the primary source it cites) ---
     ("testingcatalog_anthropic", "tokens", "https://www.testingcatalog.com/tag/anthropic/"),
@@ -257,7 +261,7 @@ def fetch(url, head=False, timeout=40):
 
 
 def _fetch(url, head, timeout):
-    cmd = ["curl", "-sS", "-L", "--max-redirs", "5", "-m", str(timeout), "-A", UA, "-w", "\n%{http_code} %{url_effective}"]
+    cmd = ["curl", "-sS", "-L", "--compressed", "--max-redirs", "5", "-m", str(timeout), "-A", UA, "-w", "\n%{http_code} %{url_effective}"]
     cmd += ["-o", "/dev/null", "-I"] if head else []
     r = subprocess.run(cmd + [url], capture_output=True)
     out = r.stdout.decode("utf-8", "replace")
@@ -271,6 +275,7 @@ def _fetch(url, head, timeout):
 def tokens(body):
     """Model names and IDs on a page, normalised: 'opus 5.5', 'claude-fable-5-2', 'claude-donut-eap'."""
     text = re.sub(r"\\u002[dD]", "-", body)
+    text = re.sub(r"(?i)user-content-fn(?:ref)?-[a-z0-9-]+", " ", text)   # GitHub Docs footnote anchors ("fnref-claude-fable-5-6" is footnote 6, not a model)
     out = {f"{m.group(1).lower()} {m.group(2)}" for m in NAME.finditer(text)}
     for m in SLUG.finditer(text.lower()):
         s = DATE_TAIL.sub("", m.group(0))
@@ -376,11 +381,311 @@ def next_name_probes():
     return probes
 
 
+# --- automated reads added 2026-12-02 (forecast/SOURCES.md has why each one, and what is still unreadable) ---
+# Kinds:
+#   tokens      (existing) model names on a page; used here for more catalogs and client model lists
+#   feed        RSS/Atom items from the last FEED_DAYS days whose title or summary names Anthropic, Claude or a family
+#   feed_all    the same with no keyword filter (competitor labs' own feeds: every new post is a lead to glance at)
+#   headings    the headings of a release-notes page, each with the first words under it (pages with no feed)
+#   app_store   Apple's public iTunes lookup API: version, release time, release notes of the Claude iOS app
+#   hn          Hacker News stories of the last 48 h (Algolia API) whose title names a family or a Claude model/launch
+#   bsky        a tracked account's public Bluesky posts (public AppView, no login) that mention Anthropic/Claude
+#   git_log     commits of the last few days in a public GitHub repo, read with anonymous git (no API, no token),
+#               whose subject names Claude/a family; optionally only commits touching one path
+#   git_heads   the branch names of a public GitHub repo (git ls-remote)
+#   js_lines    a script-rendered page loaded once in plain headless Chromium (tools/jsfetch.js); the lines of
+#               one section of its visible text. A bot challenge is logged as an error and not retried.
+# The feed-like kinds are rolling windows: an item ageing out is not news, only additions are reported.
+_DEVIN = "https://docs.devin.ai/"
+_AUTO = [
+    # --- catalogs that replace the two blind ones (Bedrock, Azure) ---
+    ("bedrock_model_cards", "tokens", "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md"),
+    ("azure_foundry_partners", "tokens", "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners"),
+    # --- Anthropic's public SDK model enums and the Claude Code changelog (raw files; public IDs have never pre-staged, 0 of 4) ---
+    ("sdk_python_models", "tokens", _RAW + "anthropic-sdk-python/main/src/anthropic/types/model_param.py"),
+    ("sdk_typescript_models", "tokens", _RAW + "anthropic-sdk-typescript/main/src/resources/messages/messages.ts"),
+    ("claude_code_changelog", "tokens", _RAW + "claude-code/main/CHANGELOG.md"),
+    # --- public git (anonymous, through the session's git proxy; no GitHub API) ---
+    ("git_litellm_prices", "git_log", "https://github.com/BerriAI/litellm#model_prices_and_context_window.json"),
+    ("git_sdk_python", "git_log", "https://github.com/anthropics/anthropic-sdk-python"),
+    ("git_sdk_typescript", "git_log", "https://github.com/anthropics/anthropic-sdk-typescript"),
+    ("git_sdk_python_branches", "git_heads", "https://github.com/anthropics/anthropic-sdk-python"),
+    ("git_sdk_typescript_branches", "git_heads", "https://github.com/anthropics/anthropic-sdk-typescript"),
+    # --- clients' public model lists and changelogs (a partial stand-in for the paused desk checks; no EAP strings) ---
+    ("copilot_models", "tokens", "https://docs.github.com/en/copilot/reference/ai-models/supported-models"),
+    ("github_changelog", "feed", "https://github.blog/changelog/feed/"),
+    ("cursor_models", "tokens", "https://cursor.com/docs/models"),
+    ("cursor_changelog", "feed", "https://cursor.com/changelog/rss.xml"),
+    ("devin_cli_changelog", "tokens", _DEVIN + "cli/changelog/stable.md"),
+    ("devin_desktop_models", "tokens", _DEVIN + "desktop/models"),        # windsurf.com/changelog now redirects to Devin Desktop
+    # --- cloud and status feeds ---
+    ("aws_whats_new", "feed", "https://aws.amazon.com/about-aws/whats-new/recent/feed/"),
+    ("azure_updates", "feed", "https://www.microsoft.com/releasecommunications/api/v2/azure/rss"),
+    ("status_claude", "feed", "https://status.claude.com/history.rss"),
+    # --- app store ---
+    ("app_store_ios", "app_store", "https://itunes.apple.com/lookup?id=6473753684"),
+    # --- relays and leads ---
+    ("hn_stories", "hn", "https://hn.algolia.com/api/v1/search_by_date"),
+    ("bsky_testingcatalog", "bsky", "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=testingcatalog.com&limit=40&filter=posts_no_replies"),
+    ("bsky_btibor91", "bsky", "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=btibor91.blaho.me&limit=40&filter=posts_no_replies"),
+    # --- competitor labs (tier 6; replaces most of the hand-read "competitors" step) ---
+    ("comp_openai_news", "feed_all", "https://openai.com/news/rss.xml"),
+    ("comp_deepmind_blog", "feed_all", "https://deepmind.google/blog/rss.xml"),
+    ("comp_google_ai_blog", "feed_all", "https://blog.google/technology/ai/rss/"),
+    ("comp_mistral_news", "feed_all", "https://mistral.ai/rss.xml"),
+    ("comp_gemini_changelog", "headings", "https://ai.google.dev/gemini-api/docs/changelog"),
+    ("comp_xai_release_notes", "headings", "https://docs.x.ai/docs/release-notes.md"),
+    ("comp_deepseek_updates", "headings", "https://api-docs.deepseek.com/updates"),
+    ("comp_meta_research", "headings", "https://research.meta.ai/blog"),
+]
+SOURCES += _AUTO
+SOURCE_IDS = [s[0] for s in SOURCES]
+# The voice watch's subprocessor list was read by hand and logged "skipped: script shell" for 15+ days.
+VOICE_SOURCES += [("voice_subprocessors", "js_lines", "https://trust.anthropic.com/subprocessors")]
+VOICE_IDS = [s[0] for s in VOICE_SOURCES]
+JS_SECTIONS = {"voice_subprocessors": "All subprocessors"}
+
+AUTO_KINDS = {"feed", "feed_all", "headings", "app_store", "hn", "bsky", "git_log", "git_heads", "js_lines"}
+ROLLING = {"feed", "feed_all", "headings", "hn", "bsky", "git_log"}
+FEED_DAYS = 21
+GIT_DAYS = 7
+MODEL_KW = re.compile(r"(?i)\b(anthropic|claude|opus|sonnet|haiku|fable|mythos)\b|claude-")
+HN_TITLE = re.compile(r"(?i)\b(opus|sonnet|haiku|fable|mythos)\b|\bclaude[- ]?\d|claude-[a-z]+-|"
+                      r"\b(anthropic|claude)\b.*\b(model|launch\w*|release\w*|leak\w*|unreleased|next|delay\w*|pause\w*|ships?|eap)\b")
+CHALLENGE = re.compile(r"(?i)attention required|just a moment|verify you are human|captcha|are you a robot|access denied")
+
+
+def rolling_keep(new, old, cap=300):
+    """Union of today's and earlier items, newest kept when it grows past the cap (dated items sort by date)."""
+    u = new | old
+    return u if len(u) <= cap else set(sorted(u)[-cap:]) | new
+
+
+def _day(s):
+    """YYYY-MM-DD from an RSS/Atom/ISO date string, or ''."""
+    from email.utils import parsedate_to_datetime
+    s = (s or "").strip()
+    if re.match(r"\d{4}-\d\d-\d\d", s):
+        return s[:10]
+    try:
+        return parsedate_to_datetime(s).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def feed_items(body, date, keyword=True):
+    """'YYYY-MM-DD | title | link' for RSS or Atom items of the last FEED_DAYS days (undated items kept)."""
+    import xml.etree.ElementTree as ET
+    from datetime import date as _d, timedelta
+    cutoff = (_d.fromisoformat(date) - timedelta(days=FEED_DAYS)).isoformat()
+    out = set()
+    for it in ET.fromstring(body.encode("utf-8") if isinstance(body, str) else body).iter():
+        if it.tag.split("}")[-1] not in ("item", "entry"):
+            continue
+        f = {}
+        for c in it:
+            n = c.tag.split("}")[-1]
+            if n == "link" and c.get("href"):
+                f.setdefault("link", c.get("href"))
+            elif n not in f:
+                f[n] = (c.text or "").strip()
+        title = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", f.get("title", ""))).split())
+        summ = _html.unescape(re.sub(r"<[^>]+>", " ", " ".join(f.get(k, "") for k in ("description", "summary", "content", "category"))))
+        day = _day(f.get("pubDate") or f.get("published") or f.get("updated") or f.get("date"))
+        if not title or (day and day < cutoff) or (keyword and not (MODEL_KW.search(title) or MODEL_KW.search(summ))):
+            continue
+        out.add(f"{day} | {title[:160]} | {f.get('link', '')}")
+    return out
+
+
+def headings(body, n=30):
+    """The first n headings of a release-notes page, each with the first words under it."""
+    lines = body.splitlines()
+    md = [i for i, ln in enumerate(lines) if re.match(r"\s*#{1,4} \S", ln)]
+    out, secs = [], []
+    if len(md) >= 3:                                            # markdown, or markdown inside a page
+        for k, i in enumerate(md):
+            j = md[k + 1] if k + 1 < len(md) else min(len(lines), i + 40)
+            secs.append((lines[i], " ".join(lines[i + 1:j])))
+    else:
+        parts = re.split(r"(?is)(<h[1-3][^>]*>.*?</h[1-3]>)", re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", body))
+        for k in range(1, len(parts), 2):
+            secs.append((parts[k], parts[k + 1] if k + 1 < len(parts) else ""))
+    for h, rest in secs:
+        h = re.sub(r"\{%.*?%\}", "", _text(h)).strip(" #​")
+        rest = re.sub(r"\{%.*?%\}", "", _text(rest)).strip()
+        if h and h.lower() not in ("release notes", "change log", "changelog"):
+            out.append(f"{h[:100]} | {rest[:140]}".strip(" |"))
+    return set(out[:n])
+
+
+def _git(args, cwd, timeout):
+    env = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1", "GIT_TERMINAL_PROMPT": "0"}
+    return subprocess.run(["git"] + args, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
+
+
+def git_read(kind, url, date, timeout=90):
+    """Anonymous, read-only git against a public repo: a bounded, treeless, shallow fetch into a throwaway
+    directory (SWEEP_TMP, or the system temp dir; never the repo), deleted afterwards. No API, no token."""
+    import shutil
+    import tempfile
+    from datetime import date as _d, timedelta
+    repo, _, path = url.partition("#")
+    if kind == "git_heads":
+        r = _git(["ls-remote", "--heads", repo], None, timeout)
+        return (200, repo, r.stdout) if r.returncode == 0 else (0, repo, r.stderr.strip()[:200])
+    base = os.environ.get("SWEEP_TMP") or tempfile.gettempdir()
+    if any(":" in x for x in os.listdir(base)):                 # same guard as `find . -maxdepth 1 -name '*:*'`
+        return 0, repo, f"refused: a file name with ':' in {base}"
+    tmp = tempfile.mkdtemp(prefix="sweep-git-", dir=base)
+    try:
+        since = (_d.fromisoformat(date) - timedelta(days=GIT_DAYS)).isoformat()
+        _git(["init", "-q"], tmp, 20)
+        r = _git(["fetch", "-q", "--filter=blob:none", f"--shallow-since={since}", repo, "HEAD"], tmp, timeout)
+        if r.returncode != 0:
+            if "no commits selected" in r.stderr:               # a quiet repo: a real null
+                return 200, repo, ""
+            return 0, repo, ("git fetch failed: " + r.stderr.strip())[:200]
+        r = _git(["log", "--format=%cI%x09%h%x09%s", "FETCH_HEAD"] + (["--", path] if path else []), tmp, 60)
+        return (200, repo, r.stdout) if r.returncode == 0 else (0, repo, r.stderr.strip()[:200])
+    except subprocess.TimeoutExpired:
+        return 0, repo, f"git timed out after {timeout}s"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def js_read(url, timeout=60):
+    """Plain headless Chromium (Playwright), one normal page load, visible text only (tools/jsfetch.js)."""
+    try:
+        root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True, timeout=20).stdout.strip()
+        r = subprocess.run(["node", os.path.join(HERE, "jsfetch.js"), url], capture_output=True, text=True, timeout=timeout,
+                           env={**os.environ, "NODE_PATH": root})
+        j = json.loads(r.stdout)
+    except Exception as e:
+        return 0, url, f"headless fetch failed: {type(e).__name__}: {str(e)[:120]}"
+    if j.get("error"):
+        return 0, url, "headless fetch failed: " + j["error"][:160]
+    if CHALLENGE.search(j.get("title", "") + " " + j.get("text", "")[:600]):
+        return 0, url, f"bot challenge served to headless Chromium (HTTP {j.get('status')}, title '{j.get('title', '')[:60]}'); blocked, not retried"
+    return int(j.get("status") or 0), j.get("final", url), j.get("text", "")
+
+
+def read_source(sid, kind, url):
+    """(status, final_url, body) for the kinds that are not a plain page fetch."""
+    if kind in ("git_log", "git_heads"):
+        return git_read(kind, url, CURRENT_DATE[0])
+    if kind == "js_lines":
+        return js_read(url)
+    if kind == "hn":
+        import time
+        import urllib.parse
+        q = "anthropic claude opus sonnet haiku fable mythos"
+        url = url + "?" + urllib.parse.urlencode({"query": q, "optionalWords": q, "tags": "story", "hitsPerPage": 200,
+                                                  "numericFilters": f"created_at_i>{int(time.time()) - 48 * 3600}"})
+    return fetch(url, timeout=40)
+
+
+CURRENT_DATE = [""]
+
+
+def auto_tokens(kind, body, sid, date):
+    if kind in ("feed", "feed_all"):
+        return feed_items(body, date, keyword=(kind == "feed"))
+    if kind == "headings":
+        out = headings(body)
+        if not out:
+            raise ValueError("no headings found on the page")
+        return out
+    if kind == "app_store":
+        r = (json.loads(body).get("results") or [None])[0]
+        if not r:
+            raise ValueError("app not found in the lookup")
+        notes = " ".join((r.get("releaseNotes") or "").split())[:300]
+        return {f"version {r.get('version')} | released {r.get('currentVersionReleaseDate')} | notes: {notes}"}
+    if kind == "hn":
+        return {f"{h['created_at'][:10]} | {h['title'][:160]} | https://news.ycombinator.com/item?id={h['objectID']}"
+                for h in json.loads(body).get("hits", []) if HN_TITLE.search(h.get("title") or "")}
+    if kind == "bsky":
+        out = set()
+        for f in json.loads(body).get("feed", []):
+            p = f.get("post", {})
+            text = " ".join((p.get("record", {}).get("text") or "").split())
+            ext = json.dumps(p.get("embed", {}).get("external", {}))
+            if f.get("reason") or not (MODEL_KW.search(text) or MODEL_KW.search(ext)):
+                continue                                        # reposts and unrelated posts
+            rkey = p.get("uri", "").rsplit("/", 1)[-1]
+            out.add(f"{p.get('record', {}).get('createdAt', '')[:10]} | {text[:200]} | https://bsky.app/profile/{p.get('author', {}).get('handle')}/post/{rkey}")
+        return out
+    if kind == "git_log":
+        out = set()
+        for ln in body.splitlines():
+            when, _, rest = ln.partition("\t")
+            sha, _, subj = rest.partition("\t")
+            if MODEL_KW.search(subj) if "litellm" not in sid else re.search(r"(?i)claude|anthropic", subj):
+                out.add(f"{when[:10]} | {sha} | {subj[:160]}")
+        return out
+    if kind == "git_heads":
+        return {ln.split("refs/heads/", 1)[1] for ln in body.splitlines() if "refs/heads/" in ln}
+    if kind == "js_lines":
+        start = JS_SECTIONS.get(sid)
+        lines = [x.strip() for x in body.splitlines()]
+        if start:
+            if start not in lines:
+                raise ValueError(f"section '{start}' not found in the rendered text")
+            lines = lines[lines.index(start) + 1:]
+        out = {x[:200] for x in lines if x and x != "Opens in new tab"}
+        if len(out) < 5:
+            raise ValueError("rendered text too short")
+        return out
+    raise ValueError(kind)
+
+
+# Sources whose name set is legitimately empty (registry metadata, voice term lists); any other "tokens"
+# source that reads zero names is blind, and the health check says so.
+EMPTY_OK = {"npm_claude_code", "npm_anthropic_sdk"}
+
+
+def health(date=None, quiet=False):
+    """Automated sources failing 3+ days running, and name-list sources reading no names. Printed at the end of
+    every `run`; the daily report puts these lines at its top (DAILY_RUNBOOK.md §3, "Source health")."""
+    st = load_state()
+    auto = {s[0]: s[1] for s in SOURCES + VOICE_SOURCES}
+    days = {}
+    if os.path.exists(LOG):
+        with open(LOG, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r["kind"] != "manual" and r["source_id"] in auto:
+                    days.setdefault(r["source_id"], {}).setdefault(r["date"], []).append(r["result"])
+    out = []
+    for sid, kind in auto.items():
+        run_ = 0
+        for d in sorted(days.get(sid, {}), reverse=True):
+            if all(x == "error" for x in days[sid][d]):
+                run_ += 1
+            else:
+                break
+        if run_ >= 3:
+            out.append(f"FAILING {run_} days running: {sid} (last: HTTP {st.get(sid, {}).get('last_status')})")
+        s = st.get(sid, {})
+        if kind == "tokens" and sid not in EMPTY_OK and s.get("last_status") == 200 and "tokens" in s and not s["tokens"]:
+            out.append(f"BLIND: {sid} answers 200 but no model name was found on it")
+    if not quiet:
+        print("Source health: " + ("all automated sources read today" if not out else f"{len(out)} problem(s)"))
+        for x in out:
+            print("  " + x)
+    return out
+
+
 def load_state():
     return json.load(open(STATE)) if os.path.exists(STATE) else {}
 
 
+RUN_NOTE = [""]     # `run --note TEXT` prefixes every row's detail, e.g. to label an extra sweep on a day already swept
+
+
 def log_row(date, sid, kind, url, status, result, detail):
+    if RUN_NOTE[0] and kind != "manual":
+        detail = f"{RUN_NOTE[0]}; {detail}" if detail else RUN_NOTE[0]
     new = not os.path.exists(LOG)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a", newline="") as fh:
@@ -398,15 +703,17 @@ def already_logged(date, sid, result=None):
 
 
 def run(date, only_voice=False):
+    CURRENT_DATE[0] = date
     st = load_state()
     findings = []
     for sid, kind, url in ([] if only_voice else SOURCES) + VOICE_SOURCES:
-        code, final, body = fetch(url, timeout=(90 if kind == "voice_jobs" else 40))
+        code, final, body = read_source(sid, kind, url) if kind in AUTO_KINDS else fetch(url, timeout=(90 if kind == "voice_jobs" else 40))
         prev = st.get(sid, {})
         tk = None
         if code == 200:
             try:
-                tk = tokens(body) if kind == "tokens" else feed_headlines(body) if kind == "headlines" else voice_tokens(kind, body, sid)
+                tk = (tokens(body) if kind == "tokens" else feed_headlines(body) if kind == "headlines"
+                      else auto_tokens(kind, body, sid, date) if kind in AUTO_KINDS else voice_tokens(kind, body, sid))
             except Exception as e:      # a page that stops being JSON, etc.: an error row, never a crash
                 code, body = 0, f"could not parse: {type(e).__name__}: {e}"
         if code != 200 or tk is None:
@@ -417,6 +724,8 @@ def run(date, only_voice=False):
             added, gone = sorted(tk - old), sorted(old - tk)
             if kind == "headlines":     # a feed is a rolling window: a headline ageing out is not news
                 gone, tk = [], set(sorted(tk | old)[-200:])
+            elif kind in ROLLING:       # same for the feeds, searches and commit logs added on 2026-12-02
+                gone, tk = [], rolling_keep(tk, old)
             first = "tokens" not in prev
             if first:
                 res, detail = "baseline", f"{len(tk)} names recorded; nothing to compare against yet"
@@ -429,7 +738,7 @@ def run(date, only_voice=False):
                 diff = keep_text(sid, article_text(body)[0], date)
                 if diff and res == "changed":
                     detail = f"EDITED, diff in data/raw/sweep/text/{os.path.basename(diff)}; " + detail
-            if len(detail) > DETAIL_MAX and kind.startswith("voice_"):
+            if len(detail) > DETAIL_MAX and (kind.startswith("voice_") or kind in AUTO_KINDS):
                 detail = detail[:DETAIL_MAX] + " … (cut; the full sets are in data/raw/sweep/state.json)"
             st[sid] = dict(url=url, final_url=final, tokens=sorted(tk), sha=hashlib.sha256(" ".join(sorted(tk)).encode()).hexdigest()[:16],
                            last_status=200, last_checked=date, last_ok=date,
@@ -462,6 +771,7 @@ def run(date, only_voice=False):
             print(f"  [{res}] {sid}: {detail}")
     if n["changed"]:
         print("Open each changed source yourself before logging a signal. A name that appeared on a page is a lead, not a row.")
+    health(date)
     return findings
 
 
@@ -476,6 +786,8 @@ def main(argv):
     date = today()
     if "--date" in argv:
         i = argv.index("--date"); date = argv[i + 1]; del argv[i:i + 2]
+    if "--note" in argv:
+        i = argv.index("--note"); RUN_NOTE[0] = argv[i + 1]; del argv[i:i + 2]
     url = ""
     if "--url" in argv:
         i = argv.index("--url"); url = argv[i + 1]; del argv[i:i + 2]
@@ -489,6 +801,8 @@ def main(argv):
             raise SystemExit('usage: sweep.py note SOURCE_ID nothing|signal|release|error|skipped "text" [--date D] [--url U]')
         log_row(date, argv[1], "manual", url, "", argv[2], argv[3] if len(argv) > 3 else "")
         print(f"logged {date} {argv[1]} {argv[2]}")
+    elif cmd == "health":
+        health(date)
     elif cmd == "status":
         status()
     elif cmd == "list":

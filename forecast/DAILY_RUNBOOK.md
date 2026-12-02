@@ -106,6 +106,37 @@ python3 tools/sweep.py note vault skipped "connector not available in this sessi
 
 Results are `nothing`, `signal`, `release`, `error` or `skipped`. Use the source ids in the tables below so the ledger can match them. **A null is data.** The model's absence-of-evidence term is switched off because nobody recorded when a source was checked and silent (EXPERIMENTS.md E8); these rows are what will let that be tested.
 
+**Source health (first thing in the report).** `sweep.py run` ends with a `Source health:` block (also `python3 tools/sweep.py health`). It lists every automated source that has logged only errors for 3 or more days running, and every name-list source that answers 200 but reads no model names (blind). Put these lines at the **top** of the day's report and note, and under "Open questions for Jacob" when a fix needs him. Do not drop a failing source from the list. `SOURCES.md` says why each known-unreadable source is unreadable and who can fix it; check it before spending time on a failure.
+
+**Automated since 2026-12-02** (all in `sweep.py run`, no manual step; details and today's state in `SOURCES.md`):
+
+- Catalogs: `bedrock_model_cards`, `azure_foundry_partners` (replace the blind `bedrock` and `azure_foundry`, which read zero names from 11-10 to 12-02), `aws_whats_new`, `azure_updates`.
+- Anthropic code: `sdk_python_models`, `sdk_typescript_models`, `claude_code_changelog`; with anonymous git (no API, no token): `git_litellm_prices` (Claude commits to LiteLLM's price file, dated), `git_sdk_python`, `git_sdk_typescript`, and their `…_branches`.
+- Clients (a partial stand-in for the paused desk checks; they show public model lists, not `-eap` strings): `copilot_models`, `github_changelog`, `cursor_models`, `cursor_changelog`, `devin_cli_changelog`, `devin_desktop_models`.
+- Status, app: `status_claude`, `app_store_ios` (replaces the hand-read `voice_app_store`).
+- Relays and leads: `hn_stories`, `bsky_testingcatalog`, `bsky_btibor91`.
+- Competitors (tier 6): `comp_openai_news`, `comp_deepmind_blog`, `comp_google_ai_blog`, `comp_mistral_news`, `comp_gemini_changelog`, `comp_xai_release_notes`, `comp_deepseek_updates`, `comp_meta_research`.
+- Voice: `voice_subprocessors` (loaded in plain headless Chromium by `tools/jsfetch.js`; was "skipped: script shell" every day).
+
+A `changed` line on any of these is a lead to open, as for the others. Feeds, searches and commit logs are rolling windows: only new items are reported.
+
+**Still by hand each day, and why** (log each with `sweep.py note`):
+
+| Source id | Why it is still manual |
+|---|---|
+| `vault`, `devin_cli`, `cursor`, `copilot` | The `-eap` and picker strings come from Jacob's logged-in desk runs; the public Devin CLI binary holds no current model ids. Read the vault; log `skipped` if there is no new desk run. |
+| `x_tipsters` | X search needs a login and the X API is paid; robots.txt disallows bots, so it is not scraped. Open the tracked profiles by hand (Blaho and TestingCatalog are also automated through Bluesky). |
+| `press` | A web search is a worker step (no search API key). |
+| `the_information` | Feed headlines are automated; read what changed. Articles are paywalled. |
+| `bench_livebench` | Unreadable until Jacob adds a permission rule for anonymous git to github.com/LiveBench/LiveBench (refused on 12-02). Log `skipped` with that reason; do not try another route. |
+| `exec_statement` | darioamodei.com, by hand (automatable; not done yet). |
+| `markets` | `daily.py` pulls prices; the 10-point Cadence check is a judgement. |
+| `competitors` | Only x.ai/news (Cloudflare block to curl and headless; do not work around it) and labs without a feed (Alibaba, Moonshot, Z.ai), at weekly depth. Read the `comp_*` lines first. |
+
+Not worth a daily visit: `investors.anthropic.com` (the host does not exist on public DNS), Reddit (403 block; robots `Disallow: /`), Vertex release-notes feeds (frozen since May 2026).
+
+**Throwaway directories.** The git sources fetch into a temporary directory under `$SWEEP_TMP` (default: the system temp dir) and delete it; never point it inside the repo. In a cloud session, set `SWEEP_TMP` to the session's scratchpad.
+
 ### Tier 1: Anthropic first-party (grade A). Checked by `sweep.py`; read any that changed.
 
 | Source id | URL | What to look for | Record as |
@@ -126,10 +157,10 @@ What the record says about these: first-party "coming weeks" has meant 6–18 da
 
 | Source id | URL | What to look for |
 |---|---|---|
-| `litellm_prices` | https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json | New `claude-*` keys under any provider prefix (`azure_ai/`, `vertex_ai/`, `bedrock/`). The Azure `claude-fable-5-5` row of 2026-10-13 showed up here through LiteLLM's catalog sync, 27 days before launch, and was removed within 28 hours. To date a row, read the file's commit history: `gh api "repos/BerriAI/litellm/commits?path=model_prices_and_context_window.json&per_page=5"` (plain unauthenticated calls to api.github.com returned 403 from the cloud session on 2026-11-10). |
+| `litellm_prices` | https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json | New `claude-*` keys under any provider prefix (`azure_ai/`, `vertex_ai/`, `bedrock/`). The Azure `claude-fable-5-5` row of 2026-10-13 showed up here through LiteLLM's catalog sync, 27 days before launch, and was removed within 28 hours. To date a row, read `git_litellm_prices` (the file's Claude/Anthropic commits of the last 7 days, read with anonymous git; `gh api` returns 403 because the repo is not attached to the session, and that is not needed any more). |
 | `openrouter_models` | https://openrouter.ai/api/v1/models | A new `anthropic/claude-*` id. Has never led a release; a same-day listing confirms one. |
 | `npm_claude_code`, `npm_anthropic_sdk` | https://registry.npmjs.org/@anthropic-ai/claude-code/latest, `…/@anthropic-ai/sdk/latest` | Only the version number changes here. The registry metadata holds no model names. A real check means unpacking the tarball and grepping it, which has found nothing in four tries; do it only if another signal points there (`npm pack @anthropic-ai/claude-code && tar -xzf *.tgz && grep -rhoE "claude-[a-z0-9-]+" package | sort -u`). |
-| `bedrock`, `vertex`, `azure_foundry` | https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html, https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude, https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure | A Claude model the Anthropic docs do not list. Record as `CLOUD_CATALOG`. Catalog rows are bimodal: 0–1 day ahead, or 16–149 days ahead. Do not use one for timing on its own. The Bedrock page is mostly rendered by script, so its name list is short; a null there is weak. |
+| `bedrock_model_cards`, `vertex`, `azure_foundry_partners` | https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md, https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude, https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners (the old `bedrock` and `azure_foundry` pages read no names and were retired on 2026-12-02) | A Claude model the Anthropic docs do not list. Record as `CLOUD_CATALOG`. Catalog rows are bimodal: 0–1 day ahead, or 16–149 days ahead. Do not use one for timing on its own. The Bedrock model-cards page lists every Claude card (41 names on 12-02). |
 
 ### Tier 3: client and early-access strings (grade B if desk-verified, C if only a screenshot)
 
@@ -140,7 +171,7 @@ These have been the most specific signals and the latest: a client string that n
 | `vault` | Jacob's vault through the "Jacob's Vault" connector, if this session has it: `2-Areas/Claude-Rumors/claude-rumors-hub.md` (Live board), `2-Areas/Claude-Rumors/Tracker/instrument-runs/` (newest file), `2-Areas/Claude-Rumors/Sightings/` (files dated since the last run) | The owner's desk checks of the Devin CLI, Cursor, Copilot and others, with hashes. This is the best source in the record: 42 of 104 logged rows cite it. **This repo does not contain the commands the desk uses to pull and diff those binaries**, so without the connector you cannot reproduce the check. Log `skipped` and say so in the note. |
 | `devin_cli` | via the vault, or relays (TestingCatalog, X posts quoting a version number) | New `claude-<food>-eap` ids, and **removals**. All EAP strings left the Devin CLI the day before Fable 5.2 launched and on the day Fable 5.1 launched; but five ids were also pruned on 2026-10-23 with no launch for 17 days. Log a removal as its own row, signal code `CLIENT_STRING`, note starting `EAP_REMOVED:` (E6 needs these). |
 | `cursor`, `copilot` | via the vault or relays | A codename in the model picker (Honeycomb in Cursor led Opus 5 by 16 days). |
-| `bench_artificial_analysis` (in `sweep.py`), `bench_livebench` (by hand) | https://artificialanalysis.ai/models; LiveBench's commit log (`gh api "repos/LiveBench/LiveBench/commits?per_page=20"`; https://livebench.ai itself is a script shell) | An unreleased name or `-eap` id on a board or in a commit message ("Add claude-melon-lp-eap", 4 days before Fable 5.1; `claude-onigiri-eap` sat in the Artificial Analysis frontend for three hours on 2026-10-15). Record as `OTHER` with note prefix `BENCH_TRACKER_LISTING:`. |
+| `bench_artificial_analysis` (in `sweep.py`), `bench_livebench` (by hand) | https://artificialanalysis.ai/models; LiveBench's commit log (unreadable from the cloud session: `gh api` 403, and anonymous git refused by the permission layer on 2026-12-02 pending a rule from Jacob, see `SOURCES.md`; https://livebench.ai itself is a script shell) | An unreleased name or `-eap` id on a board or in a commit message ("Add claude-melon-lp-eap", 4 days before Fable 5.1; `claude-onigiri-eap` sat in the Artificial Analysis frontend for three hours on 2026-10-15). Record as `OTHER` with note prefix `BENCH_TRACKER_LISTING:`. |
 
 ### Tier 4: outlets and tipsters (relays; grade B or C)
 
@@ -169,6 +200,7 @@ Search the web for the last two days: `Anthropic` or `Claude` with `Opus 5.6`, `
 - `data/competitor_releases.csv` is a logged input (the competitor term was tested and excluded, see README). Append a row when a frontier lab ships: columns `date, lab, model, tier, is_major, took_sota, beat_claude_coding, source_url, note`. Leave `took_sota` blank unless the source states a leaderboard claim.
 - `data/benchmark_leadership.csv`: append a row only when the leader of a tracked board changes, with the board's URL.
 - Boards listing unreleased Claude names are tier 3 (`bench_trackers`).
+- The `comp_*` sources in `sweep.py` read OpenAI, DeepMind, Google AI, Mistral, the Gemini API changelog, xAI's API release notes, DeepSeek's change log and Meta research every day. Read their `changed` lines; check x.ai/news (blocked) and labs without a feed only at weekly depth.
 - Log one `sweep.py note competitors nothing|signal …` line for the tier.
 
 ### Evidence hygiene
