@@ -18,6 +18,8 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 
 ## Backlog (in priority order)
 
+**Order of preference, 2026-12-02** (written before any run that day). Jacob said "Improve the model" on 2026-12-02, which approves coding and running E13 and E11 (E11 was "not approved" until then). Rule 8 allows one adoption (the last was v3e on 2026-11-02; 2026-12-02 is not a release day or the day after one). Order: **E13 first, then E11.** Only the first in that order that passes every adoption rule is adopted; if both pass, E13 is adopted and E11 is recorded as `passed, not adopted (rule 8)`, to be proposed after seven days. E12 is not run (reference class too small; the judgement overlay handles the pause).
+
 ### E1. Market blend where a ladder exists — `tracking`
 - **Hypothesis.** A log-odds blend of the model and the Polymarket ladder (weight 0.5, set a priori, already computed in `engine/market.py`) scores better than the model alone on questions where a market exists.
 - **Mechanism.** Forecast combination; the market sees evidence the signal file does not (private desk checks, order flow) and has no slow-cadence prior. The model's known low bias in 2025–26 is corrected for free.
@@ -96,14 +98,14 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Observation.** `tools/build_signals.py` drops some `FALSE:` rows on purpose (timing-only misses whose model shipped soon after: "Opus 5 ships 7/16", the McAteer call, the pitch-deck story). They are false alarms about a date and are not counted in the false-alarm rate, which sits on its floor of 0.01.
 - **Question.** Should a missed dated call count as a false alarm for its class? Decide with E7's tabulation; no change before.
 
-### E11. Corroboration breadth: several independent accounts on one sighting — `needs code` (proposed 2026-11-29; **not approved by Jacob; do not code or run until he says so**)
+### E11. Corroboration breadth: several independent accounts on one sighting — `needs data` (proposed 2026-11-29; approved by Jacob 2026-12-02 to code and run; data step 2026-12-02 found 6 resolved rows with a count, see log)
 - **Hypothesis.** A sighting reported by several accounts that each claim their own access is more likely to be followed by a release, and sooner, than the same sighting from one account.
 - **Mechanism.** A wider A/B or partner test reaches more users, and wider tests come later in a release cycle. Today the signal layer keeps one sighting per class per family, so the 11-23 Opus routing report counts the same with one tester or with five (LEARNINGS 2026-11-25 afternoon: more testers and a regrade to B both moved nothing).
 - **Evidence.** None tabulated. The 2026-09/10 routing waves had several testers and ended as Fable 5.2 under other names; the current Opus wave has at least four named testers and one denial; a Sonnet wave has five accounts and no row.
 - **Collect first.** For every resolved `AB_ROUTING`, `EAP_PARTNER` and `TIPSTER` row, count the accounts that claimed first-hand access within 7 days of `first_seen_date` (from the row notes and the vault's Sightings files), and tabulate lead time against that count. Relays do not count. Fewer than about ten resolved rows with a count is too few to fit anything.
 - **Variant, if approved.** One `Config` flag, default off (signal layer, so rule 4 applies and any adoption is provisional): the likelihood ratio of a `report`-class sighting is raised by one pre-declared factor when three or more first-hand accounts are recorded. The factor is to be written here before any run.
 - **Risks to state.** Accounts in one wave are not independent (they quote each other and may share one route); counting them invites the row-multiplication the hygiene rules exist to stop; the count is collected after the fact for old rows.
-- **Status.** Offered to Jacob; no answer yet. It is not `ready` and the queue rules do not select it.
+- **Status.** Approved 2026-12-02 ("Improve the model"). Data step done the same day: too few counted rows; `needs data` (log, 2026-12-02).
 
 ### E12. First-party hold signal class: count a dated statement against a release — `proposed` (2026-12-01; **not ready, not approved to code or run**)
 - **Hypothesis.** A first-party statement that releases are paused or pushed back (an executive essay, a company post) lowers the daily release hazard of the affected family while it holds, and the effect fades once the stated work is done or the stated date passes.
@@ -114,6 +116,27 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Variant, if approved.** One `Config` flag, default off: a `hold` class whose rows multiply the family hazard by one pre-declared factor from `first_seen` to a stated or default end, fading over a pre-declared window. Signal layer, so rule 4 applies (provisional adoption, one value). The backtest cannot see it: there is no hold row in the tuning or holdout period, so only the forward log can judge it (rule 7 territory).
 - **Risks to state.** One event; a statement that names no model has to be mapped to a family by judgement; the factor cannot be estimated; adopting it would move the headline on the strength of a prior. Replacing the overlay with this is a model change and Jacob's decision.
 - **Status.** Proposed; not `ready`; the queue rules do not select it.
+
+### E13. No family should be due again the day after it ships: a refractory period — `rejected` (2026-12-02; the reported flaw was a simulation artifact; see log)
+- **Report that opened it (2026-12-01).** A throwaway simulation added "Claude Opus 5.6 released 2026-12-01" to `data/anthropic_releases.csv`, resolved the Opus 5.6 rumour rows in `tools/build_signals.py` (MAP; LIVE emptied) and ran the live config at origin 2026-12-02. Next Opus: 27% by Dec 31, 50% by Jan 31, median Feb 1, although cadence alone gave p30 = 0.04 and no signal pointed at Opus. Same-family Opus gaps are 444, 75, 111, 73, 70, 42, 57, 60 days. Suspected: the wave component (company renewal + family mix) placing mass on the family that has just shipped, which would also have inflated Fable/Mythos after 2026-11-09.
+- **Diagnosis, 2026-12-02 (before any experiment).** Decomposed the pmf stage by stage (cadence with and without day modifiers, + signals, + the 30% EWMA pool, and the EWMA part alone), with `live.py`'s configuration (four chains):
+
+  | Origin, family | Cadence + day mods p30 | + signals | + EWMA pool (live) | EWMA alone p30 | EWMA's input |
+  |---|---|---|---|---|---|
+  | 2026-11-10, Fable (real data, day after Fable 5.2) | 0.086 | 0.086 | 0.086 (no EWMA for Fable) | — | — |
+  | 2026-11-10, Mythos | 0.092 | 0.092 | 0.092 | — | — |
+  | 2026-12-02, Opus, simulation as reported (CSV row only) | 0.042 | 0.042 | **0.268** (by Jan 31 0.498, median Feb 1) | 0.796 | overdue, predicted 2026-11-20, spread 30 d |
+  | 2026-12-02, Opus, simulation with the release registered as the runbook does (`data/models.json` + `scripts/build-site-data.py`) | 0.042 | 0.042 | **0.053** (by Jan 31 0.325, median Feb 14) | 0.079 | not overdue, predicted 2027-02-06, spread 34 d |
+  | 2026-12-02, Opus, real data (no release) | 0.344 | 0.434 | 0.543 | 0.796 | overdue, predicted 2026-11-20 |
+
+  Findings. (1) **It is not the wave component**: the live configuration has `w_wave = 0` (stage 1b, `output/tuning_v2_ranking.csv` row 1, `weibull|changepoint|w0.0|hl0.75`; the `Config` default of 0.5 is overridden), so wave.py contributes nothing to any live number; its inclusion model also already conditions on days since each family's last release. (2) **The whole lift is the EWMA half of the pool**, and only in the simulation as run: `engine/backtest.py: ewma_baseline` runs `scripts/predict-releases.js`, which reads the release block of `claude-models.html`, not `data/anthropic_releases.csv`. Both are generated from `data/models.json`. Editing the CSV alone left the EWMA believing Opus 5.5 was the latest Opus and 12 days overdue, so it put 80% of its mass in the next 30 days, and 0.3 × 0.80 + 0.7 × 0.04 ≈ 0.27. With the release registered the way `DAILY_RUNBOOK.md` §9 step 1 does it, the EWMA sees Opus 5.6, and the live number is 5% by Dec 31, 33% by Jan 31, median Feb 14. (3) The Fable/Mythos case does not happen: on the real 2026-11-10 origin nothing after cadence moved Fable or Mythos (no EWMA for those families, no signals left). (4) No plain bug: the two release sources cannot disagree in the repo, because `scripts/build-site-data.py --check` fails when either generated file is out of step with `data/models.json`. The divergence exists only in a hand-edited copy. Lesson for simulations: register a simulated release through `data/models.json` and `build-site-data.py`, never the CSV alone.
+- **What remains of the idea.** A family-level refractory period is still a stated mechanism, independent of the artifact: a family's next model needs its own training, post-training, safety evaluation and launch cycle, and across 26 same-family gaps (Opus, Sonnet, Haiku, Fable, Mythos) none is shorter than 42 days. The Weibull cadence leaves about 2% within 14 days and 4% within 30 days of a release; a refractory period would move that mass later. The diagnosis says the expected effect is small, and the entry is run once so that the idea is on the record and not retried under another name.
+- **Pre-registration (written 2026-12-02 before the run).** One variant, `Config.refractory = 0.5` (default 0.0 = off), layer `cadence` (protocol rules 1, 2, 5):
+  - At each origin, m = floor(0.5 × the shortest same-family gap between consecutive releases of the five modelled families, both releases dated before the origin). If no such gap exists, nothing is done.
+  - For each family f with last release L_f before the origin, the day-hazard multiplier is 0 on every forecast day t with (t − L_f) < m days, applied with the existing proportional-hazard step (`engine/modifiers.py: apply_hazard`) after the weekday/holiday modifiers and before the signal update, so the mass moves later and is not deleted. The aggregates (frontier, any) take the same survival ratio, with Fable standing for the shared Fable/Mythos clock, as the signal step already does.
+  - Why 0.5: the guard should cover only the range the pooled record has never come near (within a factor of two of its shortest gap), so that a genuinely quick follow-up still gets mass after m. With the shortest gap 42 days (Opus 4.7 → 4.8) m is 21 today; it was 31 or more before 2026-05-28. Derived from data before each origin; no other fraction is run.
+  - Metric and pass rule: tuning-period Opus/Sonnet/Haiku 30-day Brier improves by at least 0.002 (rule 1); rules 2 and 5 as printed. One run: `python3 tools/experiment.py --name E13-refractory --set refractory=0.5`.
+  - Stated before looking: the variant only acts at origins within m days of a family's release, and the cadence already gives those days little mass, so a FAIL for "no effect" is the expected result; it is not a reason to try a larger fraction.
 
 ## Voice-model forecast: assumptions held open (`voice.py`, `data/voice_params.json`)
 
@@ -169,6 +192,41 @@ Added 2026-11-10 at Jacob's request. None of these can be backtested: the event 
 Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives in `engine/params.py`; it is data and may belong in `data/`). Left for Jacob; it would move a file the page builder does not read, so nothing depends on it.
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
+
+### 2026-12-02 — E13. Family refractory period, floor(0.5 × shortest same-family gap) days of zero hazard (`refractory`) — `rejected`
+Pre-registered (backlog entry, written 2026-12-02 before the run, after the diagnosis that the reported post-release lift was a simulation artifact): after each family's last release, day-hazard multiplier 0 for m = floor(0.5 × the shortest same-family gap before the origin) days (21 today), applied as a proportional-hazard step before the signal update, aggregates carried by survival ratio; one value; metric: tuning-period Opus/Sonnet/Haiku 30-day Brier (rule 1); rules 2 and 5 as printed. One run.
+Command: `python3 tools/experiment.py --name E13-refractory --set refractory=0.5`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0334 | 0.0333 | -0.0000 | 5 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1234 | 0.1227 | -0.0007 | 5 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2634 | 0.2628 | -0.0005 | 3 / 2 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0334 / 0.1234 / 0.2634 | 0.0333 / 0.1227 / 0.2628 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0528 | 0.0527 | -0.0001 | 13 / 0 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1816 | 0.1815 | -0.0001 | 11 / 1 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1884 | 0.1894 | +0.0010 | 4 / 7 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0588 | 0.0585 | -0.0003 | 4 / 0 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.2107 | 0.2070 | -0.0038 | 4 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2373 | 0.2503 | +0.0130 | 0 / 3 |
+| lock | all five | 7 d | 256 | 16 | 0.0540 | 0.0539 | -0.0001 | 15 / 0 |
+| lock | all five | 30 d | 241 | 15 | 0.1868 | 0.1860 | -0.0008 | 13 / 1 |
+| lock | all five | 90 d | 201 | 13 | 0.1950 | 0.1976 | +0.0026 | 4 / 8 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0305 | 0.0304 | -0.0001 | |
+
+Verdict: FAIL, on two checks. Rule 1: the tuning 30-day score improved by 0.0007, under the 0.002 needed (five of six blocks better, all by small amounts). Rule 2: the holdout Fable/Mythos 90-day score got worse by 0.0130 against a limit of 0.005 (three blocks worse, none better). Every other check passed. Learned: as the diagnosis predicted, the cadence already gives the first weeks after a release very little mass, so removing it gains little at 7 and 30 days; the mass the guard moves goes somewhere, and for Fable/Mythos (gaps 63–84 days, a refractory of 31 days before 2026-05-28) it lands in the days that a 90-day question counts, where the next release did not come. The flaw that opened the entry does not exist in the model (see the backlog entry: the lift was the EWMA reading `claude-models.html`, which a CSV-only simulation leaves stale). Not adopted; no other fraction is run. To reopen: a post-release forecast that is high in the real model (a release registered through `data/models.json`), not in a simulation. The flag `refractory` stays in `engine/forecast.py`, default 0.0, so the live model is unchanged.
+
+### 2026-12-02 — E11. Corroboration breadth: data step — `needs data` (not coded, not run)
+Approved by Jacob today; the entry says to collect first and not to fit on fewer than about ten resolved rows with a first-hand account count. Done from `data/raw/signals_research.csv` notes and the vault's `2-Areas/Claude-Rumors/Sightings/` files (which begin 2026-10-10, so they cover only the Fable 5.2 cycle and the open Opus 5.6 wave). Rows in scope: 28 (`AB_ROUTING` 4, `EAP_PARTNER` 5, `TIPSTER` 19); 26 resolved (22 true, 4 `FALSE:`), 2 open (Opus 5.6).
+
+| Resolved rows | Count |
+|---|---|
+| Claim first-hand access and the accounts can be counted within 7 days of `first_seen` | **6**: Fable 5.1 routing 8-23 (1–2: leo, the TestingCatalog test report), Opus 5.5 EAP 9-20 (1, lyra), Sonnet 5.5 EAP 9-24 (1–2, lyra / Lumina), Fable 5.2 routing 9-18 (2, @chetaslua and @notjazii), Fable 5.2 EAP 10-15 (1 on the day; lyra, LuminaBench, AiBattle_, Haleeeemahh and damageboy are relayed together on 10-17, and whether each claimed access is not recorded), Fable 5.2 routing 10-29 (original post not opened; at least 1) |
+| Of those, 3 or more first-hand accounts recorded | 0 certain, 1 possible (Fable 5.2 EAP, if the 10-17 relay's five posters each claimed access) |
+| Claim access but no count can be made | 2 (Claude 1 launch partners, a company list with no date; Opus 4.8 partner evals, a relay) |
+| Relays, insider claims, predictions (no first-hand access; count 0 by definition) | 18 (all `TIPSTER` rows) |
+
+Verdict: `needs data`. Six resolved rows with a count is below the entry's floor of about ten, and the variant's trigger (three or more accounts) is met by at most one resolved row, so the backtest could not see the flag at all; the only current case is the open Opus 5.6 wave (four named testers in the 11-25 Sightings file). Not coded, not run. Collect going forward: when a routing or partner-access wave is logged, record in the row note `ACCOUNTS: n` (first-hand claims within 7 days, relays excluded, names listed). Revisit at ten resolved rows with a count, at least three of them at n ≥ 3.
 
 ### 2026-11-16 — E3. Named-version weight per surface, (hits + 1)/(n + 2) — `rejected`
 Pre-registered (backlog entry; scoring rule completed 2026-11-16 before any score was computed): scored event "the family's next release took the artifact's name" over the 21 rows of `data/name_artifacts.csv`; variant p = (h + 1)/(n + 2) from the other cases on the same surface (leave-one-out); against a fixed 0.85 and against a know-nothing 0.5 standing in for "no rule"; pass only if the variant beats both, by case and by release. Not a date-model change, so `tools/experiment.py` does not apply; computed with a throwaway script from the CSV.

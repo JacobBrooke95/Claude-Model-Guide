@@ -15,6 +15,12 @@ A lesson is not a model change. A lesson that implies one becomes a backlog entr
 7. **A release-day run takes the next day as its origin.** `daily.py` does this; do not override it.
 8. **An unmapped target is invisible to the model.** A new `UNRELEASED …` row must be added to `LIVE` in `tools/build_signals.py`.
 
+## 2026-12-02 — A simulated release must go through `data/models.json`, or the EWMA half of the pool still thinks the family is overdue
+
+- **What happened.** A throwaway simulation of "Opus 5.6 ships 2026-12-01" added the row to `data/anthropic_releases.csv` only. The next-Opus forecast came out at 27% by Dec 31, though cadence alone said 4%. It looked like a model flaw (EXPERIMENTS E13).
+- **Cause.** The 30% EWMA pool is computed by `scripts/predict-releases.js`, which reads the release block of `claude-models.html`, not the CSV. Both are generated from `data/models.json`. With the CSV edited alone, the EWMA still saw Opus 5.5 as the latest Opus, 12 days overdue, and put 80% of its mass in the next 30 days. Registered properly, the same simulation gives 5% by Dec 31, 33% by Jan 31, median Feb 14. The wave component, first suspected, has weight 0 in the live config. In the repo the two sources cannot drift apart: `build-site-data.py --check` fails.
+- **Rule.** For any what-if run, change `data/models.json` and run `scripts/build-site-data.py` in the throwaway copy. Before reading a stage of the forecast as the cause, print every stage (cadence, + signals, + EWMA, the EWMA alone and its `overdue` flag).
+
 ## 2026-12-01 (afternoon) — The model has no counter-evidence class; first-party delay statements are handled by overlay until an experiment replaces it
 
 The 12-01 run could not count Amodei's "paused the general release of new frontier models (pushing back some model launches)": every class in the signal layer counts toward a release, so the model stayed at Opus 54% by Dec 31 while the markets fell 15 points. Jacob chose a labelled judgement overlay over a model change or no action: `data/overlays.json` `opus-pause-2026-12`, Opus hazard × 0.66 through 12-31, back to 1 by 2027-01-30 (Opus by Dec 31: model 54%, judgement 40%).

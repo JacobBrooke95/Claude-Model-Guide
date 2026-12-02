@@ -48,6 +48,7 @@ class Config:
     absence: bool = True
     sig_exist: bool = False       # E2: a family with a grade A/B infra/client sighting ships within 75 days at the historical rate
     sig_sd_floor: float = 0.6     # E4: floor on the pooled log-lead standard deviation (and the class shrinkage target)
+    refractory: float = 0.0       # E13: zero hazard for floor(frac x shortest same-family gap) days after each family's last release (0 = off)
     seed: int = 0
 
     def key(self):
@@ -64,6 +65,39 @@ def _combine_any(pmfs: list[np.ndarray], tails: list[float]):
 
 def _surv(p):
     return np.concatenate([[1.0], 1.0 - np.cumsum(p)])
+
+
+def refractory_days(rel, asof, frac: float) -> int:
+    """E13: floor(frac x the shortest gap between consecutive releases of one modelled
+    family, both dated before the origin); 0 when no such gap exists yet."""
+    gaps = []
+    for f in FAMILIES:
+        h = family_history(rel, f, asof)
+        gaps += [(b - a).days for a, b in zip(h[:-1], h[1:])]
+    gaps = [g for g in gaps if g > 0]
+    return int(np.floor(frac * min(gaps))) if gaps else 0
+
+
+def _carry_ratio(mod, old):
+    """Carry per-family survival changes (old -> mod) into the frontier and any aggregates;
+    Fable stands for the shared Fable/Mythos clock, as in the signal step."""
+    for key, members in (("frontier", ["opus", "fable", "mythos"]), ("any", ["opus", "sonnet", "haiku", "fable", "mythos"])):
+        if key not in mod or mod[key] is None:
+            continue
+        S = _surv(mod[key][0])
+        ratio = np.ones(H + 1)
+        seen_fm = False
+        for f in members:
+            if f not in mod:
+                continue
+            if f in ("fable", "mythos"):
+                if seen_fm:
+                    continue
+                seen_fm = True
+                f = "fable" if "fable" in mod else "mythos"
+            ratio *= np.clip(_surv(mod[f][0]) / np.maximum(_surv(old[f][0]), 1e-12), 0, None)
+        S2 = np.minimum.accumulate(np.clip(S * ratio, 0, 1))
+        mod[key] = (S2[:-1] - S2[1:], float(S2[-1]))
 
 
 class FitCache:
@@ -155,6 +189,24 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
     mult = day_multipliers(rel, asof, H, comp=comp, gamma=gamma, rule=cfg.competitor or "major21",
                            weekday=cfg.weekday, holiday=cfg.holiday)
     mod = {k: apply_hazard(p, t, mult) for k, (p, t) in base.items() if p is not None}
+
+    # ---- E13: family refractory period (off unless cfg.refractory > 0) -------------
+    if cfg.refractory > 0:
+        m, last_of = refractory_days(rel, asof, cfg.refractory), {}
+        if m > 0:
+            old_mod = dict(mod)
+            for f in FAMILIES:
+                if f not in mod:
+                    continue
+                last = family_history(rel, f, asof)[-1]
+                since = (asof - last).days + np.arange(H)       # days since f's last release, forecast day j
+                rm = np.where(since < m, 0.0, 1.0)
+                if (rm == 0).any():
+                    mod[f] = apply_hazard(mod[f][0], mod[f][1], rm)
+                    last_of[f] = str(last.date())
+            if last_of:
+                _carry_ratio(mod, old_mod)
+            info["refractory"] = dict(days=m, families=last_of)
 
     # ---- signals ----------------------------------------------------------------
     if cfg.signals and sig is not None and len(sig):
