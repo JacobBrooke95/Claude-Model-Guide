@@ -45,6 +45,8 @@ Added 2026-12-01, approved by Jacob (option 1 of 3: "a clearly labelled second l
 - **Report model and overlay side by side.** The note's table is the model's; `daily.py` adds an overlay table under it ("model → judgement" for both checkpoints, the median and the overlay's 80% window). The final message gives both numbers for the family, with the overlay labelled "judgement", e.g. "Opus by Dec 31: model 54%, judgement 40%". Never quote the overlay as the forecast, and never quote the model without it while an overlay is active for that family.
 - **Grading.** `tools/scorecard.py` grades each overlay on its own resolved rows (same week → question → block averaging), beside the model and the market on the same rows, in its own section of `SCORECARD.md`. It enters none of the model's numbers, and none of the §10 adoption rules.
 
+**First-party delay statements** (Jacob, 2026-12-03): each one is handled by its own overlay, proposed to Jacob with the reason and source and live only once he approves. A daily run that finds such a statement logs it in the sweep log, flags it at the top of the report as a proposed overlay, and does not create one itself. There is no model feature for these; E12 is closed.
+
 **Overlays are not model changes.** They do not go through §10, need no experiment and do not bump `MODEL_VERSION`. A proposal to **replace** an overlay with a model feature (for example a counter-evidence signal class; `EXPERIMENTS.md` E12) is a model change and goes through §10 like any other.
 
 ## 1. Set up
@@ -217,7 +219,9 @@ Search the web for the last two days: `Anthropic` or `Claude` with `Opus 5.6`, `
 
 **Signals.** Append rows to `data/raw/signals_research.csv`. Columns: `release_id, release_date, signal_code, first_seen_date, lead_days, source_grade, specific, source_url, note`.
 
-- `signal_code`: one of `CLOUD_CATALOG, FIRST_PARTY_DOC, CLIENT_STRING, ARENA_CODENAME, EAP_PARTNER, PRESS_REPORT, EXEC_TEASE, TIPSTER, OTHER`. For `OTHER`, start the note with `RED_TEAM_CODENAME:`, `AB_ROUTING:`, `BENCH_TRACKER_LISTING:` or `COMMIT_TRAILER:`.
+- `signal_code`: one of `CLOUD_CATALOG, FIRST_PARTY_DOC, CLIENT_STRING, ARENA_CODENAME, EAP_PARTNER, PRESS_REPORT, EXEC_TEASE, TIPSTER, OTHER`. For `OTHER`, start the note with `RED_TEAM_CODENAME:`, `AB_ROUTING:`, `AB_REMOVED:`, `BENCH_TRACKER_LISTING:` or `COMMIT_TRAILER:`.
+- **A/B test claimed to have ended** (Jacob, 2026-12-03): log it as its own row, `OTHER` with note prefix `AB_REMOVED:`, normally grade C, against the same target as the test. It is not a duplicate of the test's own row. If the same source later says the test resumed, say so in the daily note and the sweep log (existing rows are not edited).
+- **Dated tipster calls** (Jacob, 2026-12-03): an expectation with a called month or date from a tracked tipster, even with no artifact or claimed test, is a `TIPSTER` row (grade C unless the record says otherwise) whose note starts `CALLED: <YYYY-MM or date>.`. A call about a model with no target yet gets a new `UNRELEASED <family> next` target in `LIVE` (for example `UNRELEASED Fable next`).
 - `specific`: `yes` if it names the model, `partial`, or `no`.
 - Unreleased target: `release_id` is `UNRELEASED <name>` (for example `UNRELEASED Opus 5.6`), `release_date` and `lead_days` blank. **Add the same string to `LIVE` in `tools/build_signals.py`** with the families it points at, or the row is dropped and the model never sees it. `build_signals.py` prints a `WARNING` for any such row; a run with a warning is not finished.
 - A claim that has been shown false gets a `FALSE: <what>` id and an entry in `FALSE_FAM`.
