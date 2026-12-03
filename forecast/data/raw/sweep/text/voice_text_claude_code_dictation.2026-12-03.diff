@@ -1,0 +1,7 @@
+--- before
++++ after (2026-12-03)
+@@ -104,3 +104,3 @@
+ At the prompt, both keys also cancel while a finished recording's transcript is still processing.
+-A prompt you edited or submitted during processing stays as you left it.
++A prompt you edited or submitted during recording or processing stays as you left it.
+ Neither key does anything else in the press that cancels:
