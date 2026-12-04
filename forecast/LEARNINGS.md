@@ -186,3 +186,8 @@ Twelve findings; the ones that should shape daily work:
 **Lessons.** Numbered. Each one that implies a change names its EXPERIMENTS.md entry.
 **What the model could not have known.**
 ```
+
+
+## 2026-12-04: test-end claims flip
+
+The AB_REMOVED convention (12-03) counted every claimed end of an A/B test. One account reported the Opus/Sonnet test ended on 11-27 and on 12-02, and both times the test was reported back within a day. Counted as rows they added about +2 (Opus) and +5 (Sonnet) points by Dec 31 while the markets fell ~15. Rule now: count a test end only after it holds 3+ days or a second independent account confirms it. Lesson: before adding a signal type, ask what it does when the underlying state flips back and forth.

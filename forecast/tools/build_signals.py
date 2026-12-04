@@ -52,10 +52,22 @@ def code(r):
 
 rows = []
 dropped = {}
+# Rows withdrawn by the owner's rules, keyed by (release_id, source_url, first_seen_date).
+# The raw rows stay in signals_research.csv untouched; they are just not fed to the model.
+# AB_REMOVED rule (Jacob, 2026-12-04): a claimed end of an A/B test counts only if it holds
+# for 3+ days or a second, independent account confirms it. These three reversed within a day.
+RETRACTED = {
+    ("UNRELEASED Opus 5.6", "https://x.com/legit_api/status/2126260111437930877", "2026-11-27"),
+    ("UNRELEASED Opus 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
+    ("UNRELEASED Sonnet 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
+}
 fam_of =dict(zip(rel.release_id, rel.family))
 date_of = dict(zip(rel.release_id, rel.date))
 for i, r in raw.iterrows():
     if r.signal_code in ("NONE", "MARKET") or pd.isna(r.first_seen_date):
+        continue
+    if (r.release_id, r.source_url, str(r.first_seen_date)) in RETRACTED:
+        print(f"retracted (owner rule): s{i:03d} {r.release_id} {r.source_url}")
         continue
     c = code(r)
     base = dict(signal_id=f"s{i:03d}", signal_code=c, first_seen=r.first_seen_date, grade=r.source_grade,
