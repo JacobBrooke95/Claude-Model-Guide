@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "generated_by": "tools/scorecard.py",
  "primary_max_lead_days": 92,
  "unit": "block = one family within one inter-release interval; n_blocks is the sample size",
@@ -185,10 +185,10 @@
  "overlays": {
   "opus-pause-2026-12": {
    "family": "opus",
-   "n_logged_rows": 21,
-   "n_origins": 3,
+   "n_logged_rows": 28,
+   "n_origins": 4,
    "first_origin": "2026-12-01",
-   "n_open_rows": 21,
+   "n_open_rows": 28,
    "n_resolved_rows": 0,
    "n_blocks": 0,
    "note": "graded separately; in none of the model's numbers"
@@ -215,9 +215,9 @@
   }
  ],
  "voice": {
-  "n_logged_rows": 276,
-  "n_snapshots": 23,
-  "n_open_rows": 276,
+  "n_logged_rows": 288,
+  "n_snapshots": 24,
+  "n_open_rows": 288,
   "n_resolved_rows": 0,
   "first_checkpoint": "2026-12-31",
   "resolutions": {

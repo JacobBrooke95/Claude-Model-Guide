@@ -1,0 +1,13 @@
+--- before
++++ after (2026-12-04)
+@@ -37,3 +37,4 @@
+ You’ll hear a preview when you click each option; click it again to stop the preview.
+-Click the settings button in the bottom left corner while chatting with Claude in voice mode, then tap your preferred voice and pace:
++While in voice mode, tap the gear in the top right corner (on iPhone, it's at the bottom left in some chats).
++Then choose your preferred voice and speed.
+ Choose a model Voice mode can use the same Claude models you use in text chat, so it can keep up with harder questions, not just quick ones.
+@@ -43,2 +44,4 @@
+ You’ll choose a model without picking a specific generation.
++Voice mode can use a different effort level from the one you picked in text chat.
++If effort appears in the model selector while you're in voice mode, you can change it there.
+ Claude Fable is not currently available in voice mode.
