@@ -1819,7 +1819,9 @@
             // may sit a unit closer to its neighbours than a first placement would.
             function choose(item, gap = 4) {
                 let best = null, bestCost = Infinity;
-                const slots = item.prefer === 'below' ? BELOW_FIRST : item.prefer === 'above' ? ABOVE_FIRST : SLOTS;
+                let slots = item.prefer === 'below' ? BELOW_FIRST : item.prefer === 'above' ? ABOVE_FIRST : SLOTS;
+                // `first`: [dx, dy, anchor] slots (unscaled) tried before the usual order
+                if (item.first) slots = item.first.map(([dx, dy, a]) => slot(dx, dy, a)).concat(slots);
                 for (let i = 0; i < slots.length; i++) {
                     let ambiguous = false, crosses = null;
                     const c = slots[i];
@@ -3947,7 +3949,9 @@
 
             // From mid-2023, for Claude 2, the post's earliest Claude point
             const minDate = new Date('2023-05-01T00:00:00');
-            const maxDate = dateDomainEnd('2027-03-01', aeciDec4.points.map(p => p.date).concat(aeciInternal.points.map(p => p.date)));
+            // Desktop runs a few months past the newest point, so the labels of the newest releases
+            // (which sit almost directly under internal rings) have room to their right
+            const maxDate = dateDomainEnd(UI.compact ? '2027-03-01' : '2027-07-01', aeciDec4.points.map(p => p.date).concat(aeciInternal.points.map(p => p.date)));
             const dateRange = maxDate - minDate;
 
             const minScore = 110, maxScore = 190, step = 10;
@@ -4014,11 +4018,15 @@
                     otherItems.push({ px, py, color, series: 'other-' + p.model, name, value: p.score.toFixed(1), tip, prefer: 'below' });
                 } else {
                     svg += `<circle cx="${px}" cy="${py}" r="5" fill="${color}" stroke="white" stroke-width="2"><title>${tip}</title></circle>`;
-                    labelItems.push({ px, py, color, name, value: p.score.toFixed(1) + (p.earlier_internal_version ? '*' : ''), tip });
+                    // Desktop: Opus 5.5 sits almost directly under the September ring, so a label
+                    // above would run its connector through the ring. It goes below-right, and
+                    // Fable 5.2's to the right of its own dot, clear of both
+                    const first = !UI.compact && p === top[top.length - 2] ? [[9, 21, 'start'], [9, 35, 'start']] : undefined;
+                    labelItems.push({ px, py, color, name, value: p.score.toFixed(1) + (p.earlier_internal_version ? '*' : ''), tip, first });
                     // The newest release shares its date with the November ring, so its label
                     // goes below and is placed first: a label above would run its leader
                     // through the ring
-                    if (p === top[top.length - 1]) labelItems.unshift(Object.assign(labelItems.pop(), { prefer: 'below' }));
+                    if (p === top[top.length - 1]) labelItems.unshift(Object.assign(labelItems.pop(), UI.compact ? { prefer: 'below' } : { first: [[11, 12, 'start'], [11, 19, 'start']] }));
                 }
             });
 
