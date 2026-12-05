@@ -8,6 +8,7 @@ places that use them:
 | `models.json` | `modelData` and the pricing chart rows in `claude-models.html`; all of `forecast/data/anthropic_releases.csv` |
 | `benchmarks.json` | every benchmark chart's data in `claude-models.html` (Anthropic ECI, SWE-bench Pro, Terminal-Bench 2.1, OSWorld, Vending-Bench 2, Vending-Bench Arena, GDPval-AA, RLI, ARC-AGI-2, ARC-AGI-3, Humanity's Last Exam, ForecastBench, Capability Profile) |
 | `board-checks.json` | the Board Coverage section of `claude-models.html` |
+| `../capability/aeci/output/aeci_forecast.json` (not in `data/`; the AECI forecast model's output) | `aeciForecast` in `claude-models.html` (forecast fans, next-release table and caveats on the Anthropic ECI chart) and in `capability-forecast.html` (the aeci-v3.1 card); only the parts the pages draw |
 
 ```
 python3 scripts/build-site-data.py            # rebuild

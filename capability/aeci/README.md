@@ -15,6 +15,15 @@ python3 -m pytest capability/aeci/tests -q
 python3 capability/aeci/grade.py               # grade the frozen predictions once values are published
 ```
 
+## Re-running (a deliberate, reviewed step)
+
+The daily forecast run never re-runs this model; on a release day it only runs `grade.py` (forecast/DAILY_RUNBOOK.md, section 13). A re-run changes the published fans and next-release numbers, so it is done by hand and reviewed:
+
+1. Update the inputs (`data/`, and the sources listed in `metadata.sources`), then run `python3 capability/aeci/run.py` (about 2 minutes) and `python3 -m pytest capability/aeci/tests -q`.
+2. Read the diff of `output/aeci_forecast.json` and check `python3 capability/aeci/run.py --check`. If the predictions change, freeze a new `history/predictions_<date>_<version>.json`, mark the old file superseded (never re-graded), and bump `model_version`.
+3. Rebuild the site: `python3 scripts/build-site-data.py`, which copies the fans, headline, next-release cases and `display` rules into the generated `aeci-forecast` blocks of `claude-models.html` and `capability-forecast.html` (the pages never fetch the JSON). `python3 scripts/build-site-data.py --check` must pass before committing; the pre-commit hook runs it.
+4. Look at both pages on desktop and phone before pushing.
+
 ## Headline (on the post's scale)
 
 Today the internal frontier is 186.3 (the internal model of Nov 2026) and the released frontier is 179.4 (Fable 5.2).

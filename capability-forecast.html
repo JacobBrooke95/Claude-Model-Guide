@@ -254,6 +254,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     </div>
     <p class="whatif-badge" data-whatif hidden>What-if: includes Anthropic's unreleased internal model &mdash; not graded</p>
     <div class="nm-grid" id="nm-grid"></div>
+    <p class="note aeci31-obs" data-aeci31-obs></p>
     <div class="folds"><div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-bench" id="btn-bench">All benchmark predictions</button>
       <div class="more-panel" id="more-bench" hidden="until-found">
         <p class="note">Median with the 80% interval. These are the benchmark predictions that will be graded.</p>
@@ -270,6 +271,25 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
         <ul class="tight note" id="sat-list"></ul>
         <p class="note" id="admission-rule"></p>
       </div></div></div>
+  </section>
+
+  <section class="cf-card" id="aeci-v31" aria-labelledby="h-aeci31">
+    <h2 id="h-aeci31">A second AECI model, on the post&rsquo;s <span class="info-tail">scale&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-aeci31" aria-label="About the aeci-v3.1 model"><span aria-hidden="true">i</span></button></span></h2>
+    <div class="info-panel" id="info-aeci31" hidden="until-found">
+      <p id="aeci31-what"></p>
+      <p><strong>Why it has no fan on the chart above.</strong> The AECI view above draws cap-v2.2&rsquo;s own history on the latest system-card fit. aeci-v3.1 uses a different fit: the single one in Anthropic&rsquo;s <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">4 December 2026 post</a>, which runs about 1 to 3 points higher at the frontier. Two fans on one axis would look comparable when they are not, so aeci-v3.1&rsquo;s fan is drawn only on the <a href="claude-models.html#aeci">model guide&rsquo;s Anthropic ECI chart</a>, which plots the post&rsquo;s own values.</p>
+      <p><strong>Reviewed.</strong> Two independent reviews (<code>capability/aeci/research/03-independent-review.md</code> and <code>05-independent-verification-v3.md</code>) concluded &ldquo;publish with caveats&rdquo;. The Sonnet next-release number is low confidence; Haiku gets no number.</p>
+    </div>
+    <div class="callout"><p><strong>Different scale from the rest of this page.</strong> Every number in this card is on the AECI fit in Anthropic&rsquo;s 4 December 2026 post, not on public ECI and not on the system-card fit cap-v2.2 uses. Compare these numbers only with each other. The fan is drawn on the <a href="claude-models.html#aeci">model guide&rsquo;s Anthropic ECI chart</a>.</p></div>
+    <h3>Frontier, median (80% interval)</h3>
+    <div class="tbl"><table id="aeci31-head"></table></div>
+    <p class="tiny" id="aeci31-head-note"></p>
+    <h3>Next release per family: two cases</h3>
+    <div class="tbl"><table class="wide" id="aeci31-next"></table></div>
+    <p class="note" id="aeci31-haiku"></p>
+    <h3>Caveats</h3>
+    <ul class="tight note" id="aeci31-caveats"></ul>
+    <p class="note" id="aeci31-src"></p>
   </section>
 
   <section class="cf-card" id="backtest" aria-labelledby="h-bt">
@@ -340,6 +360,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     <p class="note" data-whatif-fixed hidden><strong>Unchanged by the what-if.</strong> These are the published predictions, without Model 4; no predictions are issued from the what-if.</p>
     <p class="note" id="open-lede"></p>
     <div class="tbl"><table class="wide" id="open-table"></table></div>
+    <p class="note aeci31-obs" data-aeci31-obs></p>
     <div class="folds"><div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-openb" id="btn-openb">Benchmark predictions</button>
       <div class="more-panel" id="more-openb" hidden="until-found"><div class="tbl"><table class="wide" id="openb-table"></table></div></div></div></div>
     <h3>Scored so far</h3>
@@ -372,6 +393,94 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
 </div>
 
 <script src="info.js?v=2" defer></script>
+<script>
+// The aeci-v3.1 card. Data written into the page by scripts/build-site-data.py from
+// capability/aeci/output/aeci_forecast.json; the page never fetches that file.
+(function () {
+  'use strict';
+  // >>> generated:aeci-forecast from capability/aeci/output/aeci_forecast.json by scripts/build-site-data.py. Do not edit here.
+  const aeciForecast = {
+      version: 'aeci-v3.1',
+      asOf: '2026-12-05',
+      dataCutoff: '2026-12-04',
+      caveats: [
+          'All values are on the single AECI fit in Anthropic\'s 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable.',
+          'In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025–26).',
+          'Released-frontier band: an equal mix of a structural model and a simple trend model; the structural part lost its backtest at 6–12 months and its live form is untested.',
+          'Next-release values are two cases: the November internal model ships (186.3), or another checkpoint does (modelled from 3–5 past offsets).',
+          'Above about 200 the index itself is not well defined; the fan is cut at 200, and anything beyond mid-2027 is a scenario, not a tested forecast.'
+      ],
+      until: '2027-06-30',
+      scenarioUntil: '2027-12-31',
+      cap: 200.0,
+      capNote: 'Above about 200 the index itself stops being well defined (the post: many of its benchmarks are saturating). Draw the fan up to the cap and mark where it is cut.',
+      now: { internal: { value: 186.3, model: 'Internal model Nov 2026', date: '2026-11-10' }, released: { value: 179.4, model: 'Fable 5.2', date: '2026-11-09' } },
+      fan: {
+          internal: [
+              { date: '2026-12-31', lo95: 186.3, lo80: 186.3, lo50: 186.86, median: 188.92, hi50: 190.8, hi80: 192.6, hi95: 195.01 },
+              { date: '2027-01-31', lo95: 186.3, lo80: 186.97, lo50: 189.37, median: 191.6, hi50: 193.75, hi80: 195.85, hi95: 198.6 },
+              { date: '2027-02-28', lo95: 186.3, lo80: 188.56, lo50: 191.44, median: 194.04, hi50: 196.44, hi80: 198.68, hi95: 202.0 },
+              { date: '2027-03-31', lo95: 186.8, lo80: 190.56, lo50: 193.8, median: 196.74, hi50: 199.38, hi80: 201.88, hi95: 205.84 },
+              { date: '2027-04-30', lo95: 188.2, lo80: 192.17, lo50: 196.04, median: 199.35, hi50: 202.32, hi80: 205.16, hi95: 209.63 },
+              { date: '2027-05-31', lo95: 189.5, lo80: 194.14, lo50: 198.37, median: 202.0, hi50: 205.35, hi80: 208.59, hi95: 213.89 },
+              { date: '2027-06-30', lo95: 190.8, lo80: 195.92, lo50: 200.58, median: 204.61, hi50: 208.31, hi80: 211.95, hi95: 217.58 }
+          ],
+          released: [
+              { date: '2026-12-31', lo95: 179.4, lo80: 179.4, lo50: 179.4, median: 183.32, hi50: 186.3, hi80: 186.65, hi95: 189.24 },
+              { date: '2027-01-31', lo95: 179.4, lo80: 179.4, lo50: 183.3, median: 186.3, hi50: 187.5, hi80: 190.02, hi95: 192.83 },
+              { date: '2027-02-28', lo95: 179.4, lo80: 182.09, lo50: 185.94, median: 186.99, hi50: 190.18, hi80: 192.87, hi95: 196.11 },
+              { date: '2027-03-31', lo95: 179.4, lo80: 184.04, lo50: 186.3, median: 189.7, hi50: 193.04, hi80: 195.95, hi95: 199.68 },
+              { date: '2027-04-30', lo95: 181.3, lo80: 185.76, lo50: 188.12, median: 192.14, hi50: 195.88, hi80: 199.03, hi95: 203.08 },
+              { date: '2027-05-31', lo95: 182.55, lo80: 186.3, lo50: 190.18, median: 194.78, hi50: 198.72, hi80: 202.18, hi95: 206.59 },
+              { date: '2027-06-30', lo95: 183.79, lo80: 187.85, lo50: 192.45, median: 197.26, hi50: 201.52, hi80: 205.1, hi95: 210.35 }
+          ]
+      },
+      headline: { internal: { '2026-12-31': { median: 188.92, lo80: 186.3, hi80: 192.6 }, '2027-03-31': { median: 196.74, lo80: 190.56, hi80: 201.88 }, '2027-06-30': { median: 204.61, lo80: 195.92, hi80: 211.95 } }, released: { '2026-12-31': { median: 183.32, lo80: 179.4, hi80: 186.65 }, '2027-03-31': { median: 189.7, lo80: 184.04, hi80: 195.95 }, '2027-06-30': { median: 197.26, lo80: 187.85, hi80: 205.1 } } },
+      scenario: { date: '2027-12-31', internal: { median: 220.13, lo80: 206.75, hi80: 234.47 }, released: { median: 211.61, lo80: 197.0, hi80: 224.79 } },
+      next: [
+          { family: 'opus', label: 'Opus', date: '2026-12-27', dateQ10: '2026-12-07', dateQ90: '2027-02-23', caseA: 186.3, caseAWeight: 0.5, caseB: { median: 185.83, lo80: 180.25, hi80: 192.26 }, headline: 'both cases', lowConfidence: false, overlayDate: '2027-01-10' },
+          { family: 'fable', label: 'Fable / Mythos', date: '2027-02-01', dateQ10: '2026-12-16', dateQ90: '2027-04-15', caseA: 186.3, caseAWeight: 0.5, caseB: { median: 188.21, lo80: 182.17, hi80: 196.68 }, headline: 'both cases', lowConfidence: false },
+          { family: 'sonnet', label: 'Sonnet', date: '2027-01-11', dateQ10: '2026-12-08', dateQ90: '2027-03-22', caseA: 186.3, caseAWeight: 0.1, caseB: { median: 184.79, lo80: 175.75, hi80: 193.14 }, headline: 'case b (low confidence: rests on three 2026 offsets)', lowConfidence: true }
+      ],
+      haiku: { family: 'haiku', label: 'Haiku', date: '2027-07-10', offset: { median: 10.01, lo80: 1.64, hi80: 16.0 }, nObserved: 2 }
+  };
+  // <<< generated:aeci-forecast
+  const F = aeciForecast;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const n1 = v => (Math.round(v * 10) / 10).toFixed(1);
+  const iv = q => n1(q.median) + ' <small>(' + n1(q.lo80) + '&ndash;' + n1(q.hi80) + ')</small>';
+  const fmtD = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const sec = $('aeci-v31');
+  if (!sec) return;
+  $('aeci31-what').innerHTML = '<strong>What this is.</strong> ' + esc(F.version) + ', as of ' + esc(fmtD(F.asOf)) +
+    ': a statistical forecast of Anthropic&rsquo;s internal and released AECI frontier, built separately from cap-v2.2. It lives in <code>capability/aeci/</code> (README and METHODS there). Today the internal frontier is ' +
+    n1(F.now.internal.value) + ' (' + esc(F.now.internal.model) + ') and the released frontier ' + n1(F.now.released.value) + ' (' + esc(F.now.released.model) + ').';
+  const dates = Object.keys(F.headline.internal);
+  const th = ['', ...dates.map(d => esc(fmtD(d))), esc(fmtD(F.scenario.date)) + '<br><small>scenario, not a tested forecast</small>'];
+  const row = (lab, h, sc) => '<tr><td class="l">' + lab + '</td>' + dates.map(d => '<td class="num">' + iv(h[d]) + '</td>').join('') + '<td class="num"><i>' + iv(sc) + '</i></td></tr>';
+  $('aeci31-head').innerHTML = '<thead><tr>' + th.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    row('Internal frontier', F.headline.internal, F.scenario.internal) + row('Released frontier', F.headline.released, F.scenario.released) + '</tbody>';
+  $('aeci31-head-note').textContent = 'Values above ' + F.cap + ' are shown as published; on the chart the fan is cut at ' + F.cap + ', because above about ' + F.cap + ' the index itself is not well defined.';
+  $('aeci31-next').innerHTML = '<thead><tr><th>Family</th><th>Median date</th><th>(a) if the Nov internal model ships</th><th>(b) another checkpoint: median (80%)</th><th>Weight of (a)</th></tr></thead><tbody>' +
+    F.next.map(r => '<tr><td class="l"><span class="fam-dot" style="--c:var(--' + r.family + ')"></span>' + esc(r.label) + '</td>' +
+      '<td class="num">' + esc(fmtD(r.date)) + (r.overlayDate ? '<br><small>overlay: ' + esc(fmtD(r.overlayDate)) + '</small>' : '') + '</td>' +
+      '<td class="num">' + (r.lowConfidence ? '<small>unlikely</small>' : n1(r.caseA)) + '</td>' +
+      '<td class="num">' + iv(r.caseB) + (r.lowConfidence ? ' <span class="chip warn">low confidence</span>' : '') + '</td>' +
+      '<td class="num">' + r.caseAWeight.toFixed(2) + '</td></tr>').join('') + '</tbody>';
+  const hk = F.haiku;
+  $('aeci31-haiku').innerHTML = '<span class="fam-dot" style="--c:var(--haiku)"></span><strong>Haiku: no number.</strong> The next Haiku is expected to sit below the internal frontier at its release by a median of about ' +
+    Math.round(hk.offset.median) + ' points (80%: ' + n1(hk.offset.lo80) + '&ndash;' + n1(hk.offset.hi80) + ', from ' + hk.nObserved + ' observations); median date ' + esc(fmtD(hk.date)) + '.';
+  $('aeci31-caveats').innerHTML = F.caveats.map(c => '<li>' + esc(c) + '</li>').join('');
+  $('aeci31-src').innerHTML = 'Source: <code>capability/aeci/output/aeci_forecast.json</code> (' + esc(F.version) + ', data to ' + esc(fmtD(F.dataCutoff)) +
+    '). Method, backtests and frozen predictions: <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/aeci/README.md">capability/aeci/README.md</a>.';
+  // Beside cap-v2.2's own-card AECI predictions: an observation, nothing is re-graded
+  const obs = 'Observation from ' + esc(F.version) + ' (nothing here is re-graded): on the scale of Anthropic&rsquo;s 4 December post, the November internal model is ' +
+    n1(F.now.internal.value) + ', within about a point of the November 6 card fit. If the next Opus is that model or a later checkpoint, its own-card value would land near or above the top of the intervals above, so cap-v2.2&rsquo;s own-card AECI medians now look 5&ndash;8 points low. ' +
+    'Its predictions stand as issued. <a href="#aeci-v31">More</a>.';
+  document.querySelectorAll('[data-aeci31-obs]').forEach(el => { el.innerHTML = obs; });
+})();
+</script>
 <script>
 (function () {
   'use strict';

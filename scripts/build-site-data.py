@@ -10,11 +10,16 @@ Sources (see data/README.md):
     data/models.json        families, every release, price fields
     data/benchmarks.json    every benchmark chart's rows, with provenance
     data/board-checks.json  third-party boards and per-(model, board) checks
+    capability/aeci/output/aeci_forecast.json
+                            the AECI forecast model's output (aeci-v3.1); only the
+                            fan, headline, next-release cases and display rules the
+                            charts need are copied, never the whole 200 KB file
 
 Outputs:
     claude-models.html                    the regions between
                                           "// >>> generated:NAME" and
                                           "// <<< generated:NAME"
+    capability-forecast.html              the same, for the aeci-v3.1 summary card
     forecast/data/anthropic_releases.csv  the whole file
 
 The data stays inline in the page on purpose: scripts/predict-releases.js lifts
@@ -36,6 +41,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "claude-models.html"
+CAP_PAGE = ROOT / "capability-forecast.html"
+AECI_FORECAST = ROOT / "capability" / "aeci" / "output" / "aeci_forecast.json"
+AECI_FORECAST_SRC = "capability/aeci/output/aeci_forecast.json"
 CSV = ROOT / "forecast" / "data" / "anthropic_releases.csv"
 DATA = ROOT / "data"
 
@@ -422,6 +430,91 @@ def aeci_converted_page(aeci) -> dict:
     }
 
 
+# ------------------------------------------------------- AECI forecast (aeci-v3.1)
+
+QUANTS = ("lo95", "lo80", "lo50", "median", "hi50", "hi80", "hi95")
+
+
+def aeci_forecast_page() -> dict:
+    """What the pages need of capability/aeci/output/aeci_forecast.json: the display rules,
+    the fans up to display.main_chart_until, the headline, the end-2027 scenario and the
+    next-release cases. The model itself is never re-run here."""
+    where = AECI_FORECAST_SRC
+    try:
+        doc = json.loads(AECI_FORECAST.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise DataError(f"{where}: {e}") from None
+    try:
+        meta, disp, head, fan, nr = doc["metadata"], doc["display"], doc["headline"], doc["fan"], doc["next_release"]
+    except KeyError as e:
+        raise DataError(f"{where}: missing {e}") from None
+
+    as_of = check_date(meta["as_of"], f"{where} metadata.as_of")
+    until = check_date(disp["main_chart_until"], f"{where} display.main_chart_until")
+    caveats = disp["caveats"]
+    if not (isinstance(caveats, list) and len(caveats) == 5 and all(isinstance(c, str) and c for c in caveats)):
+        raise DataError(f"{where}: display.caveats must be five sentences")
+    cap = float(disp["cap"])
+
+    def ordered(q, w):
+        vals = [q[k] for k in QUANTS if k in q]
+        if any(b < a for a, b in zip(vals, vals[1:])):
+            raise DataError(f"{w}: quantiles out of order")
+        return q
+
+    def fan_rows(rows, name):
+        out, last = [], as_of
+        for r in rows:
+            d = check_date(r["date"], f"{where} fan.{name}")
+            if d <= last:
+                raise DataError(f"{where} fan.{name} {d}: dates must rise and start after as_of")
+            last = d
+            if d > until:
+                break
+            out.append(ordered({"date": d, **{k: r[k] for k in QUANTS}}, f"{where} fan.{name} {d}"))
+        if not out or out[-1]["date"] != until:
+            raise DataError(f"{where} fan.{name}: no row at main_chart_until {until}")
+        return out
+
+    def q3(q):
+        return {k: q[k] for k in ("median", "lo80", "hi80")}
+
+    nowi, nowr = head["internal_frontier_now"], head["released_frontier_now"]
+    next_rows = []
+    for fam, label in (("opus", "Opus"), ("fable", "Fable / Mythos"), ("sonnet", "Sonnet")):
+        r = nr[fam]
+        row = {"family": fam, "label": label, "date": check_date(r["expected_date"]["median"], f"{where} {fam}"),
+               "dateQ10": r["expected_date"]["q10"], "dateQ90": r["expected_date"]["q90"],
+               "caseA": r["case_a"]["aeci"], "caseAWeight": r["mixture"]["case_a_weight"],
+               "caseB": q3(ordered(r["case_b"]["aeci"], f"{where} {fam} case_b")),
+               "headline": r["headline_number"], "lowConfidence": "low confidence" in r["headline_number"]}
+        if fam == "opus":
+            row["overlayDate"] = check_date(nr["opus_overlay"]["expected_date"]["median"], f"{where} opus_overlay")
+        next_rows.append(row)
+    hk = nr["haiku"]
+    haiku = {"family": "haiku", "label": "Haiku", "date": check_date(hk["expected_date"]["median"], f"{where} haiku"),
+             "offset": q3(ordered(hk["offset_below_internal_frontier"], f"{where} haiku offset")),
+             "nObserved": len(hk["offsets_observed"])}
+    sc = head["scenario_end_2027"]
+    return {
+        "version": meta["model_version"], "asOf": as_of, "dataCutoff": meta["data_cutoff"],
+        "caveats": caveats, "until": until, "scenarioUntil": disp["scenario_until"],
+        "cap": cap, "capNote": disp["cap_note"],
+        "now": {
+            "internal": {"value": nowi["value"], "model": nowi["model"], "date": nowi["internal_date"]},
+            "released": {"value": nowr["value"], "model": nowr["model"], "date": nowr["public_date"]},
+        },
+        "fan": {"internal": fan_rows(fan["internal"], "internal"), "released": fan_rows(fan["released"], "released")},
+        "headline": {
+            "internal": {d: q3(v) for d, v in head["internal_frontier"].items()},
+            "released": {d: q3(v) for d, v in head["released_frontier"].items()},
+        },
+        "scenario": {"date": disp["scenario_until"], "internal": q3(sc["internal"]), "released": q3(sc["released"])},
+        "next": next_rows,
+        "haiku": haiku,
+    }
+
+
 # ------------------------------------------------------------ board coverage
 
 def board_coverage(checks_doc, models, by_id) -> dict:
@@ -517,7 +610,12 @@ def region_re(name: str) -> re.Pattern:
         re.S | re.M)
 
 
+def src_label(src: str) -> str:
+    return src if src.startswith("capability/") else "data/" + src
+
+
 def build_regions() -> tuple[dict, str]:
+    """{page path: {region name: (source, const, value)}} and the releases CSV."""
     models = load("models.json")
     bench = load("benchmarks.json")
     checks = load("board-checks.json")
@@ -531,31 +629,34 @@ def build_regions() -> tuple[dict, str]:
                            board_coverage(checks, models, by_id)),
         "aeci-converted": ("benchmarks.json", "aeciConverted", aeci_converted_page(bench["charts"]["aeci"])),
     }
+    forecast = aeci_forecast_page()
+    regions["aeci-forecast"] = (AECI_FORECAST_SRC, "aeciForecast", forecast)
     for name, cid, key, const in CHART_REGIONS:
         try:
             value = bench["charts"][cid][key]
         except KeyError:
             raise DataError(f"benchmarks.json: charts.{cid}.{key} is missing") from None
         regions[name] = ("benchmarks.json", const, strip_meta(value))
-    return regions, csv_text(models)
+    cap_regions = {"aeci-forecast": (AECI_FORECAST_SRC, "aeciForecast", forecast)}
+    return {PAGE: regions, CAP_PAGE: cap_regions}, csv_text(models)
 
 
-def render(page: str, regions: dict) -> str:
+def render(page: str, regions: dict, page_name: str = PAGE.name) -> str:
     for name, (src, const, value) in regions.items():
         pat = region_re(name)
         found = pat.findall(page)
         if len(found) != 1:
-            raise DataError(f"claude-models.html: expected one generated:{name} region, found {len(found)}")
+            raise DataError(f"{page_name}: expected one generated:{name} region, found {len(found)}")
 
         def repl(m, name=name, src=src, const=const, value=value):
             ind = m.group("indent")
-            return (f"{ind}// >>> generated:{name} from data/{src} by scripts/build-site-data.py. Do not edit here.\n"
+            return (f"{ind}// >>> generated:{name} from {src_label(src)} by scripts/build-site-data.py. Do not edit here.\n"
                     f"{ind}const {const} = {js(value, ind)};\n"
                     f"{ind}// <<< generated:{name}\n")
         page = pat.sub(repl, page)
     stray = set(re.findall(r"// >>> generated:([\w-]+)", page)) - set(regions)
     if stray:
-        raise DataError(f"claude-models.html: unknown generated region(s): {sorted(stray)}")
+        raise DataError(f"{page_name}: unknown generated region(s): {sorted(stray)}")
     return page
 
 
@@ -566,24 +667,29 @@ def main() -> int:
     args = ap.parse_args()
 
     try:
-        regions, csv_new = build_regions()
-        page_old = PAGE.read_text(encoding="utf-8")
-        page_new = render(page_old, regions)
+        pages, csv_new = build_regions()
+        texts = {}
+        for path, regions in pages.items():
+            old = path.read_text(encoding="utf-8")
+            texts[path] = (old, render(old, regions, path.name))
     except DataError as e:
         print(f"build-site-data: {e}", file=sys.stderr)
         return 2
 
     if args.list:
-        for name, (src, const, _) in regions.items():
-            print(f"{name:18} const {const:15} <- data/{src}")
-        print(f"{'(whole file)':18} {CSV.relative_to(ROOT)} <- data/models.json")
+        for path, regions in pages.items():
+            for name, (src, const, _) in regions.items():
+                print(f"{path.name:24} {name:18} const {const:15} <- {src_label(src)}")
+        print(f"{'(whole file)':24} {CSV.relative_to(ROOT)} <- data/models.json")
         return 0
 
     stale = []
-    if page_new != page_old:
-        old = {n: region_re(n).search(page_old).group(0) for n in regions}
-        new = {n: region_re(n).search(page_new).group(0) for n in regions}
-        stale.append(f"{PAGE.name} ({', '.join(n for n in regions if old[n] != new[n])})")
+    for path, (page_old, page_new) in texts.items():
+        if page_new != page_old:
+            regions = pages[path]
+            old = {n: region_re(n).search(page_old).group(0) for n in regions}
+            new = {n: region_re(n).search(page_new).group(0) for n in regions}
+            stale.append(f"{path.name} ({', '.join(n for n in regions if old[n] != new[n])})")
     if not CSV.exists() or CSV.read_text(encoding="utf-8") != csv_new:
         stale.append(str(CSV.relative_to(ROOT)))
 
@@ -597,13 +703,13 @@ def main() -> int:
         print("build-site-data: up to date")
         return 0
 
-    if page_new != page_old:
-        PAGE.write_text(page_new, encoding="utf-8")
+    for path, (page_old, page_new) in texts.items():
+        if page_new != page_old:
+            path.write_text(page_new, encoding="utf-8")
     if CSV in [ROOT / s for s in stale]:
         CSV.write_text(csv_new, encoding="utf-8")
     print("build-site-data: " + ("rewrote " + "; ".join(stale) if stale else "nothing to do"))
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
