@@ -5,8 +5,8 @@
   "data_cutoff": "2026-12-04",
   "scale": "Anthropic's post of 2026-12-04 (Jared Kaplan, 'Measuring model capabilities for pacing the frontier'), Figure 2: one AECI fit for 18 released Claude models and 3 internal models",
   "scale_note": "Values are on the post's AECI fit only. Later system cards refit the whole scale (each refit has stretched the recent top by 1.2-1.9x relative to the earlier card); a later value is comparable only after an affine map onto this scale over shared models (see grading).",
-  "input_hash": "7cf1b3a3ad6f34f3b197d6367143210c511726d89ae73015776e83631a7b79e9",
-  "runtime_seconds": 108.9,
+  "input_hash": "a27c6d29929649ec02dfd8a91cfd0db3e24199882652e67f8e7cd55a3e186d22",
+  "runtime_seconds": 107.4,
   "sources": [
    "capability/aeci/data/raw/post_2026-12-04_figures.csv",
    "forecast/data/anthropic_releases.csv",
