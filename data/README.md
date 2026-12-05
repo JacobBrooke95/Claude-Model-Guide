@@ -80,6 +80,13 @@ column in the table; move it forward when the table gets too wide for a phone.
   model. Only printed values go in; a model shown as an unlabelled dot in a
   figure gets no cell. The estimates' overlap pairs must be cells of this
   matrix, and the two panels and the note must agree on every number.
+  `aeci.internal_models` is a third, separate series: Anthropic's unreleased,
+  unnamed internal models from Jared Kaplan's post of 2026-12-04 (Figure 2),
+  drawn as double rings on the main panel and on the capability forecast's
+  AECI view (which fetches it from this file). It is on that post's own,
+  unstated fit and at internal dates, so it is never merged into `points`,
+  never rescaled, and kept off the drift panel. `same_figure` holds the post's
+  values for released models, for comparison on the same scale.
 - **Humanity's Last Exam (`hle`) plots Anthropic's no-tools figures only.**
   With-tools runs, per-effort runs and the two outside boards (Artificial
   Analysis, Scale/CAIS) are recorded under the rows' notes and `other_sources`

@@ -269,10 +269,10 @@
 
             <div class="benchmark-section" id="aeci">
                 <h2 class="section-title">Anthropic <span class="info-tail">ECI&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-anthropic-eci" aria-label="About Anthropic ECI"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-anthropic-eci" hidden="until-found"><p>One number per model, fitted across hundreds of benchmarks: Anthropic's own composite index, a fork of Epoch's Capabilities Index built on internal results and not comparable to Epoch's public ECI. All points come from a single fit, dated November 6, 2026. Bars are 95% intervals.</p><p><strong>Key.</strong> Hollow circle: read off the card's figure, approximate. Diamond: estimated, rescaled from an earlier fit, not Anthropic's figure. Bar: 95% interval (thick: against the three prior releases).</p><p>Where these scores may go next is on the <a href="capability-forecast.html">Capability Forecast</a> page.</p></div>
+                <div class="info-panel" id="info-anthropic-eci" hidden="until-found"><p>One number per model, fitted across hundreds of benchmarks: Anthropic's own composite index, a fork of Epoch's Capabilities Index built on internal results and not comparable to Epoch's public ECI. All points come from a single fit, dated November 6, 2026. Bars are 95% intervals.</p><p><strong>Key.</strong> Hollow circle: read off the card's figure, approximate. Diamond: estimated, rescaled from an earlier fit, not Anthropic's figure. Bar: 95% interval (thick: against the three prior releases). Double ring: an Anthropic internal model.</p><p><strong>The double rings are not released products.</strong> They are the three internal models in Figure 2 of Jared Kaplan's <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">December 4 post</a>: 175.8 (August 2026), 181.8 (September) and 186.3 (November), values from the figure's own data, not read off the image. They are <strong>dated at internal release</strong>, by month, where every other point here sits at its public release date. They were tested at Anthropic's <strong>best internal settings</strong>. They are on <strong>the post's scale, a different fit</strong> from the November 6 one: the post does not date its fit, gives Fable 5.2 179.4 and Opus 5.5 177.4 (177.12 and 174.78 here), and puts GPT-5 at 151.6 rather than the 150 anchor. So compare a ring with 179.4, not with the dots. They are <strong>unnamed</strong>: Anthropic calls them only "Internal model"; any link to Opus, Sonnet or Fable "Next" is speculation.</p><p>Where these scores may go next is on the <a href="capability-forecast.html">Capability Forecast</a> page.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="aeci-chart"></div>
-                    <p class="chart-caveat">Anthropic's own index, not comparable to Epoch's public ECI. One fit, dated November 6, 2026.</p>
+                    <p class="chart-caveat">Anthropic's own index, not comparable to Epoch's public ECI. Dots: one fit, dated November 6, 2026. Double rings: internal models from Anthropic's December 4 post, on that post's scale and at internal dates.</p>
                     <div class="benchmark-legend">
                         <div class="benchmark-legend-item">
                             <div class="benchmark-legend-dot" style="background: #5b8a9a;"></div>
@@ -302,6 +302,10 @@
                             <div class="benchmark-legend-dot" style="background: #555; width: 2px; border-radius: 0; height: 14px;"></div>
                             <span>95% interval</span>
                         </div>
+                        <div class="benchmark-legend-item">
+                            <svg class="benchmark-legend-dot" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px;"><circle cx="7" cy="7" r="6" fill="#fffdfa" stroke="#3a3330" stroke-width="1.4" /><circle cx="7" cy="7" r="2.8" fill="none" stroke="#3a3330" stroke-width="1.4" /></svg>
+                            <span>Anthropic internal models (unreleased, unnamed)</span>
+                        </div>
                     </div>
                     <p class="benchmark-note">
                         The Anthropic ECI (AECI) is how Anthropic tracks "the rate of capability improvement of our models over time". It follows the method of Epoch AI's Epoch Capabilities Index, which fits one score per model from its results across many benchmarks, but it is fed with Anthropic's internal benchmark results. The scale is pinned at two points: Claude Sonnet 3.5 at 130 and GPT-5 at 150. Everything here is first-party, from section 2.3.5 of the <a href="https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card" target="_blank" rel="noopener">Fable 5.2 / Mythos 5.2 system card</a>.<br>
@@ -311,7 +315,8 @@
                         <strong>The hollow points are read off a figure.</strong> The card's table stops at Mythos Preview, but its Figure 2.3.5.3.B plots eight earlier frontier models by name without printing their values. Seven are shown here as measured from that figure: Claude 3 Opus about 124.7, Claude 3.5 Sonnet (new) 133.7, Claude 3.7 Sonnet 141.3, Opus 4 144.7, Sonnet 4.5 147.7, Opus 4.5 152.2, Opus 4.6 157.3. The same measurement lands within 0.1 of the table for the three tabled models the figure also labels, so treat them as good to a few tenths, with no interval. Claude 3.5 Sonnet is 130 by definition.<br>
                         <strong>Dates differ from the card's.</strong> Anthropic plots each model on the day it became available internally; this page uses public release dates, as every other chart here does. The line joining the points is only there to lead the eye. It is not Anthropic's fitted trend, and slopes should not be read off it.<br>
                         <strong>The trend claim, as the card makes it.</strong> Mythos 5.2 is "about 11 points above the historical trend line and 2.3 points above Claude Opus 5.5". Fitting a single change of slope, "the fitted slope change is about 1.88x (95% CI: 1.62x-2.28x)", at a breakpoint in October 2025. "This is nominally below the 2x threshold set in our RSP, but the estimate varies considerably depending on which benchmarks and model snapshots are included in the fit." The card adds that it does not think this shows Mythos 5.2 crosses that threshold.<br>
-                        <strong>Not on the chart.</strong> An unreleased internal research model, scored on 15 benchmarks, is in the same table at 178.78 (173.75 to 185.18); it has no public release date, so it gets no point. Mythos is the restricted twin of each Fable release, and the index is reported for the Mythos model only: Fable 5.2 is not scored separately. No Haiku, and no Sonnet after 4.5, appears in this fit's table or figure, which is why those two are estimates (card read November 9, 2026).
+                        <strong>The double rings: Anthropic's internal models.</strong> Jared Kaplan's post of December 4, 2026, <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">"Measuring model capabilities for pacing the frontier"</a>, plots three unreleased, unnamed Anthropic models in its Figure 2: "Internal model Aug 2026" at 175.8, "Sep 2026" at 181.8 and "Nov 2026" at 186.3. The values are from the data table behind the figure and match its tooltips; the months are Anthropic's labels, and the ring is placed at the day the figure's x coordinate gives. The figure dates Claude models "at internal release" and tests them "at their best internal settings". Its scale is not this chart's: the post names no fit, its values for the same released models run 1.2 to 2.6 points above the November 6 fit at the frontier (Fable 5.2 179.4 against Mythos 5.2's 177.12; Opus 5.5 177.4 against 174.78), and GPT-5 sits at 151.6 instead of the 150 anchor. The rings are plotted as published, not rescaled, and are not joined to the line. On the post's own scale the November model is 6.9 above Fable 5.2. Anthropic gives them no names; any link to Opus, Sonnet or Fable "Next" is speculation.<br>
+                        <strong>Not on the chart.</strong> An unreleased internal research model, scored on 15 benchmarks, is in the card's table at 178.78 (173.75 to 185.18) on the November 6 fit. The card's figure dates it about September 26, within days of the post's September ring, so it may be the same model; neither source says. It gets no point, so that one model is not drawn twice on two scales. Mythos is the restricted twin of each Fable release, and the index is reported for the Mythos model only: Fable 5.2 is not scored separately. No Haiku, and no Sonnet after 4.5, appears in this fit's table or figure, which is why those two are estimates (card read November 9, 2026).
                     </p>
                     <div class="benchmark-paper-links">
                         <div class="benchmark-paper-link-row">
@@ -322,7 +327,7 @@
                     </div>
                 </div>
                 <h3 style="font-size: 1.05em; font-weight: 600; color: #2d3436; margin: 26px 0 6px;">Refit drift: how each model's score has moved since <span class="info-tail">release&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-refit-drift" aria-label="About refit drift"><span aria-hidden="true">i</span></button></span></h3>
-                <div class="info-panel" id="info-refit-drift" hidden="until-found"><p>Each model sits at its release date. The large dot is the score its own system card gave it. The pole above it carries every score Anthropic has published for that same model since, as the index was refitted. The height of the pole is how far the number moved without the model changing.</p><p><strong>Key.</strong> Large dot: the score in the model's own card. Small dots above it: the same model re-scored in later refits (ringed: the latest).</p></div>
+                <div class="info-panel" id="info-refit-drift" hidden="until-found"><p>Each model sits at its release date. The large dot is the score its own system card gave it. The pole above it carries every score Anthropic has published for that same model since, as the index was refitted. The height of the pole is how far the number moved without the model changing.</p><p><strong>Key.</strong> Large dot: the score in the model's own card. Small dots above it: the same model re-scored in later refits (ringed: the latest).</p><p>Anthropic's internal models are not on this panel: it tracks how released models' published scores move between refits, and each internal model has a single published value. They are on the chart above.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="aeci-drift-chart"></div>
                     <div class="benchmark-legend">
@@ -890,7 +895,7 @@
         </div>
 
         <div class="footer">
-            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Mon 11•16•26</p>
+            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Sat 12•05•26</p>
             <p>Data sourced from <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic News</a></p>
         </div>
     </div>
@@ -1558,7 +1563,7 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
+            lastUpdated.textContent = 'December 5, 2026 (three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
             // The stamp above is one hand-written line, "date (what changed; what changed; …)".
             // The date stays in view; the changes fold behind "What changed".
             const stamp = /^(.*?) \((.*)\)$/.exec(lastUpdated.textContent);
@@ -3895,12 +3900,47 @@
                 { model: 'Haiku 5.5', fam: 'haiku', date: '2026-10-07', score: 167.3, estimated: true, estLo: 166.3, estHi: 168.3, original: 167.11, originalFit: 'Haiku 5.5 card' }
             ];
             // <<< generated:aeci
+            // Anthropic's internal models, from Jared Kaplan's post of 2026-12-04 (Figure 2).
+            // A separate series on a different, unstated fit, dated at internal release.
+            // Sourcing and caveats: data/benchmarks.json, charts.aeci.internal_models
+            // >>> generated:aeci-internal from data/benchmarks.json by scripts/build-site-data.py. Do not edit here.
+            const aeciInternal = {
+                scale: 'Kaplan post, Figure 2',
+                fit: 'not stated in the post; not the November 6 fit',
+                same_figure: [
+                    { name: 'Claude 2', x: 2023.523, score: 117.0, basis: 'public release' },
+                    { name: 'Claude 3 Opus', x: 2024.162, score: 124.2, nov6: 124.7 },
+                    { name: '3.5 Sonnet', x: 2024.457, score: 130.0, nov6: 130.0 },
+                    { name: '3.6 Sonnet', x: 2024.775, score: 132.9, nov6: 133.7 },
+                    { name: '3.7 Sonnet', x: 2025.134, score: 140.5, nov6: 141.3 },
+                    { name: 'Opus 4', x: 2025.378, score: 143.5, nov6: 144.7 },
+                    { name: 'Opus 4.1 (no thinking)', x: 2025.572, score: 139.4 },
+                    { name: 'Sonnet 4.5', x: 2025.723, score: 148.0, nov6: 147.7 },
+                    { name: 'Opus 4.5', x: 2025.882, score: 151.8, nov6: 152.2 },
+                    { name: 'Opus 4.6', x: 2026.063, score: 157.6, nov6: 157.3 },
+                    { name: 'Mythos Preview', x: 2026.246, score: 168.0, nov6: 165.71 },
+                    { name: 'Opus 4.7', x: 2026.274, score: 161.1 },
+                    { name: 'Opus 4.8', x: 2026.378, score: 164.4 },
+                    { name: 'Fable 5', x: 2026.413, score: 169.9, nov6: 168.68 },
+                    { name: 'Opus 5', x: 2026.539, score: 170.7, nov6: 169.4 },
+                    { name: 'Fable 5.1', x: 2026.597, score: 174.6, nov6: 172.62 },
+                    { name: 'Opus 5.5', x: 2026.687, score: 177.4, nov6: 174.78 },
+                    { name: 'Fable 5.2', x: 2026.723, score: 179.4, nov6: 177.12 }
+                ],
+                points: [
+                    { model: 'Internal model, Aug 2026', label: 'Internal model, Aug 2026', date: '2026-08-07', date_given: 'Aug 2026', date_precision: 'month', date_basis: 'internal deployment', x_decimal_year: 2026.597, score: 175.8, pretraining_loss: 0.2381, value_type: 'exact', unnamed: true },
+                    { model: 'Internal model, Sep 2026', label: 'Internal model, Sep 2026', date: '2026-09-25', date_given: 'Sep 2026', date_precision: 'month', date_basis: 'internal deployment', x_decimal_year: 2026.731, score: 181.8, pretraining_loss: 0.2305, value_type: 'exact', unnamed: true },
+                    { model: 'Internal model, Nov 2026', label: 'Internal model, Nov 2026', date: '2026-11-10', date_given: 'Nov 2026', date_precision: 'month', date_basis: 'internal deployment', x_decimal_year: 2026.857, score: 186.3, pretraining_loss: 0.2246, value_type: 'exact', unnamed: true }
+                ]
+            };
+            // <<< generated:aeci-internal
 
             const colors = { mythos: '#5b8a9a', fable: '#c09a5b', opus: '#9d7bb0', sonnet: '#d4836a', haiku: '#8fa882' };
 
-            // Tall, with a wide right margin of dates: six tabled models and two estimates
-            // sit in the last seven months, and their labels need the room
-            const { W, H, pad } = frame(800, 460, { top: 44, right: 25, bottom: 55, left: 55 });
+            // Tall, with a wide right margin of dates: six tabled models, two estimates and
+            // three internal-model rings sit in the last seven months, and their labels need
+            // the room (the extra headroom is for the rings, which top out near 186)
+            const { W, H, pad } = frame(800, 490, { top: 70, right: 25, bottom: 55, left: 55 });
             const cw = W - pad.left - pad.right;
             const ch = H - pad.top - pad.bottom;
 
@@ -3995,7 +4035,41 @@
                 labelItems.push({ px, py, color, name, value, tip });
             });
 
-            svg += placeLabels(labelItems.concat(estItems), { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch }, lineObstacles(lineSegPoints));
+            // Anthropic's internal models: double rings, as in Anthropic's own figure. Off the
+            // line, on their internal-deployment dates, and on the post's scale (a different,
+            // unstated fit), so the tooltip compares them with the post's own released values.
+            const ref = Object.fromEntries(aeciInternal.same_figure.map(r => [r.name, r]));
+            const fmtDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const intItems = [], ringObstacles = [];
+            aeciInternal.points.forEach(p => {
+                const px = x(p.date), py = y(p.score), ink = '#3a3330';
+                const f52 = ref['Fable 5.2'], o55 = ref['Opus 5.5'];
+                const tip = `${p.label}: an unreleased, unnamed Anthropic internal model, not a released product. ` +
+                    `AECI ${p.score.toFixed(1)} on the scale of Anthropic's December 4, 2026 post (Figure 2; fit not stated, not the November 6 fit of the other points). ` +
+                    `On that scale Fable 5.2 is ${f52.score} and Opus 5.5 ${o55.score} (here ${f52.nov6} as Mythos 5.2, and ${o55.nov6}). ` +
+                    `Dated at internal deployment, ${p.date_given} (month as given; drawn at about ${fmtDay(p.date)}), where released models here sit at public release. Tested at Anthropic's best internal settings`;
+                svg += `<g><title>${tip}</title><circle cx="${px}" cy="${py}" r="6.4" fill="#fffdfa" stroke="${ink}" stroke-width="1.6" /><circle cx="${px}" cy="${py}" r="3.2" fill="none" stroke="${ink}" stroke-width="1.6" /></g>`;
+                ringObstacles.push({ x: px - 7, y: py - 7, w: 14, h: 14 });
+                intItems.push({ px, py, ink, mon: p.date_given.slice(0, 3), value: p.score.toFixed(1), tip });
+            });
+            // The rings sit in a tight cluster above the released points, so their labels are
+            // set by hand and the placer works the released labels around them. Phones label
+            // the newest ring only, as they do every series.
+            const ringFs = (UI.compact ? 9.5 : 11) * UI.k, ringW = ringFs * (UI.compact ? 0.6 : 0.565);
+            intItems.forEach((it, i) => {
+                const newest = i === intItems.length - 1;
+                if (UI.compact && !newest) return;
+                const text = UI.compact ? `Internal, ${it.mon} ${it.value}` : `${it.mon} · ${it.value}`, tw = text.length * ringW;
+                // Desktop: the earliest ring's label to its left, the later ones' to their
+                // right, which leaves the space above the released Mythos points to their
+                // labels. Phone: the one label above its ring. Kept inside the frame.
+                const above = UI.compact, ty = above ? it.py - 11 * UI.k : it.py + 4 * UI.k;
+                const left = Math.min(above ? it.px - tw / 2 : i === 0 ? it.px - 10 * UI.k - tw : it.px + 10 * UI.k, W - 4 - tw);
+                svg += `<text x="${left}" y="${ty}" text-anchor="start" font-size="${ringFs}" font-weight="700" fill="${it.ink}" stroke="#fffdfa" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><title>${it.tip}</title>${text}</text>`;
+                ringObstacles.push({ x: left - 2, y: ty - ringFs - 4, w: tw + 4, h: ringFs + 8 });
+            });
+
+            svg += placeLabels(labelItems.concat(estItems), { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch }, lineObstacles(lineSegPoints).concat(ringObstacles));
 
             svg += '</svg>';
             setSvg('aeci-chart', svg);

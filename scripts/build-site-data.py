@@ -60,6 +60,7 @@ CHART_REGIONS = [
     ("forecastbench-ref", "forecastbench",     "reference", "fbRef"),
     ("aeci",             "aeci",               "points", "aeciData"),
     ("aeci-drift",       "aeci",               "drift",  "aeciDrift"),
+    ("aeci-internal",    "aeci",               "internal_models", "aeciInternal"),
     ("radar-axes",       "capability_profile", "axes",   "axes"),
     ("radar-models",     "capability_profile", "models", "models"),
     ("rli",              "rli",                "series", "rliData"),

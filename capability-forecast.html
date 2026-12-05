@@ -103,6 +103,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
 .cf-legend i { display: inline-block; flex: none; }
 .cf-legend i.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .cf-legend i.ring { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink-muted); background: var(--card); }
+.cf-legend i.ring2 { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-strong); background: radial-gradient(circle, transparent 0 2.2px, var(--ink-strong) 2.3px 3.7px, var(--card) 3.8px); box-sizing: border-box; }
 .cf-legend i.dia { width: 8px; height: 8px; border: 2px solid var(--ink-muted); background: var(--card); transform: rotate(45deg); margin: 0 2px; }
 .cf-legend i.sq { width: 8px; height: 8px; border: 2px solid var(--ink-strong); background: var(--card); }
 .cf-legend i.line { width: 20px; height: 0; border-top: 2.4px solid var(--c); }
@@ -204,6 +205,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       <p><strong>The shaded top.</strong> <span id="info-chart-scale"></span></p>
       <p><strong>Next models.</strong> Each diamond is the next model of one family at its median release date. The vertical bar is the 80% interval for its score; the horizontal bar is the 10&ndash;90% window for its release date, taken from the <a href="release-forecast.html">release forecast</a>. Fable and Mythos are one underlying model and are forecast as one.</p>
       <p><strong>Scales.</strong> <span id="info-chart-scales"></span></p>
+      <p><strong>Known internal models (AECI view).</strong> Three double rings are the unreleased, unnamed Anthropic models in Figure 2 of Jared Kaplan's <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">December 4, 2026 post</a>: 175.8 (August 2026), 181.8 (September) and 186.3 (November). They are dated at internal release, by month, and tested at Anthropic's best internal settings. They are on the post's scale, a different and unstated fit (Fable 5.2 is 179.4 on it, against Mythos 5.2's 177.12 on the fit this view uses), so read them against each other and against 179.4, not against the band. They are plotted observations only: the forecast does not use them and nothing about them is graded. Anthropic does not name them; any link to Opus, Sonnet or Fable "Next" is speculation. Model 4 below is a different record, the internal model in the Fable 5.2 card; it may be the same model as the September ring.</p>
       <p id="info-m4" hidden></p>
       <p><strong>Scenario paths and weightings.</strong> "Scenario paths" draws the median of each scenario by itself, labelled with its weight. The band always uses the central weighting. Choosing another weighting relabels the paths and adds square markers with 80% bars at the three dates for which the alternative mix is published.</p>
     </div>
@@ -364,7 +366,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   </div>
 
   <div class="footer">
-    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Mon 11•16•26</p>
+    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Sat 12•05•26</p>
     <p>Index data from <a href="https://epoch.ai/benchmarks/eci" target="_blank" rel="noopener">Epoch AI</a> and <a href="https://www.anthropic.com/system-cards" target="_blank" rel="noopener">Anthropic system cards</a></p>
   </div>
 </div>
@@ -375,6 +377,10 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   'use strict';
   const DATA_URL = 'capability/output/capability_forecast.json';
   const SCORECARD_URL = 'capability/scorecard.csv';
+  // Known internal models (AECI view only): an observation layer read from the site's chart data,
+  // not from the capability model, so nothing in capability/ changes. data/benchmarks.json,
+  // charts.aeci.internal_models
+  const INTERNAL_URL = 'data/benchmarks.json';
   const REPO = 'https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -513,7 +519,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
 
   const COMPACT = window.matchMedia('(max-width: 600px)');
   const state = { scale: 'eci', view: 'mix', range: 'full', weighting: 'central', lead: null, others: false, m4: 'off' };
-  let D = null, renderCards = () => {}, applyM4 = () => {};
+  let D = null, INTERNAL = null, renderCards = () => {}, applyM4 = () => {};
 
   // End of the backtested range. `validated_through` is the deprecated name of the same field.
   function boundary() {
@@ -607,8 +613,21 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
         .forEach(m => { if (m.eci > best) { best = m.eci; others.rec.push({ date: m.release_date, v: m.eci, name: m.model_id, lab: m.lab }); } });
       others.series = ((P.series || {}).non_anthropic_frontier_eci || []).filter(q => isIso(q.date) && ok(q.median));
     }
+    // Anthropic's internal models from Kaplan's post: AECI view only, on that post's scale
+    const internal = [];
+    if (aeci && INTERNAL && Array.isArray(INTERNAL.points)) {
+      const ref = {}; (INTERNAL.same_figure || []).forEach(r => { ref[r.name] = r; });
+      const f52 = ref['Fable 5.2'] || {}, o55 = ref['Opus 5.5'] || {};
+      INTERNAL.points.forEach(p => {
+        if (!isIso(p.date) || !ok(p.score)) return;
+        internal.push({ date: p.date, v: p.score, mon: String(p.date_given || '').slice(0, 3),
+          tip: p.label + ' (unreleased, unnamed; not a released product)\nAECI ' + num(p.score, 1) + ' on the scale of Anthropic’s Dec 4, 2026 post (Figure 2)' +
+            '\nA different fit from this view’s history: on that scale Fable 5.2 is ' + num(f52.score, 1) + ' and Opus 5.5 ' + num(o55.score, 1) + ' (here ' + num(f52.nov6, 2) + ' as Mythos 5.2, and ' + num(o55.nov6, 2) + ')' +
+            '\nDated at internal deployment: ' + (p.date_given || '') + ' (month as given)\nBest internal settings · plotted observation only: not an input to the forecast, not graded' });
+      });
+    }
     return {
-      aeci, points, series, scen, next, others, V, model4,
+      aeci, points, series, scen, next, others, V, model4, internal,
       ghostSeries: V ? pubSeries : [], ghostNext: V ? pubNext : [],
       label: aeci ? 'AECI' : 'Public ECI',
       threshold: aeci ? null : threshold(),
@@ -641,7 +660,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     if (near) {
       yStep = 10;
       yMin = Math.floor((Math.min.apply(null, lows.concat([hasCur ? cur : 1e9])) - 2) / 10) * 10;
-      const tops = S.next.map(n => n.v.hi80).filter(ok).concat(serVis.map(q => q.hi80).filter(ok));
+      const tops = S.next.map(n => n.v.hi80).filter(ok).concat(serVis.map(q => q.hi80).filter(ok), S.internal.filter(r => T(r.date) >= x0 && T(r.date) <= x1).map(r => r.v));
       yMax = Math.ceil((Math.max.apply(null, tops.concat([hasCur ? cur : 0])) + 3) / 10) * 10;
     } else {
       yStep = 20;
@@ -811,6 +830,18 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       obstacles.push({ x: px - dotR, y: py - dotR, w: 2 * dotR, h: 2 * dotR });
       hits += '<circle cx="' + px + '" cy="' + py + '" r="' + (compact ? 12 : 9) + '" fill="transparent" data-tip="' + esc(p.tip) + '"/>';
     });
+    // known internal models: double rings, as in Anthropic's figure, off the record line
+    const intItems = [];
+    S.internal.forEach((r, i) => {
+      const px = Xd(r.date), py = Y(r.v);
+      if (px < pad.l || px > pad.l + pw || py < pad.t || py > yb) return;
+      const R = (near ? 6.2 : 5.4) * (compact ? 1.1 : 1);
+      s += '<circle cx="' + px + '" cy="' + py + '" r="' + R + '" style="fill:var(--card);stroke:var(--ink-strong)" stroke-width="1.5"/>' +
+        '<circle cx="' + px + '" cy="' + py + '" r="' + (R / 2) + '" fill="none" style="stroke:var(--ink-strong)" stroke-width="1.5"/>';
+      obstacles.push({ x: px - R - 1, y: py - R - 1, w: 2 * R + 2, h: 2 * R + 2 });
+      hits += '<circle cx="' + px + '" cy="' + py + '" r="' + (compact ? 12 : 9) + '" fill="transparent" data-tip="' + esc(r.tip) + '"/>';
+      if (i === S.internal.length - 1 || (near && !compact)) intItems.push({ px, py, color: 'var(--ink-strong)', text: (near && !compact ? 'Internal, ' + r.mon : compact ? 'Int.' : 'Internal model') + ' · ' + num(r.v, 1), bold: false, prefer: 'left' });
+    });
     // what-if: faint ghosts of the published next-model medians
     S.ghostNext.forEach(n => {
       const px = Xd(n.w.median), py = Y(n.v.median); if (px > pad.l + pw + 1) return;
@@ -853,6 +884,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     // labels: next models first (they are the point of the chart), then the latest model of each family
     nextItems.forEach(it => labelItems.push(it));
     if (m4Item) labelItems.push(m4Item);
+    if (!(compact && !near)) intItems.forEach(it => labelItems.push(it));
     const latest = {};
     vis.forEach(p => { if (p.kind !== 'diamond') latest[p.fam] = p; });
     const recPts = []; let rb = -Infinity; vis.forEach(p => { if (p.kind !== 'diamond' && p.v > rb) { rb = p.v; recPts.push(p); } });
@@ -919,7 +951,8 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
 
     // caveat and legend for the active scale
     let cav = S.aeci
-      ? 'AECI is re-estimated by Anthropic at every release. History and the band are on its latest fit; each next-model diamond is the value as printed in that model’s own card.'
+      ? 'AECI is re-estimated by Anthropic at every release. History and the band are on its latest fit; each next-model diamond is the value as printed in that model’s own card.' +
+        (S.internal.length ? ' Double rings: Anthropic’s internal models from its December 4 post, on that post’s scale (a different fit) and at internal dates; shown for reference, not used by the forecast.' : '')
       : 'Public ECI is Epoch’s index, re-fitted on every update. The band is backtested to ' + (valid ? fmtM(valid) : 'the marked line') + '; beyond it, it is a scenario projection from stated priors.';
     if (state.weighting !== 'central') cav += S.sens.length ? ' Squares: the ' + wName(state.weighting).toLowerCase() + ' weighting (median, 80%); the band stays on the central one.' : ' The alternative weightings are published for public ECI only.';
     if (S.V) cav = 'What-if, not the published forecast: Model 4 counted as evidence. Dotted line and dashed diamonds are the published medians; the signed numbers beside the labels are the shift.' +
@@ -933,6 +966,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     lg += '<span><i class="dia"></i>Predicted next model</span><span><i class="line" style="--c:var(--ink-muted)"></i>its 80% score range and 10–90% date window</span>';
     lg += '<span><i class="line" style="--c:var(--frontier)"></i>Record line</span>';
     lg += '<span><i class="line" style="--c:var(--coral)"></i>Frontier median</span>';
+    if (S.internal.length) lg += '<span><i class="ring2"></i>Anthropic internal models (unreleased, unnamed)</span>';
     if (S.V) lg += '<span><i class="tri"></i>Model 4 (internal, unreleased)</span><span><i class="dash" style="--c:var(--ink-strong);border-top-width:1.4px;border-top-style:dotted"></i>Published median, without Model 4</span>';
     if (showBands) lg += '<span><i class="band" style="--o:.5"></i><i class="band" style="--o:.3"></i><i class="band" style="--o:.14"></i>50 / 80 / 95%</span><span><i class="hatch"></i>Scenario projection</span>';
     if (ok(thr)) lg += '<span><i class="zone"></i>Above the measured scale</span>';
@@ -1342,8 +1376,12 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     $('fail').hidden = false; $('content').style.display = 'none';
     setText('fail-why', why ? '(' + why + ')' : '');
   }
+  // The internal-model layer is optional: if its file fails, the page draws without it
+  const internalReady = fetch(INTERNAL_URL, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null)
+    .then(j => { INTERNAL = (((j || {}).charts || {}).aeci || {}).internal_models || null; }).catch(() => {});
   fetch(DATA_URL, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(json => internalReady.then(() => json))
     .then(json => {
       D = json || {};
       $('content').style.display = 'contents';
