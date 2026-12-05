@@ -373,11 +373,12 @@ def logistic_f(t, A, K, k, tm):
 class Logistic(Candidate):
     name = "logistic"
     n_boot = 60
+    ceiling_headroom = None      # None: ceiling up to 600 (pre-registered); a number: at most record + this
 
     def _fit(self, t, y, p0=None):
         ymax = y.max()
         lo = [40.0, ymax + 0.5, 0.05, 2015.0]
-        hi = [y.min(), 600.0, 6.0, 2045.0]
+        hi = [y.min(), 600.0 if self.ceiling_headroom is None else ymax + self.ceiling_headroom, 6.0, 2045.0]
         starts = [p0] if p0 is not None else [
             [y.min() - 5, ymax + 30, 0.8, t[-1]], [y.min() - 20, ymax + 120, 0.4, t[-1] + 2],
             [y.min() - 2, ymax + 8, 1.5, t[-1] - 0.5]]
@@ -411,6 +412,14 @@ class Logistic(Candidate):
         pick = curves[rng.integers(0, len(curves), n)]
         out = pick + (rng.standard_normal(n) * s)[:, None]
         return finish(out, obs.frontier)
+
+
+class LogisticCapped(Logistic):
+    """Diagnostic added in v2 (not in the ensemble, not eligible for selection): the free logistic
+    never saturates on these data (its fitted ceilings sit far above the record), so it does not
+    test saturation. This variant forces the ceiling to within 30 points of the current record."""
+    name = "logistic_cap"
+    ceiling_headroom = 30.0
 
 
 class RecordProcess(Candidate):
@@ -509,5 +518,5 @@ ENS_MEMBERS = ["lin12", "pw", "llt", "gp", "logistic", "record", "loss"]
 
 def all_candidates():
     c = [Naive(), TwoLine(), Lin12(), Piecewise(), LocalLinearTrend(), GaussianProcess(), Logistic(),
-         RecordProcess(), LossLeading(), Regime()]
+         RecordProcess(), LossLeading(), Regime(), LogisticCapped()]
     return {x.name: x for x in c}

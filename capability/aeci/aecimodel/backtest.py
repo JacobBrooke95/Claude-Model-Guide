@@ -222,7 +222,7 @@ def paired_bootstrap(df, a, b, rng, B=2000, horizons=HORIZONS_M):
     return out
 
 
-def select(summary, df, rng, default="ens", margin=0.10, exclude=("stack",)):
+def select(summary, df, rng, default="ens", margin=0.10, exclude=("stack", "logistic_cap")):
     """Pre-registered rule: a candidate replaces the default only if its primary metric is at
     least `margin` lower AND the 90% pooled paired-bootstrap interval lies below zero."""
     pm = primary_metric(summary)
@@ -263,25 +263,58 @@ def fit_k(g, level=80, target=0.80):
     return float(ks[ok[0]]) if len(ok) else float(ks[-1])
 
 
-def calibration(df, model, horizons=HORIZONS_M):
-    """Per-horizon widening factor k for `model`, the rule that decides whether to apply it,
-    and the split-half overfit check."""
+K_GRID = np.round(np.arange(1.0, 4.001, 0.05), 2)
+
+
+def _crps_k(g, samples, model, h, k):
+    v = []
+    for _, r in g.iterrows():
+        s = samples[(model, h, r["origin"])].astype(float)
+        s = np.maximum(np.median(s) + k * (s - np.median(s)), r["f0"])
+        v.append(crps_sample(s, r["y"]))
+    return float(np.mean(v))
+
+
+def fit_k_crps(g, samples, model, h):
+    c = [_crps_k(g, samples, model, h, k) for k in K_GRID]
+    return float(K_GRID[int(np.argmin(c))]), c
+
+
+def calibration(df, model, horizons=HORIZONS_M, samples=None):
+    """Per-horizon widening factor for `model`, the rule that decides whether to apply it, and
+    split-half checks.
+
+    Trigger (pre-registered): 80% coverage below 0.70 or above 0.92.
+    Factor: v1 used the coverage-target k (pre-registered); v2 uses the k in [1, 4] that
+    minimises mean CRPS over the horizon's folds (METHODS section 9: the coverage-target k
+    made the pre-registered primary metric worse). Both are reported."""
     rows = []
     for h in horizons:
         g = df[(df.model == model) & (df.h == h)].sort_values("origin")
         if g.empty:
             continue
         c80 = float(g.cov80.mean())
-        k_full = fit_k(g)
+        k_cov = fit_k(g)
         half = len(g) // 2
-        k_first = fit_k(g.iloc[:half]) if half >= 3 else np.nan
-        second = g.iloc[half:]
-        rows.append(dict(model=model, h=h, n=len(g), cov80_raw=c80, k_fit=k_full,
-                         apply=bool(c80 < 0.70 or c80 > 0.92),
-                         k_first_half=k_first,
-                         cov80_second_half_raw=float(second.cov80.mean()),
-                         cov80_second_half_with_k_first=coverage_scaled(second, k_first, 80) if half >= 3 else np.nan,
-                         cov50_with_k=coverage_scaled(g, k_full, 50), cov95_with_k=coverage_scaled(g, k_full, 95)))
+        first, second = g.iloc[:half], g.iloc[half:]
+        row = dict(model=model, h=h, n=len(g), cov80_raw=c80, k_coverage=k_cov,
+                   apply=bool(c80 < 0.70 or c80 > 0.92),
+                   k_coverage_first_half=fit_k(first) if half >= 3 else np.nan,
+                   cov80_second_half_raw=float(second.cov80.mean()),
+                   cov80_second_half_with_k_first=coverage_scaled(second, fit_k(first), 80) if half >= 3 else np.nan)
+        if samples is not None:
+            k_c, curve = fit_k_crps(g, samples, model, h)
+            row.update(k_crps=k_c, crps_raw=curve[0], crps_with_k_crps=min(curve),
+                       crps_with_k_coverage=_crps_k(g, samples, model, h, k_cov),
+                       cov80_with_k_crps=coverage_scaled(g, k_c, 80))
+            if half >= 3:
+                k1, _ = fit_k_crps(first, samples, model, h)
+                row.update(k_crps_first_half=k1, crps_second_half_raw=_crps_k(second, samples, model, h, 1.0),
+                           crps_second_half_with_k_first=_crps_k(second, samples, model, h, k1))
+            row["k_fit"] = k_c
+        else:
+            row["k_fit"] = k_cov
+        rows.append(row)
     return pd.DataFrame(rows)
 
 

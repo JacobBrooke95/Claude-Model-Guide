@@ -7,10 +7,13 @@ where I is the internal-frontier path (known history before the origin, simulate
 L the internal-to-public lag (resampled from observed lags), O_F >= 0 the family's offset
 below the internal frontier at the release's internal date (resampled from observed offsets,
 each with its mapping sd), and e ~ N(0, VALUE_SD) the value noise (rounding, refits).
+A released model is an internal model, so V never exceeds I(D - L) (v2: v1 let the noise
+push it above, giving negative gaps).
 
-For the first post-pause frontier release (Opus, Fable) a share P_FREEZE of paths evaluate
-I at min(D - L, PAUSE_DATE): the release is a checkpoint frozen when the general release
-of frontier models was paused (the 11-30 essay), not a later one.
+For the first post-pause release of Opus, Fable and Sonnet a share P_FREEZE of paths
+evaluate I at min(D - L, PAUSE_DATE): the release is a checkpoint frozen when the general
+release of frontier models was paused (the 11-30 essay), not a later one. (v2 adds Sonnet: a
+Sonnet above the released frontier would itself be a new frontier model.)
 """
 from __future__ import annotations
 
@@ -25,7 +28,13 @@ VALUE_SD = 1.0
 P_FREEZE = 0.5
 PAUSE_DATE = "2026-11-30"
 FRONTIER_FAMS = ("opus", "fable")
+FREEZE_FAMS = ("opus", "fable", "sonnet")
 CADENCE_SIGMA = 0.418   # the release forecaster's shared lognormal gap sigma (cadence_params._shared.sigma)
+
+
+def release_value(I_at, O, rng):
+    """V = I - O + e, never above I (a released model is one of the internal models)."""
+    return np.minimum(I_at - O + rng.standard_normal(len(I_at)) * VALUE_SD, I_at)
 
 
 # ----------------------------------------------------------------------------------------
@@ -92,7 +101,7 @@ class PathLookup:
 
 def offset_pool(fam_points: pd.DataFrame, family, before_t=None, eci_extra_sd=0.0):
     """(offsets, sds) for a family group, from models public before `before_t` (decimal year)."""
-    d = fam_points.copy()
+    d = fam_points[~fam_points.name.str.contains("no thinking")].copy()
     if before_t is not None:
         d = d[[yr(p) < before_t for p in d.public_date]]
     if family in FRONTIER_FAMS:
@@ -143,11 +152,11 @@ def simulate_releases(look: PathLookup, rel_model, fam_points, models, n, rng, h
         while alive.any() and k < 12:
             L = rng.choice(lags, n) / 365.0
             te = D - L
-            if k == 0 and fam in FRONTIER_FAMS:
+            if k == 0 and fam in FREEZE_FAMS:
                 frz = rng.random(n) < p_freeze
                 te = np.where(frz, np.minimum(te, pause), te)
             O = sample_offsets(offs, sds, n, rng, small.get(fam, 0.0))
-            V = look.at(te) - O + rng.standard_normal(n) * VALUE_SD
+            V = release_value(look.at(te), O, rng)
             seq.append((D.copy(), V, te))
             D = D + rel_model.sample_gaps(fam, n, rng) / 365.0
             alive = D <= horizon_end
@@ -211,7 +220,7 @@ def backtest_next_release(models, fam_points, rng, leads=(1, 3), n=2000):
             L = rng.choice(lags, n) / 365.0
             offs, sds = offset_pool(fam_points, fam, before_t=to)
             O = sample_offsets(offs, sds, n, rng)
-            V = look.at(D - L) - O + rng.standard_normal(n) * VALUE_SD
+            V = release_value(look.at(D - L), O, rng)
             # released records (public dates) for the two-line baseline
             pub = rel[rel.t_public < to]
             prt, pry = bt.Obs(pub.t_public.values, pub.aeci.values, to).rec_t, bt.Obs(pub.t_public.values, pub.aeci.values, to).rec_y
@@ -272,7 +281,7 @@ def backtest_released(models, rng, n=2000):
                     L = rng.choice(lags, n) / 365.0
                     oo = _pool(offs_all, f.family)
                     O = oo[rng.integers(0, len(oo), n)] if len(oo) else np.zeros(n)
-                    V = look.at(f.t_public - L) - O + rng.standard_normal(n) * VALUE_SD
+                    V = release_value(look.at(f.t_public - L), O, rng)
                 Rg = np.maximum(Rg, V)
             # cadence: per family, lognormal gaps (median of the family's last four gaps, the
             # release forecaster's shared sigma), the first one conditioned on the time elapsed
@@ -297,7 +306,7 @@ def backtest_released(models, rng, n=2000):
                         break
                     L = rng.choice(lags, n) / 365.0
                     O = oo[rng.integers(0, len(oo), n)] if len(oo) else np.zeros(n)
-                    V = look.at(np.maximum(D - L, to)) - O + rng.standard_normal(n) * VALUE_SD
+                    V = release_value(look.at(np.maximum(D - L, to)), O, rng)
                     Rc = np.where(m, np.maximum(Rc, V), Rc)
                     D = D + med * np.exp(CADENCE_SIGMA * rng.standard_normal(n))
             for _, f in known_unrel.iterrows():
@@ -317,7 +326,7 @@ def backtest_released(models, rng, n=2000):
 
 
 def _offsets_from_post(models):
-    rel = models[models.kind == "released"]
+    rel = models[(models.kind == "released") & ~models.name.str.contains("no thinking")]
     rows = []
     for _, r in rel.iterrows():
         I = float(models.aeci[models.t_internal <= r.t_internal + 1e-9].max())

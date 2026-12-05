@@ -29,7 +29,7 @@ def table(rows, cols, headers=None, nd=2):
     return s
 
 
-ORDER = ["naive", "twoline", "lin12", "pw", "llt", "gp", "logistic", "record", "loss", "regime", "ens", "stack",
+ORDER = ["naive", "twoline", "lin12", "pw", "llt", "gp", "logistic", "logistic_cap", "record", "loss", "regime", "ens", "stack",
          "structural_dates_given", "structural_cadence"]
 
 
@@ -74,11 +74,13 @@ def generate(out) -> str:
                      ["Model", "Reference", "h", "Mean diff", "90% lo", "90% hi", "n", "Share better"], nd=3))
     # calibration
     L.append("\n#### Calibration of the selected model (internal frontier)\n\n")
-    L.append(table(b["calibration"]["internal"], ["h", "n", "cov80_raw", "k_fit", "apply", "k_first_half",
-                                                  "cov80_second_half_raw", "cov80_second_half_with_k_first",
-                                                  "cov50_with_k", "cov95_with_k"],
-                   ["h", "n", "80% cov raw", "k (fit)", "Applied", "k (first half)", "80% cov 2nd half raw",
-                    "80% cov 2nd half with first-half k", "50% cov with k", "95% cov with k"]))
+    L.append(table(b["calibration"]["internal"], ["h", "n", "cov80_raw", "apply", "k_coverage", "crps_raw",
+                                                  "crps_with_k_coverage", "k_crps", "crps_with_k_crps",
+                                                  "cov80_with_k_crps", "k_crps_first_half", "crps_second_half_raw",
+                                                  "crps_second_half_with_k_first"],
+                   ["h", "n", "80% cov raw", "Trigger fires", "k (coverage target, v1)", "CRPS raw",
+                    "CRPS with coverage k", "k (CRPS-optimal, v2)", "CRPS with v2 k", "80% cov with v2 k",
+                    "v2 k fitted on first half", "CRPS 2nd half raw", "CRPS 2nd half with first-half k"]))
     cov = {k: round(v, 2) for k, v in b["calibration"]["cov80_after_k"].items()}
     L.append(f"\nApplied factors by horizon (months: k): {b['calibration']['applied_k']}; in-sample 80% coverage after "
              f"them: {cov} (in-sample by construction; the split-half columns are the out-of-sample check). Between "

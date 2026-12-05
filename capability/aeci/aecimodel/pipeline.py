@@ -105,7 +105,7 @@ def run(verbose=True):
         r = rng(100 + k)
         df, S = bt.run_series(t, y, l, r)
         df, W = bt.add_stacking(df, S, r)
-        res[ser] = dict(df=df, summary=bt.summarize(df), stack_weights=W)
+        res[ser] = dict(df=df, summary=bt.summarize(df), stack_weights=W, samples=S)
         log(f"backtest {ser}: {len(df)} rows, {time.time() - t_start:.0f}s")
 
     sel = {}
@@ -113,9 +113,9 @@ def run(verbose=True):
         chosen, slog, dprim = bt.select(res[ser]["summary"], res[ser]["df"], rng(200 + k))
         sel[ser] = dict(chosen=chosen, log=slog, default_primary=dprim)
     chosen = sel["internal"]["chosen"]
-    calib = bt.calibration(res["internal"]["df"], chosen)
+    calib = bt.calibration(res["internal"]["df"], chosen, samples=res["internal"]["samples"])
     kmap = {int(r.h): (float(r.k_fit) if r.apply else 1.0) for r in calib.itertuples()}
-    calib_rel = bt.calibration(res["released"]["df"], sel["released"]["chosen"])
+    calib_rel = bt.calibration(res["released"]["df"], sel["released"]["chosen"], samples=res["released"]["samples"])
     # coverage of the selected model after the factor, per horizon (in-sample, by construction)
     cov_after = {int(h): bt.coverage_scaled(res["internal"]["df"][(res["internal"]["df"].model == chosen)
                                                                    & (res["internal"]["df"].h == h)], kmap[h], 80)
@@ -173,6 +173,12 @@ def run(verbose=True):
         sims[key] = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(600),
                                                  yr(SCENARIO_END), opus_key=key, eci_extra_sd=eci_extra)
     Rm = structural.released_frontier_paths(sims["opus"], r0, grid[mi])
+    # comparison: the released-only statistical ensemble (public information only), with its own calibration
+    rm_ = models[models.kind == "released"]
+    ob_rel = Obs(rm_.t_public.values.astype(float), rm_.aeci.values, t0, rm_.loss.values)
+    kmap_rel = {int(r.h): (float(r.k_fit) if r.apply else 1.0) for r in calib_rel.itertuples()}
+    R_stat = structural.internal_paths(ob_rel, grid[mi], N_LIVE, rng(510), kmap=kmap_rel,
+                                       model=sel["released"]["chosen"])
     Ro = structural.released_frontier_paths(sims["opus_overlay"], r0, grid[mi])
     Pm = P[:, mi]
     gap = Pm - Rm
@@ -259,6 +265,10 @@ def run(verbose=True):
             internal_uncalibrated=fan_rows(fan_dates, P_raw[:, mi], tested_until),
             released=fan_rows(fan_dates, Rm, tested_until),
             released_opus_overlay=fan_rows(fan_dates, Ro, tested_until),
+            released_statistical=fan_rows(fan_dates, R_stat, tested_until),
+            released_statistical_note=("Comparison only: the released-only ensemble on public dates (no internal "
+                                       "models, no release dates), with its own calibration. It beat the structural "
+                                       "model's cadence variant in backtests at 6 and 12 months."),
             gap=fan_rows(fan_dates, gap, tested_until),
         ),
         next_release=nxt,
@@ -339,10 +349,13 @@ def _headline(out, nov, sep, r0, kmap, chosen, sel, rel_sum):
         selected_model=chosen, calibration_k=kmap,
         notes=[
             f"Central model: '{chosen}' (equal-weight ensemble), kept by the pre-registered rule: no candidate beat it "
-            "by 10% with a bootstrap interval below zero.",
+            "by 10% with a bootstrap interval below zero. It is also no better than the two-line rule (last value + "
+            "trailing-12-month slope x elapsed time): the paired CRPS interval covers zero, and at 12 months the "
+            "ensemble is worse.",
             "Every candidate under-predicted at 12 months: those folds straddle the 2025-26 acceleration (14 folds, 9 "
-            "distinct targets, consecutive origins). The 12-month calibration factor comes from that one episode and "
-            "fails the split-half check; read the band beyond six months as low-confidence.",
+            "distinct targets, consecutive origins). The 12-month calibration factor (CRPS-optimal, applied because "
+            "80% coverage was below 0.70) comes from that one episode; read the band beyond six months as "
+            "low-confidence.",
             "The released-frontier fan and the next-release forecasts are the structural coupling (internal path, "
             "release forecaster dates, internal-to-public lag, family offset). In backtests its cadence variant "
             f"scored primary CRPS {pm.get('structural_cadence', float('nan')):.2f} against "

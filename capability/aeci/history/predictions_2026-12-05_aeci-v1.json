@@ -2,7 +2,7 @@
  "model_version": "aeci-v1",
  "issued": "2026-12-05",
  "scale": "Anthropic's post of 2026-12-04 (Jared Kaplan, 'Measuring model capabilities for pacing the frontier'), Figure 2: one AECI fit for 18 released Claude models and 3 internal models",
- "status": "open",
+ "status": "superseded by aeci-v2 before publication; never graded",
  "predictions": [
   {
    "id": "next_opus",
