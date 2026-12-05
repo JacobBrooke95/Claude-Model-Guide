@@ -65,7 +65,9 @@ column in the table; move it forward when the table gets too wide for a phone.
 
 ## Charts with their own rules
 
-- **Anthropic ECI (`aeci`) is one fit, never a splice.** Each system card refits
+- **Anthropic ECI (`aeci`) is one fit, never a splice.** (The main panel now
+  plots `released_dec4_post`, one scale from Anthropic's post; see below. The
+  rules for `points` still hold for the card record.) Each system card refits
   the whole scale, and the card says values from different fits are not
   comparable. When a new card publishes a new table, **replace** `points` whole
   with that card's fit; never append a row from a newer or older card. Earlier
@@ -86,7 +88,17 @@ column in the table; move it forward when the table gets too wide for a phone.
   AECI view (which fetches it from this file). It is on that post's own,
   unstated fit and at internal dates, so it is never merged into `points`,
   never rescaled, and kept off the drift panel. `same_figure` holds the post's
-  values for released models, for comparison on the same scale.
+  values for released models, for comparison on the same scale; the capability
+  forecast reads it.
+  `aeci.released_dec4_post` is what the main AECI panel plots since 2026-12-05:
+  every Anthropic released model in the same figure (`series` "top" or "other",
+  the post's "other released models" being striped), with the post's value,
+  its internal month and day (`internal_month`, `internal_date`, from the
+  figure's x), the public `date` and `release_id` from models.json, and the
+  source. Together with `internal_models` it is one scale. The build checks
+  each row against models.json and against `same_figure`. `points` (the
+  November 6 card fit) is no longer drawn on the main panel; keep it, with
+  `drift`, as the card record.
 - **Humanity's Last Exam (`hle`) plots Anthropic's no-tools figures only.**
   With-tools runs, per-effort runs and the two outside boards (Artificial
   Analysis, Scale/CAIS) are recorded under the rows' notes and `other_sources`

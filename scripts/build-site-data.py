@@ -58,7 +58,7 @@ CHART_REGIONS = [
     ("forecastbench",    "forecastbench",      "series", "fbData"),
     ("forecastbench-tournament", "forecastbench", "tournament", "fbTournament"),
     ("forecastbench-ref", "forecastbench",     "reference", "fbRef"),
-    ("aeci",             "aeci",               "points", "aeciData"),
+    ("aeci-dec4",        "aeci",               "released_dec4_post", "aeciDec4"),
     ("aeci-drift",       "aeci",               "drift",  "aeciDrift"),
     ("aeci-internal",    "aeci",               "internal_models", "aeciInternal"),
     ("radar-axes",       "capability_profile", "axes",   "axes"),
@@ -286,6 +286,41 @@ def validate_benchmarks(bench, models) -> None:
             # round instead, so their entries carry no date and are not checked here.
             if want and want != row["date"]:
                 raise DataError(f"{where}: date {row['date']} is not the release date {want} in models.json")
+
+    validate_aeci_dec4(bench["charts"]["aeci"], models)
+
+
+def validate_aeci_dec4(aeci, models) -> None:
+    """The main AECI chart's released series, from Anthropic's 2026-12-04 post.
+
+    Each row names its models.json release, sits at that release's public date, and
+    agrees with internal_models.same_figure (the capability forecast reads that copy).
+    """
+    by_id = {r["id"]: r for r in models["releases"]}
+    rows = aeci["released_dec4_post"]["points"]
+    same = {r["name"]: r for r in aeci["internal_models"]["same_figure"]}
+    for row in rows:
+        where = f"benchmarks.json aeci.released_dec4_post {row.get('post_label')!r}"
+        for k in ("model", "post_label", "release_id", "fam", "series", "date", "internal_month",
+                  "internal_date", "x_decimal_year", "score", "source"):
+            if k not in row:
+                raise DataError(f"{where}: missing {k!r}")
+        rel = by_id.get(row["release_id"])
+        if rel is None:
+            raise DataError(f"{where}: no release {row['release_id']!r} in models.json")
+        if row["date"] != rel["date"]:
+            raise DataError(f"{where}: date {row['date']} is not the public release date {rel['date']}")
+        if row["series"] not in ("top", "other"):
+            raise DataError(f"{where}: series must be 'top' or 'other'")
+        x = row["x_decimal_year"]
+        day = datetime.date(int(x), 1, 1) + datetime.timedelta(days=round((x - int(x)) * 365))
+        if check_date(row["internal_date"], where) != day.isoformat():
+            raise DataError(f"{where}: internal_date should be {day} for x = {x}")
+        ref = same.get(row["post_label"])
+        if ref is None or ref["score"] != row["score"] or ref["x"] != x or ref.get("nov6") != row.get("nov6"):
+            raise DataError(f"{where}: disagrees with internal_models.same_figure")
+    if len(rows) != len(same):
+        raise DataError("benchmarks.json aeci: released_dec4_post and internal_models.same_figure list different models")
 
 
 # ------------------------------------------------------------ board coverage
