@@ -99,6 +99,27 @@ column in the table; move it forward when the table gets too wide for a phone.
   each row against models.json and against `same_figure`. `points` (the
   November 6 card fit) is no longer drawn on the main panel; keep it, with
   `drift`, as the card record.
+  Three more arrays feed the same panel (since 2026-12-05):
+  `aeci.post_openai` is the figure's "OpenAI: top released models" series,
+  as published, with the post's month and this site's day for its x
+  coordinate; drawn as small grey context dots (public settings, not
+  like-for-like, per Anthropic's caption), labelled only where
+  `labelled_by_anthropic` is true and there is room.
+  `aeci.post_unplotted_anthropic_rows` records the check for Anthropic rows
+  in the post not yet plotted (none on 2026-12-05); add any it finds to
+  `released_dec4_post`.
+  `aeci.converted_nov6` is the one place a value is moved between scales:
+  released Claude models the post does not plot, taken from `points`
+  (November 6 fit) and mapped onto the post's scale, drawn hollow. Its
+  `mapping` (piecewise-linear, hinge fixed at 160, fitted on every
+  `released_dec4_post` row with `nov6` set) and each row's `score` and `pm`
+  (`sqrt(rmse^2 + nov6_pm^2)`) are recomputed by the build, which fails if
+  they disagree, so after any change to the pairs run the build and copy the
+  numbers it asks for. `no_value` lists released models with no AECI
+  anywhere and `left_out` the ones deliberately not drawn (the Mythos twins,
+  whose card values are the Fable pairs themselves). A model the post later
+  plots moves to `released_dec4_post` and out of this list (the build refuses
+  a conversion of a model the post scores).
 - **Humanity's Last Exam (`hle`) plots Anthropic's no-tools figures only.**
   With-tools runs, per-effort runs and the two outside boards (Artificial
   Analysis, Scale/CAIS) are recorded under the rows' notes and `other_sources`

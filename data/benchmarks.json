@@ -576,8 +576,8 @@
           "One scale for the main chart: these released points and the internal models (internal_models.points) come from the same figure, so they are comparable with each other and with nothing else. The post does not date or describe its fit; its values run 1.2 to 2.6 points above the November 6 card fit at the frontier and within about a point of it below 160, and GPT-5 is 151.6 on it, not the 150 anchor.",
           "Values are Anthropic's, as published to one decimal; not rescaled and not read off the image.",
           "Dates: `date` is the public release date from models.json (the site's convention); `internal_date` is this site's day for the post's x coordinate ((x - year) x 365 days after Jan 1, good to about a day) and `internal_month` the month the post's data gives. The internal models stay at internal dates.",
-          "Not in the figure, so not on the main chart: Sonnet 5, Sonnet 5.5, Haiku 5.5 and every Haiku, Claude 3 Sonnet/Haiku, Sonnet 4, Sonnet 4.6, and the Mythos 5.x twins (the post scores Fable). Their card values stay in `points` (November 6 fit, with this site's estimates for Sonnet 5.5 and Haiku 5.5) and in `drift`.",
-          "The figure's OpenAI series ('OpenAI: top released models', public settings, not like-for-like) is not stored or plotted."
+          "Not in the figure: Sonnet 5, Sonnet 5.5, Haiku 5.5 and every Haiku, Claude 3 Sonnet/Haiku, Sonnet 4, Sonnet 4.6, and the Mythos 5.x twins (the post scores Fable). Since 2026-12-05 the main chart adds Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 fit by this site (`converted_nov6`, with its mapping and +/-); the rest have no AECI anywhere or are left out for the reasons listed there. Their card values stay in `points` (November 6 fit) and in `drift`.",
+          "The figure's OpenAI series ('OpenAI: top released models', public settings, not like-for-like) is stored in `post_openai` and, since 2026-12-05, drawn as small grey context dots."
         ],
         "points": [
           {"model": "Claude 2", "post_label": "Claude 2", "release_id": "claude2", "fam": "legacy", "series": "top", "date": "2023-07-11", "internal_month": "Jul 2023", "internal_date": "2023-07-11", "x_decimal_year": 2023.523, "post_date_basis": "public release", "score": 117.0, "source": "Jared Kaplan, 'Measuring model capabilities for pacing the frontier' (Anthropic, 2026-12-04), Figure 2, series 'Anthropic: top released models': the chart's embedded data table (series,x,y,label rows), cross-checked against the point's aria-label", "note": "The caption dates every Claude model at internal release 'except Claude 2, which is at public release'; x 2023.523 converts to July 11, 2023, the public date in models.json, so internal_date is a public date here."},
@@ -598,6 +598,87 @@
           {"model": "Fable 5.1", "post_label": "Fable 5.1", "release_id": "fable51", "fam": "fable", "series": "top", "date": "2026-09-01", "internal_month": "Aug 2026", "internal_date": "2026-08-07", "x_decimal_year": 2026.597, "post_date_basis": "internal release", "score": 174.6, "earlier_internal_version": true, "nov6": 172.62, "nov6_basis": "card table, as Mythos 5.1", "source": "Jared Kaplan, 'Measuring model capabilities for pacing the frontier' (Anthropic, 2026-12-04), Figure 2, series 'Anthropic: top released models': the chart's embedded data table (series,x,y,label rows), cross-checked against the point's aria-label", "note": "Figure 2 caption: 'The point for Fable 5.1 is from an earlier internal version of that model.' So 174.6 is not a score for the Fable 5.1 that was released on 2026-09-01. The post scores Fable; the November 6 card fit scores only the restricted twin ( Mythos 5.1, 172.62), which is what nov6 holds."},
           {"model": "Opus 5.5", "post_label": "Opus 5.5", "release_id": "opus55", "fam": "opus", "series": "top", "date": "2026-09-22", "internal_month": "Sep 2026", "internal_date": "2026-09-09", "x_decimal_year": 2026.687, "post_date_basis": "internal release", "score": 177.4, "nov6": 174.78, "nov6_basis": "card table", "source": "Jared Kaplan, 'Measuring model capabilities for pacing the frontier' (Anthropic, 2026-12-04), Figure 2, series 'Anthropic: top released models': the chart's embedded data table (series,x,y,label rows), cross-checked against the point's aria-label"},
           {"model": "Fable 5.2", "post_label": "Fable 5.2", "release_id": "fable52", "fam": "fable", "series": "top", "date": "2026-11-09", "internal_month": "Sep 2026", "internal_date": "2026-09-22", "x_decimal_year": 2026.723, "post_date_basis": "internal release", "score": 179.4, "nov6": 177.12, "nov6_basis": "card table, as Mythos 5.2", "source": "Jared Kaplan, 'Measuring model capabilities for pacing the frontier' (Anthropic, 2026-12-04), Figure 2, series 'Anthropic: top released models': the chart's embedded data table (series,x,y,label rows), cross-checked against the point's aria-label", "note": "The post scores Fable; the November 6 card fit scores only the restricted twin ( Mythos 5.2, 177.12), which is what nov6 holds."}
+        ]
+      },
+      "post_openai": {
+        "scale": "Anthropic's post of 2026-12-04, Figure 2",
+        "series": "OpenAI: top released models",
+        "settings": "public settings",
+        "source": "Jared Kaplan, 'Measuring model capabilities for pacing the frontier' (Anthropic, 2026-12-04), Figure 2, series 'oai' = 'OpenAI: top released models': the chart's own data table embedded in the page (series,x,y,label,labelPlacement,xLabel rows), cross-checked against each point's aria-label (re-fetched 2026-12-05)",
+        "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "as_of": "2026-12-05",
+        "caveats": [
+          "Not like-for-like, in Anthropic's words (Figure 2 caption): 'Claude models are tested at their best internal settings whereas the data from OpenAI's models are from public settings, so the two lines are not like-for-like.' Drawn as small neutral-grey context dots, never joined into a line and never compared point for point with a Claude model.",
+          "Values are Anthropic's, as published to one decimal; not rescaled and not read off the image. Same scale as released_dec4_post and internal_models (GPT-5 is 151.6 on it, not the 150 anchor of the card fits).",
+          "Dates: `date` is this site's day for the post's x coordinate ((x - year) x 365 days after Jan 1, good to about a day); `month` is the post's own label. Most land on OpenAI's public launch days (GPT-4o 2024-05-13, o1-preview 2024-09-12, GPT-5 2025-08-07); GPT-4 sits at June 2023, not its March 2023 launch. The post does not say which date it uses.",
+          "`labelled_by_anthropic` is true where the post's figure prints the label (labelPlacement not 'hidden'): GPT-4, o1, GPT-5 and GPT-6.2 Astra. The chart labels only those, and only where there is room; every dot has a tooltip.",
+          "Not stored: Figure 3's two 'other' OpenAI points (GPT-4.5 136.8 and GPT-4.1 137.0), which that figure plots against pretraining loss with no date and which Figure 2 does not draw."
+        ],
+        "points": [
+          {"model": "GPT-4", "date": "2023-06-13", "month": "Jun 2023", "x_decimal_year": 2023.446, "score": 120.2, "labelled_by_anthropic": true},
+          {"model": "GPT-4 Turbo", "date": "2023-11-06", "month": "Nov 2023", "x_decimal_year": 2023.846, "score": 123.3, "labelled_by_anthropic": false},
+          {"model": "GPT-4o", "date": "2024-05-13", "month": "May 2024", "x_decimal_year": 2024.364, "score": 127.3, "labelled_by_anthropic": false},
+          {"model": "o1-preview", "date": "2024-09-12", "month": "Sep 2024", "x_decimal_year": 2024.698, "score": 134.4, "labelled_by_anthropic": false},
+          {"model": "o1", "date": "2024-12-17", "month": "Dec 2024", "x_decimal_year": 2024.961, "score": 142.5, "labelled_by_anthropic": true},
+          {"model": "o3", "date": "2025-04-16", "month": "Apr 2025", "x_decimal_year": 2025.287, "score": 148.8, "labelled_by_anthropic": false},
+          {"model": "GPT-5", "date": "2025-08-07", "month": "Aug 2025", "x_decimal_year": 2025.597, "score": 151.6, "labelled_by_anthropic": true},
+          {"model": "GPT-5.2", "date": "2025-12-11", "month": "Dec 2025", "x_decimal_year": 2025.942, "score": 156.4, "labelled_by_anthropic": false},
+          {"model": "GPT-5.4", "date": "2026-03-05", "month": "Mar 2026", "x_decimal_year": 2026.172, "score": 160.2, "labelled_by_anthropic": false},
+          {"model": "GPT-5.5", "date": "2026-04-23", "month": "Apr 2026", "x_decimal_year": 2026.307, "score": 162.6, "labelled_by_anthropic": false},
+          {"model": "GPT-5.6 Sol", "date": "2026-07-09", "month": "Jul 2026", "x_decimal_year": 2026.517, "score": 165.8, "labelled_by_anthropic": false},
+          {"model": "GPT-6 Astra", "date": "2026-09-03", "month": "Sep 2026", "x_decimal_year": 2026.671, "score": 173.6, "labelled_by_anthropic": false},
+          {"model": "GPT-6.2 Astra", "date": "2026-11-17", "month": "Nov 2026", "x_decimal_year": 2026.876, "score": 176.4, "labelled_by_anthropic": true}
+        ]
+      },
+      "post_unplotted_anthropic_rows": {
+        "checked": "2026-12-05",
+        "source": "Jared Kaplan, 'Measuring model capabilities for pacing the frontier' (Anthropic, 2026-12-04): every embedded data table in the page (Figures 1 to 3), re-fetched and parsed 2026-12-05",
+        "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "result": "None. Figure 2's Anthropic rows are the 16 'ant' (top released), 2 'oth' (other released: Opus 4.1 (no thinking), Mythos Preview) and 3 'int' (internal) rows, all already in released_dec4_post and internal_models. Figure 3 (AECI against pretraining loss) has the same Anthropic AECI values and no others. Figure 1 has Claude 1 and loss-only rows, with no AECI value.",
+        "points": []
+      },
+      "converted_nov6": {
+        "what": "Released Claude models that the post does not plot, moved from the November 6 card fit onto the post's scale by this site's mapping. This site's conversion, not Anthropic's figures; drawn hollow.",
+        "from_fit": "November 6, 2026 card fit (Fable 5.2 / Mythos 5.2 system card), as charts.aeci.points",
+        "to_scale": "Anthropic's post of 2026-12-04, Figure 2 (released_dec4_post)",
+        "as_of": "2026-12-05",
+        "mapping": {
+          "form": "piecewise-linear, continuous, one hinge fixed at 160: post = intercept + slope_below x min(nov6 - 160, 0) + slope_above x max(nov6 - 160, 0)",
+          "why_form": "Chosen before fitting, from what was already known: the two scales agree within about a point below 160 and part by 1.2 to 2.6 points at the frontier, and the Opus 5.5 card says a refit moves recent frontier models more than older ones. So two straight pieces, one for the older models and one for the frontier, joined so the mapping has no jump. The hinge is fixed at 160 rather than fitted: no pair falls between 157.3 and 165.71, so the data cannot place it, and fitting it would only add a free parameter. One straight line was the alternative; it cannot bend where the two regimes meet.",
+          "pairs": "every released_dec4_post row with `nov6` set (the same values as internal_models.same_figure): the post's value against the November 6 card fit. For Fable 5, 5.1 and 5.2 the card value is the restricted twin's (Mythos 5, 5.1, 5.2), the only one that card prints.",
+          "hinge": 160.0,
+          "intercept": 160.213,
+          "slope_below": 1.0281,
+          "slope_above": 1.1431,
+          "n": 14,
+          "rmse": 0.54,
+          "residual_se": 0.61,
+          "max_residual": 1.26,
+          "max_residual_model": "Mythos Preview",
+          "residuals": {"Claude 3 Opus": 0.28, "3.5 Sonnet": 0.63, "3.6 Sonnet": -0.27, "3.7 Sonnet": -0.49, "Opus 4": -0.98, "Sonnet 4.5": 0.43, "Opus 4.5": -0.39, "Opus 4.6": 0.16, "Mythos Preview": 1.26, "Fable 5": -0.24, "Opus 5": -0.26, "Fable 5.1": -0.04, "Opus 5.5": 0.29, "Fable 5.2": -0.38},
+          "fitted_range": [124.7, 177.12],
+          "extrapolation": "Valid inside fitted_range (124.7 to 177.12 on the November 6 fit). Both converted models sit inside it. A model below 124.7 would be converted only to a couple of points below, and flagged; none is."
+        },
+        "plus_minus": "pm = sqrt(rmse^2 + nov6_pm^2), to one decimal: the mapping's scatter (rmse, the root-mean-square residual over the n pairs) and the input's own uncertainty (nov6_pm; 0 for a value printed in the card table) combined. It is not a 95% interval.",
+        "points": [
+          {"model": "Sonnet 5.5", "label": "Sonnet 5.5", "release_id": "sonnet55", "fam": "sonnet", "date": "2026-09-28", "nov6": 173.6, "nov6_pm": 1.0, "nov6_basis": "this site's estimate on the November 6 fit (charts.aeci.points), from the Sonnet 5.5 card's 167.93; not Anthropic's figure", "score": 175.8, "pm": 1.1, "source": "Sonnet 5.5 system card, sec. 2.3.2 (167.93, on that card's 'most recent fit', Opus 5.5 169.12), moved onto the November 6 fit by this site (charts.aeci.points: 173.6 +/-1.0, one overlap with Opus 5.5), then onto the post's scale by `mapping`", "derivation": {"nov6_input": "173.6 +/-1.0, charts.aeci.points 'Sonnet 5.5' (167.93 + 5.66, the Opus 5.5 offset between the two fits)", "mapping": "f(173.6) = intercept + slope_above x (173.6 - 160) = 175.76", "pm": "sqrt(rmse^2 + 1.0^2) = 1.14, the mapping's scatter and the November 6 estimate's own +/-1.0 combined", "cross_check": "straight from the Sonnet 5.5 card through the one model both it and the post score, Opus 5.5: 167.93 + (177.4 - 169.12) = 176.21", "hops": 2}},
+          {"model": "Haiku 5.5", "label": "Haiku 5.5", "release_id": "haiku55", "fam": "haiku", "date": "2026-10-07", "nov6": 167.3, "nov6_pm": 1.0, "nov6_basis": "this site's estimate on the November 6 fit (charts.aeci.points), from the Haiku 5.5 card's 167.11; not Anthropic's figure", "score": 168.6, "pm": 1.1, "source": "Haiku 5.5 system card, sec. 2.3.2 (167.11, on that card's fit, Opus 5.5 174.56), moved onto the November 6 fit by this site (charts.aeci.points: 167.3 +/-1.0, one overlap with Opus 5.5), then onto the post's scale by `mapping`", "derivation": {"nov6_input": "167.3 +/-1.0, charts.aeci.points 'Haiku 5.5' (167.11 + 0.22, the Opus 5.5 offset between the two fits)", "mapping": "f(167.3) = intercept + slope_above x (167.3 - 160) = 168.56", "pm": "sqrt(rmse^2 + 1.0^2) = 1.14", "cross_check": "straight from the Haiku 5.5 card through Opus 5.5: 167.11 + (177.4 - 174.56) = 169.95", "hops": 2}}
+        ],
+        "no_value": [
+          {"name": "Claude 1 / Instant", "release_id": "claude1", "why": "no AECI anywhere: the post has Claude 1 only in its pretraining-loss figure (Figure 1), and no card scores it"},
+          {"name": "Claude 2.1", "release_id": "claude21", "why": "no AECI anywhere"},
+          {"name": "Claude 3 Sonnet", "release_id": "sonnet3", "why": "no AECI anywhere"},
+          {"name": "Claude 3 Haiku", "release_id": "haiku3", "why": "no AECI anywhere"},
+          {"name": "Claude 3.5 Haiku", "release_id": "haiku35", "why": "no AECI anywhere"},
+          {"name": "Claude Sonnet 4", "release_id": "sonnet4", "why": "no AECI anywhere"},
+          {"name": "Claude Opus 4.1 (with thinking)", "release_id": "opus41", "why": "no AECI anywhere; the post plots only the no-thinking configuration, as an 'other released model'"},
+          {"name": "Claude Haiku 4.5", "release_id": "haiku45", "why": "no AECI anywhere: its card has no AECI section"},
+          {"name": "Claude Sonnet 4.6", "release_id": "sonnet46", "why": "no AECI anywhere: its card has no AECI section"},
+          {"name": "Claude Sonnet 5", "release_id": "sonnet5", "why": "its card: 'we did not compile AECI for Sonnet 5, since it does not advance the frontier'"}
+        ],
+        "left_out": [
+          {"name": "Claude Mythos 5, 5.1 and 5.2", "why": "The post scores the Fable releases. The November 6 card scores only the Mythos twins, and those values are the very ones paired with the post's Fable points in the mapping, so converting them gives back the Fable points within the residuals (170.1, 174.6, 179.8 against the post's 169.9, 174.6, 179.4). No card value tells Mythos apart from Fable, so no separate dot."},
+          {"name": "Internal Model (unreleased), November 6 card", "why": "Not a released model. Its 178.78 maps to 181.7 on the post's scale, 0.1 from the post's September internal model (181.8), dated within days of it: very likely the same model, already drawn as the September ring."}
         ]
       },
       "earlier_fits": [

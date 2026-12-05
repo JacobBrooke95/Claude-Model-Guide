@@ -61,6 +61,7 @@ CHART_REGIONS = [
     ("aeci-dec4",        "aeci",               "released_dec4_post", "aeciDec4"),
     ("aeci-drift",       "aeci",               "drift",  "aeciDrift"),
     ("aeci-internal",    "aeci",               "internal_models", "aeciInternal"),
+    ("aeci-openai",      "aeci",               "post_openai", "aeciOpenAI"),
     ("radar-axes",       "capability_profile", "axes",   "axes"),
     ("radar-models",     "capability_profile", "models", "models"),
     ("rli",              "rli",                "series", "rliData"),
@@ -288,6 +289,7 @@ def validate_benchmarks(bench, models) -> None:
                 raise DataError(f"{where}: date {row['date']} is not the release date {want} in models.json")
 
     validate_aeci_dec4(bench["charts"]["aeci"], models)
+    validate_aeci_extra(bench["charts"]["aeci"], models)
 
 
 def validate_aeci_dec4(aeci, models) -> None:
@@ -321,6 +323,103 @@ def validate_aeci_dec4(aeci, models) -> None:
             raise DataError(f"{where}: disagrees with internal_models.same_figure")
     if len(rows) != len(same):
         raise DataError("benchmarks.json aeci: released_dec4_post and internal_models.same_figure list different models")
+
+
+def nov6_mapping(aeci) -> tuple:
+    """Least-squares fit of the post's values on the November 6 card fit, over every
+    released_dec4_post row with `nov6` set: piecewise-linear, continuous, hinge fixed
+    at converted_nov6.mapping.hinge. Returns (intercept, slope_below, slope_above,
+    residuals by post_label, the mapping as a function)."""
+    h = aeci["converted_nov6"]["mapping"]["hinge"]
+    pairs = [(r["post_label"], r["nov6"], r["score"]) for r in aeci["released_dec4_post"]["points"]
+             if r.get("nov6") is not None]
+    rows = [[1.0, min(v - h, 0.0), max(v - h, 0.0)] for _, v, _ in pairs]
+    ys = [y for _, _, y in pairs]
+    # normal equations, 3x3, Gauss-Jordan with partial pivoting
+    m = [[sum(r[i] * r[j] for r in rows) for j in range(3)] + [sum(r[i] * y for r, y in zip(rows, ys))]
+         for i in range(3)]
+    for c in range(3):
+        piv = max(range(c, 3), key=lambda k: abs(m[k][c]))
+        m[c], m[piv] = m[piv], m[c]
+        for k in range(3):
+            if k != c:
+                f = m[k][c] / m[c][c]
+                m[k] = [a - f * b for a, b in zip(m[k], m[c])]
+    a, b1, b2 = (m[i][3] / m[i][i] for i in range(3))
+
+    def fn(v):
+        return a + b1 * min(v - h, 0.0) + b2 * max(v - h, 0.0)
+    return a, b1, b2, {name: y - fn(v) for name, v, y in pairs}, fn
+
+
+def validate_aeci_extra(aeci, models) -> None:
+    """The main AECI chart's added marks: the post's OpenAI series, and the Claude
+    models the post does not plot, converted from the November 6 card fit.
+
+    The mapping's stored parameters and fit statistics are refitted here from the
+    pairs, and every converted value and +/- recomputed from them."""
+    by_id = {r["id"]: r for r in models["releases"]}
+    oai = aeci["post_openai"]["points"]
+    for row in oai:
+        where = f"benchmarks.json aeci.post_openai {row.get('model')!r}"
+        for k in ("model", "date", "month", "x_decimal_year", "score", "labelled_by_anthropic"):
+            if k not in row:
+                raise DataError(f"{where}: missing {k!r}")
+        x = row["x_decimal_year"]
+        day = datetime.date(int(x), 1, 1) + datetime.timedelta(days=round((x - int(x)) * 365))
+        if check_date(row["date"], where) != day.isoformat():
+            raise DataError(f"{where}: date should be {day} for x = {x}")
+    if [r["date"] for r in oai] != sorted(r["date"] for r in oai):
+        raise DataError("benchmarks.json aeci.post_openai: points must be in date order")
+
+    conv = aeci["converted_nov6"]
+    mp = conv["mapping"]
+    a, b1, b2, res, fn = nov6_mapping(aeci)
+    rmse = (sum(r * r for r in res.values()) / len(res)) ** 0.5
+    worst = max(res, key=lambda k: abs(res[k]))
+    want = {"intercept": round(a, 3), "slope_below": round(b1, 4), "slope_above": round(b2, 4),
+            "n": len(res), "rmse": round(rmse, 2), "max_residual": round(abs(res[worst]), 2),
+            "max_residual_model": worst,
+            "fitted_range": [min(r["nov6"] for r in aeci["released_dec4_post"]["points"] if r.get("nov6") is not None),
+                             max(r["nov6"] for r in aeci["released_dec4_post"]["points"] if r.get("nov6") is not None)]}
+    for k, v in want.items():
+        if mp.get(k) != v:
+            raise DataError(f"benchmarks.json aeci.converted_nov6.mapping.{k}: {mp.get(k)!r}, refit gives {v!r}")
+    if {k: round(v, 2) for k, v in res.items()} != mp.get("residuals"):
+        raise DataError("benchmarks.json aeci.converted_nov6.mapping.residuals: do not match the refit")
+    on_post = {r["release_id"] for r in aeci["released_dec4_post"]["points"]}
+    lo, hi = want["fitted_range"]
+    for row in conv["points"]:
+        where = f"benchmarks.json aeci.converted_nov6 {row.get('model')!r}"
+        for k in ("model", "release_id", "fam", "date", "nov6", "nov6_pm", "score", "pm", "source"):
+            if k not in row:
+                raise DataError(f"{where}: missing {k!r}")
+        rel = by_id.get(row["release_id"])
+        if rel is None:
+            raise DataError(f"{where}: no release {row['release_id']!r} in models.json")
+        if row["date"] != rel["date"]:
+            raise DataError(f"{where}: date {row['date']} is not the public release date {rel['date']}")
+        if row["release_id"] in on_post:
+            raise DataError(f"{where}: the post plots this model; use its value, not a conversion")
+        if round(fn(row["nov6"]), 1) != row["score"]:
+            raise DataError(f"{where}: score should be {round(fn(row['nov6']), 1)} (mapping of {row['nov6']})")
+        if round((mp["rmse"] ** 2 + row["nov6_pm"] ** 2) ** 0.5, 1) != row["pm"]:
+            raise DataError(f"{where}: pm should be sqrt(rmse^2 + nov6_pm^2)")
+        if not (lo - 2 <= row["nov6"] <= hi + 2) and not row.get("extrapolated"):
+            raise DataError(f"{where}: nov6 {row['nov6']} is outside the fitted range; flag it `extrapolated`")
+    for row in conv["no_value"]:
+        if row["release_id"] not in by_id:
+            raise DataError(f"benchmarks.json aeci.converted_nov6.no_value {row['name']!r}: unknown release_id")
+
+
+def aeci_converted_page(aeci) -> dict:
+    """What the page needs of converted_nov6: the mapping's numbers and the rows."""
+    mp = aeci["converted_nov6"]["mapping"]
+    return {
+        "mapping": {k: mp[k] for k in ("hinge", "intercept", "slope_below", "slope_above", "n", "rmse",
+                                       "max_residual", "max_residual_model", "fitted_range")},
+        "points": strip_meta(aeci["converted_nov6"]["points"]),
+    }
 
 
 # ------------------------------------------------------------ board coverage
@@ -430,6 +529,7 @@ def build_regions() -> tuple[dict, str]:
         "pricing": ("models.json", "pricing", pricing_rows(models)),
         "board-coverage": ("board-checks.json + models.json", "BOARD_COVERAGE",
                            board_coverage(checks, models, by_id)),
+        "aeci-converted": ("benchmarks.json", "aeciConverted", aeci_converted_page(bench["charts"]["aeci"])),
     }
     for name, cid, key, const in CHART_REGIONS:
         try:
