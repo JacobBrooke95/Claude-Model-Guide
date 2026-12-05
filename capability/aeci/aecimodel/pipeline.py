@@ -23,6 +23,13 @@ MAIN_CHART_END = "2027-06-30"
 DISPLAY_CAP = 200.0
 SCENARIO_END = "2028-12-31"      # labelled scenario paths to here
 N_LIVE = 8000
+DISPLAY_CAVEATS = [
+    "All values are on the single AECI fit in Anthropic's 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable.",
+    "In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025\u201326).",
+    "Released-frontier band: an equal mix of a structural model and a simple trend model; the structural part lost its backtest at 6\u201312 months and its live form is untested.",
+    "Next-release values are two cases: the November internal model ships (186.3), or another checkpoint does (modelled from 3\u20135 past offsets).",
+    "Above about 200 the index itself is not well defined; the fan is cut at 200, and anything beyond mid-2027 is a scenario, not a tested forecast.",
+]
 
 SOURCES = [
     "capability/aeci/data/raw/post_2026-12-04_figures.csv",
@@ -234,6 +241,8 @@ def run(verbose=True, write_data=True):
         dates = [dec_to_date(x) for x in np.quantile(Dd, [0.1, 0.25, 0.5, 0.75, 0.9])]
         nxt[fam] = dict(
             family=f, in_headline=True,
+            headline_number=("case b (low confidence: rests on three 2026 offsets)" if f == "sonnet" else
+                             "both cases"),
             variant=("dates: Opus judgement overlay, the pause applied to Opus, Fable and Sonnet together"
                      if var == "pause" else "dates: release forecaster model line"),
             case_a=dict(label="if the Nov 2026 internal model ships under this name", aeci=nov,
@@ -241,7 +250,8 @@ def run(verbose=True, write_data=True):
             case_b=dict(label="if a different checkpoint ships (modelled)", aeci=qsummary(Vb), mean=r2(Vb.mean()),
                         p_at_least_nov_internal=r2((Vb >= nov - 1e-9).mean(), 3),
                         p_above_released_frontier=r2((Vb > r0).mean(), 3)),
-            mixture=dict(label=f"case a with probability {structural.P_FREEZE}, else case b (the graded prediction)",
+            mixture=dict(label=f"case a with probability {structural.P_FREEZE_BY_FAMILY[f]}, else case b (the graded prediction)",
+                         case_a_weight=structural.P_FREEZE_BY_FAMILY[f],
                          aeci=qsummary(Vmix)),
             aeci=qsummary(Vmix),
             expected_date=dict(q10=str(dates[0]), q25=str(dates[1]), median=str(dates[2]), q75=str(dates[3]),
@@ -274,6 +284,16 @@ def run(verbose=True, write_data=True):
         freeze_sens.append(dict(p_freeze=pf, opus_median=r2(np.median(s_["opus"][0][1])),
                                 fable_median=r2(np.median(s_["fable"][0][1])),
                                 sonnet_median=r2(np.median(s_["sonnet"][0][1]))))
+
+    # v3.1: next-Sonnet mixture at case-(a) weights 0 / 0.10 / 0.5 (orchestrator judgement: 0.10)
+    sonnet_weight_sens = []
+    for w in (0.0, 0.10, 0.5):
+        s_ = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(600), yr("2027-06-30"),
+                                          variant="model", eci_extra_sd=eci_extra,
+                                          p_freeze={"opus": 0.5, "fable": 0.5, "sonnet": w})
+        q = qsummary(s_["sonnet"][0][1])
+        sonnet_weight_sens.append(dict(case_a_weight=w, median=q["median"], lo80=q["lo80"], hi80=q["hi80"],
+                                       hi50=q["hi50"], lo50=q["lo50"]))
 
     # v3 (review major 4): released-only sensitivity of the internal series (drop the three internal models)
     mr = models[models.kind == "released"]
@@ -346,6 +366,7 @@ def run(verbose=True, write_data=True):
                                                "aeci", "loss", "lag_days"]]),
                      openai=df_records(oai)),
         display=dict(
+            caveats=DISPLAY_CAVEATS,
             main_chart_until=MAIN_CHART_END, scenario_until=FAN_END, cap=DISPLAY_CAP,
             cap_note=("Above about 200 the index itself stops being well defined (the post: many of its benchmarks "
                       "are saturating). Draw the fan up to the cap and mark where it is cut."),
@@ -382,6 +403,10 @@ def run(verbose=True, write_data=True):
             grounds=scenarios.GROUNDS,
             sensitivity_regime_weights=reg_tab, sensitivity_pretraining_delay=pre_tab,
             sensitivity_freeze_share=freeze_sens,
+            sensitivity_sonnet_case_a_weight=sonnet_weight_sens,
+            sonnet_case_a_weight_note=("Orchestrator judgement (v3.1): 0.10. Sonnet has never been Anthropic's top "
+                                       "internal model in 2026; testers report Sonnet Next and Opus Next as separate "
+                                       "models."),
             paths=dict(dates=[str(d) for d in q_dates],
                        **{k: {kk: [r2(x, 1) for x in vv] for kk, vv in v.items()} for k, v in reg_paths.items()},
                        note=("Scenario paths from the regime model (piecewise trend + one regime per path). Beyond "
@@ -452,7 +477,8 @@ def _headline(out, nov, sep, r0, kmap, chosen, sel, rel_sum):
         released_frontier={c: {k: fr[c][k] for k in keys} for c in main},
         scenario_end_2027=dict(label="labelled scenario, beyond the main chart",
                                internal={k: fi[FAN_END][k] for k in keys}, released={k: fr[FAN_END][k] for k in keys}),
-        next_release={k: dict(case_a_nov_model_ships=v["case_a"]["aeci"],
+        next_release={k: dict(headline_number=v["headline_number"], case_a_weight=v["mixture"]["case_a_weight"],
+                              case_a_nov_model_ships=v["case_a"]["aeci"],
                               case_b_other_checkpoint=dict(median=v["case_b"]["aeci"]["median"],
                                                            lo80=v["case_b"]["aeci"]["lo80"],
                                                            hi80=v["case_b"]["aeci"]["hi80"]),
@@ -525,7 +551,8 @@ def predictions_from(out):
                       family="haiku", **hk["offset_below_internal_frontier"], qualifying_release=QUALIFYING["haiku"],
                       resolution=("Resolves when both the next Haiku's AECI and the internal frontier at its internal "
                                   "date are published (mapped onto the post's scale as above): offset = internal "
-                                  "frontier - Haiku value. Expires if either is not published."),
+                                  "frontier - Haiku value. Needs Anthropic to disclose its internal frontier again; "
+                                  "expires unresolved on 2028-06-30 if either value is missing, which is likely."),
                       expires="2028-06-30"))
     for series, key, exp_months in (("internal", "internal", 18), ("released", "released", 9)):
         fan = {r["date"]: r for r in out["fan"][key]}

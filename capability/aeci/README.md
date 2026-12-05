@@ -1,9 +1,10 @@
-# AECI forecast model (aeci-v3)
+# AECI forecast model (aeci-v3.1)
 
 A forecast of Anthropic's capability index (AECI), as of 2026-12-05, on one scale: the AECI fit in Anthropic's post of 2026-12-04 (Jared Kaplan, "Measuring model capabilities for pacing the frontier", Figure 2). The post embeds its figure data, so this module uses Anthropic's own values: 18 released models, 3 internal models with pretraining loss, and OpenAI's models.
 
 - [METHODS.md](METHODS.md) holds the pre-registration, every backtest table, the deviations from the pre-registration (section 9), the review outcomes and the limitations.
-- Reviews are in `research/`. Rounds 1-2 were scripted self-audits. Round 3 (`03-independent-review.md`) is an independent review; v3 answers it finding by finding in `04-response-v3.md`.
+- Reviews are in `research/`. Rounds 1-2 were scripted self-audits. Round 3 (`03-independent-review.md`) is an independent review, answered finding by finding in `04-response-v3.md`. Round 4 (`05-independent-verification-v3.md`) verified v3 and led to v3.1 (the Sonnet case weight).
+- The site should show the five sentences in `display.caveats` next to the charts.
 - Output for the site: `output/aeci_forecast.json`. Its `display` block says how to draw the fans: the main chart runs to 2027-06-30, end-2027 appears only as a labelled scenario, and values are capped at 200 with a marker.
 
 ```
@@ -21,7 +22,7 @@ Today the internal frontier is 186.3 (the internal model of Nov 2026) and the re
 | | 2026-12-31 | 2027-03-31 | 2027-06-30 | 2027-12-31 (scenario) |
 |---|---|---|---|---|
 | Internal frontier, median (80%) | 188.9 (186.3-192.6) | 196.7 (190.6-201.9) | 204.6 (195.9-212.0) | 220.1 (206.8-234.5) |
-| Released frontier, median (80%) | 183.5 (179.4-186.5) | 189.6 (184.1-195.9) | 197.2 (187.8-205.1) | 211.6 (197.0-224.8) |
+| Released frontier, median (80%) | 183.3 (179.4-186.7) | 189.7 (184.0-196.0) | 197.3 (187.9-205.1) | 211.6 (197.0-224.8) |
 
 **The internal band is published uncalibrated, and in backtests it ran low.** The ensemble's median was low by +0.9 / +3.2 / +10.0 points at 3 / 6 / 12 months, and its 80% band covered 0.78 / 0.70 / 0.36. The 12-month errors ranged from 0.6 to 19.9 (mean 10.0). They all come from one episode, the 2025-26 acceleration.
 
@@ -37,16 +38,21 @@ Joint P(any release by 2026-12-31) is 0.66 on the model line and 0.52 if the 11-
 
 ## Next releases: two cases
 
-| Family | (a) Nov 2026 internal model ships | (b) another checkpoint ships: median (80%) | Median date |
-|---|---|---|---|
-| Opus | 186.3 | 185.8 (180.3-192.3) | 2026-12-27 (overlay: 2027-01-10) |
-| Sonnet | 186.3 | 184.8 (175.8-193.1) | 2027-01-11 |
-| Fable / Mythos | 186.3 | 188.2 (182.2-196.7) | 2027-02-01 |
+| Family | (a) Nov 2026 internal model ships | (b) another checkpoint ships: median (80%) | Weight of (a) in the graded prediction | Median date |
+|---|---|---|---|---|
+| Opus | 186.3 | 185.8 (180.3-192.3) | 0.5 | 2026-12-27 (overlay: 2027-01-10) |
+| Fable / Mythos | 186.3 | 188.2 (182.2-196.7) | 0.5 | 2027-02-01 |
+| Sonnet | (unlikely) | **184.8 (175.8-193.1), low confidence** | 0.10 | 2027-01-11 |
 
 - Case (a) is Anthropic's own value.
-- Case (b) is thin. It rests on five offsets for Opus/Fable (the structural pre-Aug-2026 zeros are dropped), on three 2026 offsets for Sonnet, on the observed lags, and on the internal path.
-- The graded prediction is the 50/50 mixture of the two cases (a judgement), and its median is 186.3.
-- **Haiku is not published as a number.** It is shown only as an offset below the internal frontier at its release: median 10.0, 80% 1.6-16.0, from two observations. Its median date is 2027-07-10, beyond any tested lead.
+- Case (b) is thin: it rests on five offsets for Opus/Fable (two of them zeros) and three 2026 offsets for Sonnet.
+- The weights of case (a) are judgements.
+  - For Sonnet the weight is 0.10, the orchestrator's call: Sonnet has never been Anthropic's top internal model in 2026, and testers report Sonnet Next and Opus Next as separate models.
+  - The headline Sonnet number is case (b).
+  - The frozen next_sonnet mixture at weights 0 / 0.10 / 0.5 is 184.7 / 185.5 / 186.3, with 80% intervals 175.8-192.9 / 176.2-192.3 / 179.2-189.6.
+- **Haiku is not published as a number.** It appears only as an offset below the internal frontier at its release: median 10.0, 80% 1.6-16.0, from two observations. Its median date is 2027-07-10.
+  - The frozen `next_haiku_offset` can resolve only if Anthropic discloses its internal frontier again.
+  - It will probably expire unresolved on 2028-06-30.
 
 ## Backtests (rolling monthly origins from 2024-11; every fold reported)
 
@@ -67,16 +73,16 @@ Internal frontier, CRPS (n folds; distinct targets):
 
 ## Grading
 
-`history/predictions_2026-12-05_aeci-v3.json` is frozen. It covers:
+`history/predictions_2026-12-05_aeci-v3.1.json` is frozen. It covers:
 - the next Opus (model line and pause dates), Sonnet and Fable releases, each with a qualifying-release definition;
 - the Haiku offset;
 - the internal and released frontier at 2026-12-31, 2027-03-31, 2027-06-30 and 2027-12-31.
 
-The v1 and v2 files are marked superseded and are never graded.
+The v1, v2 and v3 files are marked superseded and are never graded.
 
 `grade.py` maps a later fit onto the post's scale using every model the two share:
 - with 4 or more shared models, an affine map;
-- with 1-3, a shift with an inflated sd;
+- with 1-3, an anchor on the shared models with distances divided by a stretch prior of 1.15, because refits have stretched the recent top, so a plain shift would err one way; the sd grows with distance from the anchor;
 - with none, the prediction stays open until it expires.
 
 A problem with one prediction never stops the run. A frontier prediction is graded as the maximum over one resolution row per model, each from its own fit.

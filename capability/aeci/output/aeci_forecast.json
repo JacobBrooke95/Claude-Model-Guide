@@ -1,12 +1,12 @@
 {
  "metadata": {
-  "model_version": "aeci-v3",
+  "model_version": "aeci-v3.1",
   "as_of": "2026-12-05",
   "data_cutoff": "2026-12-04",
   "scale": "Anthropic's post of 2026-12-04 (Jared Kaplan, 'Measuring model capabilities for pacing the frontier'), Figure 2: one AECI fit for 18 released Claude models and 3 internal models",
   "scale_note": "Values are on the post's AECI fit only. Later system cards refit the whole scale (each refit has stretched the recent top by 1.2-1.9x relative to the earlier card); a later value is comparable only after an affine map onto this scale over shared models (see grading).",
-  "input_hash": "6274051579f643049bcd71b05db88f444a017c2c685ca9cb8944a8f491605ede",
-  "runtime_seconds": 111.9,
+  "input_hash": "7cf1b3a3ad6f34f3b197d6367143210c511726d89ae73015776e83631a7b79e9",
+  "runtime_seconds": 108.9,
   "sources": [
    "capability/aeci/data/raw/post_2026-12-04_figures.csv",
    "forecast/data/anthropic_releases.csv",
@@ -59,25 +59,25 @@
   },
   "released_frontier": {
    "2026-12-31": {
-    "median": 183.54,
+    "median": 183.32,
     "lo80": 179.4,
-    "hi80": 186.53,
+    "hi80": 186.65,
     "lo95": 179.4,
-    "hi95": 189.13
+    "hi95": 189.24
    },
    "2027-03-31": {
-    "median": 189.55,
-    "lo80": 184.1,
-    "hi80": 195.89,
+    "median": 189.7,
+    "lo80": 184.04,
+    "hi80": 195.95,
     "lo95": 179.4,
-    "hi95": 199.64
+    "hi95": 199.68
    },
    "2027-06-30": {
-    "median": 197.23,
-    "lo80": 187.8,
+    "median": 197.26,
+    "lo80": 187.85,
     "hi80": 205.1,
     "lo95": 183.79,
-    "hi95": 210.33
+    "hi95": 210.35
    }
   },
   "scenario_end_2027": {
@@ -99,6 +99,8 @@
   },
   "next_release": {
    "opus": {
+    "headline_number": "both cases",
+    "case_a_weight": 0.5,
     "case_a_nov_model_ships": 186.3,
     "case_b_other_checkpoint": {
      "median": 185.83,
@@ -108,6 +110,8 @@
     "expected_date": "2026-12-27"
    },
    "opus_overlay": {
+    "headline_number": "both cases",
+    "case_a_weight": 0.5,
     "case_a_nov_model_ships": 186.3,
     "case_b_other_checkpoint": {
      "median": 186.3,
@@ -117,6 +121,8 @@
     "expected_date": "2027-01-10"
    },
    "sonnet": {
+    "headline_number": "case b (low confidence: rests on three 2026 offsets)",
+    "case_a_weight": 0.1,
     "case_a_nov_model_ships": 186.3,
     "case_b_other_checkpoint": {
      "median": 184.79,
@@ -126,6 +132,8 @@
     "expected_date": "2027-01-11"
    },
    "fable": {
+    "headline_number": "both cases",
+    "case_a_weight": 0.5,
     "case_a_nov_model_ships": 186.3,
     "case_b_other_checkpoint": {
      "median": 188.21,
@@ -662,6 +670,13 @@
   ]
  },
  "display": {
+  "caveats": [
+   "All values are on the single AECI fit in Anthropic's 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable.",
+   "In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025\u201326).",
+   "Released-frontier band: an equal mix of a structural model and a simple trend model; the structural part lost its backtest at 6\u201312 months and its live form is untested.",
+   "Next-release values are two cases: the November internal model ships (186.3), or another checkpoint does (modelled from 3\u20135 past offsets).",
+   "Above about 200 the index itself is not well defined; the fan is cut at 200, and anything beyond mid-2027 is a scenario, not a tested forecast."
+  ],
   "main_chart_until": "2027-06-30",
   "scenario_until": "2027-12-31",
   "cap": 200.0,
@@ -1236,63 +1251,63 @@
     "lo95": 179.4,
     "lo80": 179.4,
     "lo50": 179.4,
-    "median": 183.54,
+    "median": 183.32,
     "hi50": 186.3,
-    "hi80": 186.53,
-    "hi95": 189.13,
+    "hi80": 186.65,
+    "hi95": 189.24,
     "beyond_tested": false
    },
    {
     "date": "2027-01-31",
     "lo95": 179.4,
     "lo80": 179.4,
-    "lo50": 183.42,
+    "lo50": 183.3,
     "median": 186.3,
-    "hi50": 187.33,
-    "hi80": 189.89,
-    "hi95": 192.75,
+    "hi50": 187.5,
+    "hi80": 190.02,
+    "hi95": 192.83,
     "beyond_tested": false
    },
    {
     "date": "2027-02-28",
     "lo95": 179.4,
-    "lo80": 182.13,
-    "lo50": 186.1,
-    "median": 186.73,
-    "hi50": 190.03,
-    "hi80": 192.78,
-    "hi95": 196.04,
+    "lo80": 182.09,
+    "lo50": 185.94,
+    "median": 186.99,
+    "hi50": 190.18,
+    "hi80": 192.87,
+    "hi95": 196.11,
     "beyond_tested": false
    },
    {
     "date": "2027-03-31",
     "lo95": 179.4,
-    "lo80": 184.1,
+    "lo80": 184.04,
     "lo50": 186.3,
-    "median": 189.55,
-    "hi50": 192.97,
-    "hi80": 195.89,
-    "hi95": 199.64,
+    "median": 189.7,
+    "hi50": 193.04,
+    "hi80": 195.95,
+    "hi95": 199.68,
     "beyond_tested": false
    },
    {
     "date": "2027-04-30",
     "lo95": 181.3,
-    "lo80": 185.82,
-    "lo50": 187.97,
-    "median": 192.08,
-    "hi50": 195.84,
-    "hi80": 199.0,
-    "hi95": 203.04,
+    "lo80": 185.76,
+    "lo50": 188.12,
+    "median": 192.14,
+    "hi50": 195.88,
+    "hi80": 199.03,
+    "hi95": 203.08,
     "beyond_tested": false
    },
    {
     "date": "2027-05-31",
     "lo95": 182.55,
     "lo80": 186.3,
-    "lo50": 190.1,
-    "median": 194.76,
-    "hi50": 198.7,
+    "lo50": 190.18,
+    "median": 194.78,
+    "hi50": 198.72,
     "hi80": 202.18,
     "hi95": 206.59,
     "beyond_tested": false
@@ -1300,23 +1315,23 @@
    {
     "date": "2027-06-30",
     "lo95": 183.79,
-    "lo80": 187.8,
-    "lo50": 192.41,
-    "median": 197.23,
-    "hi50": 201.51,
+    "lo80": 187.85,
+    "lo50": 192.45,
+    "median": 197.26,
+    "hi50": 201.52,
     "hi80": 205.1,
-    "hi95": 210.33,
+    "hi95": 210.35,
     "beyond_tested": false
    },
    {
     "date": "2027-07-31",
     "lo95": 184.8,
-    "lo80": 189.56,
-    "lo50": 194.45,
-    "median": 199.68,
+    "lo80": 189.57,
+    "lo50": 194.46,
+    "median": 199.69,
     "hi50": 204.26,
-    "hi80": 208.46,
-    "hi95": 213.78,
+    "hi80": 208.47,
+    "hi95": 213.8,
     "beyond_tested": false
    },
    {
@@ -1325,7 +1340,7 @@
     "lo80": 191.0,
     "lo50": 196.44,
     "median": 202.21,
-    "hi50": 207.23,
+    "hi50": 207.24,
     "hi80": 211.71,
     "hi95": 217.9,
     "beyond_tested": false
@@ -1349,7 +1364,7 @@
     "median": 207.01,
     "hi50": 212.63,
     "hi80": 218.1,
-    "hi95": 225.61,
+    "hi95": 225.64,
     "beyond_tested": false
    },
    {
@@ -1359,8 +1374,8 @@
     "lo50": 202.1,
     "median": 209.29,
     "hi50": 215.44,
-    "hi80": 221.48,
-    "hi95": 229.5,
+    "hi80": 221.49,
+    "hi95": 229.51,
     "beyond_tested": true
    },
    {
@@ -1514,85 +1529,85 @@
     "lo95": 179.4,
     "lo80": 179.4,
     "lo50": 179.4,
-    "median": 182.53,
-    "hi50": 186.3,
-    "hi80": 186.37,
-    "hi95": 189.0,
+    "median": 182.35,
+    "hi50": 186.03,
+    "hi80": 186.44,
+    "hi95": 189.1,
     "beyond_tested": false
    },
    {
     "date": "2027-01-31",
     "lo95": 179.4,
     "lo80": 179.4,
-    "lo50": 182.79,
+    "lo50": 182.59,
     "median": 186.3,
-    "hi50": 187.32,
-    "hi80": 189.92,
-    "hi95": 192.65,
+    "hi50": 187.51,
+    "hi80": 190.06,
+    "hi95": 192.74,
     "beyond_tested": false
    },
    {
     "date": "2027-02-28",
     "lo95": 179.4,
-    "lo80": 181.54,
-    "lo50": 185.86,
-    "median": 186.63,
-    "hi50": 189.98,
-    "hi80": 192.7,
-    "hi95": 195.9,
+    "lo80": 181.4,
+    "lo50": 185.66,
+    "median": 186.97,
+    "hi50": 190.18,
+    "hi80": 192.83,
+    "hi95": 196.07,
     "beyond_tested": false
    },
    {
     "date": "2027-03-31",
     "lo95": 179.4,
-    "lo80": 184.0,
+    "lo80": 183.93,
     "lo50": 186.3,
-    "median": 189.49,
-    "hi50": 192.93,
-    "hi80": 195.89,
-    "hi95": 199.6,
+    "median": 189.69,
+    "hi50": 193.02,
+    "hi80": 195.99,
+    "hi95": 199.69,
     "beyond_tested": false
    },
    {
     "date": "2027-04-30",
-    "lo95": 181.06,
-    "lo80": 185.72,
-    "lo50": 187.82,
-    "median": 192.02,
-    "hi50": 195.75,
-    "hi80": 198.95,
-    "hi95": 202.92,
+    "lo95": 181.04,
+    "lo80": 185.65,
+    "lo50": 188.01,
+    "median": 192.09,
+    "hi50": 195.81,
+    "hi80": 198.99,
+    "hi95": 202.97,
     "beyond_tested": false
    },
    {
     "date": "2027-05-31",
     "lo95": 182.5,
     "lo80": 186.3,
-    "lo50": 190.08,
-    "median": 194.68,
-    "hi50": 198.67,
-    "hi80": 202.04,
+    "lo50": 190.17,
+    "median": 194.72,
+    "hi50": 198.69,
+    "hi80": 202.05,
     "hi95": 206.7,
     "beyond_tested": false
    },
    {
     "date": "2027-06-30",
     "lo95": 183.68,
-    "lo80": 187.7,
-    "lo50": 192.3,
-    "median": 197.21,
-    "hi50": 201.43,
+    "lo80": 187.8,
+    "lo50": 192.38,
+    "median": 197.23,
+    "hi50": 201.44,
     "hi80": 205.1,
-    "hi95": 210.15,
+    "hi95": 210.17,
     "beyond_tested": false
    },
    {
     "date": "2027-07-31",
     "lo95": 184.78,
-    "lo80": 189.5,
-    "lo50": 194.42,
-    "median": 199.68,
-    "hi50": 204.3,
+    "lo80": 189.52,
+    "lo50": 194.45,
+    "median": 199.69,
+    "hi50": 204.31,
     "hi80": 208.38,
     "hi95": 213.91,
     "beyond_tested": false
@@ -1600,22 +1615,22 @@
    {
     "date": "2027-08-31",
     "lo95": 185.88,
-    "lo80": 191.0,
+    "lo80": 191.02,
     "lo50": 196.45,
-    "median": 202.2,
+    "median": 202.21,
     "hi50": 207.22,
-    "hi80": 211.74,
-    "hi95": 217.79,
+    "hi80": 211.76,
+    "hi95": 217.8,
     "beyond_tested": false
    },
    {
     "date": "2027-09-30",
     "lo95": 186.3,
     "lo80": 192.5,
-    "lo50": 198.4,
-    "median": 204.55,
+    "lo50": 198.41,
+    "median": 204.56,
     "hi50": 210.04,
-    "hi80": 214.89,
+    "hi80": 214.91,
     "hi95": 221.6,
     "beyond_tested": false
    },
@@ -1623,7 +1638,7 @@
     "date": "2027-10-31",
     "lo95": 187.66,
     "lo80": 193.89,
-    "lo50": 200.31,
+    "lo50": 200.32,
     "median": 207.02,
     "hi50": 212.66,
     "hi80": 218.11,
@@ -1637,8 +1652,8 @@
     "lo50": 202.12,
     "median": 209.26,
     "hi50": 215.5,
-    "hi80": 221.48,
-    "hi95": 229.43,
+    "hi80": 221.49,
+    "hi95": 229.45,
     "beyond_tested": true
    },
    {
@@ -1791,106 +1806,106 @@
     "lo95": 179.4,
     "lo80": 179.4,
     "lo50": 179.4,
-    "median": 185.81,
+    "median": 184.57,
     "hi50": 186.3,
     "hi80": 186.3,
-    "hi95": 188.47,
+    "hi95": 188.71,
     "beyond_tested": false
    },
    {
     "date": "2027-01-31",
     "lo95": 179.4,
     "lo80": 179.4,
-    "lo50": 186.3,
+    "lo50": 185.96,
     "median": 186.3,
-    "hi50": 186.52,
-    "hi80": 189.73,
-    "hi95": 192.75,
+    "hi50": 187.02,
+    "hi80": 190.07,
+    "hi95": 192.93,
     "beyond_tested": false
    },
    {
     "date": "2027-02-28",
     "lo95": 179.4,
-    "lo80": 186.3,
+    "lo80": 185.67,
     "lo50": 186.3,
-    "median": 186.3,
-    "hi50": 189.93,
-    "hi80": 192.92,
-    "hi95": 196.17,
+    "median": 186.54,
+    "hi50": 190.26,
+    "hi80": 193.09,
+    "hi95": 196.34,
     "beyond_tested": false
    },
    {
     "date": "2027-03-31",
-    "lo95": 185.05,
+    "lo95": 184.17,
     "lo80": 186.3,
     "lo50": 186.3,
-    "median": 189.78,
-    "hi50": 193.43,
-    "hi80": 196.57,
-    "hi95": 200.23,
+    "median": 190.07,
+    "hi50": 193.58,
+    "hi80": 196.69,
+    "hi95": 200.3,
     "beyond_tested": false
    },
    {
     "date": "2027-04-30",
     "lo95": 186.3,
     "lo80": 186.3,
-    "lo50": 188.87,
-    "median": 192.87,
-    "hi50": 196.72,
-    "hi80": 199.9,
-    "hi95": 203.95,
+    "lo50": 189.16,
+    "median": 193.02,
+    "hi50": 196.79,
+    "hi80": 199.94,
+    "hi95": 204.02,
     "beyond_tested": false
    },
    {
     "date": "2027-05-31",
     "lo95": 186.3,
-    "lo80": 187.9,
-    "lo50": 191.84,
-    "median": 196.05,
-    "hi50": 199.76,
-    "hi80": 203.36,
-    "hi95": 208.11,
+    "lo80": 188.13,
+    "lo50": 191.96,
+    "median": 196.08,
+    "hi50": 199.79,
+    "hi80": 203.38,
+    "hi95": 208.15,
     "beyond_tested": false
    },
    {
     "date": "2027-06-30",
     "lo95": 186.3,
-    "lo80": 190.3,
-    "lo50": 194.5,
-    "median": 198.8,
+    "lo80": 190.44,
+    "lo50": 194.54,
+    "median": 198.82,
     "hi50": 202.83,
-    "hi80": 206.53,
-    "hi95": 211.93,
+    "hi80": 206.54,
+    "hi95": 211.94,
     "beyond_tested": false
    },
    {
     "date": "2027-07-31",
-    "lo95": 187.91,
-    "lo80": 192.59,
-    "lo50": 196.93,
-    "median": 201.53,
+    "lo95": 188.01,
+    "lo80": 192.61,
+    "lo50": 196.95,
+    "median": 201.55,
     "hi50": 205.81,
-    "hi80": 210.03,
-    "hi95": 215.7,
+    "hi80": 210.05,
+    "hi95": 215.86,
     "beyond_tested": false
    },
    {
     "date": "2027-08-31",
-    "lo95": 189.74,
-    "lo80": 194.76,
-    "lo50": 199.44,
+    "lo95": 189.79,
+    "lo80": 194.77,
+    "lo50": 199.45,
     "median": 204.25,
-    "hi50": 208.91,
-    "hi80": 213.4,
+    "hi50": 208.92,
+    "hi80": 213.41,
     "hi95": 219.78,
     "beyond_tested": false
    },
    {
     "date": "2027-09-30",
     "lo95": 191.34,
-    "lo80": 196.72,
-    "lo50": 201.67,
-    "median": 206.86,
+    "lo80": 196.73,
+    "lo50": 201.68,
+    "median": 206.87,
     "hi50": 211.75,
     "hi80": 216.75,
     "hi95": 224.02,
@@ -1899,12 +1914,12 @@
    {
     "date": "2027-10-31",
     "lo95": 192.9,
-    "lo80": 198.78,
-    "lo50": 204.07,
-    "median": 209.44,
+    "lo80": 198.79,
+    "lo50": 204.08,
+    "median": 209.45,
     "hi50": 214.54,
-    "hi80": 220.25,
-    "hi95": 227.96,
+    "hi80": 220.26,
+    "hi95": 227.97,
     "beyond_tested": false
    },
    {
@@ -1933,7 +1948,7 @@
     "date": "2028-01-31",
     "lo95": 196.9,
     "lo80": 204.2,
-    "lo50": 210.5,
+    "lo50": 210.51,
     "median": 217.26,
     "hi50": 223.41,
     "hi80": 231.34,
@@ -2343,89 +2358,89 @@
    {
     "date": "2026-12-31",
     "lo95": 0.0,
-    "lo80": 0.19,
-    "lo50": 2.25,
-    "median": 5.56,
-    "hi50": 8.77,
-    "hi80": 11.29,
-    "hi95": 13.92,
+    "lo80": 0.48,
+    "lo50": 2.43,
+    "median": 6.06,
+    "hi50": 8.93,
+    "hi80": 11.35,
+    "hi95": 14.01,
     "beyond_tested": false
    },
    {
     "date": "2027-01-31",
     "lo95": 0.0,
-    "lo80": 0.87,
-    "lo50": 2.64,
-    "median": 4.97,
-    "hi50": 7.78,
-    "hi80": 11.26,
-    "hi95": 15.18,
+    "lo80": 0.96,
+    "lo50": 2.62,
+    "median": 4.92,
+    "hi50": 7.83,
+    "hi80": 11.4,
+    "hi95": 15.27,
     "beyond_tested": false
    },
    {
     "date": "2027-02-28",
     "lo95": 0.0,
-    "lo80": 1.32,
-    "lo50": 3.04,
-    "median": 5.5,
-    "hi50": 8.28,
-    "hi80": 11.23,
-    "hi95": 16.1,
+    "lo80": 1.3,
+    "lo50": 2.94,
+    "median": 5.36,
+    "hi50": 8.07,
+    "hi80": 11.01,
+    "hi95": 16.0,
     "beyond_tested": false
    },
    {
     "date": "2027-03-31",
     "lo95": 0.0,
-    "lo80": 1.49,
-    "lo50": 3.0,
-    "median": 5.47,
-    "hi50": 8.57,
-    "hi80": 11.71,
-    "hi95": 15.98,
+    "lo80": 1.45,
+    "lo50": 2.94,
+    "median": 5.33,
+    "hi50": 8.29,
+    "hi80": 11.31,
+    "hi95": 15.47,
     "beyond_tested": false
    },
    {
     "date": "2027-04-30",
-    "lo95": 0.16,
-    "lo80": 1.48,
-    "lo50": 2.94,
-    "median": 5.16,
-    "hi50": 8.24,
-    "hi80": 11.62,
-    "hi95": 16.35,
+    "lo95": 0.12,
+    "lo80": 1.47,
+    "lo50": 2.91,
+    "median": 5.12,
+    "hi50": 8.09,
+    "hi80": 11.31,
+    "hi95": 15.75,
     "beyond_tested": false
    },
    {
     "date": "2027-05-31",
     "lo95": 0.07,
-    "lo80": 1.44,
-    "lo50": 2.85,
-    "median": 5.0,
-    "hi50": 7.8,
-    "hi80": 11.09,
-    "hi95": 16.17,
+    "lo80": 1.42,
+    "lo50": 2.83,
+    "median": 4.99,
+    "hi50": 7.75,
+    "hi80": 10.91,
+    "hi95": 15.43,
     "beyond_tested": false
    },
    {
     "date": "2027-06-30",
     "lo95": 0.13,
     "lo80": 1.46,
-    "lo50": 2.81,
-    "median": 4.97,
-    "hi50": 7.58,
-    "hi80": 10.47,
-    "hi95": 15.16,
+    "lo50": 2.8,
+    "median": 4.95,
+    "hi50": 7.56,
+    "hi80": 10.4,
+    "hi95": 14.84,
     "beyond_tested": false
    },
    {
     "date": "2027-07-31",
-    "lo95": 0.25,
+    "lo95": 0.24,
     "lo80": 1.44,
     "lo50": 2.83,
     "median": 4.88,
-    "hi50": 7.45,
-    "hi80": 10.32,
-    "hi95": 14.43,
+    "hi50": 7.44,
+    "hi80": 10.28,
+    "hi95": 14.29,
     "beyond_tested": false
    },
    {
@@ -2434,9 +2449,9 @@
     "lo80": 1.41,
     "lo50": 2.79,
     "median": 4.88,
-    "hi50": 7.41,
-    "hi80": 10.14,
-    "hi95": 13.92,
+    "hi50": 7.4,
+    "hi80": 10.13,
+    "hi95": 13.9,
     "beyond_tested": false
    },
    {
@@ -2445,8 +2460,8 @@
     "lo80": 1.43,
     "lo50": 2.74,
     "median": 4.86,
-    "hi50": 7.39,
-    "hi80": 10.1,
+    "hi50": 7.38,
+    "hi80": 10.08,
     "hi95": 13.92,
     "beyond_tested": false
    },
@@ -2457,8 +2472,8 @@
     "lo50": 2.8,
     "median": 4.88,
     "hi50": 7.4,
-    "hi80": 10.18,
-    "hi95": 13.88,
+    "hi80": 10.17,
+    "hi95": 13.8,
     "beyond_tested": false
    },
    {
@@ -2466,10 +2481,10 @@
     "lo95": 0.13,
     "lo80": 1.32,
     "lo50": 2.77,
-    "median": 4.85,
-    "hi50": 7.38,
-    "hi80": 10.2,
-    "hi95": 14.13,
+    "median": 4.84,
+    "hi50": 7.37,
+    "hi80": 10.18,
+    "hi95": 14.12,
     "beyond_tested": true
    },
    {
@@ -2491,7 +2506,7 @@
     "median": 4.73,
     "hi50": 7.4,
     "hi80": 10.32,
-    "hi95": 14.55,
+    "hi95": 14.53,
     "beyond_tested": true
    },
    {
@@ -2635,20 +2650,20 @@
    {
     "rho": 0.0,
     "p_any_by_2026_12_31": 0.78,
-    "released_frontier_2026_12_31_median_structural": 186.3,
-    "p_new_released_record_by_2026_12_31": 0.733
+    "released_frontier_2026_12_31_median_structural": 185.45,
+    "p_new_released_record_by_2026_12_31": 0.712
    },
    {
     "rho": 0.5,
     "p_any_by_2026_12_31": 0.655,
-    "released_frontier_2026_12_31_median_structural": 185.63,
-    "p_new_released_record_by_2026_12_31": 0.626
+    "released_frontier_2026_12_31_median_structural": 184.31,
+    "p_new_released_record_by_2026_12_31": 0.613
    },
    {
     "rho": 1.0,
     "p_any_by_2026_12_31": 0.531,
-    "released_frontier_2026_12_31_median_structural": 181.8,
-    "p_new_released_record_by_2026_12_31": 0.522
+    "released_frontier_2026_12_31_median_structural": 181.75,
+    "p_new_released_record_by_2026_12_31": 0.52
    }
   ]
  },
@@ -2656,6 +2671,7 @@
   "opus": {
    "family": "opus",
    "in_headline": true,
+   "headline_number": "both cases",
    "variant": "dates: release forecaster model line",
    "case_a": {
     "label": "if the Nov 2026 internal model ships under this name",
@@ -2679,6 +2695,7 @@
    },
    "mixture": {
     "label": "case a with probability 0.5, else case b (the graded prediction)",
+    "case_a_weight": 0.5,
     "aeci": {
      "lo95": 178.73,
      "lo80": 181.8,
@@ -2724,6 +2741,7 @@
   "opus_overlay": {
    "family": "opus",
    "in_headline": true,
+   "headline_number": "both cases",
    "variant": "dates: Opus judgement overlay, the pause applied to Opus, Fable and Sonnet together",
    "case_a": {
     "label": "if the Nov 2026 internal model ships under this name",
@@ -2747,6 +2765,7 @@
    },
    "mixture": {
     "label": "case a with probability 0.5, else case b (the graded prediction)",
+    "case_a_weight": 0.5,
     "aeci": {
      "lo95": 179.18,
      "lo80": 182.51,
@@ -2792,6 +2811,7 @@
   "sonnet": {
    "family": "sonnet",
    "in_headline": true,
+   "headline_number": "case b (low confidence: rests on three 2026 offsets)",
    "variant": "dates: release forecaster model line",
    "case_a": {
     "label": "if the Nov 2026 internal model ships under this name",
@@ -2814,25 +2834,26 @@
     "p_above_released_frontier": 0.789
    },
    "mixture": {
-    "label": "case a with probability 0.5, else case b (the graded prediction)",
+    "label": "case a with probability 0.1, else case b (the graded prediction)",
+    "case_a_weight": 0.1,
     "aeci": {
-     "lo95": 173.34,
-     "lo80": 179.0,
-     "lo50": 184.21,
-     "median": 186.3,
-     "hi50": 186.3,
-     "hi80": 189.53,
-     "hi95": 196.35
+     "lo95": 171.4,
+     "lo80": 176.15,
+     "lo50": 180.79,
+     "median": 185.47,
+     "hi50": 187.72,
+     "hi80": 192.33,
+     "hi95": 198.98
     }
    },
    "aeci": {
-    "lo95": 173.34,
-    "lo80": 179.0,
-    "lo50": 184.21,
-    "median": 186.3,
-    "hi50": 186.3,
-    "hi80": 189.53,
-    "hi95": 196.35
+    "lo95": 171.4,
+    "lo80": 176.15,
+    "lo50": 180.79,
+    "median": 185.47,
+    "hi50": 187.72,
+    "hi80": 192.33,
+    "hi95": 198.98
    },
    "expected_date": {
     "q10": "2026-12-08",
@@ -2860,6 +2881,7 @@
   "fable": {
    "family": "fable",
    "in_headline": true,
+   "headline_number": "both cases",
    "variant": "dates: release forecaster model line",
    "case_a": {
     "label": "if the Nov 2026 internal model ships under this name",
@@ -2883,6 +2905,7 @@
    },
    "mixture": {
     "label": "case a with probability 0.5, else case b (the graded prediction)",
+    "case_a_weight": 0.5,
     "aeci": {
      "lo95": 180.41,
      "lo80": 184.36,
@@ -3650,6 +3673,33 @@
     "sonnet_median": 186.3
    }
   ],
+  "sensitivity_sonnet_case_a_weight": [
+   {
+    "case_a_weight": 0.0,
+    "median": 184.71,
+    "lo80": 175.84,
+    "hi80": 192.92,
+    "hi50": 188.27,
+    "lo50": 180.23
+   },
+   {
+    "case_a_weight": 0.1,
+    "median": 185.45,
+    "lo80": 176.33,
+    "hi80": 192.43,
+    "hi50": 187.66,
+    "lo50": 180.81
+   },
+   {
+    "case_a_weight": 0.5,
+    "median": 186.3,
+    "lo80": 179.16,
+    "hi80": 189.63,
+    "hi50": 186.3,
+    "lo50": 184.35
+   }
+  ],
+  "sonnet_case_a_weight_note": "Orchestrator judgement (v3.1): 0.10. Sonnet has never been Anthropic's top internal model in 2026; testers report Sonnet Next and Opus Next as separate models.",
   "paths": {
    "dates": [
     "2026-12-31",

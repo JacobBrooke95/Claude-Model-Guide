@@ -184,6 +184,9 @@ def generate(out) -> str:
     L.append("\nShare of first post-pause Opus/Fable/Sonnet releases that are the frozen Nov model (case a):\n\n")
     L.append(table(s["sensitivity_freeze_share"], ["p_freeze", "opus_median", "fable_median", "sonnet_median"],
                    ["Case-a share", "Next Opus median", "Next Fable median", "Next Sonnet median"]))
+    L.append("\nNext Sonnet (graded mixture) by case-(a) weight; v3.1 uses 0.10 (orchestrator judgement):\n\n")
+    L.append(table(s["sensitivity_sonnet_case_a_weight"], ["case_a_weight", "median", "lo50", "hi50", "lo80", "hi80"],
+                   ["Case-a weight", "Median", "50% lo", "50% hi", "80% lo", "80% hi"]))
     return "".join(L)
 
 

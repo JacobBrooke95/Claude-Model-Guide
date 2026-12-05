@@ -11,9 +11,9 @@ Inputs you add when values are published:
 
 Mapping a later fit onto the post's scale (all shared models, nothing chosen by hand):
   4 or more shared  affine least squares; sd = residual sd
-  1 to 3 shared     shift by the mean difference; sd = sqrt(spread^2 + (STRETCH_SD x distance)^2 + 1),
-                    where distance = how far the value lies from the shared models (refits stretch
-                    the top by 1.2-1.9x, so a one-model shift is uncertain far from the anchor)
+  1 to 3 shared     anchor on the shared models, distances divided by STRETCH_PRIOR (1.15: later refits
+                    have stretched the recent top, so a plain shift would err one way);
+                    sd = sqrt(spread^2 + (STRETCH_SD x distance)^2 + 1)
   none              unmappable: the prediction stays open (and expires at its expiry date)
 
 Outputs: scorecard.csv (appended; one row per prediction, never re-graded), 'expired' rows for
@@ -46,6 +46,9 @@ QK = [("lo95", 0.025), ("lo80", 0.10), ("lo50", 0.25), ("median", 0.5), ("hi50",
       ("hi95", 0.975)]
 MIN_AFFINE = 4
 STRETCH_SD = 0.25     # sd of the slope of a refit relative to the post (observed stretches 1.06 to 1.9)
+STRETCH_PRIOR = 1.15  # v3.1: a later refit is expected to stretch the recent top relative to the post (observed
+                      # 1.06 for Nov 6 -> post, 1.2-1.9 card to card), so the low-overlap map divides distances
+                      # from the shared models by this instead of assuming no stretch (one-sided error otherwise)
 
 
 class Unmappable(ValueError):
@@ -72,11 +75,13 @@ def map_to_post(new_fit: dict, post: dict | None = None, value: float | None = N
         res = y - (a + b * x)
         sd = float(np.sqrt((res ** 2).sum() / max(len(x) - 2, 1)))
         return float(a), float(b), sd, len(common), "affine"
-    shift = float(np.mean(y - x))
-    spread = float(np.std(y - x)) if len(common) > 1 else 0.0
+    # 1-3 shared models: anchor on their mean, compress distances by the expected stretch
+    b = 1.0 / STRETCH_PRIOR
+    a = float(np.mean(y) - b * np.mean(x))
+    spread = float(np.std(y - (a + b * x))) if len(common) > 1 else 0.0
     dist = 0.0 if value is None else float(np.min(np.abs(x - value)))
     sd = float(np.sqrt(spread ** 2 + (STRETCH_SD * dist) ** 2 + 1.0))
-    return shift, 1.0, sd, len(common), "shift"
+    return a, b, sd, len(common), "anchor + stretch prior"
 
 
 def quantile_samples(p: dict, n=4000):

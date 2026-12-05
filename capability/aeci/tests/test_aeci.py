@@ -295,7 +295,8 @@ def test_map_to_post_identity_uses_every_shared_model():
 def test_map_to_post_fallbacks():
     post = grade.post_values()
     a, b, sd, n, method = grade.map_to_post({"Opus 5.5": 175.0}, post, value=167.0)
-    assert method == "shift" and n == 1 and b == 1.0 and a == pytest.approx(2.4)
+    assert method.startswith("anchor") and n == 1 and b == pytest.approx(1 / grade.STRETCH_PRIOR)
+    assert a + b * 175.0 == pytest.approx(177.4)          # the shared model maps onto its post value
     assert sd > 2.0                      # 8 points from the anchor: the stretch uncertainty counts
     with pytest.raises(grade.Unmappable):
         grade.map_to_post({"Some other model": 180.0}, post)
@@ -339,8 +340,8 @@ def test_grade_one_overlap_card_does_not_crash(tmp_path):
     (d / "resolutions.csv").write_text("prediction_id,fit_id,model,value,source,published\n"
                                        "next_opus,onecard,Opus 5.6,184.0,test,2027-01-01\n")
     rows = grade.grade(dt.date(2027, 1, 2), hist=h, data=d, scorecard=tmp_path / "sc.csv")
-    assert rows[0]["status"] == "resolved" and rows[0]["map_method"] == "shift"
-    assert rows[0]["mapped"] == pytest.approx(186.4)
+    assert rows[0]["status"] == "resolved" and rows[0]["map_method"].startswith("anchor")
+    assert rows[0]["mapped"] == pytest.approx(177.4 + 9.0 / grade.STRETCH_PRIOR, abs=0.01)
 
 
 def test_grade_unmappable_does_not_abort(tmp_path):
@@ -389,3 +390,20 @@ def test_frozen_predictions_cover_required_quantities():
         for c in ("2026-12-31", "2027-03-31", "2027-06-30", "2027-12-31"):
             assert f"{s}_frontier_{c}" in ids
     assert all(p.get("expires") and p.get("resolution") for p in d["predictions"])
+
+
+def test_sonnet_case_a_weight_v31():
+    nr = OUT["next_release"]
+    assert nr["sonnet"]["mixture"]["case_a_weight"] == 0.10
+    assert nr["opus"]["mixture"]["case_a_weight"] == 0.5 and nr["fable"]["mixture"]["case_a_weight"] == 0.5
+    m = nr["sonnet"]["mixture"]["aeci"]
+    assert not (m["median"] == m["hi50"] == 186.3)        # the v3 artefact
+    ws = [r["case_a_weight"] for r in OUT["scenarios"]["sensitivity_sonnet_case_a_weight"]]
+    assert ws == [0.0, 0.1, 0.5]
+    assert OUT["headline"]["next_release"]["sonnet"]["headline_number"].startswith("case b")
+
+
+def test_display_caveats_verbatim():
+    c = OUT["display"]["caveats"]
+    assert len(c) == 5 and c[0].startswith("All values are on the single AECI fit")
+    assert c[4].endswith("is a scenario, not a tested forecast.")

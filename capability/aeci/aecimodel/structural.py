@@ -26,6 +26,10 @@ from .common import DATA_CUTOFF, HORIZONS_M, add_months, to_date, yr
 
 VALUE_SD = 1.0
 P_FREEZE = 0.5
+# v3.1 (orchestrator judgement after the v3 verification): case-(a) weight per family. Sonnet has never
+# been Anthropic's top internal model in 2026 and testers report Sonnet Next and Opus Next as separate
+# models, so 'the Nov internal model ships as Sonnet' gets 0.10, not 0.5. Sensitivity: 0 / 0.10 / 0.5.
+P_FREEZE_BY_FAMILY = {"opus": 0.5, "fable": 0.5, "sonnet": 0.10}
 PAUSE_DATE = "2026-11-30"
 FRONTIER_FAMS = ("opus", "fable")
 FREEZE_FAMS = ("opus", "fable", "sonnet")
@@ -153,7 +157,7 @@ def lag_pool(models: pd.DataFrame, before_t=None):
 
 
 def simulate_releases(look: PathLookup, rel_model, fam_points, models, n, rng, horizon_end,
-                      variant="model", rho=RHO, eci_extra_sd=0.0, p_freeze=P_FREEZE):
+                      variant="model", rho=RHO, eci_extra_sd=0.0, p_freeze=None):
     """Successive releases per family up to horizon_end: dict fam -> list of (D, V, te).
 
     The first release dates of the four families are drawn jointly (Gaussian copula, one
@@ -181,7 +185,9 @@ def simulate_releases(look: PathLookup, rel_model, fam_points, models, n, rng, h
             L = rng.choice(lags, n) / 365.0
             te = D - L
             if k == 0 and fam in FREEZE_FAMS:
-                frz = rng.random(n) < p_freeze
+                pf = P_FREEZE_BY_FAMILY.get(fam, P_FREEZE) if p_freeze is None else (
+                    p_freeze.get(fam, P_FREEZE) if isinstance(p_freeze, dict) else p_freeze)
+                frz = rng.random(n) < pf
                 te = np.where(frz, np.minimum(te, pause), te)
             O = sample_offsets(offs, sds, n, rng, SMALL_N_SD.get(fam, 0.0))
             I_te = look.at(te)
