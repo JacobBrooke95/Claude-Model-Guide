@@ -1,0 +1,56 @@
+fit,card_date,model,value,own_card,value_type,public_date,fit_order,t_internal
+opus4.8,2026-05-28,Mythos Preview,158.3,0,printed,2026-04-07,0,2026.246
+opus4.8,2026-05-28,Opus 4.7,154.1,0,printed,2026-04-16,0,2026.274
+opus4.8,2026-05-28,Opus 4.8,155.5,1,printed,2026-05-28,0,2026.378
+fable5,2026-06-09,Mythos Preview,158.91,0,printed,2026-04-07,1,2026.246
+fable5,2026-06-09,Fable 5,161.29,1,printed,2026-06-09,1,2026.413
+opus5,2026-07-24,Fable 5,161.3,0,printed,2026-06-09,2,2026.413
+opus5,2026-07-24,Opus 5,162.1,1,printed,2026-07-24,2,2026.539
+fable5.1,2026-09-01,Fable 5,159.46,0,printed,2026-06-09,3,2026.413
+fable5.1,2026-09-01,Opus 5,160.73,0,printed,2026-07-24,3,2026.539
+fable5.1,2026-09-01,Fable 5.1,161.98,1,printed,2026-09-01,3,2026.597
+opus5.5,2026-09-22,Mythos Preview,161.88,0,printed,2026-04-07,4,2026.246
+opus5.5,2026-09-22,Fable 5,164.49,0,printed,2026-06-09,4,2026.413
+opus5.5,2026-09-22,Opus 5,165.18,0,printed,2026-07-24,4,2026.539
+opus5.5,2026-09-22,Fable 5.1,168.12,0,printed,2026-09-01,4,2026.597
+opus5.5,2026-09-22,Opus 5.5,169.36,1,printed,2026-09-22,4,2026.687
+sonnet5.5,2026-09-28,Opus 5.5,169.12,0,printed,2026-09-22,5,2026.687
+sonnet5.5,2026-09-28,Sonnet 5.5,167.93,1,printed,2026-09-28,5,
+haiku5.5,2026-10-07,Opus 5.5,174.56,0,printed,2026-09-22,6,2026.687
+haiku5.5,2026-10-07,Haiku 5.5,167.11,1,printed,2026-10-07,6,
+fable5.2,2026-11-09,Claude 3 Opus,124.7,0,figure_read,2024-03-04,7,2024.162
+fable5.2,2026-11-09,3.5 Sonnet,130.0,0,anchor_by_definition,2024-06-20,7,2024.457
+fable5.2,2026-11-09,3.6 Sonnet,133.7,0,figure_read,2024-10-22,7,2024.775
+fable5.2,2026-11-09,3.7 Sonnet,141.3,0,figure_read,2025-02-24,7,2025.134
+fable5.2,2026-11-09,Opus 4,144.7,0,figure_read,2025-05-22,7,2025.378
+fable5.2,2026-11-09,Sonnet 4.5,147.7,0,figure_read,2025-09-29,7,2025.723
+fable5.2,2026-11-09,Opus 4.5,152.2,0,figure_read,2025-11-24,7,2025.882
+fable5.2,2026-11-09,Opus 4.6,157.3,0,figure_read,2026-02-05,7,2026.063
+fable5.2,2026-11-09,Mythos Preview,165.71,0,printed,2026-04-07,7,2026.246
+fable5.2,2026-11-09,Fable 5,168.68,0,printed,2026-06-09,7,2026.413
+fable5.2,2026-11-09,Opus 5,169.4,0,printed,2026-07-24,7,2026.539
+fable5.2,2026-11-09,Fable 5.1,172.62,0,printed,2026-09-01,7,2026.597
+fable5.2,2026-11-09,Opus 5.5,174.78,0,printed,2026-09-22,7,2026.687
+fable5.2,2026-11-09,Fable 5.2,177.12,1,printed,2026-11-09,7,2026.723
+fable5.2,2026-11-09,Internal Model (Nov 6 card),178.78,0,printed,,7,
+post,2026-12-04,Claude 2,117.0,0,post_figure_data,2023-07-11,8,2023.523
+post,2026-12-04,Claude 3 Opus,124.2,0,post_figure_data,2024-03-04,8,2024.162
+post,2026-12-04,3.5 Sonnet,130.0,0,post_figure_data,2024-06-20,8,2024.457
+post,2026-12-04,3.6 Sonnet,132.9,0,post_figure_data,2024-10-22,8,2024.775
+post,2026-12-04,3.7 Sonnet,140.5,0,post_figure_data,2025-02-24,8,2025.134
+post,2026-12-04,Opus 4,143.5,0,post_figure_data,2025-05-22,8,2025.378
+post,2026-12-04,Opus 4.1 (no thinking),139.4,0,post_figure_data,2025-08-05,8,2025.572
+post,2026-12-04,Sonnet 4.5,148.0,0,post_figure_data,2025-09-29,8,2025.723
+post,2026-12-04,Opus 4.5,151.8,0,post_figure_data,2025-11-24,8,2025.882
+post,2026-12-04,Opus 4.6,157.6,0,post_figure_data,2026-02-05,8,2026.063
+post,2026-12-04,Mythos Preview,168.0,0,post_figure_data,2026-04-07,8,2026.246
+post,2026-12-04,Opus 4.7,161.1,0,post_figure_data,2026-04-16,8,2026.274
+post,2026-12-04,Opus 4.8,164.4,0,post_figure_data,2026-05-28,8,2026.378
+post,2026-12-04,Fable 5,169.9,0,post_figure_data,2026-06-09,8,2026.413
+post,2026-12-04,Opus 5,170.7,0,post_figure_data,2026-07-24,8,2026.539
+post,2026-12-04,Fable 5.1,174.6,0,post_figure_data,2026-09-01,8,2026.597
+post,2026-12-04,Internal model Aug 2026,175.8,0,post_figure_data,,8,2026.597
+post,2026-12-04,Opus 5.5,177.4,0,post_figure_data,2026-09-22,8,2026.687
+post,2026-12-04,Fable 5.2,179.4,0,post_figure_data,2026-11-09,8,2026.723
+post,2026-12-04,Internal model Sep 2026,181.8,0,post_figure_data,,8,2026.731
+post,2026-12-04,Internal model Nov 2026,186.3,0,post_figure_data,,8,2026.857

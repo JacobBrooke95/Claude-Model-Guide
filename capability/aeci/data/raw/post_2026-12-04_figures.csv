@@ -1,0 +1,106 @@
+figure,series,x,y,label,x_meaning,y_meaning
+fig1_anthropic,rel,2023.197,0.3133,Claude 1,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2023.523,0.3079,Claude 2,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2024.162,0.2949,Claude 3 Opus,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2024.457,0.2787,3.5 Sonnet,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2024.775,0.2787,3.6 Sonnet,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2025.134,0.2787,3.7 Sonnet,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2025.378,0.2693,Opus 4,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2025.572,0.2693,Opus 4.1,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2025.882,0.2639,Opus 4.5,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2026.063,0.2639,Opus 4.6,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2026.246,0.2503,Mythos Preview,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2026.413,0.2502,Fable 5,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2026.597,0.2481,Fable 5.1,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2026.687,0.2429,Opus 5.5,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,rel,2026.723,0.2367,Fable 5.2,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,oth,2025.723,0.2697,Sonnet 4.5,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,oth,2026.274,0.259,Opus 4.7,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,oth,2026.378,0.2579,Opus 4.8,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,oth,2026.539,0.2551,Opus 5,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,int,2026.597,0.2381,Internal model Aug 2026,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,int,2026.731,0.2305,Internal model Sep 2026,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig1_anthropic,int,2026.857,0.2246,Internal model Nov 2026,internal-release date (decimal year),"pretraining loss, Anthropic codebase"
+fig2,ant,2023.523,117.0,Claude 2,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2024.162,124.2,Claude 3 Opus,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2024.457,130.0,3.5 Sonnet,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2024.775,132.9,3.6 Sonnet,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2025.134,140.5,3.7 Sonnet,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2025.378,143.5,Opus 4,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2025.723,148.0,Sonnet 4.5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2025.882,151.8,Opus 4.5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.063,157.6,Opus 4.6,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.274,161.1,Opus 4.7,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.378,164.4,Opus 4.8,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.413,169.9,Fable 5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.539,170.7,Opus 5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.597,174.6,Fable 5.1,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.687,177.4,Opus 5.5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,ant,2026.723,179.4,Fable 5.2,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2023.446,120.2,GPT-4,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2023.846,123.3,GPT-4 Turbo,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2024.364,127.3,GPT-4o,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2024.698,134.4,o1-preview,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2024.961,142.5,o1,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2025.287,148.8,o3,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2025.597,151.6,GPT-5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2025.942,156.4,GPT-5.2,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2026.172,160.2,GPT-5.4,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2026.307,162.6,GPT-5.5,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2026.517,165.8,GPT-5.6 Sol,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2026.671,173.6,GPT-6 Astra,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oai,2026.876,176.4,GPT-6.2 Astra,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oth,2025.572,139.4,Opus 4.1 (no thinking),internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,oth,2026.246,168.0,Mythos Preview,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,int,2026.597,175.8,Internal model Aug 2026,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,int,2026.731,181.8,Internal model Sep 2026,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig2,int,2026.857,186.3,Internal model Nov 2026,internal-release date (decimal year); Claude 2 and OpenAI at public release,AECI (post's fit)
+fig1_openai,rel,2022.204,0.9865,GPT-3.5,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2023.203,0.9135,GPT-4,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2023.869,0.9095,GPT-4 Turbo,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2024.37,0.9044,GPT-4o / o1,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2025.119,0.8765,GPT-4.5,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2025.286,0.9024,GPT-4.1 / o3,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2025.621,0.8933,GPT-5 / 5.1,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2025.952,0.8884,GPT-5.2,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2026.119,0.8713,GPT-5.3-Codex / 5.4,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2026.287,0.8483,GPT-5.5,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2026.534,0.8283,GPT-5.6 Sol,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2026.703,0.7833,GPT-6 Astra,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,rel,2026.869,0.7613,GPT-6.2 Astra,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig1_openai,int,2026.869,0.7324,Unreleased model,date (decimal year),"pretraining loss, OpenAI codebase (not comparable with Anthropic's)"
+fig3_anthropic,rel,0.2949,124.2,Claude 3 Opus,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2787,130.0,3.5 Sonnet,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2787,132.9,3.6 Sonnet,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2787,140.5,3.7 Sonnet,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2693,143.5,Opus 4,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2697,148.0,Sonnet 4.5,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2639,151.8,Opus 4.5,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2639,157.6,Opus 4.6,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.259,161.1,Opus 4.7,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2579,164.4,Opus 4.8,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2502,169.9,Fable 5,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2551,170.7,Opus 5,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2481,174.6,Fable 5.1,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2429,177.4,Opus 5.5,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,rel,0.2367,179.4,Fable 5.2,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,oth,0.2693,139.4,Opus 4.1 (no thinking),"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,oth,0.2503,168.0,Mythos Preview,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,int,0.2381,175.8,Internal model Aug 2026,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,int,0.2305,181.8,Internal model Sep 2026,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_anthropic,int,0.2246,186.3,Internal model Nov 2026,"pretraining loss, Anthropic codebase",AECI (post's fit)
+fig3_openai,rel,0.9135,120.2,GPT-4,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.9095,123.3,GPT-4 Turbo,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.9044,127.3,GPT-4o,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.9044,134.4,o1-preview,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.9044,142.5,o1,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.9024,148.8,o3,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.8933,151.6,GPT-5,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.8884,156.4,GPT-5.2,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.8713,160.2,GPT-5.4,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.8483,162.6,GPT-5.5,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.8283,165.8,GPT-5.6 Sol,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.7833,173.6,GPT-6 Astra,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,rel,0.7613,176.4,GPT-6.2 Astra,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,oth,0.8765,136.8,GPT-4.5,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
+fig3_openai,oth,0.9024,137.0,GPT-4.1,"pretraining loss, OpenAI codebase",AECI (post's fit; public settings)
