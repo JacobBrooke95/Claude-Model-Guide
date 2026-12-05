@@ -75,3 +75,59 @@ class ReleaseModel:
         out = {k: t[k] for k in ("q10", "q25", "median", "q75", "q90") if k in t}
         out["p_by_2026_12_31"] = round(float(t["by"]["2026-12-31"]), 3) if "by" in t and "2026-12-31" in t["by"] else None
         return out
+
+
+# ----------------------------------------------------------------------------------------
+# v3: release-date dependence and a pause shared across families
+
+
+def pause_cdf(t: dict, as_of, form: dict):
+    """Apply the overlay's hazard-multiplier form (multiplier m from `start` to `hold_end`, then a
+    linear return to 1 over `decay_days`) to any family's daily pmf, as the Opus overlay does."""
+    pmf = np.asarray(t["pmf180"], float)
+    S, S_model, out = 1.0, 1.0, []
+    start, hold, decay = to_date(form["start"]), to_date(form["hold_end"]), int(form["decay_days"])
+    m0 = float(form["multiplier"])
+    for d in range(len(pmf)):
+        day = as_of + dt.timedelta(days=d)
+        h = pmf[d] / S_model if S_model > 1e-12 else 0.0     # the model's own daily hazard
+        S_model -= pmf[d]
+        if day < start:
+            m = 1.0
+        elif day <= hold:
+            m = m0
+        else:
+            m = m0 + (1 - m0) * min((day - hold).days / decay, 1.0)
+        S *= 1 - min(m * h, 1.0)
+        out.append(1 - S)
+    tt = dict(t)
+    tt["cdf180"] = out
+    ratio = (1 - out[-1]) / max(1 - float(np.asarray(t["cdf180"])[-1]), 1e-9)
+    # later 'by' points keep the survival ratio reached at day 179 (as the overlay's definition says)
+    tt["by"] = {k: 1 - (1 - float(v)) * ratio for k, v in t.get("by", {}).items()}
+    for k in ("q10", "q25", "median", "q75", "q90"):
+        tt.pop(k, None)
+    return tt
+
+
+def build_pause_cdfs(rm: "ReleaseModel", families=("opus", "fable", "sonnet")):
+    form = rm.overlay["form"] if rm.overlay else None
+    if form is None:
+        return {}
+    return {f + "_pause": _cdf_from(pause_cdf(rm.fc["targets"][TARGET[f]]["with_signals"], rm.as_of, form), rm.as_of)
+            for f in families}
+
+
+def sample_joint(rm: "ReleaseModel", keys: dict, n, rng, rho):
+    """Days to the next release for several families jointly: Gaussian copula with one common
+    factor (correlation rho between any two families); each margin is the forecaster's own cdf.
+    keys: family -> cdf key in rm.cdf."""
+    from scipy import stats
+    c = rng.standard_normal(n)
+    out = {}
+    for f, key in keys.items():
+        z = np.sqrt(rho) * c + np.sqrt(1 - rho) * rng.standard_normal(n)
+        u = stats.norm.cdf(z)
+        days, cdf = rm.cdf[key]
+        out[f] = np.interp(u * cdf[-1], np.concatenate([[0.0], cdf]), np.concatenate([[0.0], days]))
+    return out

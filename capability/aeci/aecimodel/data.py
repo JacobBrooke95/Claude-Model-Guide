@@ -162,17 +162,35 @@ def build_all(write=True):
     return dict(models=models, openai=oai, fits=fits, eci=eci)
 
 
-def load_all():
-    """Read the derived tables (after build_all) with dates parsed."""
-    m = pd.read_csv(DATA / "models.csv")
+FILES = {"models": "models.csv", "openai": "openai.csv", "fits": "card_fits.csv", "eci": "public_eci.csv"}
+
+
+def load_all(sources=None):
+    """Read the derived tables (after build_all) with dates parsed. `sources` may map each key to a
+    file-like object instead of the file in data/ (used by normalise)."""
+    src = sources or {k: DATA / v for k, v in FILES.items()}
+    m = pd.read_csv(src["models"])
     for c in ("internal_date", "public_date"):
         m[c] = pd.to_datetime(m[c]).dt.date
     m.loc[m.kind == "internal", "public_date"] = None
-    o = pd.read_csv(DATA / "openai.csv")
-    f = pd.read_csv(DATA / "card_fits.csv")
-    e = pd.read_csv(DATA / "public_eci.csv")
+    o = pd.read_csv(src["openai"])
+    f = pd.read_csv(src["fits"])
+    e = pd.read_csv(src["eci"])
     e["public_date"] = pd.to_datetime(e["public_date"]).dt.date
     return dict(models=m, openai=o, fits=f, eci=e)
+
+
+def normalise(built: dict):
+    """The tables from build_all(write=False), round-tripped through CSV in memory so they are
+    exactly what load_all would read from disk, without writing anything."""
+    import io
+    src = {}
+    for k in FILES:
+        buf = io.StringIO()
+        built[k].to_csv(buf, index=False)
+        buf.seek(0)
+        src[k] = buf
+    return load_all(src)
 
 
 def check_against_site(models: pd.DataFrame) -> list[str]:

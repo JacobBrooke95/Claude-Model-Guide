@@ -99,23 +99,42 @@ class PathLookup:
 # offsets and lags
 
 
+DISCLOSED_FROM = 2026.58   # 2026-08-01: from here on the post shows unreleased internal models
+SMALL_N_SD = {"opus": 1.5, "fable": 1.5, "sonnet": 2.0, "haiku": 3.0}
+RHO = 0.5                  # release-date correlation between families (judgement; sensitivity 0 / 0.5 / 1)
+
+
 def offset_pool(fam_points: pd.DataFrame, family, before_t=None, eci_extra_sd=0.0):
-    """(offsets, sds) for a family group, from models public before `before_t` (decimal year)."""
+    """(offsets, sds) for a family group, from models public before `before_t` (decimal year).
+
+    v3 (independent review, blocker 1):
+      Opus/Fable: before Aug 2026 the internal frontier IS the released models, so a record
+        release has offset 0 by construction. Those structural zeros are dropped; kept are
+        offsets measured while internal models are disclosed (internal date from Aug 2026) and
+        the deliberately sub-frontier releases (offset > 0, e.g. Opus 4.7, 4.8).
+      Sonnet: releases from 2026 only (in 2024-25 Sonnet was the flagship).
+      Haiku: all (two models).
+    The no-thinking configuration is never used. Each offset's sd includes its mapping sd and,
+    for models without a post internal date, the spread over the observed lags."""
     d = fam_points[~fam_points.name.str.contains("no thinking")].copy()
     if before_t is not None:
         d = d[[yr(p) < before_t for p in d.public_date]]
     if family in FRONTIER_FAMS:
-        d = d[d.family.isin(FRONTIER_FAMS) & (d.t_internal >= 2025.0)]
+        d = d[d.family.isin(FRONTIER_FAMS) & (d.t_internal >= 2025.0)
+              & ((d.t_internal >= DISCLOSED_FROM) | (d.offset > 1e-9))]
+    elif family == "sonnet":
+        d = d[(d.family == "sonnet") & (d.t_internal >= 2026.0)]
     else:
         d = d[d.family == family]
     sd = d.sd.values.astype(float)
     sd = np.where(d.source.str.startswith("public ECI").values, np.sqrt(sd ** 2 + eci_extra_sd ** 2), sd)
-    return d.offset.values.astype(float), sd
+    lag_sd = d["offset_lag_sd"].fillna(0).values.astype(float) if "offset_lag_sd" in d else 0.0
+    return d.offset.values.astype(float), np.sqrt(sd ** 2 + lag_sd ** 2)
 
 
 def sample_offsets(offs, sds, n, rng, small_n_sd=0.0):
     if len(offs) == 0:
-        return np.zeros(n)
+        return np.maximum(rng.standard_normal(n) * max(small_n_sd, 2.0), 0.0)
     i = rng.integers(0, len(offs), n)
     o = offs[i] + rng.standard_normal(n) * np.sqrt(sds[i] ** 2 + small_n_sd ** 2)
     return np.maximum(o, 0.0)
@@ -134,18 +153,27 @@ def lag_pool(models: pd.DataFrame, before_t=None):
 
 
 def simulate_releases(look: PathLookup, rel_model, fam_points, models, n, rng, horizon_end,
-                      opus_key="opus", eci_extra_sd=0.0, p_freeze=P_FREEZE):
-    """For each family: the list of (dates, values) arrays for successive releases up to horizon_end.
-    Returns dict fam -> list of (D (n,), V (n,)) and the first-release extras."""
+                      variant="model", rho=RHO, eci_extra_sd=0.0, p_freeze=P_FREEZE):
+    """Successive releases per family up to horizon_end: dict fam -> list of (D, V, te).
+
+    The first release dates of the four families are drawn jointly (Gaussian copula, one
+    common factor, correlation `rho`), each margin the release forecaster's own distribution:
+    variant 'model' = the model line; 'pause' = the 11-30 pause applied to Opus, Fable and
+    Sonnet together (the Opus judgement overlay's hazard form; for Opus it reproduces the
+    published overlay curve). p_freeze = share of first Opus/Fable/Sonnet releases that are the
+    checkpoint frozen at the pause (case a); the rest are case b (a later checkpoint)."""
+    from .releases import build_pause_cdfs, sample_joint
     t0 = rel_model.t_as_of()
     lags = lag_pool(models)
     pause = yr(PAUSE_DATE)
+    if variant == "pause" and "opus_pause" not in rel_model.cdf:
+        rel_model.cdf.update(build_pause_cdfs(rel_model))
+    keys = {f: (f + "_pause" if variant == "pause" and f != "haiku" else f) for f in ("opus", "sonnet", "fable", "haiku")}
+    first = sample_joint(rel_model, keys, n, rng, rho)
     out = {}
-    small = {"haiku": 3.0, "sonnet": 1.0}
     for fam in ("opus", "sonnet", "fable", "haiku"):
         offs, sds = offset_pool(fam_points, fam, eci_extra_sd=eci_extra_sd)
-        key = opus_key if fam == "opus" else fam
-        D = t0 + rel_model.sample_next(key, n, rng) / 365.0
+        D = t0 + first[fam] / 365.0
         seq = []
         k = 0
         alive = np.ones(n, bool)
@@ -155,8 +183,11 @@ def simulate_releases(look: PathLookup, rel_model, fam_points, models, n, rng, h
             if k == 0 and fam in FREEZE_FAMS:
                 frz = rng.random(n) < p_freeze
                 te = np.where(frz, np.minimum(te, pause), te)
-            O = sample_offsets(offs, sds, n, rng, small.get(fam, 0.0))
-            V = release_value(look.at(te), O, rng)
+            O = sample_offsets(offs, sds, n, rng, SMALL_N_SD.get(fam, 0.0))
+            I_te = look.at(te)
+            V = release_value(I_te, O, rng)
+            if k == 0 and fam in FREEZE_FAMS:
+                V = np.where(frz, I_te, V)    # case a: the internal model frozen at the pause ships as is
             seq.append((D.copy(), V, te))
             D = D + rel_model.sample_gaps(fam, n, rng) / 365.0
             alive = D <= horizon_end
@@ -219,7 +250,7 @@ def backtest_next_release(models, fam_points, rng, leads=(1, 3), n=2000):
             lags = lag_pool(models, before_t=to)
             L = rng.choice(lags, n) / 365.0
             offs, sds = offset_pool(fam_points, fam, before_t=to)
-            O = sample_offsets(offs, sds, n, rng)
+            O = sample_offsets(offs, sds, n, rng, SMALL_N_SD.get(fam, 0.0))
             V = release_value(look.at(D - L), O, rng)
             # released records (public dates) for the two-line baseline
             pub = rel[rel.t_public < to]

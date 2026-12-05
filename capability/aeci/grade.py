@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
 """Grade the frozen AECI predictions (history/predictions_*_aeci-v*.json, status 'open').
 
-Inputs you add when a value is published:
+Inputs you add when values are published:
   data/resolutions.csv   prediction_id, fit_id, model, value, source, published
-                         (fit_id 'post' = the 2026-12-04 post's scale; anything else needs the fit's
-                         overlap rows in data/new_fits.csv so it can be mapped)
-  data/new_fits.csv      fit_id, model, value  (every value the new fit prints for models that are
-                         also in the post: the overlap used for the affine map)
+                         One row per resolving model. A frontier prediction takes several rows (one
+                         per model released by the date, each from its own fit); the maximum of the
+                         mapped values resolves it. fit_id 'post' = the 2026-12-04 post's scale.
+  data/new_fits.csv      fit_id, model, value: EVERY value the new fit prints (not a chosen subset);
+                         the map uses every model it shares with the post.
 
-Outputs: scorecard.csv (appended; one row per prediction, never re-graded), and 'expired' rows
-for predictions past their expiry with no resolution.
+Mapping a later fit onto the post's scale (all shared models, nothing chosen by hand):
+  4 or more shared  affine least squares; sd = residual sd
+  1 to 3 shared     shift by the mean difference; sd = sqrt(spread^2 + (STRETCH_SD x distance)^2 + 1),
+                    where distance = how far the value lies from the shared models (refits stretch
+                    the top by 1.2-1.9x, so a one-model shift is uncertain far from the anchor)
+  none              unmappable: the prediction stays open (and expires at its expiry date)
+
+Outputs: scorecard.csv (appended; one row per prediction, never re-graded), 'expired' rows for
+predictions past expiry without a resolution. A problem with one prediction is reported and
+skipped; it never aborts the run.
 
     python3 capability/aeci/grade.py [--today YYYY-MM-DD]
 """
@@ -30,12 +39,17 @@ sys.path.insert(0, str(HERE))
 from aecimodel.common import DATA, HIST  # noqa: E402
 
 SCORECARD = HERE / "scorecard.csv"
-FIELDS = ["prediction_id", "model_version", "issued", "status", "graded_on", "fit_id", "observed", "mapped",
-          "mapping_sd", "map_n", "median", "lo80", "hi80", "crps", "pit", "in50", "in80", "in95", "source"]
+FIELDS = ["prediction_id", "model_version", "issued", "status", "graded_on", "fit_id", "resolving_model", "observed",
+          "mapped", "mapping_sd", "map_n", "map_method", "median", "lo80", "hi80", "crps", "pit", "in50", "in80",
+          "in95", "source"]
 QK = [("lo95", 0.025), ("lo80", 0.10), ("lo50", 0.25), ("median", 0.5), ("hi50", 0.75), ("hi80", 0.90),
       ("hi95", 0.975)]
-MIN_OVERLAP = 4
-MAX_OVERLAP = 6
+MIN_AFFINE = 4
+STRETCH_SD = 0.25     # sd of the slope of a refit relative to the post (observed stretches 1.06 to 1.9)
+
+
+class Unmappable(ValueError):
+    pass
 
 
 def post_values():
@@ -44,24 +58,30 @@ def post_values():
     return {r["name"]: (float(r["aeci"]), float(r["t_internal"])) for _, r in m.iterrows()}
 
 
-def map_to_post(new_fit: dict, post: dict | None = None):
-    """Affine map new-fit -> post scale over shared models (the most recent MAX_OVERLAP by internal
-    date). Returns (a, b, resid_sd, n). Needs at least MIN_OVERLAP shared models."""
+def map_to_post(new_fit: dict, post: dict | None = None, value: float | None = None):
+    """Map a later fit onto the post's scale using EVERY model the fit shares with the post.
+    Returns (a, b, sd, n, method); sd may depend on `value` for the shift fallback."""
     post = post or post_values()
-    common = sorted((k for k in new_fit if k in post), key=lambda k: post[k][1])[-MAX_OVERLAP:]
-    if len(common) < MIN_OVERLAP:
-        raise ValueError(f"only {len(common)} shared models with the post; need {MIN_OVERLAP}")
+    common = [k for k in new_fit if k in post]
+    if not common:
+        raise Unmappable("the fit shares no model with the post")
     x = np.array([new_fit[k] for k in common])
     y = np.array([post[k][0] for k in common])
-    b, a = np.polyfit(x, y, 1)
-    res = y - (a + b * x)
-    sd = float(np.sqrt((res ** 2).sum() / max(len(x) - 2, 1)))
-    return float(a), float(b), sd, len(common)
+    if len(common) >= MIN_AFFINE:
+        b, a = np.polyfit(x, y, 1)
+        res = y - (a + b * x)
+        sd = float(np.sqrt((res ** 2).sum() / max(len(x) - 2, 1)))
+        return float(a), float(b), sd, len(common), "affine"
+    shift = float(np.mean(y - x))
+    spread = float(np.std(y - x)) if len(common) > 1 else 0.0
+    dist = 0.0 if value is None else float(np.min(np.abs(x - value)))
+    sd = float(np.sqrt(spread ** 2 + (STRETCH_SD * dist) ** 2 + 1.0))
+    return shift, 1.0, sd, len(common), "shift"
 
 
-def quantile_samples(p: dict, n=4000, rng=None):
+def quantile_samples(p: dict, n=4000):
     """Samples from the piecewise-linear quantile function through the stored quantiles, with
-    linear tails beyond 2.5% / 97.5% (slope of the outer segment)."""
+    linear tails beyond 2.5% / 97.5%."""
     ps = np.array([q for _, q in QK])
     vs = np.array([p[k] for k, _ in QK], float)
     u = (np.arange(n) + 0.5) / n
@@ -96,9 +116,30 @@ def read_csv(p):
         return list(csv.DictReader(f))
 
 
-def grade(today: dt.date, hist=HIST, data=DATA, scorecard=SCORECARD, write=True):
+def resolve(rows, fits, post):
+    """Map every resolution row of one prediction and return the one with the highest mapped value
+    (a single row for a model; one row per released model for a frontier prediction)."""
+    best = None
+    for r in rows:
+        y = float(r["value"])
+        if r["fit_id"] == "post":
+            a, b, sd, n, method = 0.0, 1.0, 0.0, 0, "post scale"
+        else:
+            if r["fit_id"] not in fits:
+                raise Unmappable(f"fit {r['fit_id']} has no rows in new_fits.csv")
+            a, b, sd, n, method = map_to_post(fits[r["fit_id"]], post, value=y)
+        ym = a + b * y
+        if best is None or ym > best["mapped"]:
+            best = dict(fit_id=r["fit_id"], resolving_model=r.get("model", ""), observed=y, mapped=round(ym, 2),
+                        mapping_sd=round(sd, 3), map_n=n, map_method=method, source=r.get("source", ""))
+    return best
+
+
+def grade(today: dt.date, hist=HIST, data=DATA, scorecard=SCORECARD, write=True, log=print):
     done = {r["prediction_id"] + "|" + r["model_version"] for r in read_csv(scorecard)}
-    res = {r["prediction_id"]: r for r in read_csv(data / "resolutions.csv")}
+    res = {}
+    for r in read_csv(data / "resolutions.csv"):
+        res.setdefault(r["prediction_id"], []).append(r)
     fits = {}
     for r in read_csv(data / "new_fits.csv"):
         fits.setdefault(r["fit_id"], {})[r["model"]] = float(r["value"])
@@ -114,19 +155,19 @@ def grade(today: dt.date, hist=HIST, data=DATA, scorecard=SCORECARD, write=True)
                 continue
             base = dict(prediction_id=p["id"], model_version=d["model_version"], issued=d["issued"],
                         graded_on=str(today), median=p["median"], lo80=p["lo80"], hi80=p["hi80"])
-            r = res.get(p["id"])
-            if r:
-                y = float(r["value"])
-                if r["fit_id"] == "post":
-                    a, b, sd, n = 0.0, 1.0, 0.0, 0
-                else:
-                    a, b, sd, n = map_to_post(fits[r["fit_id"]], post)
-                ym = a + b * y
-                rows.append(base | dict(status="resolved", fit_id=r["fit_id"], observed=y, mapped=round(ym, 2),
-                                        mapping_sd=round(sd, 3), map_n=n, source=r.get("source", ""))
-                            | score(p, ym, sd))
-            elif today > dt.date.fromisoformat(p["expires"]):
-                rows.append(base | dict(status="expired", source="no published value by expiry"))
+            expired = today > dt.date.fromisoformat(p["expires"])
+            try:
+                if p["id"] in res:
+                    best = resolve(res[p["id"]], fits, post)
+                    rows.append(base | dict(status="resolved") | best | score(p, best["mapped"], best["mapping_sd"]))
+                    continue
+            except Unmappable as e:
+                log(f"{p['id']}: not resolvable yet ({e})")
+            except Exception as e:  # never abort the run for one prediction
+                log(f"{p['id']}: skipped ({type(e).__name__}: {e})")
+                continue
+            if expired:
+                rows.append(base | dict(status="expired", source="no mappable published value by expiry"))
     if write and rows:
         new = not scorecard.exists()
         with scorecard.open("a", newline="") as f:

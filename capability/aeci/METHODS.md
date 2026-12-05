@@ -151,11 +151,14 @@ All candidates fit the records (the running-maximum points) except `loss` (recor
 
 A release at public date D in family F has V = I(D - L) - O_F + e (`aecimodel/structural.py`):
 
-- I: the selected internal model's paths (with the calibration factor), the known step function before the as-of date.
+- I: the selected internal model's paths (uncalibrated in v3), the known step function before the as-of date.
 - L: resampled from the 17 observed internal-to-public lags (3 to 48 days).
 - O_F >= 0: resampled offsets below I at the release's internal date, each with its mapping sd. Opus and Fable share one pool (released Opus/Fable/Mythos from 2025); Sonnet and Haiku have their own (published, card-mapped or ECI-mapped values; section 7).
 - e ~ N(0, 1).
-- Freeze: for the first post-pause Opus and Fable releases, half of the paths (P_FREEZE = 0.5, a judgement) evaluate I no later than 2026-11-30, the pause the 11-30 essay describes: the release is a checkpoint frozen at the pause.
+- Two cases (v3): for the first post-pause Opus, Fable and Sonnet release, case (a) is the internal model frozen at the pause (2026-11-30), i.e. the Nov 2026 model at 186.3, shipping as is; case (b) is another checkpoint, V = I(D - L) - O + e. The graded prediction and the released fan mix them 50/50 (P_FREEZE, a judgement); the site shows the two cases separately.
+- Dates (v3): the first release dates of the four families are drawn jointly, a Gaussian copula with one common factor (rho = 0.5, a judgement) over the forecaster's own margins. The 'pause' variant applies the Opus overlay's hazard form to Opus, Fable and Sonnet together; for Opus it reproduces the published overlay curve. The forecaster's 'any'/'frontier' aggregates assume independence, so they are an upper reference, not a calibration target.
+- Offset pools (v3): Opus/Fable keep only offsets measured while internal models are disclosed (from Aug 2026) or deliberately sub-frontier releases (offset > 0): [6.9, 3.6, 1.2, 0, 0]; the pre-Aug zeros were zero by construction. Sonnet: 2026 releases only. Haiku: both observations. Models without a post internal date have their offset averaged over the observed lags.
+- Released frontier headline (v3): an equal-weight mixture of this structural model and the released-only statistical ensemble.
 - Dates: the next release from the release forecaster's daily cdf (`with_signals`), Opus also with the judgement overlay `opus-pause-2026-12`; later releases from the forecaster's cadence (lognormal gaps, family median gap, sigma 0.418).
 - R(t) = max(179.4, values of releases dated on or before t).
 
@@ -180,13 +183,19 @@ The 11-30 essay is used three ways, none of them a capability brake: the Opus re
 1. Next-release backtest leads: lead 0 was pre-registered but is not run. With insider information the target already exists internally on its release day, and the first implementation (information cut at the target's own internal date) leaked the true lag; at lead 0 the 80% coverage was 0.46 for that reason. Leads 1 and 3 months are run with information = models internally dated before the origin, never the target.
 2. The released-frontier cadence variant first used a single Poisson process over all releases; it was replaced, before the comparison was read, by per-family lognormal renewal (the release forecaster's own cadence backbone) because the live forecast uses per-family dates.
 3. The pre-registration did not say how k is set between tested horizons: linear interpolation in the horizon, 1 at zero, held beyond 12 months.
-4. (v2, review B1) **Calibration factor.** The pre-registered trigger is kept (80% coverage below 0.70 or above 0.92), but the factor is now the k in [1, 4] that minimises mean CRPS over the horizon's folds, not the k that brings 80% coverage to 0.80. Reason: the coverage-target k (3.98 at 12 months in v1) made the pre-registered primary metric worse (12-month CRPS 7.71 vs 7.55 unwidened) because the misses are one-sided and the ensemble right-skewed; it put the end-2027 95% bound at 316. Both factors are reported.
+4. (v2, review B1; corrected in v3) **Calibration factor.** v2 kept the pre-registered trigger but replaced the coverage-target k by the CRPS-optimal k (2.35 at 12 months). v2's stated reason, that the coverage-target k made CRPS worse, held only for v1's run (3.98: 7.71 vs 7.55 unwidened); in v2's run the coverage-target k (3.75) improved CRPS 7.67 -> 7.42 (3.71-3.87 across seeds, always better than none, per the independent reviewer). The switch was therefore not justified by the stated reason, and it was not disclosed in the README. Superseded by item 11.
 5. (v2, review M1) A release value is capped at I(D - L).
 6. (v2, review M2) Opus 4.1 "(no thinking)" is excluded from the offset pools (not at best settings).
 7. (v2, review M3) The freeze share also applies to the first post-pause Sonnet.
 8. (v2, review M4) Diagnostic `logistic_cap` (ceiling within 30 of the record) added outside the ensemble and outside selection.
 9. (v2, review M5) A released-only statistical fan (`fan.released_statistical`) is published next to the structural one for comparison.
-10. The pooled paired bootstrap resamples origins jointly with a 6-month block (per-horizon intervals use max(3, h) as pre-registered).
+10. The pooled paired bootstrap resamples origins jointly with a 6-month block. Per-horizon intervals used max(3, h) as pre-registered; v3 uses max(3, min(h, n/3)) because a 12-month block on 14 folds left three start points (lower bound equal to the estimate).
+11. (v3, independent review M2) **No calibration factor is applied.** The 12-month misses are one-sided (all upward) and come from one episode; any symmetric factor lowers the side the backtest never missed and is fitted in-sample (first-half k 1.10-1.15; second-half 80% coverage 0/7 whatever k). The published internal band is the uncalibrated ensemble with its backtest bias stated (+0.9 / +3.2 / +10.0 at 3 / 6 / 12 months). A leave-episode-out location shift was considered and not built: every 12-month fold belongs to the episode. The pre-registered rule (apply when coverage < 0.70) is therefore not followed at 12 months; this is a deliberate deviation, disclosed here, in the headline and in the README.
+12. (v3, review B1) Next releases as two cases; offset pools as in section 5; Haiku shown only as an offset below the frontier; predecessors from the latest release in each family.
+13. (v3, review M3) Released headline = 50/50 mixture of structural and statistical; correlated release dates (rho = 0.5); pause variant across Opus, Fable and Sonnet.
+14. (v3, review M4) Released-only sensitivity of the internal series (`released_only_sensitivity`).
+15. (v3, review M5) grade.py: every shared model in the map; shift fallback with 1-3 shared models; no crash; qualifying-release definitions; frontier predictions graded as the maximum over one row per model.
+16. (v3, minors) Tested horizon counted from the last observation (2026-11-10), as pre-registered; Sonnet 5.5 and Haiku 5.5 mapped with the site's chain (card -> Nov 6 fit by shift -> post by the piecewise map, n = 14, RMSE 0.54), sd floored at the anchor-stretch LOO sd and the methods' disagreement; `run.py --check --rerun` writes nothing; display limits for the site (main chart to 2027-06-30, cap 200).
 
 ## 10. Review outcomes
 
@@ -195,19 +204,25 @@ The brief asked for an independent reviewer spawned with the Agent tool; that to
 - Round 1 (`research/01-adversarial-review-v1.md`): one blocker (B1 calibration factor), five majors (M1-M5), minors. All fixed in v2 (section 9, items 4-10).
 - Round 2 (`research/02-adversarial-review-v2.md`): fixes verified; full re-run reproduces the committed output; Monte Carlo noise of the central path about 0.3 points; no blockers.
 - v1's frozen predictions are marked superseded and are never graded.
+- Round 3, **independent** (`research/03-independent-review.md`, a separate agent given code and outputs only): one blocker (next-release table mostly assumption), four majors (12-month widening, released headline method, measurement break, grading), minors. Response and finding-by-finding status with numbers: `research/04-response-v3.md`; items 11-16 above. v2's predictions are marked superseded and are never graded.
 
 ## 11. Limitations
 
 - About 21 points on one hindsight scale; 9-12 distinct targets per horizon. The data cannot distinguish the trend candidates from each other or from the two-line rule (paired intervals cover zero).
 - The 12-month behaviour is learnt from one regime change.
 - Internal models are disclosed for August-November 2026 only; the internal frontier before that is a lower bound.
-- Sonnet and Haiku rest on mapped values; Haiku's next release is beyond any tested lead.
+- Sonnet and Haiku rest on mapped values; Haiku's next release is beyond any tested lead and is not published as a number.
+- Case (b) of the next releases rests on five (Opus/Fable), three (Sonnet) and two (Haiku) offsets.
+- The internal band is biased low in backtests (+10 at 12 months, one episode); it is not corrected, only stated.
+- The live released-frontier variant (forecaster dates, correlated families) is untested; rho = 0.5 and the 50/50 case mix are judgements.
+- Full-sample mapping fits leak slightly into the Sonnet next-release backtest offsets.
+- The measurement break (internal models only from Aug 2026) adds about 8 points to the end-2027 median (released_only_sensitivity).
 - AECI above about 200 is an extrapolation of the index itself (the post: many key benchmarks are saturating).
 
 ## Results (generated by run.py)
 
 <!-- BEGIN GENERATED -->
-Model version `aeci-v2`, as of 2026-12-05 (data cut-off 2026-12-04). Input hash `21f28350d50b1e3b`.
+Model version `aeci-v3`, as of 2026-12-05 (data cut-off 2026-12-04). Input hash `6274051579f64304`.
 
 #### Backtest: Internal frontier I(t), internal dates
 
@@ -357,31 +372,31 @@ Primary metric (mean CRPS, equal weight per horizon): gp 2.96, record 2.96, loss
 
 | Candidate | Primary | vs ens (relative) | Paired CRPS diff (pooled) | 90% lo | 90% hi | Qualifies (>=10% and interval < 0) |
 |---|---|---|---|---|---|---|
-| regime | 4.168 | -0.083 | -0.376 | -0.727 | -0.016 | no |
-| lin12 | 4.239 | -0.067 | -0.306 | -0.670 | -0.064 | no |
-| twoline | 4.276 | -0.059 | -0.268 | -0.567 | 0.013 | no |
-| record | 4.718 | 0.038 | 0.173 | -1.407 | 0.835 | no |
-| pw | 4.892 | 0.076 | 0.347 | 0.154 | 0.861 | no |
-| logistic | 5.023 | 0.105 | 0.479 | -0.117 | 1.404 | no |
-| llt | 5.151 | 0.133 | 0.606 | 0.176 | 1.497 | no |
-| gp | 5.379 | 0.184 | 0.835 | 0.470 | 1.261 | no |
-| loss | 5.390 | 0.186 | 0.845 | 0.321 | 1.493 | no |
-| naive | 12.540 | 1.759 | 7.995 | 7.270 | 8.735 | no |
+| regime | 4.168 | -0.083 | -0.376 | -0.723 | -0.027 | no |
+| lin12 | 4.239 | -0.067 | -0.306 | -0.675 | -0.068 | no |
+| twoline | 4.276 | -0.059 | -0.268 | -0.564 | 0.015 | no |
+| record | 4.718 | 0.038 | 0.173 | -1.415 | 0.805 | no |
+| pw | 4.892 | 0.076 | 0.347 | 0.150 | 0.850 | no |
+| logistic | 5.023 | 0.105 | 0.479 | -0.128 | 1.426 | no |
+| llt | 5.151 | 0.133 | 0.606 | 0.163 | 1.425 | no |
+| gp | 5.379 | 0.184 | 0.835 | 0.472 | 1.240 | no |
+| loss | 5.390 | 0.186 | 0.845 | 0.324 | 1.414 | no |
+| naive | 12.540 | 1.759 | 7.995 | 7.311 | 8.786 | no |
 
 #### Selection (released): chosen `ens`; default `ens` primary 3.761
 
 | Candidate | Primary | vs ens (relative) | Paired CRPS diff (pooled) | 90% lo | 90% hi | Qualifies (>=10% and interval < 0) |
 |---|---|---|---|---|---|---|
-| regime | 3.640 | -0.032 | -0.120 | -0.617 | 0.298 | no |
-| lin12 | 3.753 | -0.002 | -0.008 | -0.372 | 0.135 | no |
-| twoline | 3.809 | 0.013 | 0.048 | -0.202 | 0.203 | no |
-| record | 3.963 | 0.054 | 0.202 | -1.160 | 0.797 | no |
-| logistic | 4.093 | 0.088 | 0.332 | -0.098 | 1.046 | no |
-| llt | 4.145 | 0.102 | 0.385 | 0.071 | 0.909 | no |
-| pw | 4.226 | 0.124 | 0.465 | 0.010 | 1.039 | no |
-| gp | 4.229 | 0.125 | 0.469 | 0.234 | 0.786 | no |
-| loss | 4.365 | 0.161 | 0.605 | 0.388 | 0.976 | no |
-| naive | 11.246 | 1.990 | 7.485 | 6.820 | 8.365 | no |
+| regime | 3.640 | -0.032 | -0.120 | -0.619 | 0.276 | no |
+| lin12 | 3.753 | -0.002 | -0.008 | -0.352 | 0.136 | no |
+| twoline | 3.809 | 0.013 | 0.048 | -0.192 | 0.207 | no |
+| record | 3.963 | 0.054 | 0.202 | -1.151 | 0.743 | no |
+| logistic | 4.093 | 0.088 | 0.332 | -0.123 | 1.047 | no |
+| llt | 4.145 | 0.102 | 0.385 | 0.062 | 0.892 | no |
+| pw | 4.226 | 0.124 | 0.465 | 0.018 | 0.998 | no |
+| gp | 4.229 | 0.125 | 0.469 | 0.221 | 0.791 | no |
+| loss | 4.365 | 0.161 | 0.605 | 0.393 | 1.007 | no |
+| naive | 11.246 | 1.990 | 7.485 | 6.816 | 8.385 | no |
 
 #### Paired CRPS differences (candidate - reference), moving-block bootstrap over origins, 90% intervals
 
@@ -389,75 +404,75 @@ Internal frontier:
 
 | Model | Reference | h | Mean diff | 90% lo | 90% hi | n | Share of folds model better |
 |---|---|---|---|---|---|---|---|
-| ens | twoline | 3 | 0.007 | -0.391 | 0.369 | 23.000 | 0.522 |
-| ens | twoline | 6 | 0.154 | -0.467 | 0.469 | 20.000 | 0.450 |
-| ens | twoline | 12 | 0.643 | 0.643 | 0.999 | 14.000 | 0.286 |
-| ens | twoline | pooled | 0.268 | -0.014 | 0.593 | - | - |
-| lin12 | ens | 3 | -0.010 | -0.344 | 0.374 | 23.000 | 0.348 |
-| lin12 | ens | 6 | 0.013 | -0.243 | 0.441 | 20.000 | 0.450 |
-| lin12 | ens | 12 | -0.920 | -1.121 | -0.920 | 14.000 | 0.643 |
-| lin12 | ens | pooled | -0.306 | -0.647 | -0.051 | - | - |
-| lin12 | twoline | 3 | -0.003 | -0.302 | 0.228 | 23.000 | 0.391 |
-| lin12 | twoline | 6 | 0.167 | -0.239 | 0.343 | 20.000 | 0.200 |
-| lin12 | twoline | 12 | -0.276 | -0.318 | -0.087 | 14.000 | 0.500 |
-| lin12 | twoline | pooled | -0.038 | -0.290 | 0.106 | - | - |
-| loss | ens | 3 | 0.478 | -0.025 | 0.996 | 23.000 | 0.348 |
-| loss | ens | 6 | 1.333 | 0.110 | 1.937 | 20.000 | 0.150 |
-| loss | ens | 12 | 0.725 | 0.506 | 0.725 | 14.000 | 0.143 |
-| loss | ens | pooled | 0.845 | 0.319 | 1.482 | - | - |
-| loss | twoline | 3 | 0.485 | -0.389 | 1.298 | 23.000 | 0.435 |
-| loss | twoline | 6 | 1.487 | -0.334 | 2.403 | 20.000 | 0.300 |
-| loss | twoline | 12 | 1.368 | 1.274 | 1.613 | 14.000 | 0.143 |
-| loss | twoline | pooled | 1.113 | 0.362 | 1.957 | - | - |
-| pw | ens | 3 | 0.178 | -0.349 | 1.088 | 23.000 | 0.609 |
-| pw | ens | 6 | 0.114 | -0.307 | 0.263 | 20.000 | 0.700 |
-| pw | ens | 12 | 0.751 | 0.618 | 0.792 | 14.000 | 0.143 |
-| pw | ens | pooled | 0.347 | 0.148 | 0.844 | - | - |
-| pw | twoline | 3 | 0.184 | -0.446 | 1.007 | 23.000 | 0.522 |
-| pw | twoline | 6 | 0.268 | -0.717 | 0.673 | 20.000 | 0.450 |
-| pw | twoline | 12 | 1.394 | 1.379 | 1.657 | 14.000 | 0.214 |
-| pw | twoline | pooled | 0.616 | 0.171 | 1.366 | - | - |
-| record | ens | 3 | 0.547 | -0.006 | 1.125 | 23.000 | 0.348 |
-| record | ens | 6 | 0.404 | -0.752 | 1.174 | 20.000 | 0.300 |
-| record | ens | 12 | -0.431 | -0.431 | 0.838 | 14.000 | 0.571 |
-| record | ens | pooled | 0.173 | -1.387 | 0.783 | - | - |
-| record | twoline | 3 | 0.554 | -0.091 | 1.143 | 23.000 | 0.435 |
-| record | twoline | 6 | 0.558 | -0.667 | 0.957 | 20.000 | 0.300 |
-| record | twoline | 12 | 0.212 | 0.212 | 1.837 | 14.000 | 0.286 |
-| record | twoline | pooled | 0.441 | -1.245 | 1.055 | - | - |
-| regime | ens | 3 | 0.173 | -0.337 | 1.046 | 23.000 | 0.696 |
-| regime | ens | 6 | -0.093 | -0.452 | -0.030 | 20.000 | 0.750 |
-| regime | ens | 12 | -1.209 | -1.286 | -0.985 | 14.000 | 1.000 |
-| regime | ens | pooled | -0.376 | -0.715 | -0.004 | - | - |
-| regime | twoline | 3 | 0.180 | -0.412 | 0.969 | 23.000 | 0.565 |
-| regime | twoline | 6 | 0.062 | -0.702 | 0.287 | 20.000 | 0.650 |
-| regime | twoline | 12 | -0.566 | -0.582 | -0.046 | 14.000 | 0.571 |
-| regime | twoline | pooled | -0.108 | -0.664 | 0.507 | - | - |
-| stack | ens | 3 | 0.204 | -0.207 | 0.921 | 23.000 | 0.609 |
-| stack | ens | 6 | 0.195 | -0.080 | 0.274 | 20.000 | 0.450 |
-| stack | ens | 12 | 0.390 | 0.270 | 0.390 | 14.000 | 0.214 |
-| stack | ens | pooled | 0.263 | 0.077 | 0.638 | - | - |
-| stack | twoline | 3 | 0.211 | -0.354 | 0.864 | 23.000 | 0.391 |
-| stack | twoline | 6 | 0.349 | -0.455 | 0.686 | 20.000 | 0.400 |
-| stack | twoline | 12 | 1.033 | 1.012 | 1.268 | 14.000 | 0.214 |
-| stack | twoline | pooled | 0.531 | 0.100 | 1.119 | - | - |
-| twoline | ens | 3 | -0.007 | -0.369 | 0.391 | 23.000 | 0.478 |
-| twoline | ens | 6 | -0.154 | -0.469 | 0.467 | 20.000 | 0.550 |
-| twoline | ens | 12 | -0.643 | -0.999 | -0.643 | 14.000 | 0.714 |
-| twoline | ens | pooled | -0.268 | -0.593 | 0.014 | - | - |
+| ens | twoline | 3 | 0.007 | -0.396 | 0.324 | 23.000 | 0.522 |
+| ens | twoline | 6 | 0.154 | -0.465 | 0.492 | 20.000 | 0.450 |
+| ens | twoline | 12 | 0.643 | 0.483 | 1.660 | 14.000 | 0.286 |
+| ens | twoline | pooled | 0.268 | -0.027 | 0.572 | - | - |
+| lin12 | ens | 3 | -0.010 | -0.348 | 0.365 | 23.000 | 0.348 |
+| lin12 | ens | 6 | 0.013 | -0.254 | 0.442 | 20.000 | 0.450 |
+| lin12 | ens | 12 | -0.920 | -2.053 | -0.623 | 14.000 | 0.643 |
+| lin12 | ens | pooled | -0.306 | -0.652 | -0.060 | - | - |
+| lin12 | twoline | 3 | -0.003 | -0.302 | 0.224 | 23.000 | 0.391 |
+| lin12 | twoline | 6 | 0.167 | -0.225 | 0.352 | 20.000 | 0.200 |
+| lin12 | twoline | 12 | -0.276 | -0.670 | 0.097 | 14.000 | 0.500 |
+| lin12 | twoline | pooled | -0.038 | -0.304 | 0.104 | - | - |
+| loss | ens | 3 | 0.478 | -0.049 | 0.948 | 23.000 | 0.348 |
+| loss | ens | 6 | 1.333 | 0.106 | 1.937 | 20.000 | 0.150 |
+| loss | ens | 12 | 0.725 | 0.323 | 1.173 | 14.000 | 0.143 |
+| loss | ens | pooled | 0.845 | 0.314 | 1.505 | - | - |
+| loss | twoline | 3 | 0.485 | -0.412 | 1.253 | 23.000 | 0.435 |
+| loss | twoline | 6 | 1.487 | -0.325 | 2.440 | 20.000 | 0.300 |
+| loss | twoline | 12 | 1.368 | 0.934 | 2.759 | 14.000 | 0.143 |
+| loss | twoline | pooled | 1.113 | 0.343 | 1.935 | - | - |
+| pw | ens | 3 | 0.178 | -0.335 | 1.072 | 23.000 | 0.609 |
+| pw | ens | 6 | 0.114 | -0.314 | 0.285 | 20.000 | 0.700 |
+| pw | ens | 12 | 0.751 | 0.413 | 1.230 | 14.000 | 0.143 |
+| pw | ens | pooled | 0.347 | 0.151 | 0.856 | - | - |
+| pw | twoline | 3 | 0.184 | -0.455 | 1.016 | 23.000 | 0.522 |
+| pw | twoline | 6 | 0.268 | -0.725 | 0.693 | 20.000 | 0.450 |
+| pw | twoline | 12 | 1.394 | 1.046 | 2.667 | 14.000 | 0.214 |
+| pw | twoline | pooled | 0.616 | 0.168 | 1.363 | - | - |
+| record | ens | 3 | 0.547 | 0.003 | 1.107 | 23.000 | 0.348 |
+| record | ens | 6 | 0.404 | -0.721 | 1.227 | 20.000 | 0.300 |
+| record | ens | 12 | -0.431 | -1.397 | 1.672 | 14.000 | 0.571 |
+| record | ens | pooled | 0.173 | -1.378 | 0.776 | - | - |
+| record | twoline | 3 | 0.554 | -0.100 | 1.130 | 23.000 | 0.435 |
+| record | twoline | 6 | 0.558 | -0.635 | 0.970 | 20.000 | 0.300 |
+| record | twoline | 12 | 0.212 | -0.572 | 2.535 | 14.000 | 0.286 |
+| record | twoline | pooled | 0.441 | -1.351 | 1.011 | - | - |
+| regime | ens | 3 | 0.173 | -0.325 | 1.017 | 23.000 | 0.696 |
+| regime | ens | 6 | -0.093 | -0.462 | -0.011 | 20.000 | 0.750 |
+| regime | ens | 12 | -1.209 | -1.753 | -0.722 | 14.000 | 1.000 |
+| regime | ens | pooled | -0.376 | -0.724 | -0.005 | - | - |
+| regime | twoline | 3 | 0.180 | -0.413 | 0.987 | 23.000 | 0.565 |
+| regime | twoline | 6 | 0.062 | -0.702 | 0.355 | 20.000 | 0.650 |
+| regime | twoline | 12 | -0.566 | -0.951 | 0.358 | 14.000 | 0.571 |
+| regime | twoline | pooled | -0.108 | -0.692 | 0.510 | - | - |
+| stack | ens | 3 | 0.204 | -0.193 | 0.909 | 23.000 | 0.609 |
+| stack | ens | 6 | 0.195 | -0.085 | 0.295 | 20.000 | 0.450 |
+| stack | ens | 12 | 0.390 | 0.052 | 0.679 | 14.000 | 0.214 |
+| stack | ens | pooled | 0.263 | 0.076 | 0.676 | - | - |
+| stack | twoline | 3 | 0.211 | -0.364 | 0.862 | 23.000 | 0.391 |
+| stack | twoline | 6 | 0.349 | -0.463 | 0.713 | 20.000 | 0.400 |
+| stack | twoline | 12 | 1.033 | 0.736 | 2.167 | 14.000 | 0.214 |
+| stack | twoline | pooled | 0.531 | 0.104 | 1.137 | - | - |
+| twoline | ens | 3 | -0.007 | -0.324 | 0.396 | 23.000 | 0.478 |
+| twoline | ens | 6 | -0.154 | -0.492 | 0.465 | 20.000 | 0.550 |
+| twoline | ens | 12 | -0.643 | -1.660 | -0.483 | 14.000 | 0.714 |
+| twoline | ens | pooled | -0.268 | -0.572 | 0.027 | - | - |
 
 Released frontier, structural coupling vs the released-only ensemble:
 
 | Model | Reference | h | Mean diff | 90% lo | 90% hi | n | Share better |
 |---|---|---|---|---|---|---|---|
-| structural_dates_given | ens | 3 | -0.234 | -0.645 | 0.301 | 23.000 | 0.522 |
-| structural_dates_given | ens | 6 | -0.210 | -0.669 | 0.521 | 20.000 | 0.500 |
-| structural_dates_given | ens | 12 | 0.945 | 0.748 | 1.064 | 14.000 | 0.143 |
-| structural_dates_given | ens | pooled | 0.167 | -0.265 | 0.568 | - | - |
-| structural_cadence | ens | 3 | 0.147 | -0.351 | 0.767 | 23.000 | 0.391 |
-| structural_cadence | ens | 6 | 0.385 | 0.056 | 1.410 | 20.000 | 0.350 |
-| structural_cadence | ens | 12 | 2.022 | 1.787 | 2.043 | 14.000 | 0.000 |
-| structural_cadence | ens | pooled | 0.851 | 0.227 | 1.584 | - | - |
+| structural_dates_given | ens | 3 | -0.234 | -0.629 | 0.303 | 23.000 | 0.522 |
+| structural_dates_given | ens | 6 | -0.210 | -0.721 | 0.518 | 20.000 | 0.500 |
+| structural_dates_given | ens | 12 | 0.945 | 0.645 | 1.297 | 14.000 | 0.143 |
+| structural_dates_given | ens | pooled | 0.167 | -0.253 | 0.563 | - | - |
+| structural_cadence | ens | 3 | 0.147 | -0.384 | 0.750 | 23.000 | 0.391 |
+| structural_cadence | ens | 6 | 0.385 | 0.040 | 1.380 | 20.000 | 0.350 |
+| structural_cadence | ens | 12 | 2.022 | 1.071 | 3.140 | 14.000 | 0.000 |
+| structural_cadence | ens | pooled | 0.851 | 0.223 | 1.568 | - | - |
 
 #### Calibration of the selected model (internal frontier)
 
@@ -467,54 +482,54 @@ Released frontier, structural coupling vs the released-only ensemble:
 | 6 | 20 | 0.70 | no | 1.59 | 3.52 | 3.70 | 1.00 | 3.52 | 0.70 | 1.00 | 5.75 | 5.75 |
 | 12 | 14 | 0.36 | yes | 3.75 | 7.67 | 7.42 | 2.35 | 7.17 | 0.79 | 1.15 | 11.38 | 11.12 |
 
-Applied factors by horizon (months: k): {3: 1.0, 6: 1.0, 12: 2.35}; in-sample 80% coverage after them: {3: 0.78, 6: 0.7, 12: 0.79} (in-sample by construction; the split-half columns are the out-of-sample check). Between tested horizons k is interpolated linearly in the horizon, 1 at zero, held at the 12-month value beyond.
+v3 applies no factor: the published internal band is the uncalibrated ensemble with its backtest bias stated (METHODS section 9, item 11). The table is kept to show what each factor would do.
 
 #### Next-release backtest (release date given; information = models internally dated before the origin, never the target)
 
 | Lead (months) | Method | n | Targets | RMSE | MAE | Bias | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | structural_median | 13 | 13 | 2.91 | 2.35 | 0.26 | - | - | - | - |
+| 1 | structural_median | 13 | 13 | 3.85 | 3.35 | 2.27 | - | - | - | - |
 | 1 | twoline | 13 | 13 | 3.76 | 2.72 | 0.03 | - | - | - | - |
 | 1 | prev_family | 13 | 13 | 8.07 | 6.76 | 6.13 | - | - | - | - |
 | 1 | released_frontier | 13 | 13 | 4.34 | 3.94 | 2.75 | - | - | - | - |
 | 1 | internal_known | 13 | 13 | 3.97 | 3.58 | 2.02 | - | - | - | - |
-| 1 | structural (CRPS, coverage) | 13 | 13 | - | - | - | 1.86 | 0.46 | 0.85 | 0.85 |
-| 3 | structural_median | 12 | 12 | 3.20 | 2.52 | 0.92 | - | - | - | - |
+| 1 | structural (CRPS, coverage) | 13 | 13 | - | - | - | 2.28 | 0.39 | 0.61 | 0.85 |
+| 3 | structural_median | 12 | 12 | 3.95 | 3.58 | 2.66 | - | - | - | - |
 | 3 | twoline | 12 | 12 | 5.53 | 4.61 | 0.93 | - | - | - | - |
 | 3 | prev_family | 12 | 12 | 12.01 | 11.25 | 11.25 | - | - | - | - |
 | 3 | released_frontier | 12 | 12 | 7.46 | 6.94 | 6.76 | - | - | - | - |
 | 3 | internal_known | 12 | 12 | 6.33 | 5.72 | 5.54 | - | - | - | - |
-| 3 | structural (CRPS, coverage) | 12 | 12 | - | - | - | 2.03 | 0.58 | 0.75 | 0.92 |
+| 3 | structural (CRPS, coverage) | 12 | 12 | - | - | - | 2.44 | 0.42 | 0.75 | 0.92 |
 
 Every fold:
 
 | Target | Lead | Actual | Structural median | 80% width | In 80% | Previous in family | Two-line | Released frontier |
 |---|---|---|---|---|---|---|---|---|
-| 3.7 Sonnet | 1 | 140.50 | 137.19 | 8.37 | 1.00 | 132.90 | 137.51 | 132.90 |
-| 3.7 Sonnet | 3 | 140.50 | 137.45 | 8.86 | 1.00 | 132.90 | 137.51 | 132.90 |
-| Opus 4 | 1 | 143.50 | 142.45 | 6.19 | 1.00 | 124.20 | 142.96 | 140.50 |
-| Opus 4 | 3 | 143.50 | 142.65 | 6.34 | 1.00 | 124.20 | 140.66 | 132.90 |
-| Opus 4.1 (no thinking) | 1 | 139.40 | 145.93 | 5.89 | 0.00 | 143.50 | 147.32 | 143.50 |
-| Opus 4.1 (no thinking) | 3 | 139.40 | 145.68 | 9.98 | 0.00 | 124.20 | 146.13 | 140.50 |
-| Sonnet 4.5 | 1 | 148.00 | 147.87 | 7.85 | 1.00 | 140.50 | 151.56 | 143.50 |
-| Sonnet 4.5 | 3 | 148.00 | 148.27 | 8.20 | 1.00 | 140.50 | 151.56 | 143.50 |
-| Opus 4.5 | 1 | 151.80 | 149.68 | 4.49 | 1.00 | 139.40 | 143.24 | 148.00 |
-| Opus 4.5 | 3 | 151.80 | 150.56 | 9.99 | 1.00 | 139.40 | 145.06 | 143.50 |
-| Opus 4.6 | 1 | 157.60 | 153.48 | 4.10 | 0.00 | 151.80 | 154.71 | 151.80 |
-| Opus 4.6 | 3 | 157.60 | 152.38 | 6.79 | 0.00 | 139.40 | 145.76 | 148.00 |
-| Opus 4.7 | 1 | 161.10 | 159.07 | 5.63 | 1.00 | 157.60 | 161.33 | 157.60 |
-| Opus 4.7 | 3 | 161.10 | 156.31 | 5.91 | 0.00 | 151.80 | 157.49 | 151.80 |
-| Opus 4.8 | 1 | 164.40 | 168.34 | 11.45 | 1.00 | 161.10 | 164.16 | 168.00 |
-| Opus 4.8 | 3 | 164.40 | 161.03 | 7.88 | 1.00 | 157.60 | 163.57 | 157.60 |
-| Fable 5 | 1 | 169.90 | 169.29 | 12.10 | 1.00 | 168.00 | 172.58 | 168.00 |
-| Opus 5 | 1 | 170.70 | 171.39 | 10.81 | 1.00 | 164.40 | 169.75 | 169.90 |
-| Opus 5 | 3 | 170.70 | 173.45 | 15.48 | 1.00 | 161.10 | 168.30 | 168.00 |
-| Fable 5.1 | 1 | 174.60 | 172.06 | 10.09 | 1.00 | 169.90 | 176.95 | 170.70 |
-| Fable 5.1 | 3 | 174.60 | 174.04 | 13.03 | 1.00 | 168.00 | 183.04 | 168.00 |
-| Opus 5.5 | 1 | 177.40 | 176.36 | 8.21 | 1.00 | 170.70 | 175.73 | 170.70 |
-| Opus 5.5 | 3 | 177.40 | 175.85 | 14.41 | 1.00 | 164.40 | 175.37 | 169.90 |
-| Fable 5.2 | 1 | 179.40 | 181.80 | 7.65 | 1.00 | 174.60 | 180.13 | 177.40 |
-| Fable 5.2 | 3 | 179.40 | 179.67 | 10.56 | 1.00 | 169.90 | 182.74 | 170.70 |
+| 3.7 Sonnet | 1 | 140.50 | 136.58 | 8.73 | 1.00 | 132.90 | 137.51 | 132.90 |
+| 3.7 Sonnet | 3 | 140.50 | 136.83 | 8.95 | 1.00 | 132.90 | 137.51 | 132.90 |
+| Opus 4 | 1 | 143.50 | 141.93 | 7.31 | 1.00 | 124.20 | 142.96 | 140.50 |
+| Opus 4 | 3 | 143.50 | 142.11 | 7.09 | 1.00 | 124.20 | 140.66 | 132.90 |
+| Opus 4.1 (no thinking) | 1 | 139.40 | 145.34 | 6.06 | 0.00 | 143.50 | 147.32 | 143.50 |
+| Opus 4.1 (no thinking) | 3 | 139.40 | 144.91 | 10.34 | 0.00 | 124.20 | 146.13 | 140.50 |
+| Sonnet 4.5 | 1 | 148.00 | 147.36 | 7.62 | 1.00 | 140.50 | 151.56 | 143.50 |
+| Sonnet 4.5 | 3 | 148.00 | 147.62 | 7.78 | 1.00 | 140.50 | 151.56 | 143.50 |
+| Opus 4.5 | 1 | 151.80 | 149.07 | 5.05 | 0.00 | 139.40 | 143.24 | 148.00 |
+| Opus 4.5 | 3 | 151.80 | 149.99 | 10.23 | 1.00 | 139.40 | 145.06 | 143.50 |
+| Opus 4.6 | 1 | 157.60 | 152.90 | 5.18 | 0.00 | 151.80 | 154.71 | 151.80 |
+| Opus 4.6 | 3 | 157.60 | 151.84 | 7.05 | 0.00 | 139.40 | 145.76 | 148.00 |
+| Opus 4.7 | 1 | 161.10 | 158.44 | 6.31 | 1.00 | 157.60 | 161.33 | 157.60 |
+| Opus 4.7 | 3 | 161.10 | 155.76 | 6.83 | 0.00 | 151.80 | 157.49 | 151.80 |
+| Opus 4.8 | 1 | 164.40 | 163.54 | 9.80 | 1.00 | 161.10 | 164.16 | 168.00 |
+| Opus 4.8 | 3 | 164.40 | 160.53 | 8.31 | 1.00 | 157.60 | 163.57 | 157.60 |
+| Fable 5 | 1 | 169.90 | 164.54 | 10.83 | 1.00 | 168.00 | 172.58 | 168.00 |
+| Opus 5 | 1 | 170.70 | 167.87 | 10.84 | 1.00 | 164.40 | 169.75 | 169.90 |
+| Opus 5 | 3 | 170.70 | 168.13 | 15.71 | 1.00 | 161.10 | 168.30 | 168.00 |
+| Fable 5.1 | 1 | 174.60 | 168.29 | 10.66 | 0.00 | 169.90 | 176.95 | 170.70 |
+| Fable 5.1 | 3 | 174.60 | 170.67 | 13.96 | 1.00 | 168.00 | 183.04 | 168.00 |
+| Opus 5.5 | 1 | 177.40 | 172.44 | 8.57 | 0.00 | 170.70 | 175.73 | 170.70 |
+| Opus 5.5 | 3 | 177.40 | 172.31 | 14.79 | 1.00 | 164.40 | 175.37 | 169.90 |
+| Fable 5.2 | 1 | 179.40 | 180.49 | 9.01 | 1.00 | 174.60 | 180.13 | 177.40 |
+| Fable 5.2 | 3 | 179.40 | 175.81 | 11.28 | 1.00 | 169.90 | 182.74 | 170.70 |
 
 #### Scale drift between fits
 
@@ -590,8 +605,8 @@ Card overlap ('anchor + stretch'), leave-one-out tested:
 
 | Model | Card value | Anchor | Anchor in card | Reference fit | n | Stretch b | Distance | Mapped | sd | LOO RMSE | LOO n | LOO max | Anchor mismatch |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Sonnet 5.5 | 167.93 | Opus 5.5 | 169.12 | opus5.5 | 5 | 1.25 | -1.19 | 175.91 | 1.55 | 1.52 | 4 | 1.77 | 0.24 |
-| Haiku 5.5 | 167.11 | Opus 5.5 | 174.56 | fable5.2 | 6 | 1.06 | -7.45 | 169.49 | 1.04 | 0.91 | 5 | 1.16 | 0.22 |
+| Sonnet 5.5 | 167.93 | Opus 5.5 | 169.12 | opus5.5 | 5 | 1.25 | -1.19 | 175.75 | 1.55 | 1.52 | 4 | 1.77 | 0.24 |
+| Haiku 5.5 | 167.11 | Opus 5.5 | 174.56 | fable5.2 | 6 | 1.06 | -7.45 | 168.59 | 1.14 | 0.91 | 5 | 1.16 | 0.22 |
 
 Public ECI -> post AECI (released models from 2025), forms by leave-one-out (chosen `linear`):
 
@@ -601,7 +616,7 @@ Public ECI -> post AECI (released models from 2025), forms by leave-one-out (cho
 | linear_time | 13 | 2.68 | 5.51 |
 | quadratic | 13 | 2.97 | 6.97 |
 
-The ECI mapping puts Sonnet 5.5 and Haiku 5.5 3-5 points below their card-mapped values; the RMS of that disagreement (4.15) is added to the sd of every ECI-mapped value.
+The ECI mapping puts Sonnet 5.5 and Haiku 5.5 3-5 points below their card-mapped values; the RMS of that disagreement (3.56) is added to the sd of every ECI-mapped value.
 
 Family points and offsets below the internal frontier at the internal date:
 
@@ -611,41 +626,29 @@ Family points and offsets below the internal frontier at the internal date:
 | 3.5 Sonnet | sonnet | 130.00 | 0.00 | 130.00 | 0.00 | post |
 | 3.6 Sonnet | sonnet | 132.90 | 0.00 | 132.90 | 0.00 | post |
 | 3.7 Sonnet | sonnet | 140.50 | 0.00 | 140.50 | 0.00 | post |
-| Claude Sonnet 4 | sonnet | 139.83 | 2.55 | 140.50 | 0.67 | public ECI 141.86 mapped (linear) |
+| Claude Sonnet 4 | sonnet | 139.83 | 2.55 | 140.50 | 0.84 | public ECI 141.86 mapped (linear) |
 | Opus 4 | opus | 143.50 | 0.00 | 143.50 | 0.00 | post |
 | Opus 4.1 (no thinking) | opus | 139.40 | 0.00 | 143.50 | 4.10 | post |
 | Sonnet 4.5 | sonnet | 148.00 | 0.00 | 148.00 | 0.00 | post |
-| Claude Haiku 4.5 | haiku | 141.12 | 2.53 | 148.00 | 6.88 | public ECI 142.83 mapped (linear) |
+| Claude Haiku 4.5 | haiku | 141.12 | 2.53 | 148.00 | 6.35 | public ECI 142.83 mapped (linear) |
 | Opus 4.5 | opus | 151.80 | 0.00 | 151.80 | 0.00 | post |
 | Opus 4.6 | opus | 157.60 | 0.00 | 157.60 | 0.00 | post |
-| Claude Sonnet 4.6 | sonnet | 154.48 | 2.42 | 157.60 | 3.12 | public ECI 152.86 mapped (linear) |
+| Claude Sonnet 4.6 | sonnet | 154.48 | 2.42 | 157.60 | 2.44 | public ECI 152.86 mapped (linear) |
 | Mythos Preview | fable | 168.00 | 0.00 | 168.00 | 0.00 | post |
 | Opus 4.7 | opus | 161.10 | 0.00 | 168.00 | 6.90 | post |
 | Opus 4.8 | opus | 164.40 | 0.00 | 168.00 | 3.60 | post |
 | Fable 5 | fable | 169.90 | 0.00 | 169.90 | 0.00 | post |
-| Claude Sonnet 5 | sonnet | 159.91 | 2.40 | 169.90 | 9.99 | public ECI 156.94 mapped (linear) |
+| Claude Sonnet 5 | sonnet | 159.91 | 2.40 | 169.90 | 9.88 | public ECI 156.94 mapped (linear) |
 | Opus 5 | opus | 170.70 | 0.00 | 170.70 | 0.00 | post |
 | Fable 5.1 | fable | 174.60 | 0.00 | 175.80 | 1.20 | post |
 | Opus 5.5 | opus | 177.40 | 0.00 | 177.40 | 0.00 | post |
-| Sonnet 5.5 | sonnet | 175.91 | 1.55 | 177.40 | 1.49 | card sonnet5.5 via Opus 5.5 (stretch from opus5.5) |
+| Sonnet 5.5 | sonnet | 175.75 | 1.55 | 177.40 | 2.43 | card sonnet5.5 -> Nov 6 fit (shift on Opus 5.5) -> post (site piecewise map) |
 | Fable 5.2 | fable | 179.40 | 0.00 | 179.40 | 0.00 | post |
-| Haiku 5.5 | haiku | 169.49 | 1.04 | 181.80 | 12.31 | card haiku5.5 via Opus 5.5 (stretch from fable5.2) |
+| Haiku 5.5 | haiku | 168.59 | 1.14 | 181.80 | 12.46 | card haiku5.5 -> Nov 6 fit (shift on Opus 5.5) -> post (site piecewise map) |
 
 #### Live forecast
 
-Internal frontier fan (calibrated), selected months:
-
-| Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
-|---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 188.9 | 186.9 | 190.8 | 186.3 | 192.6 | 186.3 | 195.0 | no |
-| 2027-03-31 | 196.7 | 193.8 | 199.4 | 190.6 | 201.9 | 186.8 | 205.8 | no |
-| 2027-06-30 | 204.6 | 199.9 | 209.0 | 194.9 | 213.3 | 190.1 | 219.9 | no |
-| 2027-09-30 | 212.6 | 203.2 | 221.3 | 195.6 | 231.8 | 190.5 | 246.1 | no |
-| 2027-12-31 | 220.5 | 205.9 | 233.8 | 195.9 | 254.0 | 190.7 | 276.5 | yes |
-| 2028-06-30 | 235.7 | 213.1 | 253.8 | 199.0 | 291.1 | 191.0 | 325.0 | yes |
-| 2028-12-31 | 250.8 | 220.0 | 274.7 | 201.9 | 331.6 | 192.4 | 381.0 | yes |
-
-Same, before the calibration factor:
+Internal frontier fan (uncalibrated ensemble; v3), selected months:
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
@@ -657,39 +660,125 @@ Same, before the calibration factor:
 | 2028-06-30 | 235.2 | 224.7 | 242.8 | 216.4 | 258.7 | 205.7 | 273.3 | yes |
 | 2028-12-31 | 249.8 | 235.8 | 260.1 | 224.9 | 284.2 | 211.4 | 305.6 | yes |
 
-Released frontier fan (structural, model-line release dates):
+Uncalibrated equal-weight ensemble. In backtests it was biased low (actual minus median): 0.93 at 3 months, 3.25 at 6, 9.96 at 12; its 80% band covered 0.78 / 0.70 / 0.36. The 12-month misses all came from one episode (2025-26).
+
+v2's widened band (reference only, not published):
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 185.5 | 179.4 | 186.3 | 179.4 | 186.3 | 179.4 | 189.6 | no |
-| 2027-03-31 | 191.3 | 187.3 | 194.7 | 186.3 | 197.5 | 185.3 | 201.1 | no |
-| 2027-06-30 | 200.1 | 196.1 | 203.9 | 192.0 | 207.6 | 187.8 | 213.2 | no |
-| 2027-09-30 | 207.7 | 200.9 | 214.8 | 194.9 | 223.2 | 190.1 | 235.5 | no |
-| 2027-12-31 | 215.7 | 204.0 | 227.9 | 195.6 | 244.3 | 190.6 | 265.3 | yes |
-| 2028-06-30 | 231.5 | 210.8 | 248.7 | 197.9 | 281.7 | 190.9 | 313.7 | yes |
-| 2028-12-31 | 246.6 | 217.9 | 269.5 | 201.0 | 321.6 | 192.1 | 368.6 | yes |
+| 2026-12-31 | 188.9 | 186.9 | 190.8 | 186.3 | 192.6 | 186.3 | 195.0 | no |
+| 2027-03-31 | 196.7 | 193.8 | 199.4 | 190.6 | 201.9 | 186.8 | 205.8 | no |
+| 2027-06-30 | 204.6 | 199.9 | 209.0 | 194.9 | 213.3 | 190.1 | 219.9 | no |
+| 2027-09-30 | 212.6 | 203.2 | 221.3 | 195.6 | 231.8 | 190.5 | 246.1 | no |
+| 2027-12-31 | 220.5 | 205.9 | 233.8 | 195.9 | 254.0 | 190.7 | 276.5 | yes |
+| 2028-06-30 | 235.7 | 213.1 | 253.8 | 199.0 | 291.1 | 191.0 | 325.0 | yes |
+| 2028-12-31 | 250.8 | 220.0 | 274.7 | 201.9 | 331.6 | 192.4 | 381.0 | yes |
 
-Gap I - R:
+Released frontier fan (headline: Equal-weight mixture of the structural model (internal path, forecaster dates with correlated families, lags, offsets) and the released-only statistical ensemble. The structural model lost to the statistical one in backtests at 6-12 months.):
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 4.6 | 1.9 | 8.0 | 0.4 | 10.9 | 0.0 | 13.4 | no |
-| 2027-03-31 | 4.2 | 2.1 | 7.0 | 0.9 | 10.5 | 0.0 | 14.7 | no |
-| 2027-06-30 | 3.7 | 1.8 | 6.2 | 0.6 | 9.1 | 0.0 | 13.2 | no |
-| 2027-09-30 | 3.2 | 0.9 | 6.7 | 0.0 | 11.2 | 0.0 | 18.5 | no |
-| 2027-12-31 | 2.7 | 0.5 | 6.3 | 0.0 | 11.3 | 0.0 | 20.4 | yes |
-| 2028-06-30 | 2.7 | 0.5 | 5.9 | 0.0 | 10.2 | -0.0 | 19.0 | yes |
-| 2028-12-31 | 2.8 | 0.3 | 6.1 | 0.0 | 10.6 | -0.0 | 19.4 | yes |
+| 2026-12-31 | 183.5 | 179.4 | 186.3 | 179.4 | 186.5 | 179.4 | 189.1 | no |
+| 2027-03-31 | 189.6 | 186.3 | 193.0 | 184.1 | 195.9 | 179.4 | 199.6 | no |
+| 2027-06-30 | 197.2 | 192.4 | 201.5 | 187.8 | 205.1 | 183.8 | 210.3 | no |
+| 2027-09-30 | 204.6 | 198.4 | 210.1 | 192.5 | 214.9 | 186.4 | 221.8 | no |
+| 2027-12-31 | 211.6 | 203.9 | 218.4 | 197.0 | 224.8 | 189.8 | 233.6 | yes |
+| 2028-06-30 | 225.2 | 214.6 | 234.4 | 206.0 | 246.3 | 196.5 | 261.2 | yes |
+| 2028-12-31 | 238.7 | 224.8 | 250.7 | 214.7 | 269.6 | 203.7 | 290.5 | yes |
 
-Next release per family:
+Its parts, structural model alone:
 
-| Family | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Median date | P(by 2026-12-31) | P(>= Nov internal 186.3) | P(> released frontier 179.4) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| opus | 186.22 | 184.93 | 186.30 | 181.78 | 190.42 | 178.91 | 195.89 | 2026-12-27 | 0.54 | 0.48 | 0.96 |
-| opus_overlay | 186.30 | 185.10 | 186.88 | 181.90 | 191.79 | 179.01 | 197.46 | 2027-01-10 | 0.40 | 0.51 | 0.97 |
-| sonnet | 185.81 | 183.64 | 186.30 | 178.61 | 191.73 | 172.24 | 198.02 | 2027-01-11 | 0.40 | 0.41 | 0.89 |
-| fable | 186.30 | 185.36 | 189.59 | 182.74 | 194.44 | 179.32 | 201.24 | 2027-02-01 | 0.15 | 0.58 | 0.97 |
-| haiku | 192.02 | 183.88 | 202.54 | 178.18 | 215.51 | 172.81 | 236.94 | 2027-07-11 | 0.03 | 0.68 | 0.87 |
+| Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-31 | 185.8 | 179.4 | 186.3 | 179.4 | 186.3 | 179.4 | 188.5 | no |
+| 2027-03-31 | 189.8 | 186.3 | 193.4 | 186.3 | 196.6 | 185.1 | 200.2 | no |
+| 2027-06-30 | 198.8 | 194.5 | 202.8 | 190.3 | 206.5 | 186.3 | 211.9 | no |
+| 2027-09-30 | 206.9 | 201.7 | 211.8 | 196.7 | 216.8 | 191.3 | 224.0 | no |
+| 2027-12-31 | 214.4 | 208.2 | 220.5 | 202.2 | 227.7 | 195.9 | 236.4 | yes |
+| 2028-06-30 | 229.5 | 220.2 | 237.6 | 212.2 | 250.9 | 203.3 | 264.6 | yes |
+| 2028-12-31 | 244.5 | 231.7 | 255.0 | 221.2 | 276.1 | 209.1 | 296.6 | yes |
+
+Released-only statistical ensemble alone:
+
+| Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-31 | 183.1 | 180.4 | 185.2 | 179.4 | 187.2 | 179.4 | 189.8 | no |
+| 2027-03-31 | 189.4 | 185.4 | 192.5 | 182.2 | 195.2 | 179.4 | 198.8 | no |
+| 2027-06-30 | 195.5 | 190.3 | 200.0 | 185.8 | 203.5 | 181.4 | 208.2 | no |
+| 2027-09-30 | 201.7 | 195.2 | 207.5 | 189.7 | 212.4 | 184.0 | 218.6 | no |
+| 2027-12-31 | 207.9 | 200.0 | 215.0 | 193.7 | 221.9 | 186.7 | 229.7 | yes |
+| 2028-06-30 | 219.9 | 210.1 | 229.8 | 201.8 | 241.8 | 192.6 | 253.8 | yes |
+| 2028-12-31 | 232.4 | 219.6 | 244.5 | 210.0 | 263.6 | 199.6 | 280.8 | yes |
+
+Mixture with pause-variant dates:
+
+| Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-31 | 182.5 | 179.4 | 186.3 | 179.4 | 186.4 | 179.4 | 189.0 | no |
+| 2027-03-31 | 189.5 | 186.3 | 192.9 | 184.0 | 195.9 | 179.4 | 199.6 | no |
+| 2027-06-30 | 197.2 | 192.3 | 201.4 | 187.7 | 205.1 | 183.7 | 210.2 | no |
+| 2027-09-30 | 204.6 | 198.4 | 210.0 | 192.5 | 214.9 | 186.3 | 221.6 | no |
+| 2027-12-31 | 211.7 | 203.9 | 218.4 | 197.0 | 224.8 | 189.8 | 233.6 | yes |
+| 2028-06-30 | 225.1 | 214.6 | 234.3 | 206.0 | 246.3 | 196.5 | 261.2 | yes |
+| 2028-12-31 | 238.8 | 224.9 | 250.8 | 214.7 | 269.8 | 203.6 | 290.6 | yes |
+
+Gap I - R (structural paths):
+
+| Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-31 | 5.6 | 2.2 | 8.8 | 0.2 | 11.3 | 0.0 | 13.9 | no |
+| 2027-03-31 | 5.5 | 3.0 | 8.6 | 1.5 | 11.7 | 0.0 | 16.0 | no |
+| 2027-06-30 | 5.0 | 2.8 | 7.6 | 1.5 | 10.5 | 0.1 | 15.2 | no |
+| 2027-09-30 | 4.9 | 2.7 | 7.4 | 1.4 | 10.1 | 0.3 | 13.9 | no |
+| 2027-12-31 | 4.8 | 2.7 | 7.4 | 1.3 | 10.2 | 0.2 | 14.1 | yes |
+| 2028-06-30 | 4.6 | 2.5 | 7.3 | 1.2 | 10.2 | 0.0 | 14.4 | yes |
+| 2028-12-31 | 4.5 | 2.4 | 7.1 | 1.1 | 10.1 | 0.0 | 14.6 | yes |
+
+#### Release-date dependence
+
+rho = 0.5. P(any release by 2026-12-31): model line 0.662, pause variant 0.515 (forecaster's independence-based aggregate 0.778). P(Opus or Fable by 2026-12-31): 0.564 / 0.424 (forecaster 0.619). The forecaster's own 'any' and 'frontier' aggregates combine the families as if independent (its engine's agg2), so they are an upper reference, not evidence about dependence. rho = 0.5 is a judgement: a pause shared across families should make release dates move together.
+
+| rho | P(any by Dec 31) | Released frontier Dec 31, structural median | P(new released record by Dec 31) |
+|---|---|---|---|
+| 0.000 | 0.780 | 186.300 | 0.733 |
+| 0.500 | 0.655 | 185.630 | 0.626 |
+| 1.000 | 0.531 | 181.800 | 0.522 |
+
+#### Next release per family
+
+Case a: the Nov 2026 internal model (186.3) ships. Case b: another checkpoint ships (modelled). The graded prediction is the 50/50 mixture.
+
+| Family | Case a | Case b median | b 80% lo | b 80% hi | b 95% lo | b 95% hi | Median date | P(by 2026-12-31) | Case b P(> 179.4) | Predecessor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| opus | 186.30 | 185.83 | 180.25 | 192.26 | 177.59 | 198.28 | 2026-12-27 | 0.54 | 0.93 | Opus 5.5 177.4 |
+| opus_overlay | 186.30 | 186.30 | 180.72 | 193.82 | 177.90 | 200.35 | 2027-01-10 | 0.40 | 0.94 | Opus 5.5 177.4 |
+| sonnet | 186.30 | 184.79 | 175.75 | 193.14 | 171.20 | 199.98 | 2027-01-11 | 0.40 | 0.79 | Sonnet 5.5 175.75 |
+| fable | 186.30 | 188.21 | 182.17 | 196.68 | 179.03 | 203.59 | 2027-02-01 | 0.15 | 0.97 | Fable 5.2 179.4 |
+
+Haiku (not a headline number): offset below the internal frontier at its release, median 10.01 (80% 1.64-16.0); observed offsets [6.35, 12.46]; median date 2027-07-10.
+
+#### Released-only sensitivity (internal series without the three internal models)
+
+The post shows unreleased models only from Aug 2026, a measurement break. The internal series is re-run here with the three internal models dropped (released models at internal dates only). Trailing-12-month record slope: 32.4 with, 28.9 without. Live medians with / without: 2026-12-31 188.9 / 185.3, 2027-03-31 196.7 / 192.1, 2027-06-30 204.6 / 198.9, 2027-12-31 220.1 / 212.2.
+
+12-month folds:
+
+| Origin | Target (with internal) | Error | Target (released only) | Error |
+|---|---|---|---|---|
+| 2024-11-01 | 148.00 | 0.65 | 148.00 | 0.70 |
+| 2024-12-01 | 151.80 | 3.35 | 151.80 | 3.40 |
+| 2025-01-01 | 151.80 | 2.51 | 151.80 | 2.45 |
+| 2025-02-01 | 157.60 | 7.12 | 157.60 | 7.24 |
+| 2025-03-01 | 157.60 | 2.69 | 157.60 | 2.59 |
+| 2025-04-01 | 168.00 | 12.04 | 168.00 | 12.18 |
+| 2025-05-01 | 168.00 | 11.16 | 168.00 | 11.24 |
+| 2025-06-01 | 169.90 | 11.07 | 169.90 | 11.06 |
+| 2025-07-01 | 169.90 | 9.39 | 169.90 | 9.59 |
+| 2025-08-01 | 170.70 | 9.50 | 170.70 | 9.24 |
+| 2025-09-01 | 175.80 | 13.21 | 174.60 | 12.16 |
+| 2025-10-01 | 181.80 | 18.85 | 179.40 | 16.47 |
+| 2025-11-01 | 181.80 | 18.07 | 179.40 | 15.80 |
+| 2025-12-01 | 186.30 | 19.85 | 179.40 | 13.13 |
 
 Live medians of every candidate at the checkpoints (uncalibrated):
 
@@ -726,11 +815,11 @@ Pretraining delay (loss-leading model):
 | loss model, loss trend continues | 188.1 | 198.4 | 211.0 | 203.8 | 219.1 |
 | loss model, no new base model until 2027-04-01 | 187.9 | 194.8 | 206.9 | 200.5 | 213.6 |
 
-Share of first post-pause frontier releases frozen at the pause date:
+Share of first post-pause Opus/Fable/Sonnet releases that are the frozen Nov model (case a):
 
-| Freeze share | Next Opus median | Next Fable median |
-|---|---|---|
-| 0.00 | 186.30 | 189.49 |
-| 0.50 | 186.22 | 186.30 |
-| 1.00 | 185.82 | 185.84 |
+| Case-a share | Next Opus median | Next Fable median | Next Sonnet median |
+|---|---|---|---|
+| 0.00 | 185.69 | 188.18 | 184.65 |
+| 0.50 | 186.30 | 186.30 | 186.30 |
+| 1.00 | 186.30 | 186.30 | 186.30 |
 <!-- END GENERATED -->

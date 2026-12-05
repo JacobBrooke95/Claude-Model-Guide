@@ -205,7 +205,7 @@ def paired_bootstrap(df, a, b, rng, B=2000, horizons=HORIZONS_M):
         idx_all = block_indices(len(allo), 6, rng)
         means = []
         for h, (pidx, d) in per_h.items():
-            L = max(3, h)
+            L = max(3, min(h, len(d) // 3))   # v3: a 12-month block on 14 folds left 3 start points
             ii = block_indices(len(d), L, rng)
             reps[h].append(d[ii].mean())
             # pooled: resample origins jointly across horizons

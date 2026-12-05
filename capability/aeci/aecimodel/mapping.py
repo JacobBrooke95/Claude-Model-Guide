@@ -58,12 +58,41 @@ def card_overlap(fits: pd.DataFrame) -> pd.DataFrame:
         mismatch = abs(float(C[anchor] - R[anchor]))
         value = float(post[anchor] + b * delta)
         sd = float(np.sqrt(loo_rmse ** 2 + (delta * se_b) ** 2 + mismatch ** 2))
+        # v3: the site's chain (data/benchmarks.json charts.aeci.converted_nov6): card -> Nov 6 fit by the
+        # anchor's shift, then Nov 6 -> post by the piecewise map (hinge 160) fitted on the 14 shared models.
+        nov6 = _fit_series(fits, "fable5.2")
+        pw = nov6_to_post(fits)
+        on_nov6 = float(C[m] + (nov6[anchor] - C[anchor]))
+        chain = float(pw["predict"](on_nov6))
+        # sd: the site's own term, but never below the anchor-stretch LOO sd or the two methods' disagreement
+        chain_sd = float(max(np.sqrt(pw["rmse"] ** 2 + SITE_NOV6_PM ** 2), sd, abs(chain - value)))
         rows.append(dict(model=m, card_fit=card, card_value=float(C[m]), anchor=anchor,
                          card_anchor=float(C[anchor]), ref_fit=ref, ref_anchor=float(R[anchor]),
-                         n_ref=len(common), stretch_b=b, stretch_se=se_b, delta=delta, mapped=value, sd=sd,
+                         n_ref=len(common), stretch_b=b, stretch_se=se_b, delta=delta,
+                         anchor_stretch=value, anchor_stretch_sd=sd,
+                         on_nov6=on_nov6, mapped=chain, sd=chain_sd, method="site chain (card -> Nov 6 shift -> piecewise)",
                          loo_rmse=loo_rmse, loo_n=len(loo), loo_max_abs=float(loo.error.abs().max()),
                          mismatch=mismatch))
     return pd.DataFrame(rows)
+
+
+SITE_NOV6_PM = 1.0   # the site's stated uncertainty of a one-overlap shift onto the Nov 6 fit
+
+
+def nov6_to_post(fits, hinge=160.0):
+    """The site's map (charts.aeci.converted_nov6): post = a + b1 min(x - 160, 0) + b2 max(x - 160, 0),
+    least squares over every model both the Nov 6 card fit and the post contain."""
+    A, P = _fit_series(fits, "fable5.2"), _fit_series(fits, "post")
+    common = [k for k in A.index.intersection(P.index)]
+    x, y = A[common].values, P[common].values
+    X = np.c_[np.ones_like(x), np.minimum(x - hinge, 0), np.maximum(x - hinge, 0)]
+    b, *_ = np.linalg.lstsq(X, y, rcond=None)
+    rmse = float(np.sqrt(np.mean((y - X @ b) ** 2)))
+
+    def predict(v):
+        return b[0] + b[1] * min(v - hinge, 0) + b[2] * max(v - hinge, 0)
+
+    return dict(coef=b.tolist(), rmse=rmse, n=len(common), predict=predict)
 
 
 def _design(eci, t, form):
@@ -143,7 +172,7 @@ def family_points(models: pd.DataFrame, eci: pd.DataFrame, fits: pd.DataFrame):
             c = co.loc[names[rid]]
             rows.append(dict(name=names[rid], release_id=rid, family=e.family, t_internal=t_int,
                              public_date=e.public_date, value=float(c.mapped), sd=float(c.sd),
-                             source=f"card {c.card_fit} via {c.anchor} (stretch from {c.ref_fit})"))
+                             source=f"card {c.card_fit} -> Nov 6 fit (shift on {c.anchor}) -> post (site piecewise map)"))
             mu, sd = predict(e.eci, e.t_public)
             rows[-1]["eci_crosscheck"] = float(mu[0])
             rows[-1]["eci_crosscheck_sd"] = float(sd[0])
@@ -157,4 +186,17 @@ def family_points(models: pd.DataFrame, eci: pd.DataFrame, fits: pd.DataFrame):
     df = pd.DataFrame(rows)
     df["frontier_at_internal"] = [internal_frontier_at(models, t) for t in df.t_internal]
     df["offset"] = df.frontier_at_internal - df.value
+    # v3: a model with no internal date in the post gets its offset averaged over the observed
+    # internal-to-public lags (not a fixed 7 days); the spread over lags joins its sd.
+    lags = models[(models.kind == "released") & (models.release_id != "claude2")].lag_days.values.astype(float)
+    df["offset_lag_sd"] = 0.0
+    for i, r in df.iterrows():
+        if r.source == "post":
+            continue
+        t_pub = yr(r.public_date)
+        o = np.array([internal_frontier_at(models, t_pub - L / 365) for L in lags]) - r.value
+        df.loc[i, "offset"] = float(o.mean())
+        df.loc[i, "offset_lag_sd"] = float(o.std())
+        df.loc[i, "offset_lag_min"] = float(o.min())
+        df.loc[i, "offset_lag_max"] = float(o.max())
     return df.sort_values("t_internal").reset_index(drop=True)

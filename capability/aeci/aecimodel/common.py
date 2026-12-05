@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-MODEL_VERSION = "aeci-v2"
+MODEL_VERSION = "aeci-v3"
 AS_OF = "2026-12-05"          # date of the run; the post's data are as of 2026-12-04
 DATA_CUTOFF = "2026-12-04"    # nothing dated after this is used anywhere
 SEED = 20261205

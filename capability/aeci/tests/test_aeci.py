@@ -165,10 +165,93 @@ def test_released_not_above_internal_in_median():
 
 def test_next_release_all_families():
     assert set(OUT["next_release"]) == {"opus", "opus_overlay", "sonnet", "fable", "haiku"}
-    for v in OUT["next_release"].values():
-        q = v["aeci"]
-        assert q["lo95"] <= q["median"] <= q["hi95"]
+    for k, v in OUT["next_release"].items():
         assert v["expected_date"]["q10"] <= v["expected_date"]["median"] <= v["expected_date"]["q90"]
+        if k == "haiku":
+            assert v["in_headline"] is False and "aeci" not in v
+            q = v["offset_below_internal_frontier"]
+        else:
+            assert v["case_a"]["aeci"] == 186.3
+            q = v["case_b"]["aeci"]
+        assert q["lo95"] <= q["median"] <= q["hi95"]
+
+
+def test_haiku_not_in_headline():
+    assert "haiku" not in OUT["headline"]["next_release"]
+
+
+def test_predecessors_are_latest_releases():
+    nr = OUT["next_release"]
+    assert nr["sonnet"]["predecessor"]["model"] == "Sonnet 5.5"
+    assert nr["haiku"]["predecessor"]["model"] == "Haiku 5.5"
+    assert nr["opus"]["predecessor"]["model"] == "Opus 5.5" and nr["fable"]["predecessor"]["model"] == "Fable 5.2"
+
+
+def test_haiku_sonnet_mapping_matches_site(D):
+    # the site's chain (data/benchmarks.json charts.aeci.converted_nov6): Sonnet 5.5 175.8, Haiku 5.5 168.6
+    co = mapping.card_overlap(D["fits"]).set_index("model")
+    assert co.loc["Sonnet 5.5", "mapped"] == pytest.approx(175.8, abs=0.06)
+    assert co.loc["Haiku 5.5", "mapped"] == pytest.approx(168.6, abs=0.06)
+    pw = mapping.nov6_to_post(D["fits"])
+    assert pw["coef"] == pytest.approx([160.213, 1.0281, 1.1431], abs=6e-4) and pw["n"] == 14
+
+
+def test_offset_pools_v3(D):
+    fp = mapping.family_points(D["models"], D["eci"], D["fits"])
+    offs, _ = structural.offset_pool(fp, "opus")
+    assert len(offs) == 5 and np.isclose(sorted(offs)[-1], 6.9)       # no structural pre-Aug zeros
+    s_offs, _ = structural.offset_pool(fp, "sonnet")
+    assert len(s_offs) == 3                                            # Sonnet 4.6, 5, 5.5 only
+
+
+def test_pause_curve_reproduces_published_overlay():
+    from aecimodel.releases import ReleaseModel, build_pause_cdfs
+    rm = ReleaseModel()
+    mine = build_pause_cdfs(rm)["opus_pause"]
+    pub = rm.cdf["opus_overlay"]
+    for d in (10, 26, 56, 120, 179):
+        assert np.interp(d, *mine) == pytest.approx(np.interp(d, *pub), abs=1e-3)
+
+
+def test_joint_dates_rho_limits():
+    from aecimodel.releases import ReleaseModel, sample_joint
+    rm = ReleaseModel()
+    keys = {f: f for f in ("opus", "fable", "sonnet", "haiku")}
+    p = {}
+    for rho in (0.0, 1.0):
+        s = sample_joint(rm, keys, 40000, np.random.default_rng(0), rho)
+        p[rho] = np.mean(np.min(np.vstack(list(s.values())), axis=0) <= 26)
+    margins = [rm.fc["targets"][f]["with_signals"]["by"]["2026-12-31"] for f in keys]
+    assert p[0.0] == pytest.approx(1 - np.prod([1 - m for m in margins]), abs=0.01)   # independence
+    assert p[1.0] == pytest.approx(max(margins), abs=0.01)                             # comonotone
+    j = OUT["release_dates_joint"]["p_any_release_by_2026_12_31"]
+    assert 0.45 <= j["pause"] <= j["model"] <= 0.75
+
+
+def test_display_and_tested_horizon():
+    d = OUT["display"]
+    assert d["main_chart_until"] == "2027-06-30" and d["cap"] == 200
+    assert OUT["metadata"]["fan_tested_until"] == "2027-11-10"   # 12 months after the last observation
+    assert set(OUT["headline"]["internal_frontier"]) == {"2026-12-31", "2027-03-31", "2027-06-30"}
+
+
+def test_internal_band_uncalibrated():
+    a = {r["date"]: r for r in OUT["fan"]["internal"]}
+    b = {r["date"]: r for r in OUT["fan"]["internal_widened_v2_reference"]}
+    assert a["2027-12-31"]["hi95"] < b["2027-12-31"]["hi95"]
+    assert OUT["headline"]["calibration"].startswith("none applied")
+
+
+def test_released_only_sensitivity_present():
+    ro = OUT["released_only_sensitivity"]
+    assert ro["trailing_12m_slope"]["released_only"] < ro["trailing_12m_slope"]["with_internal"]
+    assert len(ro["twelve_month_folds"]) == 14
+
+
+def test_normalise_equals_disk(D):
+    built = dl.normalise(dl.build_all(write=False))
+    for k in ("models", "fits", "eci", "openai"):
+        pd.testing.assert_frame_equal(built[k].reset_index(drop=True), D[k].reset_index(drop=True))
 
 
 def test_beyond_tested_labelled():
@@ -202,16 +285,20 @@ def test_card_mapping_loo_reported(D):
     assert (co.mapped < 177.4).all()
 
 
-def test_map_to_post_identity():
+def test_map_to_post_identity_uses_every_shared_model():
     post = grade.post_values()
     fit = {k: v[0] * 1.2 - 30 for k, v in post.items()}
-    a, b, sd, n = grade.map_to_post(fit, post)
-    assert b == pytest.approx(1 / 1.2) and sd == pytest.approx(0, abs=1e-6) and n == grade.MAX_OVERLAP
+    a, b, sd, n, method = grade.map_to_post(fit, post)
+    assert b == pytest.approx(1 / 1.2) and sd == pytest.approx(0, abs=1e-6) and n == len(post) and method == "affine"
 
 
-def test_map_to_post_needs_overlap():
-    with pytest.raises(ValueError):
-        grade.map_to_post({"Opus 5.5": 180.0, "Fable 5.2": 182.0})
+def test_map_to_post_fallbacks():
+    post = grade.post_values()
+    a, b, sd, n, method = grade.map_to_post({"Opus 5.5": 175.0}, post, value=167.0)
+    assert method == "shift" and n == 1 and b == 1.0 and a == pytest.approx(2.4)
+    assert sd > 2.0                      # 8 points from the anchor: the stretch uncertainty counts
+    with pytest.raises(grade.Unmappable):
+        grade.map_to_post({"Some other model": 180.0}, post)
 
 
 # ---------------- grading
@@ -245,6 +332,40 @@ def test_grade_resolves_with_mapping(tmp_path):
     assert grade.grade(dt.date(2027, 1, 3), hist=h, data=d, scorecard=tmp_path / "sc.csv") == []
 
 
+def test_grade_one_overlap_card_does_not_crash(tmp_path):
+    # the Sonnet 5.5 / Haiku 5.5 situation: a card fit that shares one model with the post
+    h, d = _pred(tmp_path)
+    (d / "new_fits.csv").write_text("fit_id,model,value\nonecard,Opus 5.5,175.0\n")
+    (d / "resolutions.csv").write_text("prediction_id,fit_id,model,value,source,published\n"
+                                       "next_opus,onecard,Opus 5.6,184.0,test,2027-01-01\n")
+    rows = grade.grade(dt.date(2027, 1, 2), hist=h, data=d, scorecard=tmp_path / "sc.csv")
+    assert rows[0]["status"] == "resolved" and rows[0]["map_method"] == "shift"
+    assert rows[0]["mapped"] == pytest.approx(186.4)
+
+
+def test_grade_unmappable_does_not_abort(tmp_path):
+    h, d = _pred(tmp_path)
+    (d / "new_fits.csv").write_text("fit_id,model,value\nalien,Unknown,175.0\n")
+    (d / "resolutions.csv").write_text("prediction_id,fit_id,model,value,source,published\n"
+                                       "next_opus,alien,Opus 5.6,184.0,test,2027-01-01\n")
+    assert grade.grade(dt.date(2027, 1, 2), hist=h, data=d, scorecard=tmp_path / "sc.csv", log=lambda *a: None) == []
+    rows = grade.grade(dt.date(2027, 3, 1), hist=h, data=d, scorecard=tmp_path / "sc.csv", log=lambda *a: None)
+    assert rows[0]["status"] == "expired"
+
+
+def test_grade_frontier_takes_max_across_fits(tmp_path):
+    h, d = _pred(tmp_path)
+    post = grade.post_values()
+    names = ["Fable 5", "Opus 5", "Fable 5.1", "Opus 5.5", "Fable 5.2"]
+    (d / "new_fits.csv").write_text("fit_id,model,value\n" + "".join(f"fa,{k},{post[k][0] - 3:.2f}\n" for k in names)
+                                    + "".join(f"fb,{k},{post[k][0] + 2:.2f}\n" for k in names))
+    (d / "resolutions.csv").write_text("prediction_id,fit_id,model,value,source,published\n"
+                                       "next_opus,fa,Opus 5.6,183.0,a,2027-01-01\n"
+                                       "next_opus,fb,Fable 5.3,190.0,b,2027-02-01\n")
+    rows = grade.grade(dt.date(2027, 3, 1), hist=h, data=d, scorecard=tmp_path / "sc.csv")
+    assert rows[0]["resolving_model"] == "Fable 5.3" and rows[0]["mapped"] == pytest.approx(188.0, abs=0.05)
+
+
 def test_grade_expires(tmp_path):
     h, d = _pred(tmp_path, expires="2027-01-31")
     (d / "resolutions.csv").write_text("prediction_id,fit_id,model,value,source,published\n")
@@ -260,8 +381,10 @@ def test_frozen_predictions_cover_required_quantities():
         pytest.skip("no frozen predictions yet")
     d = json.loads(files[-1].read_text())
     ids = {p["id"] for p in d["predictions"]}
-    for f in ("opus", "sonnet", "fable", "haiku"):
+    for f in ("opus", "sonnet", "fable"):
         assert f"next_{f}" in ids
+    assert "next_haiku_offset" in ids
+    assert all(p.get("qualifying_release") for p in d["predictions"] if p["id"].startswith("next_"))
     for s in ("internal", "released"):
         for c in ("2026-12-31", "2027-03-31", "2027-06-30", "2027-12-31"):
             assert f"{s}_frontier_{c}" in ids

@@ -59,12 +59,13 @@ def check(rerun=False):
         problems.append("model_version in output differs from code")
     if out["metadata"]["input_hash"] != pipeline.input_hash():
         problems.append("input hash differs: sources or code changed since the last run (re-run run.py)")
-    for key in ("internal", "released", "gap", "internal_uncalibrated", "released_opus_overlay"):
+    for key in ("internal", "released", "gap", "internal_widened_v2_reference", "released_pause_variant",
+                "released_structural", "released_statistical"):
         for r in out["fan"][key]:
             if not _ordered(r):
                 problems.append(f"fan.{key} {r['date']}: quantiles out of order")
     for k, v in out["next_release"].items():
-        if not _ordered(v["aeci"]):
+        if not _ordered(v.get("aeci") or v["offset_below_internal_frontier"]):
             problems.append(f"next_release.{k}: quantiles out of order")
     for r in out["fan"]["internal"]:
         if r["lo95"] < out["headline"]["internal_frontier_now"]["value"] - 1e-9:
@@ -78,7 +79,7 @@ def check(rerun=False):
             if diff:
                 problems.append(f"frozen predictions differ from the output: {diff[:3]}")
     if rerun:
-        new, _, _ = pipeline.run(verbose=False)
+        new, _, _ = pipeline.run(verbose=False, write_data=False)   # read-only: nothing is written
         diff = list(_walk_numbers(json.loads(json.dumps(new)), out))
         if diff:
             problems.append(f"re-run differs from the committed output in {len(diff)} places, e.g. {diff[:5]}")

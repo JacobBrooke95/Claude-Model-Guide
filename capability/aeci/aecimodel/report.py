@@ -81,11 +81,7 @@ def generate(out) -> str:
                    ["h", "n", "80% cov raw", "Trigger fires", "k (coverage target, v1)", "CRPS raw",
                     "CRPS with coverage k", "k (CRPS-optimal, v2)", "CRPS with v2 k", "80% cov with v2 k",
                     "v2 k fitted on first half", "CRPS 2nd half raw", "CRPS 2nd half with first-half k"]))
-    cov = {k: round(v, 2) for k, v in b["calibration"]["cov80_after_k"].items()}
-    L.append(f"\nApplied factors by horizon (months: k): {b['calibration']['applied_k']}; in-sample 80% coverage after "
-             f"them: {cov} (in-sample by construction; the split-half columns are the out-of-sample check). Between "
-             f"tested horizons k is interpolated linearly in the horizon, 1 at zero, held at the 12-month value "
-             f"beyond.\n")
+    L.append("\nv3 applies no factor: the published internal band is the uncalibrated ensemble with its backtest bias stated (METHODS section 9, item 11). The table is kept to show what each factor would do.\n")
     # next release backtest
     L.append("\n#### Next-release backtest (release date given; information = models internally dated before the origin, never the target)\n\n")
     L.append(table(b["next_release_summary"], ["lead_m", "method", "n", "distinct_targets", "rmse", "mae", "bias",
@@ -125,25 +121,56 @@ def generate(out) -> str:
     L.append(table(mp["family_points"], ["name", "family", "value", "sd", "frontier_at_internal", "offset", "source"],
                    ["Model", "Family", "Value", "sd", "I at internal date", "Offset", "Source"]))
     # live
-    L.append("\n#### Live forecast\n\nInternal frontier fan (calibrated), selected months:\n\n")
+    L.append("\n#### Live forecast\n\nInternal frontier fan (uncalibrated ensemble; v3), selected months:\n\n")
     keep = {"2026-12-31", "2027-03-31", "2027-06-30", "2027-09-30", "2027-12-31", "2028-06-30", "2028-12-31"}
-    rows = [r for r in out["fan"]["internal"] if r["date"] in keep]
     fcols = ["date", "median", "lo50", "hi50", "lo80", "hi80", "lo95", "hi95", "beyond_tested"]
     fh = ["Date", "Median", "50% lo", "50% hi", "80% lo", "80% hi", "95% lo", "95% hi", "Beyond tested"]
-    L.append(table(rows, fcols, fh, nd=1))
-    L.append("\nSame, before the calibration factor:\n\n")
-    L.append(table([r for r in out["fan"]["internal_uncalibrated"] if r["date"] in keep], fcols, fh, nd=1))
-    L.append("\nReleased frontier fan (structural, model-line release dates):\n\n")
-    L.append(table([r for r in out["fan"]["released"] if r["date"] in keep], fcols, fh, nd=1))
-    L.append("\nGap I - R:\n\n" + table([r for r in out["fan"]["gap"] if r["date"] in keep], fcols, fh, nd=1))
-    L.append("\nNext release per family:\n\n")
-    rows = [dict(family=k, **v["aeci"], date=v["expected_date"]["median"], p_dec=v["p_release_by_2026_12_31"],
-                 p_nov=v["p_at_least_nov_internal"], p_above=v["p_above_released_frontier"]) for k, v in
-            out["next_release"].items()]
-    L.append(table(rows, ["family", "median", "lo50", "hi50", "lo80", "hi80", "lo95", "hi95", "date", "p_dec", "p_nov",
-                          "p_above"],
-                   ["Family", "Median", "50% lo", "50% hi", "80% lo", "80% hi", "95% lo", "95% hi", "Median date",
-                    "P(by 2026-12-31)", "P(>= Nov internal 186.3)", "P(> released frontier 179.4)"], nd=2))
+    pick = lambda key: [r for r in out["fan"][key] if r["date"] in keep]
+    L.append(table(pick("internal"), fcols, fh, nd=1))
+    L.append(f"\n{out['fan']['internal_note']}\n\nv2's widened band (reference only, not published):\n\n")
+    L.append(table(pick("internal_widened_v2_reference"), fcols, fh, nd=1))
+    L.append(f"\nReleased frontier fan (headline: {out['fan']['released_note']}):\n\n")
+    L.append(table(pick("released"), fcols, fh, nd=1))
+    L.append("\nIts parts, structural model alone:\n\n" + table(pick("released_structural"), fcols, fh, nd=1))
+    L.append("\nReleased-only statistical ensemble alone:\n\n" + table(pick("released_statistical"), fcols, fh, nd=1))
+    L.append("\nMixture with pause-variant dates:\n\n" + table(pick("released_pause_variant"), fcols, fh, nd=1))
+    L.append("\nGap I - R (structural paths):\n\n" + table(pick("gap"), fcols, fh, nd=1))
+    j = out["release_dates_joint"]
+    L.append(f"\n#### Release-date dependence\n\nrho = {j['rho']}. P(any release by 2026-12-31): model line "
+             f"{j['p_any_release_by_2026_12_31']['model']}, pause variant {j['p_any_release_by_2026_12_31']['pause']} "
+             f"(forecaster's independence-based aggregate {j['forecaster_any_by_2026_12_31']}). P(Opus or Fable by "
+             f"2026-12-31): {j['p_frontier_release_by_2026_12_31']['model']} / "
+             f"{j['p_frontier_release_by_2026_12_31']['pause']} (forecaster {j['forecaster_frontier_by_2026_12_31']}). "
+             f"{j['note']}\n\n")
+    L.append(table(j["rho_sensitivity"], ["rho", "p_any_by_2026_12_31", "released_frontier_2026_12_31_median_structural",
+                                          "p_new_released_record_by_2026_12_31"],
+                   ["rho", "P(any by Dec 31)", "Released frontier Dec 31, structural median",
+                    "P(new released record by Dec 31)"], nd=3))
+    L.append("\n#### Next release per family\n\nCase a: the Nov 2026 internal model (186.3) ships. Case b: another "
+             "checkpoint ships (modelled). The graded prediction is the 50/50 mixture.\n\n")
+    rows = [dict(family=k, a=v["case_a"]["aeci"], **{f"b_{q}": v["case_b"]["aeci"][q] for q in
+                                                     ("median", "lo80", "hi80", "lo95", "hi95")},
+                 date=v["expected_date"]["median"], p_dec=v["p_release_by_2026_12_31"],
+                 p_above=v["case_b"]["p_above_released_frontier"], prev=f"{v['predecessor']['model']} {v['predecessor']['aeci']}")
+            for k, v in out["next_release"].items() if v.get("in_headline")]
+    L.append(table(rows, ["family", "a", "b_median", "b_lo80", "b_hi80", "b_lo95", "b_hi95", "date", "p_dec", "p_above",
+                          "prev"],
+                   ["Family", "Case a", "Case b median", "b 80% lo", "b 80% hi", "b 95% lo", "b 95% hi", "Median date",
+                    "P(by 2026-12-31)", "Case b P(> 179.4)", "Predecessor"], nd=2))
+    hk = out["next_release"]["haiku"]
+    L.append(f"\nHaiku (not a headline number): offset below the internal frontier at its release, median "
+             f"{hk['offset_below_internal_frontier']['median']} (80% {hk['offset_below_internal_frontier']['lo80']}-"
+             f"{hk['offset_below_internal_frontier']['hi80']}); observed offsets {hk['offsets_observed']}; median date "
+             f"{hk['expected_date']['median']}.\n")
+    ro = out["released_only_sensitivity"]
+    L.append(f"\n#### Released-only sensitivity (internal series without the three internal models)\n\n{ro['note']} "
+             f"Trailing-12-month record slope: {ro['trailing_12m_slope']['with_internal']} with, "
+             f"{ro['trailing_12m_slope']['released_only']} without. Live medians with / without: "
+             + ", ".join(f"{c} {ro['live_medians_published'][c]} / {ro['live_medians_released_only'][c]}"
+                         for c in ro["live_medians_published"]) + ".\n\n12-month folds:\n\n")
+    L.append(table(ro["twelve_month_folds"], ["origin", "y_with_internal", "err_with_internal", "y_released_only",
+                                              "err_released_only"],
+                   ["Origin", "Target (with internal)", "Error", "Target (released only)", "Error"], nd=2))
     L.append("\nLive medians of every candidate at the checkpoints (uncalibrated):\n\n")
     L.append(table(s["live_candidate_medians"], ["model", "2026-12-31", "2027-03-31", "2027-06-30", "2027-12-31"], nd=1))
     L.append("\n#### Acceleration sensitivity (regime model; internal frontier)\n\n")
@@ -154,9 +181,9 @@ def generate(out) -> str:
     L.append("\nPretraining delay (loss-leading model):\n\n")
     L.append(table(s["sensitivity_pretraining_delay"], ["variant", "end_2026_median", "mid_2027_median",
                                                         "end_2027_median", "end_2027_lo80", "end_2027_hi80"], nd=1))
-    L.append("\nShare of first post-pause frontier releases frozen at the pause date:\n\n")
-    L.append(table(s["sensitivity_freeze_share"], ["p_freeze", "opus_median", "fable_median"],
-                   ["Freeze share", "Next Opus median", "Next Fable median"]))
+    L.append("\nShare of first post-pause Opus/Fable/Sonnet releases that are the frozen Nov model (case a):\n\n")
+    L.append(table(s["sensitivity_freeze_share"], ["p_freeze", "opus_median", "fable_median", "sonnet_median"],
+                   ["Case-a share", "Next Opus median", "Next Fable median", "Next Sonnet median"]))
     return "".join(L)
 
 
