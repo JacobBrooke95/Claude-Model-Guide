@@ -21,6 +21,17 @@ import pandas as pd  # noqa: E402
 from capmodel.common import rng, yr, AS_OF  # noqa: E402
 from capmodel.data import D  # noqa: E402
 
+def _cap_grade():
+    """capability/grade.py under a module name of its own: capability/aeci/ has a grade.py too, and both suites run together."""
+    import importlib.util
+    if "cap_grade" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("cap_grade", ROOT / "grade.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["cap_grade"] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules["cap_grade"]
+
+
 SEQ = ("lo95", "lo80", "lo50", "median", "hi50", "hi80", "hi95")
 
 
@@ -443,7 +454,7 @@ class Supersession(unittest.TestCase):
         self.assertFalse(old_ids & {p["id"] for p in snap["open_predictions"]})
 
     def test_grader_grades_superseded_predictions_under_their_own_rule(self):
-        import grade
+        grade = _cap_grade()
         import io
         import contextlib
         fake = {"opus": {"model": "Claude Opus 5.6", "date": "2026-12-20", "family": "opus"}}
@@ -463,7 +474,7 @@ class Supersession(unittest.TestCase):
         self.assertIn("2026-12-06:cap-v2.3:opus:next:eci [cap-v2.3]", out)
 
     def test_frontier_grading_rule(self):
-        import grade
+        grade = _cap_grade()
         p = dict(target_date="2026-12-31", prior_record=dict(model="Claude Fable 5.2", eci=173.44))
         rels = [dict(model="Claude Opus 5.6", date="2026-12-20", family="opus", access="ga"),
                 dict(model="Claude Mythos 5.3", date="2026-12-21", family="mythos", access="restricted")]
@@ -529,7 +540,7 @@ class Units(unittest.TestCase):
         self.assertGreaterEqual(float(g.min()), 170.0)
 
     def test_grading_first_value_and_expiry(self):
-        import grade
+        grade = _cap_grade()
         import re
         self.assertEqual(grade.main(["--dry-run"]), 0)
         import io
@@ -543,7 +554,7 @@ class Units(unittest.TestCase):
         self.assertIn("0 still open", buf.getvalue())
 
     def test_grading_matches_chart_rows_by_model_name(self):
-        import grade
+        grade = _cap_grade()
         rel = {"model": "Claude Opus 5.5", "date": "2026-09-23"}       # one day off the chart's date
         val, src = grade.lookup("hle", "opus", rel)
         self.assertAlmostEqual(val, 64.4)

@@ -68,8 +68,12 @@ def check():
         problems.append(f"frozen snapshot {snap.name} is missing or differs from open_predictions")
     sup = ROOT / "history" / "supersessions.json"
     if sup.exists():
+        import hashlib
         for rec in _strict_load(sup)["records"]:
-            S = _strict_load(ROOT / "history" / rec["file"])
+            fp = ROOT / "history" / rec["file"]
+            if rec.get("file_sha256") and hashlib.sha256(fp.read_bytes()).hexdigest() != rec["file_sha256"]:
+                problems.append(f"frozen file {rec['file']} was edited (sha256 differs from supersessions.json)")
+            S = _strict_load(fp)
             ids = {p["id"] for p in S["open_predictions"]}
             missing = [i for i in rec["prediction_ids"] if i not in ids]
             if missing:

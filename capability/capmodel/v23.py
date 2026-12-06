@@ -141,7 +141,14 @@ def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4
         chosen = best["a"]
         why = "%s beats P with a 90%% interval below zero (%+.3f [%+.3f, %+.3f]); the rule selects it." % (chosen, best["diff"], best["lo90"], best["hi90"])
     ie = [r for r in rows if r["internal_evidence"]]
-    return dict(
+    cov = summ["pooled"]
+    why += (" What this comparison does not test: fold-B had no case (a), the 'November internal model ships at 186.3' half that carries "
+            "the live Opus and Fable forecasts, and it used the post's after-the-fact scale and today's Epoch fit. It checks aeci-v3.1's "
+            "trend through the bridge, optimistically; it does not validate the internal-model evidence.")
+    coverage_note = ("The intervals look too wide on these folds: 80%% coverage is %d/%d for A, %d/%d for B and %d/%d for P, and P's 50%% "
+                     "coverage is %.2f (nominal 0.50)." % (round(cov["A"]["cov80"] * cov["A"]["n"]), cov["A"]["n"], round(cov["B"]["cov80"] * cov["B"]["n"]),
+                                                          cov["B"]["n"], round(cov["P"]["cov80"] * cov["P"]["n"]), cov["P"]["n"], cov["P"]["cov50"]))
+    return dict(coverage_note=coverage_note, not_tested="fold-B had no case (a) and used after-the-fact scales: optimistic, and silent on the internal models",
         folds=[dict(target=r["target"], model_id=r["model_id"], lead_months=r["lead_months"], origin=r["origin"], y=r["y"],
                     internal_evidence=r["internal_evidence"], internal_known_aeci=r["internal_known"], released_frontier_aeci=r["released_frontier"],
                     bridge_n=r["bridge_n"], bridge_b=r["bridge_b"],
@@ -244,6 +251,8 @@ def frontier_backtest(d, mf, B=30, n=1500):
     return dict(
         table=out,
         zero_months="At 0 months the frontier is the standing record itself, observed; every method has zero error by construction.",
+        coverage_note="80%% coverage is %s at 3/6/12 months: the frontier bands look too wide on these overlapping folds (while the medians ran low)."
+                      % " / ".join("%.2f" % r["cap_v2_2"]["cov80"] for r in out),
         cap_v2_3_note="cap-v2.3 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, "
                       "and aeci-v3.1 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no "
                       "backtest at all.",
@@ -346,4 +355,6 @@ def reconcile(AJ, BR, nxt, series, n=40000):
         how="Every aeci-v3.1 number is pushed through the same bridge (with its error) and set beside cap-v2.3's public-ECI number for "
             "the same thing; cap-v2.3's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' "
             "means cap-v2.3's median, mapped back, is inside aeci-v3.1's 80% interval and the bridged aeci-v3.1 median is inside "
-            "cap-v2.3's 80% interval.")
+            "cap-v2.3's 80% interval. This check is partly circular: half of cap-v2.3's next-release draws are aeci-v3.1 through this "
+            "same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.1's "
+            "band, not that either model is right.")

@@ -2,7 +2,7 @@
 
 **Current version: cap-v2.3** (as of 2026-12-06). One capability forecast with two views:
 
-- **Public ECI (default): cap-v2.3.** Epoch's public Capabilities Index for the next Opus, Sonnet, Haiku and Fable/Mythos, Anthropic's released frontier through 2030 (scenarios), and the benchmarks the site charts. Since v2.3 it also uses Anthropic's internal models (the three in the 2026-12-04 post), through a tested bridge from the post's AECI fit to public ECI.
+- **Public ECI (default): cap-v2.3.** Epoch's public Capabilities Index for the next Opus, Sonnet, Haiku and Fable/Mythos, Anthropic's released frontier through 2030 (scenarios), and the benchmarks the site charts. Since v2.3 it also uses Anthropic's internal models (the three in the 2026-12-04 post), through a bridge (leave-one-out-checked in range, extrapolated above 179.4) from the post's AECI fit to public ECI. The page has an 'Internal models: in / out' control; 'in' is published and graded, 'out' (the trend method alone) is a display-only what-if (`v23.internal_models_out`).
 - **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.1.** cap-v2.3 forecasts no AECI of its own. It reads `aeci/output/aeci_forecast.json` as an input and shows it; aeci-v3.1 stays its own module with its own grading (`aeci/README.md`).
 
 What changed in v2.3 is in [CHANGELOG.md](CHANGELOG.md); methods, tables and limitations in [METHODS.md](METHODS.md) (section 16 is v2.3); the research is in `research/`. cap-v1.0 was withdrawn after an independent review (`research/04-adversarial-review-v1.md`); cap-v2.0 was superseded after a second (`research/05-adversarial-review-v2.md`); cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json`.
@@ -28,10 +28,10 @@ Pre-registered before any comparison (`capmodel/prereg_v23.py`, METHODS 16.1):
 
 1. **Bridge.** Public ECI = 39.11 + 0.737 x AECI_post, fitted on the 13 released models with both values in the last 24 months (in-sample RMSE 1.39, leave-one-out RMSE 1.78, largest residual +3.0 for Opus 4.1, scored without thinking in the post). The internal models map to public ECI 168.6 (Aug), 173.1 (Sep) and 176.4 (Nov; 80% 173.6-179.2, an extrapolation 6.9 AECI points above the fit).
 2. **Evidence.** aeci-v3.1's next-release distributions (case a: the November internal model ships; case b: another checkpoint), pushed through the bridge, form component B. cap-v2.2's trend method is component A. Release timing stays the release forecaster's; nothing of aeci-v3.1 is re-implemented.
-3. **Selection.** On the 14 folds both models can score, the equal pool P (CRPS 1.12) was not beaten with a 90% interval below zero by A (1.25) or B (1.30), so P is published for Opus, Sonnet and Fable/Mythos. Haiku is A alone (aeci-v3.1 publishes no Haiku number).
+3. **Selection (not a test of the internal models).** On the 14 folds both models can score, the equal pool P (CRPS 1.12) was not beaten with a 90% interval below zero by A (1.25) or B (1.30), so P is published for Opus, Sonnet and Fable/Mythos. Haiku is A alone (aeci-v3.1 publishes no Haiku number). Fold-B had no case (a), the 'November internal model ships at 186.3' half that carries the live Opus and Fable forecasts, and it used the post's after-the-fact scale and today's Epoch fit: the comparison checks aeci-v3.1's trend through the bridge, optimistically, not the internal-model evidence. The intervals also look too wide there (80% coverage 14/14 for A, B and P; P's 50% coverage 0.86) and on the frontier folds (80% coverage 1.00 at 3, 6 and 12 months).
 4. **Frontier.** The released frontier is built from those next-model draws exactly as in cap-v2.2. Internal models are never added to the public frontier series. Scenarios, weights and the correction are unchanged.
 
-The internal models were published on 2026-12-04, after every backtest origin, so their effect has no real-time test; METHODS 16.6 gives the with/without table.
+The internal models were published on 2026-12-04, after every backtest origin, so their effect has no real-time test; METHODS 16.6 gives the with/without table. The reconciliation with aeci-v3.1 (METHODS 16.7) is partly circular: half of P is aeci-v3.1 through the same bridge, so 'consistent' is close to guaranteed.
 
 ## Layout
 

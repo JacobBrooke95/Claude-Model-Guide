@@ -42,9 +42,7 @@ def history(R):
                         aeci_by_fit=fits))
     others = [dict(model_id=r.model_id, lab=r.lab, release_date=r.release_date, eci=r.eci, eci_lo90=r.eci_lo90, eci_hi90=r.eci_hi90)
               for r in m[(m.lab != "Anthropic") & (m.in_public_eci == 1) & (m.t >= 2023.15)].sort_values("t").itertuples()]
-    return dict(claude=out, other_labs=others, all_lab_frontier_records=R["trend"]["records_all_lab"],
-                internal_model=dict(name="Anthropic internal model (unreleased)", aeci_nov6=178.78, lo95=173.75, hi95=185.18,
-                                    internal_date_approx="2026-09-26", n_benchmarks=15, used_in_fit=False))
+    return dict(claude=out, other_labs=others, all_lab_frontier_records=R["trend"]["records_all_lab"])
 
 
 REVIEW = [
@@ -212,7 +210,7 @@ def write_methods(J):
     A(f"# Capability model: methods\n\nModel version `{MODEL_VERSION}`, as of {AS_OF}. Every number here is written by "
       "`python3 capability/run.py` from `capability/output/capability_forecast.json`; do not edit by hand.\n\n"
       "**cap-v2.3 (2026-12-06)** replaces cap-v2.2's AECI layer with aeci-v3.1 (`capability/aeci/`, read as an input) and brings "
-      "Anthropic's internal-model evidence into the public-ECI forecast through a tested bridge. What changed and why is in section 16; "
+      "Anthropic's internal-model evidence into the public-ECI forecast through a bridge (leave-one-out-checked in range, extrapolated above 179.4). What changed and why is in section 16; "
       "cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json` and its predictions are still graded.\n\n"
       "**v1 was withdrawn.** An independent adversarial review of cap-v1.0 (`research/04-adversarial-review-v1.md`) found two blockers "
       "and eight major problems: the headline backtest left out its worst fold and compared against weak baselines; several benchmark "
@@ -252,13 +250,11 @@ def write_methods(J):
       f"All labs: recent slope {_iv(lp['all_lab']['recent_slope'])}. {lp['all_lab']['note']}\n\n### Was there a break?\n\n" +
       _tab([dict(series=k, lw=v["linear"]["bic_weight"], hw=v["hinge"]["bic_weight"], jw=v["jump"]["bic_weight"], qw=v["quadratic"]["bic_weight"],
                  pre=v["hinge"]["slope_pre"], post=v["hinge"]["slope_post"], ratio=v["hinge"]["ratio"], n=v["hinge"]["n"])
-            for k, v in (("Anthropic, public ECI", tr["anthropic_public_eci"]), ("All labs, public ECI", tr["all_lab_public_eci"]),
-                         ("AECI Nov 6 fit, public dates", tr["aeci_nov6_public_dates"]),
-                         ("AECI Nov 6 fit, internal dates + internal model", tr["aeci_nov6_internal_dates_with_internal_model"]))],
+            for k, v in (("Anthropic, public ECI", tr["anthropic_public_eci"]), ("All labs, public ECI", tr["all_lab_public_eci"]))],
            ["series", "n", "lw", "hw", "jw", "qw", "pre", "post", "ratio"],
            ["Series", "n", "BIC wt linear", "hinge", "jump", "quadratic", "Slope before", "after", "Ratio"]) +
-      "\n\nAnthropic's public-ECI records bend upward; the all-lab frontier does not; the card's 1.88x on AECI is reproduced only with "
-      "internal dates and the unreleased internal model. The other labs' line is fitted on non-Anthropic records only; "
+      "\n\nAnthropic's public-ECI records bend upward; the all-lab frontier does not. (cap-v2.2 also fitted the Nov 6 AECI fit here; "
+      "that analysis fed only the removed what-if and is dropped in v2.3: aeci-v3.1 models AECI.) The other labs' line is fitted on non-Anthropic records only; "
       f"{lp['all_lab']['share_of_slope_draws_clipped']:.0%} of its slope draws hit the clipping bounds.\n")
     F = J["families"]
     A("## 4. Next model in a family\n\n" + F["gain_model"]["note"] + "\n\n"
@@ -463,7 +459,7 @@ def write_methods(J):
       "\n\nPaired CRPS differences (bootstrap over target models):\n\n" +
       _tab(sl["paired"], ["a", "b", "n_folds", "n_targets", "diff", "lo90", "hi90", "a_better_in"],
            ["Candidate", "Against", "Folds", "Targets", "Mean difference", "90% low", "90% high", "Folds candidate better"]) +
-      f"\n\n**Decision: {sl['chosen']}.** " + sl["decision"] + "\n\nEvery fold:\n\n" +
+      f"\n\n**Decision: {sl['chosen']}.** " + sl["decision"] + " " + sl["coverage_note"] + "\n\nEvery fold:\n\n" +
       _tab([dict(t=f["target"], l=f["lead_months"], o=f["origin"], y=f["y"], ie="yes" if f["internal_evidence"] else "no", n=f["bridge_n"],
                  a=f["A"]["err"], b=f["B"]["err"], p=f["P"]["err"], tl=(f["two_line"] or {}).get("err"),
                  ca=f["A"]["crps"], cb=f["B"]["crps"], cp=f["P"]["crps"]) for f in sl["folds"]],
@@ -486,11 +482,15 @@ def write_methods(J):
            ["Lead (mo)", "Folds", "RMSE cap-v2.2", "Bias cap-v2.2", "CRPS cap-v2.2", "RMSE cap-v2.3", "Bias cap-v2.3", "CRPS cap-v2.3",
             "Folds where they differ", "RMSE two-line", "Bias two-line"]) + "\n")
     fb = v3["frontier_backtest"]
-    A("### 16.5 Frontier, at 0/3/6/12 months\n\n" + fb["design"] + " " + fb["zero_months"] + " " + fb["cap_v2_3_note"] + "\n\n" +
+    A("### 16.5 Frontier, at 0/3/6/12 months\n\n" + fb["design"] + " " + fb["zero_months"] + " " + fb["cap_v2_3_note"] + " " + fb["coverage_note"] + "\n\n" +
       _tab([dict(h=r["horizon_months"], n=r["n"], k=r["n_distinct_outcomes"], b2=r["cap_v2_2"]["bias"], r2=r["cap_v2_2"]["rmse"], c2=r["cap_v2_2"]["crps"],
                  v2=r["cap_v2_2"]["cov80"], bt_=r["two_line"]["bias"], rt=r["two_line"]["rmse"]) for r in fb["table"]],
            ["h", "n", "k", "b2", "r2", "c2", "v2", "bt_", "rt"],
            ["Horizon (mo)", "Folds", "Distinct outcomes", "Bias cap-v2.2 = cap-v2.3", "RMSE", "CRPS", "Cov 80%", "Bias two-line", "RMSE two-line"]) + "\n")
+    vo = v3["internal_models_out"]
+    A("### 16.6a The 'Internal models: in / out' control\n\n" + vo["description"] + " The page's control switches every public-ECI "
+      "number it shows (next-model cards, chart, frontier bands) between the two; 'out' is labelled a what-if and is never graded. "
+      "Full series: `v23.internal_models_out`.\n")
     sv = v3["sensitivity"]
     A("### 16.6 With and without the internal evidence (a disclosed judgement)\n\n" + v3["untested"] + " " + sv["note"] + "\n\n" +
       _tab([dict(v=r["label"], o=_iv(r["next_eci"]["opus"]), s=_iv(r["next_eci"]["sonnet"]), f=_iv(r["next_eci"]["fable_mythos"]),

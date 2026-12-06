@@ -152,7 +152,13 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
 .fold { border-top: 1px solid var(--rule-soft); padding: 5px 0; }
 .fold .more-panel { margin: 4px 0 12px; }
 .fam-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: baseline; }
-.cf-ctl[hidden], #next-eci[hidden], #next-aeci[hidden], .cf .note[hidden] { display: none !important; }
+.cf-ctl[hidden], #next-eci[hidden], #next-aeci[hidden], .cf .note[hidden], .whatif-badge[hidden] { display: none !important; }
+.whatif-badge { display: inline-block; margin: 0 0 10px 8px; padding: 2px 10px; border: 1.5px dashed var(--warn); border-radius: 999px; color: var(--warn); background: color-mix(in srgb, var(--warn) 9%, transparent);
+  font: 700 .7rem/1.5 Arial, sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+.cf-card.whatif { outline: 2px dashed var(--warn); outline-offset: -2px; }
+.nm.whatif { border-style: dashed; border-color: var(--warn); border-top-style: solid; border-top-color: var(--c); }
+.nm .nm-whatif { font-size: .68em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--warn); line-height: 1.3; }
+.cf-ctl.int .cf-seg button[data-v="out"][aria-pressed="true"] { background: var(--warn); }
 .v23-note { border-left: 4px solid var(--coral); background: var(--card-tint); padding: 9px 14px; border-radius: 0 8px 8px 0; margin: 14px 0 0; font-size: .92em; color: var(--ink-soft); max-width: 78ch; }
 .v23-note b { color: var(--ink-strong); }
 .view-tag { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card-tint); color: var(--ink-soft);
@@ -185,7 +191,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   <header class="cf-card">
     <h1 class="cf-title">Claude Capability <span class="info-tail">Forecast&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-page" aria-label="About this page"><span aria-hidden="true">i</span></button></span></h1>
     <div class="info-panel" id="info-page" hidden="until-found">
-      <p><strong>What this is.</strong> One capability forecast with two views. <strong>Public ECI</strong> (the default) is cap-v2.3: a statistical extrapolation with stated priors of where the next model in each Claude family will land on Epoch's public Capabilities Index and on several benchmarks, and of Anthropic's best released model to the end of 2030; since v2.3 it also uses Anthropic's internal models, through a tested bridge from Anthropic's index. <strong>AECI</strong> is Anthropic's own index on the fit of its December 4, 2026 post, forecast by a separate, independently reviewed model (aeci-v3.1) whose numbers this page shows as published.</p>
+      <p><strong>What this is.</strong> One capability forecast with two views. <strong>Public ECI</strong> (the default) is cap-v2.3: a statistical extrapolation with stated priors of where the next model in each Claude family will land on Epoch's public Capabilities Index and on several benchmarks, and of Anthropic's best released model to the end of 2030; since v2.3 it also uses Anthropic's internal models, through a bridge from Anthropic's index (leave-one-out-checked in range, extrapolated above 179.4). A control switches them in (published) or out (a what-if). <strong>AECI</strong> is Anthropic's own index on the fit of its December 4, 2026 post, forecast by a separate, independently reviewed model (aeci-v3.1) whose numbers this page shows as published.</p>
       <p><strong>What it is not.</strong> It is not a roadmap and it uses no inside information. The near term (to <span data-f="validated"></span>) is covered by a backtest of the projection code on past data, with the limits stated on the chart. Everything after that date is a scenario projection: a weighted mix of five stated scenarios whose weights are judgement, labelled as such on the chart.</p>
       <p id="info-page-version"></p>
     </div>
@@ -200,7 +206,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
 
   <div id="content" style="display: none">
   <section class="cf-card" id="chart" aria-labelledby="h-chart">
-    <h2 id="h-chart">Capability over time, <span class="info-tail">2024&ndash;2030&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-chart" aria-label="About the capability chart"><span aria-hidden="true">i</span></button></span></h2>
+    <h2 id="h-chart">Capability over time, <span class="info-tail"><span id="h-chart-years">2024&ndash;2030</span>&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-chart" aria-label="About the capability chart"><span aria-hidden="true">i</span></button></span></h2>
     <div class="info-panel" id="info-chart" hidden="until-found">
       <p>Dots are released Claude models at their release dates, coloured by family; the grey line joins each model that set a new Anthropic record. To the right of today, the coral line is the median path of Anthropic's best model and the bands hold 50%, 80% and 95% of simulated paths.</p>
       <p><strong>Backtested to here, scenario projection beyond.</strong> <span id="info-chart-valid"></span> The hatched part of the band is that projection.</p>
@@ -213,14 +219,16 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     <div class="cf-controls" id="controls">
       <div class="cf-ctl"><span id="lab-scale">View</span><div class="cf-seg" role="group" aria-labelledby="lab-scale" data-ctl="scale">
         <button type="button" data-v="eci" aria-pressed="true">Public ECI</button><button type="button" data-v="aeci" aria-pressed="false">AECI &middot; Dec 4 post</button></div></div>
+      <div class="cf-ctl int" id="ctl-int"><span id="lab-int">Internal models</span><div class="cf-seg" role="group" aria-labelledby="lab-int" data-ctl="int">
+        <button type="button" data-v="in" aria-pressed="true">In (published)</button><button type="button" data-v="out" aria-pressed="false">Out (what-if)</button></div></div>
       <div class="cf-ctl" id="ctl-view"><span id="lab-view">Show</span><div class="cf-seg" role="group" aria-labelledby="lab-view" data-ctl="view">
         <button type="button" data-v="mix" aria-pressed="true">Bands</button><button type="button" data-v="paths" aria-pressed="false">Scenario paths</button><button type="button" data-v="both" aria-pressed="false">Both</button></div></div>
       <div class="cf-ctl"><span id="lab-range">Range</span><div class="cf-seg" role="group" aria-labelledby="lab-range" data-ctl="range">
-        <button type="button" data-v="full" aria-pressed="true">2024&ndash;2030</button><button type="button" data-v="near" aria-pressed="false">Next models</button></div></div>
+        <button type="button" data-v="full" aria-pressed="true" id="btn-range-full">2024&ndash;2030</button><button type="button" data-v="near" aria-pressed="false">Next models</button></div></div>
       <div class="cf-ctl" id="ctl-weight"><label for="sel-weight">Weighting</label><select id="sel-weight"></select></div>
       <div class="cf-ctl" id="ctl-others" hidden><div class="cf-seg" data-ctl="others"><button type="button" data-toggle aria-pressed="false">Other labs’ frontier</button></div></div>
     </div>
-    <p class="view-tag" id="chart-view-tag">Public ECI &middot; cap-v2.3</p>
+    <p class="view-tag" id="chart-view-tag">Public ECI &middot; cap-v2.3</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
     <div class="cf-chart" id="main-chart" role="img" aria-label="Chart of Claude model capability index scores since 2024 with a forecast band to 2030"></div>
     <p class="chart-caveat" id="chart-caveat"></p>
     <div class="cf-legend" id="chart-legend"></div>
@@ -243,9 +251,11 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       <p><strong>Fable and Mythos.</strong> <span id="info-next-twin"></span></p>
     </div>
     <div class="cf-controls"><div class="cf-ctl"><span id="lab-scale2">View</span><div class="cf-seg" role="group" aria-labelledby="lab-scale2" data-ctl="scale">
-      <button type="button" data-v="eci" aria-pressed="true">Public ECI</button><button type="button" data-v="aeci" aria-pressed="false">AECI &middot; Dec 4 post</button></div></div></div>
+      <button type="button" data-v="eci" aria-pressed="true">Public ECI</button><button type="button" data-v="aeci" aria-pressed="false">AECI &middot; Dec 4 post</button></div></div>
+      <div class="cf-ctl int" id="ctl-int2"><span id="lab-int2">Internal models</span><div class="cf-seg" role="group" aria-labelledby="lab-int2" data-ctl="int">
+        <button type="button" data-v="in" aria-pressed="true">In (published)</button><button type="button" data-v="out" aria-pressed="false">Out (what-if)</button></div></div></div>
     <div id="next-eci">
-      <p class="view-tag">Public ECI &middot; cap-v2.3</p>
+      <p class="view-tag">Public ECI &middot; cap-v2.3</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
       <div class="nm-grid" id="nm-grid"></div>
       <p class="note" id="next-eci-note"></p>
     </div>
@@ -625,8 +635,11 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   };
 
   const COMPACT = window.matchMedia('(max-width: 600px)');
-  const state = { scale: 'eci', view: 'mix', range: 'full', weighting: 'central', lead: null, others: false };
-  let D = null, renderCards = () => {}, HAS_OTHERS = false;
+  const state = { scale: 'eci', view: 'mix', range: 'full', weighting: 'central', lead: null, others: false, int: 'in' };
+  // 'Internal models: out' is a display-only what-if (v23.internal_models_out); the published forecast is 'in'
+  const OUT = () => (D && D.v23 && D.v23.internal_models_out) || null;
+  const outOn = () => state.int === 'out' && state.scale === 'eci' && !!OUT();
+  let D = null, renderCards = () => {}, renderQuarters = () => {}, HAS_OTHERS = false;
 
   // End of the backtested range. `validated_through` is the deprecated name of the same field.
   function boundary() {
@@ -654,7 +667,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     const aeci = state.scale === 'aeci';
     const good = rows => (rows || []).filter(q => isIso(q.date) && ok(q.median));
     const points = [], internal = [];
-    let series = [], series2 = [], scen = [], next = [], scenario = null;
+    let series = [], series2 = [], scen = [], next = [], scenario = null, pubSeries = [], pubNext = [];
     const A = AF();
     if (!aeci) {
       hist.forEach(m => {
@@ -662,16 +675,22 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
         points.push({ name: short(m.model_id), fam: m.family, date: m.release_date, v: m.eci, kind: 'solid',
           tip: short(m.model_id) + ' · ' + fmtD(m.release_date) + '\nPublic ECI ' + num(m.eci) + (ok(m.eci_lo90) ? '\n90% interval ' + rng(m.eci_lo90, m.eci_hi90) : '') + (m.twin ? '\nSame model as ' + short(m.twin) : '') });
       });
-      series = good((P.series || {}).anthropic_frontier_eci);
-      scen = (P.scenarios || []).map((s, i) => ({ key: s.scenario, i, weights: s.weights || {}, rows: good(((P.scenario_series || {})[s.scenario] || {}).anthropic_frontier_eci) })).filter(s => s.rows.length);
-      next = (H.families || []).map(f => {
+      const Vo = outOn() ? OUT() : null;
+      pubSeries = good((P.series || {}).anthropic_frontier_eci);
+      series = Vo ? good(Vo.projection.series.anthropic_frontier_eci) : pubSeries;
+      if (!Vo) scen = (P.scenarios || []).map((s, i) => ({ key: s.scenario, i, weights: s.weights || {}, rows: good(((P.scenario_series || {})[s.scenario] || {}).anthropic_frontier_eci) })).filter(s => s.rows.length);
+      const nextOf = useOut => (H.families || []).map(f => {
         const e = ((D.next_models || {}).entities || {})[f.entity] || {}, w = f.release_window || {};
-        if (!f.eci || !ok(f.eci.median) || !isIso(w.median)) return null;
-        return { entity: f.entity, name: short(f.name), v: f.eci, w, tested: f.lead_tested !== false, fam: f.entity === 'fable_mythos' ? 'fable' : f.entity, e };
+        const v = useOut ? (OUT().next_models[f.entity] || {}).eci : f.eci;
+        if (!v || !ok(v.median) || !isIso(w.median)) return null;
+        return { entity: f.entity, name: short(f.name), v, w, tested: f.lead_tested !== false, fam: f.entity === 'fable_mythos' ? 'fable' : f.entity,
+          e: useOut ? Object.assign({}, e, OUT().next_models[f.entity], { eci_components: null }) : e };
       }).filter(Boolean);
+      next = nextOf(!!Vo);
+      if (Vo) { pubNext = nextOf(false); }
       // the internal models through the bridge: shown for reference, never part of the released frontier
       ((D.v23 || {}).internal_models || []).forEach(r => {
-        if (!isIso(r.internal_date)) return;
+        if (!isIso(r.internal_date) || Vo) return;
         internal.push({ date: r.internal_date, v: r.eci_mean, lo: r.lo80, hi: r.hi80, mon: MON[+r.internal_date.slice(5, 7) - 1], bridged: true,
           tip: r.name + ' (unreleased, unnamed)\nPublic-ECI equivalent ' + num(r.eci_mean) + ' (80% ' + rng(r.lo80, r.hi80) + '), from AECI ' + num(r.aeci_post, 1) + ' on the Dec 4 post’s fit through the bridge' +
             (r.extrapolation_above_fit > 0 ? '\nThe bridge extrapolates ' + num(r.extrapolation_above_fit, 1) + ' AECI points above its highest model here' : '') +
@@ -707,14 +726,14 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       others.series = ((P.series || {}).non_anthropic_frontier_eci || []).filter(q => isIso(q.date) && ok(q.median));
     }
     return {
-      aeci, points, series, series2, scen, next, others, internal, scenario, V: null, model4: null,
-      ghostSeries: [], ghostNext: [],
+      aeci, points, series, series2, scen, next, others, internal, scenario, V: outOn() ? OUT() : null,
+      ghostSeries: outOn() ? pubSeries : [], ghostNext: outOn() ? pubNext : [],
       label: aeci ? 'AECI, Dec 4 post fit' : 'Public ECI',
       threshold: aeci ? null : threshold(),
       cap: aeci ? null : (ok(H.display_cap_eci) ? H.display_cap_eci : (D.scale || {}).display_cap_eci),
       hardCap: aeci && A ? A.cap : null,
       until: aeci && A ? A.until : null,
-      sens: aeci ? [] : (P.sensitivity || []).filter(r => r.series === 'anthropic_frontier_eci' && r.weighting === state.weighting && isIso(r.date))
+      sens: aeci || outOn() ? [] : (P.sensitivity || []).filter(r => r.series === 'anthropic_frontier_eci' && r.weighting === state.weighting && isIso(r.date))
     };
   }
 
@@ -979,7 +998,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       hits += '<rect x="' + (px - 11) + '" y="' + (yh - 2) + '" width="22" height="' + (yl - yh + 4) + '" fill="transparent" data-tip="' + esc(tipText) + '"/>' +
         '<rect x="' + xl + '" y="' + (py - 9) + '" width="' + (xr - xl) + '" height="18" fill="transparent" data-tip="' + esc(tipText) + '"/>';
       const nm_ = S.aeci ? n.name.replace('Next ', '') : n.name;
-      nextItems.push({ px, py, color: col, text: (compact ? nm_.replace(' / ', '/') : nm_) + ' · ' + num(n.v.median, 0) + (S.aeci && n.low ? '?' : ''), bold: true, prefer: 'below' });
+      nextItems.push({ px, py, color: col, text: (compact ? nm_.replace(' / ', '/') : nm_) + ' · ' + num(n.v.median, 0) + (S.aeci && n.low ? '?' : '') + (S.V && !compact ? shiftOf(n) : ''), bold: true, prefer: 'below' });
     });
     if (S.aeci && S.scenario && !near) {
       const sx = Xd(S.scenario.date);
@@ -1066,7 +1085,8 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       ? 'AECI view: aeci-v3.1’s forecast, as published, on the single fit in Anthropic’s December 4, 2026 post. Released models at public dates; internal models (double rings) at internal dates. Coral: the released frontier; grey, dashed: the internal frontier. Fans run to ' + (A_ ? fmtD(A_.until) : 'mid-2027') + ' and are cut at ' + (A_ ? A_.cap : 200) + '; end-2027 is a labelled scenario. Diamonds: each family’s next release if another checkpoint ships (case b), with its 80% interval; dashed rings: if the November internal model ships (case a).' + (A_ ? ' In backtests the internal fan ran low (about 1, 3 and 10 points at 3, 6 and 12 months).' : '')
       : 'Public ECI is Epoch’s index, re-fitted on every update. The band is backtested to ' + (valid ? fmtM(valid) : 'the marked line') + '; beyond it, it is a scenario projection from stated priors.' +
         (S.internal.length ? ' Dashed double rings: Anthropic’s internal models mapped to public ECI through the bridge, with 80% bars, at internal dates; they inform the next-model forecast but are not released and not in the frontier.' : '');
-    if (state.weighting !== 'central') cav += S.sens.length ? ' Squares: the ' + wName(state.weighting).toLowerCase() + ' weighting (median, 80%); the band stays on the central one.' : ' The alternative weightings are published for public ECI only.';
+    if (S.V) cav = 'What-if, not the published forecast: Anthropic’s internal models left out, so each next model is the trend method alone. The dotted line and dashed diamonds are the published medians (internal models in); the signed numbers are the shift. Never graded. ' + cav;
+    if (state.weighting !== 'central' && !S.V) cav += S.sens.length ? ' Squares: the ' + wName(state.weighting).toLowerCase() + ' weighting (median, 80%); the band stays on the central one.' : ' The alternative weightings are published for public ECI only.';
     setText('chart-caveat', cav);
     const fams = []; vis.forEach(p => { if (fams.indexOf(p.fam) < 0) fams.push(p.fam); });
     S.next.forEach(n => { if (fams.indexOf(n.fam) < 0) fams.push(n.fam); });
@@ -1081,6 +1101,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     if (S.internal.length) lg += '<span><i class="ring2"' + (S.aeci ? '' : ' style="border-style:dashed"') + '></i>' + (S.aeci ? 'Anthropic internal models (unreleased, unnamed)' : 'Internal models through the bridge (80%), not released') + '</span>';
     if (showBands) lg += '<span><i class="band" style="--o:.5"></i><i class="band" style="--o:.3"></i>' + (S.aeci ? '' : '<i class="band" style="--o:.14"></i>') + (S.aeci ? '50 / 80%' : '50 / 80 / 95%') + '</span>' + (S.aeci ? '' : '<span><i class="hatch"></i>Scenario projection</span>');
     if (S.aeci && S.scenario) lg += '<span><i class="sq"></i>End-2027 scenario (80%)</span>';
+    if (S.V) lg += '<span><i class="dash" style="--c:var(--ink-strong);border-top-width:1.4px;border-top-style:dotted"></i>Published median, internal models in</span>';
     if (ok(thr)) lg += '<span><i class="zone"></i>Above the measured scale</span>';
     if (showPaths) lg += '<span><i class="line" style="--c:var(--sc1)"></i><i class="line" style="--c:var(--sc3)"></i><i class="line" style="--c:var(--sc5)"></i>Scenario medians, slow to fast</span>';
     if (state.others && !S.aeci) lg += '<span><i class="line" style="--c:var(--ink-muted);border-top-width:1.3px"></i>Other labs’ frontier (median)</span>';
@@ -1194,9 +1215,12 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     const sensNote = 'Anthropic frontier, public ECI. ' + (P.weights_are ? 'The weights are ' + P.weights_are : '');
     setText('sens-note', sensNote); setText('sens-note-2', sensNote);
     // quarter table
-    const qs = (P.series || {}).anthropic_frontier_eci || [];
+    renderQuarters = () => {
+    const qs = (outOn() ? OUT().projection.series : (P.series || {})).anthropic_frontier_eci || [];
     table('quarter-table', ['Quarter end', 'ECI median', '50%', '80%', '95%', 'Above measured scale'],
       qs.map(q => ({ hl: valid && q.date === valid, cells: [{ v: esc(fmtD(q.date)), cls: 'l' }, num(q.median), rng(q.lo50, q.hi50), rng(q.lo80, q.hi80), rng(q.lo95, q.hi95), pct(q.share_of_paths_beyond_measured_scale)] })));
+    };
+    renderQuarters();
 
     // next models
     const leads = Object.keys(R.n_folds_by_lead || {}).map(Number).sort((a, b) => a - b), maxLead = leads.length ? leads[leads.length - 1] : null;
@@ -1210,27 +1234,34 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     };
     const titleOfLink = b => { const x = (L.table || []).find(z => z.benchmark === b); return (x && x.title) || pretty(b); };
     renderCards = () => {
+    const Vo = outOn() ? OUT() : null;
     $('nm-grid').innerHTML = (H.families || []).map(f => {
-      const e = N[f.entity] || {}, twin = f.entity === 'fable_mythos', w = f.release_window || {}, v = f.eci || {}, av = e.aeci_view || {}, cp = e.eci_components || {};
+      const e0 = N[f.entity] || {}, vo = Vo ? (Vo.next_models[f.entity] || {}) : null;
+      const e = vo ? Object.assign({}, e0, { p_regression_below_predecessor: vo.p_regression_below_predecessor }) : e0;
+      const twin = f.entity === 'fable_mythos', w = f.release_window || {}, v = (vo ? vo.eci : f.eci) || {}, av = e.aeci_view || {}, cp = e.eci_components || {};
+      const mixed = !vo && !!cp.bridged_aeci_B;
       const leadMo = ok(e.median_lead_years) ? Math.round(e.median_lead_years * 12 * 10) / 10 : null;
       const sat = Object.keys(e.benchmarks || {}).filter(b => e.benchmarks[b] && e.benchmarks[b].saturated).map(b => e.benchmarks[b].title || b);
       const tested = f.lead_tested !== false;
       const leadTxt = leadMo == null ? '' : 'about ' + (leadMo < 1.5 ? Math.round(leadMo * 30) + ' days' : Math.round(leadMo) + ' months') + ' ahead';
-      const testNote = tested
+      const testNote = mixed
+        ? 'How tested: ' + leadTxt + '. The trend half is inside the backtested range; the internal-model half is not tested: the comparison that chose the mix had no “November model ships” case and used after-the-fact scales, so it was optimistic.'
+        : tested
         ? 'How tested: ' + leadTxt + ', inside the backtested range (up to ' + (maxLead != null ? Math.round(maxLead * 12) + ' months' : 'six months') + ').'
         : 'How tested: ' + leadTxt + ', beyond anything backtested (longest lead tested: ' + (maxLead != null ? Math.round(maxLead * 12) + ' months, ' + nMax + ' folds' : 'six months') + ').';
-      const comp = cp.bridged_aeci_B ? '<div class="nm-comp">Trend <b>' + num(cp.trend_A.median) + '</b> · with internal models <b>' + num(cp.bridged_aeci_B.median) + '</b> · ' + (cp.rule === 'P' ? 'equal mix' : cp.rule === 'B' ? 'internal-model component' : 'trend') + '</div>'
+      const comp = vo ? '<div class="nm-comp">Trend method alone · published (internal models in) <b>' + num((f.eci || {}).median) + '</b>, shift <b>' + signed(v.median - (f.eci || {}).median) + '</b></div>'
+        : cp.bridged_aeci_B ? '<div class="nm-comp">Trend <b>' + num(cp.trend_A.median) + '</b> · aeci-v3.1 bridged <b>' + num(cp.bridged_aeci_B.median) + '</b> · ' + (cp.rule === 'P' ? 'equal mix' : cp.rule === 'B' ? 'bridged only' : 'trend') + '</div>'
         : '<div class="nm-comp">Trend only: aeci-v3.1 publishes no Haiku number.</div>';
       const aeciLine = av.number_published
         ? '<div class="nm-line">(a) Nov internal model ships: <b>' + num(av.case_a) + '</b><br>(b) another checkpoint: <b>' + num(av.case_b.median) + '</b> (80%: ' + rng(av.case_b.lo80, av.case_b.hi80) + ')' + (/low confidence/.test(av.headline_number || '') ? ' <span class="chip warn">low confidence</span>' : '') + '</div>'
         : '<div class="nm-line">No number: about ' + num((av.offset_below_internal_frontier || {}).median, 0) + ' points below the internal frontier at its release (aeci-v3.1).</div>';
-      return '<article class="nm' + (twin ? ' twin' : '') + '" style="--c:' + famVar(twin ? 'fable' : f.entity) + '">' +
-        '<div class="nm-name">' + esc(short(f.name)) + '</div><div class="nm-prev">after ' + esc(String(e.previous_model || '—').split(' / ').map(short).join(' / ')) + (ok(e.previous_eci) ? ' (ECI ' + num(e.previous_eci) + ')' : '') + '</div>' +
+      return '<article class="nm' + (twin ? ' twin' : '') + (vo ? ' whatif' : '') + '" style="--c:' + famVar(twin ? 'fable' : f.entity) + '">' +
+        (vo ? '<div class="nm-whatif">What-if: internal models out · not graded</div>' : '') + '<div class="nm-name">' + esc(short(f.name)) + '</div><div class="nm-prev">after ' + esc(String(e.previous_model || '—').split(' / ').map(short).join(' / ')) + (ok(e.previous_eci) ? ' (ECI ' + num(e.previous_eci) + ')' : '') + '</div>' +
         '<div class="lab">Public ECI, median</div><div class="big">' + num(v.median) + '</div>' + comp +
         '<dl><dt>50%</dt><dd>' + rng(v.lo50, v.hi50) + '</dd><dt>80%</dt><dd>' + rng(v.lo80, v.hi80) + '</dd><dt>95%</dt><dd>' + rng(v.lo95, v.hi95) + '</dd></dl>' +
         '<div class="lab">Release</div><div class="nm-line"><b>' + esc(fmtD(w.median)) + '</b><br>10–90%: ' + esc(fmtS(w.q10)) + ' – ' + esc(fmtS(w.q90)) + '</div>' +
         '<div class="lab">AECI view (aeci-v3.1, Dec 4 post fit)</div>' + aeciLine +
-        '<div class="lab">Benchmarks, graded</div>' + (gradedOf(f, e).slice(0, 3).map(b => '<div class="nm-line">' + esc(b.title || b.benchmark) + ' <b>' + num(b.median, Math.abs(b.median) >= 1000 ? 0 : 1) + '</b> (' + rng(b.lo80, b.hi80, Math.abs(b.median) >= 1000 ? 0 : 1) + ')</div>').join('') || '<div class="nm-line">No graded benchmark prediction for this family.</div>') +
+        '<div class="lab">Benchmarks, graded' + (vo ? ' (published, internal models in)' : '') + '</div>' + (gradedOf(f, e).slice(0, 3).map(b => '<div class="nm-line">' + esc(b.title || b.benchmark) + ' <b>' + num(b.median, Math.abs(b.median) >= 1000 ? 0 : 1) + '</b> (' + rng(b.lo80, b.hi80, Math.abs(b.median) >= 1000 ? 0 : 1) + ')</div>').join('') || '<div class="nm-line">No graded benchmark prediction for this family.</div>') +
         (sat.length ? '<div class="nm-line">Saturated, no number: ' + esc(sat.join(', ')) + '. Expect the next model at or just below the ceiling.</div>' : '') +
         (ok(e.p_regression_below_predecessor) ? '<div class="nm-line" style="margin-top:6px">Chance it scores below its predecessor: <b>' + pct(e.p_regression_below_predecessor, 1) + '</b></div>' : '') +
         '<div class="nm-test' + (tested ? '' : ' untested') + '">' + esc(testNote) + '</div></article>';
@@ -1239,7 +1270,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     renderCards();
     setText('info-next-how', (D.next_models || {}).note || '');
     setText('info-next-aeci', 'The AECI lines and the AECI view are aeci-v3.1’s numbers, on the fit of Anthropic’s December 4, 2026 post, as published; this model forecasts no AECI of its own. Two cases: (a) the November internal model ships under that name, at its value; (b) another checkpoint ships. cap-v2.2’s own-card AECI predictions are superseded by aeci-v3.1 and stay on the record.');
-    setText('info-next-internal', 'For Opus, Sonnet and Fable/Mythos the public-ECI number is an equal mix, fixed in advance, of two forecasts: the trend method of earlier versions, and aeci-v3.1’s next-release distribution (which knows Anthropic’s internal models) carried onto public ECI by the bridge. In the one test both could take (14 past releases) the mix scored better than either alone, though not decisively. The internal models only exist from August 2026, so their own effect is untested: see “With and without the internal models”.');
+    setText('info-next-internal', 'For Opus, Sonnet and Fable/Mythos the public-ECI number is an equal mix, fixed in advance, of two forecasts: the trend method of earlier versions, and aeci-v3.1’s next-release distribution (which knows Anthropic’s internal models) carried onto public ECI by the bridge. In the one comparison both could take (14 past releases) the mix scored better than either alone, though not decisively, and that comparison did not test the internal models: its aeci-v3.1 forecasts had no “November model ships” case and used after-the-fact scales, so it was optimistic. The internal models only exist from August 2026, so their effect is untested; the “Internal models” control shows the forecast without them.');
     renderV23();
     setText('info-next-bench', L.method || '');
     setText('info-next-twin', (D.families || {}).twin || '');
@@ -1403,7 +1434,18 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     if (!aeci) state.scale = 'eci';
     document.querySelectorAll('.cf-seg[data-ctl="scale"] button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === state.scale)));
     $('next-eci').hidden = aeci; $('next-aeci').hidden = !aeci;
-    ['ctl-view', 'ctl-weight'].forEach(id => { const el = $(id); if (el) el.hidden = aeci; });
+    if (state.int === 'out' && !OUT()) state.int = 'in';
+    const out = outOn();
+    document.querySelectorAll('.cf-seg[data-ctl="int"] button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === state.int)));
+    ['ctl-int', 'ctl-int2'].forEach(id => { const el = $(id); if (el) el.hidden = aeci || !OUT(); });
+    ['ctl-view', 'ctl-weight'].forEach(id => { const el = $(id); if (el) el.hidden = aeci || out; });
+    if (out) { state.view = 'mix'; state.weighting = 'central'; $('sel-weight').value = 'central';
+      document.querySelectorAll('#controls [data-ctl="view"] button').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === 'mix'))); }
+    document.querySelectorAll('[data-whatif]').forEach(el => { el.hidden = !out; });
+    $('chart').classList.toggle('whatif', out); $('next').classList.toggle('whatif', out);
+    $('h-chart-years').textContent = aeci ? '2024–2027' : '2024–2030';
+    $('btn-range-full').textContent = aeci ? '2024–2027' : '2024–2030';
+    renderCards(); renderQuarters();
     $('ctl-others').hidden = aeci || !HAS_OTHERS;
     const bb_ = $('bt-boundary'); if (bb_ && bb_.textContent) bb_.hidden = aeci;
     const tag = $('chart-view-tag');
@@ -1464,16 +1506,16 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     const rt = V3.release_backtest || [];
     table('v23-rel-table', ['Forecast made', 'Folds', 'cap-v2.2 <small>RMSE</small>', 'cap-v2.3 <small>RMSE</small>', 'Two-line rule <small>RMSE</small>', 'cap-v2.2 <small>CRPS</small>', 'cap-v2.3 <small>CRPS</small>', 'Folds that differ'],
       rt.map(r => [{ v: esc(r.lead_months === 0 ? 'At release' : r.lead_months + (r.lead_months === 1 ? ' month' : ' months') + ' ahead'), cls: 'l' }, String((r.cap_v2_2 || {}).n), num((r.cap_v2_2 || {}).rmse, 2), num((r.cap_v2_3 || {}).rmse, 2), num((r.two_line || {}).rmse, 2), num((r.cap_v2_2 || {}).crps, 2), num((r.cap_v2_3 || {}).crps, 2), String((r.cap_v2_3 || {}).n_folds_differing_from_v2_2)]));
-    setText('v23-rel-note', 'Next release, public ECI, release date given, every fold. cap-v2.3 differs from cap-v2.2 only where aeci-v3.1 has a backtest fold to carry over (1 and 3 months); elsewhere they are the same forecast. The 12-month row is a single fold (Fable 5, the first of its family).');
+    setText('v23-rel-note', 'Next release, public ECI, release date given, every fold. cap-v2.3 differs from cap-v2.2 only where aeci-v3.1 has a backtest fold to carry over (1 and 3 months); elsewhere they are the same forecast. Those aeci-v3.1 folds had no “November model ships” case and used after-the-fact scales, so the cap-v2.3 rows are optimistic and say nothing about the internal models. The 12-month row is a single fold (Fable 5, the first of its family).');
     const fb = V3.frontier_backtest || {};
     table('v23-fr-table', ['Frontier, ahead', 'Folds', 'Distinct outcomes', 'cap-v2.2 = cap-v2.3 <small>bias</small>', '<small>RMSE</small>', 'Two-line rule <small>bias</small>', '<small>RMSE</small>'],
       (fb.table || []).map(r => [{ v: r.horizon_months + ' months', cls: 'l' }, String(r.n), String(r.n_distinct_outcomes), (r.cap_v2_2.bias > 0 ? '+' : '') + num(r.cap_v2_2.bias, 2), num(r.cap_v2_2.rmse, 2), (r.two_line.bias > 0 ? '+' : '') + num(r.two_line.bias, 2), num(r.two_line.rmse, 2)]));
-    setText('v23-fr-note', [fb.zero_months, fb.cap_v2_3_note, 'Monthly origins overlap heavily, and every method ran low in this one regime of rising pace.'].filter(Boolean).join(' '));
+    setText('v23-fr-note', [fb.zero_months, fb.cap_v2_3_note, fb.coverage_note, 'Monthly origins overlap heavily, and every method ran low in this one regime of rising pace.'].filter(Boolean).join(' '));
     const sel = V3.selection || {}, NM = { A: 'Trend (cap-v2.2’s method)', B: 'aeci-v3.1 through the bridge', P: 'Equal mix (published)', two_line: 'Two-line rule' };
     setText('sel-design', sel.design || '');
     const ps = (sel.summary || {}).pooled || {};
     table('sel-table', ['Method', 'Folds', 'Bias', 'RMSE', 'CRPS', '80% coverage'], ['A', 'B', 'P', 'two_line'].filter(k => ps[k]).map(k => ({ hl: k === sel.chosen, cells: [{ v: esc(NM[k]), cls: 'l' }, String(ps[k].n), (ps[k].bias > 0 ? '+' : '') + num(ps[k].bias, 2), num(ps[k].rmse, 2), ok(ps[k].crps) ? num(ps[k].crps, 2) : '—', ok(ps[k].cov80) ? pct(ps[k].cov80) : '—'] })));
-    setText('sel-decision', 'Rule fixed in advance: keep the equal mix unless the trend or the bridged forecast beats it with a 90% interval below zero. ' + (sel.decision || ''));
+    setText('sel-decision', 'Rule fixed in advance: keep the equal mix unless the trend or the bridged forecast beats it with a 90% interval below zero. ' + (sel.decision || '') + ' ' + (sel.coverage_note || ''));
     $('btn-sel').textContent = 'The pre-registered comparison (' + (sel.folds || []).length + ' folds)';
     table('sel-folds', ['Release', 'Ahead', 'Actual', 'Error, trend', 'Error, bridged', 'Error, mix', 'Error, two-line', 'Internal model known'],
       (sel.folds || []).map(f => [{ v: esc(f.target), cls: 'l' }, f.lead_months + ' mo', num(f.y), num(f.A.err), num(f.B.err), num(f.P.err), f.two_line ? num(f.two_line.err) : '—', { v: f.internal_evidence ? 'yes' : '', cls: '' }]));
@@ -1511,7 +1553,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       if (b.hasAttribute('data-toggle')) { state[ctl] = !state[ctl]; b.setAttribute('aria-pressed', String(state[ctl])); drawMain(); return; }
       g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       state[ctl] = b.getAttribute('data-v');
-      if (ctl === 'lead') drawBacktest(); else if (ctl === 'scale') syncView(); else drawMain();
+      if (ctl === 'lead') drawBacktest(); else if (ctl === 'scale' || ctl === 'int') syncView(); else drawMain();
     });
     $('sel-weight').addEventListener('change', e => { state.weighting = e.target.value; drawMain(); });
     const redraw = () => { hideTip(); drawMain(); drawBacktest(); };

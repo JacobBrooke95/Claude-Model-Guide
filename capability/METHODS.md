@@ -2,7 +2,7 @@
 
 Model version `cap-v2.3`, as of 2026-12-06. Every number here is written by `python3 capability/run.py` from `capability/output/capability_forecast.json`; do not edit by hand.
 
-**cap-v2.3 (2026-12-06)** replaces cap-v2.2's AECI layer with aeci-v3.1 (`capability/aeci/`, read as an input) and brings Anthropic's internal-model evidence into the public-ECI forecast through a tested bridge. What changed and why is in section 16; cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json` and its predictions are still graded.
+**cap-v2.3 (2026-12-06)** replaces cap-v2.2's AECI layer with aeci-v3.1 (`capability/aeci/`, read as an input) and brings Anthropic's internal-model evidence into the public-ECI forecast through a bridge (leave-one-out-checked in range, extrapolated above 179.4). What changed and why is in section 16; cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json` and its predictions are still graded.
 
 **v1 was withdrawn.** An independent adversarial review of cap-v1.0 (`research/04-adversarial-review-v1.md`) found two blockers and eight major problems: the headline backtest left out its worst fold and compared against weak baselines; several benchmark predictions contradicted scores already observed; and the long-range band was an untested prior. v1's output is kept, unedited, at `history/capability_forecast_v1.0_withdrawn.json`, and its predictions stay on file marked withdrawn. Section 14 lists each finding and what changed.
 
@@ -41,10 +41,8 @@ Anthropic today: level 172.8 (169.1 to 176.6), recent slope 20.9 (16.7 to 29.0) 
 |---|---|---|---|---|---|---|---|---|
 | Anthropic, public ECI | 16 | 0.00 | 0.30 | 0.01 | 0.69 | 14.41 | 23.64 | 1.64 |
 | All labs, public ECI | 24 | 0.44 | 0.19 | 0.22 | 0.14 | 22.89 | 16.47 | 0.72 |
-| AECI Nov 6 fit, public dates | 14 | 0.00 | 0.17 | 0.82 | 0.01 | 15.49 | 26.34 | 1.70 |
-| AECI Nov 6 fit, internal dates + internal model | 15 | 0.00 | 0.94 | 0.02 | 0.04 | 15.43 | 29.19 | 1.89 |
 
-Anthropic's public-ECI records bend upward; the all-lab frontier does not; the card's 1.88x on AECI is reproduced only with internal dates and the unreleased internal model. The other labs' line is fitted on non-Anthropic records only; 35% of its slope draws hit the clipping bounds.
+Anthropic's public-ECI records bend upward; the all-lab frontier does not. (cap-v2.2 also fitted the Nov 6 AECI fit here; that analysis fed only the removed what-if and is dropped in v2.3: aeci-v3.1 models AECI.) The other labs' line is fitted on non-Anthropic records only; 35% of its slope draws hit the clipping bounds.
 
 ## 4. Next model in a family
 
@@ -501,7 +499,7 @@ cap-v2.2 carried a what-if, `variants.with_model_4`, that re-weighted its paths 
 
 ## 16. cap-v2.3
 
-cap-v2.3 = cap-v2.2's public-ECI trend engine re-run as of 2026-12-06, plus Anthropic's internal-model evidence brought in through aeci-v3.1's next-release distributions and a tested AECI-to-public-ECI bridge; the AECI view is aeci-v3.1, by reference.
+cap-v2.3 = cap-v2.2's public-ECI trend engine re-run as of 2026-12-06, plus Anthropic's internal-model evidence brought in through aeci-v3.1's next-release distributions and an AECI-to-public-ECI bridge (leave-one-out-checked in range, extrapolated above 179.4); the AECI view is aeci-v3.1, by reference.
 
 ### 16.1 Pre-registration
 
@@ -612,7 +610,7 @@ Paired CRPS differences (bootstrap over target models):
 | A | P | 14 | 12 | 0.13 | -0.05 | 0.32 | 6 |
 | B | P | 14 | 12 | 0.18 | -0.03 | 0.39 | 4 |
 
-**Decision: P.** Neither A nor B beats the equal pool P with a 90% interval below zero (A - P: +0.126 [-0.049, +0.315]; B - P: +0.179 [-0.025, +0.389]), so the pre-registered default, P, is kept.
+**Decision: P.** Neither A nor B beats the equal pool P with a 90% interval below zero (A - P: +0.126 [-0.049, +0.315]; B - P: +0.179 [-0.025, +0.389]), so the pre-registered default, P, is kept. What this comparison does not test: fold-B had no case (a), the 'November internal model ships at 186.3' half that carries the live Opus and Fable forecasts, and it used the post's after-the-fact scale and today's Epoch fit. It checks aeci-v3.1's trend through the bridge, optimistically; it does not validate the internal-model evidence. The intervals look too wide on these folds: 80% coverage is 14/14 for A, 14/14 for B and 14/14 for P, and P's 50% coverage is 0.86 (nominal 0.50).
 
 Every fold:
 
@@ -665,13 +663,17 @@ Release date given. cap-v2.3 differs from cap-v2.2 only on folds where a bridged
 
 ### 16.5 Frontier, at 0/3/6/12 months
 
-Monthly origins from 2025-01, horizons 3, 6 and 12 months, scored on the running maximum of Anthropic's public ECI. The 3-month horizon is new in cap-v2.3 (cap-v2.2's machine backtest started at 6 months); the 6- and 12-month rows are re-run here with the same code and seeds of their own. Folds overlap heavily. At 0 months the frontier is the standing record itself, observed; every method has zero error by construction. cap-v2.3 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, and aeci-v3.1 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no backtest at all.
+Monthly origins from 2025-01, horizons 3, 6 and 12 months, scored on the running maximum of Anthropic's public ECI. The 3-month horizon is new in cap-v2.3 (cap-v2.2's machine backtest started at 6 months); the 6- and 12-month rows are re-run here with the same code and seeds of their own. Folds overlap heavily. At 0 months the frontier is the standing record itself, observed; every method has zero error by construction. cap-v2.3 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, and aeci-v3.1 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no backtest at all. 80% coverage is 1.00 / 1.00 / 1.00 at 3/6/12 months: the frontier bands look too wide on these overlapping folds (while the medians ran low).
 
 | Horizon (mo) | Folds | Distinct outcomes | Bias cap-v2.2 = cap-v2.3 | RMSE | CRPS | Cov 80% | Bias two-line | RMSE two-line |
 |---|---|---|---|---|---|---|---|---|
 | 3 | 21 | 12 | 1.97 | 2.45 | 1.36 | 1.00 | 0.86 | 2.30 |
 | 6 | 18 | 11 | 3.08 | 3.48 | 2.05 | 1.00 | 1.80 | 3.13 |
 | 12 | 12 | 8 | 5.12 | 5.37 | 3.17 | 1.00 | 4.44 | 5.48 |
+
+### 16.6a The 'Internal models: in / out' control
+
+The same forecast with Anthropic's internal models left out: each family's next model is cap-v2.2's trend method alone (component A), re-run today. Release dates, record line, scenarios, weights and correction are identical. Display only; the frozen predictions are the published forecast ('in'). The page's control switches every public-ECI number it shows (next-model cards, chart, frontier bands) between the two; 'out' is labelled a what-if and is never graded. Full series: `v23.internal_models_out`.
 
 ### 16.6 With and without the internal evidence (a disclosed judgement)
 
@@ -688,7 +690,7 @@ The internal models were published on 2026-12-04, after every backtest origin, s
 
 ### 16.7 How cap-v2.3 and aeci-v3.1 reconcile
 
-Every aeci-v3.1 number is pushed through the same bridge (with its error) and set beside cap-v2.3's public-ECI number for the same thing; cap-v2.3's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' means cap-v2.3's median, mapped back, is inside aeci-v3.1's 80% interval and the bridged aeci-v3.1 median is inside cap-v2.3's 80% interval.
+Every aeci-v3.1 number is pushed through the same bridge (with its error) and set beside cap-v2.3's public-ECI number for the same thing; cap-v2.3's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' means cap-v2.3's median, mapped back, is inside aeci-v3.1's 80% interval and the bridged aeci-v3.1 median is inside cap-v2.3's 80% interval. This check is partly circular: half of cap-v2.3's next-release draws are aeci-v3.1 through this same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.1's band, not that either model is right.
 
 | Family | aeci-v3.1 graded mixture, AECI (80%) | Case (a) -> public ECI | Bridged, public ECI (80%) | Trend A (80%) | cap-v2.3 published (80%) | cap-v2.3 median on the AECI scale | Consistent |
 |---|---|---|---|---|---|---|---|
@@ -717,14 +719,14 @@ Today: the best known Anthropic model (Internal model Nov 2026, AECI 186.3) brid
 ### 16.8 What moved, cap-v2.2 -> cap-v2.3
 
 - Version: cap-v2.2 (as of 2026-11-16) -> cap-v2.3 (as of 2026-12-06). The trend engine is unchanged and re-run on today's date and release forecast; the internal-model evidence enters the next-release draws (rule: P) and, through them, the near-term frontier.
-- Anthropic frontier, 2026-12-31 median: 174.7 -> 175.6 (80%: 171.7-178.4 -> 171.9-180.1).
-- Anthropic frontier, 2027-12-31 median: 194.7 -> 195.2 (80%: 184.1-215.2 -> 184.5-215.6).
-- Anthropic frontier, 2028-12-31 median: 212.8 -> 213.6 (80%: 194.6-264.3 -> 194.9-266.1).
-- Anthropic frontier, 2030-12-31 median: 245.9 -> 246.8 (80%: 212.1-370.6 -> 212.1-373.4).
-- Claude Opus 5.6 public ECI median: 173.9 -> 175.6 (80%: 169.9-181.1 -> 171.1-181.0).
-- Claude Sonnet 5.6 public ECI median: 173.1 -> 174.1 (80%: 168.5-182.3 -> 168.5-181.8).
-- Claude Haiku 6 public ECI median: 175.2 -> 175.6 (80%: 165.3-198.7 -> 165.6-200.3).
-- Claude Fable / Mythos 5.3 public ECI median: 178.4 -> 177.6 (80%: 174.1-186.4 -> 173.7-184.7).
+- Anthropic frontier, 2026-12-31 median: 174.7 -> 175.6 (80%: 171.7-178.4 -> 171.9-180.1); re-run alone +0.2, internal models +0.7.
+- Anthropic frontier, 2027-12-31 median: 194.7 -> 195.2 (80%: 184.1-215.2 -> 184.5-215.6); re-run alone +0.6, internal models -0.1.
+- Anthropic frontier, 2028-12-31 median: 212.8 -> 213.6 (80%: 194.6-264.3 -> 194.9-266.1); re-run alone +0.9, internal models -0.0.
+- Anthropic frontier, 2030-12-31 median: 245.9 -> 246.8 (80%: 212.1-370.6 -> 212.1-373.4); re-run alone +0.9, internal models +0.0.
+- Claude Opus 5.6 public ECI median: 173.9 -> 175.6 (80%: 169.9-181.1 -> 171.1-181.0); of the change, +0.8 is the old method re-run today (trend alone 174.7) and +0.9 the internal models.
+- Claude Sonnet 5.6 public ECI median: 173.1 -> 174.1 (80%: 168.5-182.3 -> 168.5-181.8); of the change, -0.2 is the old method re-run today (trend alone 172.9) and +1.2 the internal models.
+- Claude Haiku 6 public ECI median: 175.2 -> 175.6 (80%: 165.3-198.7 -> 165.6-200.3); of the change, +0.4 is the old method re-run today (trend alone 175.6) and +0.0 the internal models.
+- Claude Fable / Mythos 5.3 public ECI median: 178.4 -> 177.6 (80%: 174.1-186.4 -> 173.7-184.7); of the change, +0.2 is the old method re-run today (trend alone 178.6) and -0.9 the internal models.
 - AECI: cap-v2.2's own-card layer is superseded by aeci-v3.1; cap-v2.3 issues no AECI predictions and shows aeci-v3.1's numbers as its AECI view. cap-v2.2's own-card predictions stay on file and are graded under their original rules (capability/history/supersessions.json).
 - The 'with Model 4' what-if (variants.with_model_4) is gone: its level and next-release channels are replaced by the bridged aeci-v3.1 distributions; its trend channel (the weakest) is not carried forward. Archived in capability_forecast_v2.2_superseded.json.
 - New frozen predictions: public ECI of the next Opus, Sonnet, Haiku and Fable/Mythos, the graded benchmarks, and Anthropic's released frontier at 2026-12-31 and 2027-12-31.
