@@ -3,8 +3,8 @@
   "as_of": "2026-12-06",
   "model_version": "cap-v2.3",
   "seed": 20261116,
-  "input_hash": "d4f231799c3bb00b74b88e1d599d378c6a4d5ff5ae6b55edf29f9a28c7ccec19",
-  "runtime_seconds": 53.0,
+  "input_hash": "83493d5b8c0b5b6c0aa34b4963ddb0e297a551a1fe0b1a29c7e8ec62955f33fb",
+  "runtime_seconds": 51.3,
   "generated_by": "python3 capability/run.py",
   "prediction_version": "cap-v2.3",
   "supersedes": {

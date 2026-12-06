@@ -356,8 +356,7 @@ def make_all(R):
     # ---- cap-v2.3: the bridge from AECI on the post's fit to public ECI
     BR, pairs = O["BR"], O["pairs"]
     v = R["v23"]
-    c = Chart("Bridge: public ECI against AECI on the fit of Anthropic's 4 Dec 2026 post", "Fitted on the %d released models in the 24 months "
-              "before today (filled); earlier models (hollow) are not in the fit. Bars: internal models mapped, 80%% predictive interval." % BR.n,
+    c = Chart("Bridge: public ECI against AECI on the fit of Anthropic's 4 Dec 2026 post", "Filled: the %d released models in the fit (last 24 months). Bars: internal models, 80%% interval." % BR.n,
               xr=(115, 190), yr_=(115, 185), xlabel="AECI, post's fit", ylabel="Public ECI", w=900, h=700, right=230)
     c.line([115, 190], [115, 190], INK2, 1, label="ECI = AECI")
     gx = np.linspace(BR.x_range[0] - 2, 188, 120)
