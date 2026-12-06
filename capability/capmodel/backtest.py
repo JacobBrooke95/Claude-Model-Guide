@@ -180,7 +180,7 @@ def prev_plus_slope(rt, ry, t0, T, prev):
     return (line(T) if prev is None else prev[1] + slope * (T - prev[0])), slope
 
 
-def release_folds(d, B, mfolds, abilities_by_date=None, with_bench=True, variants=True, leads=LEADS, seed_tag=""):
+def release_folds(d, B, mfolds, abilities_by_date=None, with_bench=True, variants=True, leads=LEADS, seed_tag="", keep=None):
     """Folds = (Claude release, lead). Origin = release date - lead. A fold exists if the
     release is the next one in its family as seen from the origin (or the family's first).
     Methods scored on every fold:
@@ -190,7 +190,9 @@ def release_folds(d, B, mfolds, abilities_by_date=None, with_bench=True, variant
                        having shipped by the origin - how the live forecast is used
       baselines        see BASELINES
     abilities_by_date: None = published ECI; else {date: (Series, info)} vintage refits
-    (history from the origin's vintage, the target's actual from the release date's)."""
+    (history from the origin's vintage, the target's actual from the release date's).
+    keep: optional dict; if given, keep[(model_id, lead)] holds the 'model' (date given) draws of
+    each fold, for cap-v2.3's comparison on the same folds (the draws themselves are unchanged)."""
     claude_all = d.claude()
     bench, meta_i = d.bench, d.meta.set_index("benchmark")
     rows, brows = [], []
@@ -242,6 +244,9 @@ def release_folds(d, B, mfolds, abilities_by_date=None, with_bench=True, variant
             return fam.predict_step(prev[1], gain, c, s, lp.meas_sd, r, ratio), LT
         model, LT = predict(T)
         preds = {"model": model}
+        if keep is not None:
+            keep[(tgt.model_id, round(float(lead), 4))] = dict(samples=np.asarray(model, float).copy(), y=float(tgt.eci) if ab is None else None,
+                                                              t0=float(t0), t=float(tgt.t), family=tgt.family, first_of_family=prev is None)
         if Ts is not None:
             preds["model_date_unknown"] = predict(Ts)[0]
         if variants:

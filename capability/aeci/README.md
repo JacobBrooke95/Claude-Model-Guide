@@ -100,6 +100,8 @@ A problem with one prediction never stops the run. A frontier prediction is grad
 
 cap-v2.2's open own-card AECI predictions put the next Opus at a median of 177.9 (80% 171.6-186.8) and Fable/Mythos at 182.5. The Nov internal model is 186.3 on the post's scale, which is within about a point of the Nov 6 fit. If the next Opus is that model or a later checkpoint, its card value lands near or above cap-v2.2's upper bound. So cap-v2.2's own-card medians look 5-8 points low. Its records are left unchanged.
 
+**Resolved in cap-v2.3 (2026-12-06).** cap-v2.2's own-card layer is superseded by this model: cap-v2.3 issues no AECI forecast, takes its AECI view from `output/aeci_forecast.json`, and carries this model's next-release distributions onto public ECI through a bridge (`../README.md`, `../METHODS.md` section 16). cap-v2.2's own-card predictions stay frozen and are still graded under their original rules (`../history/supersessions.json`). Nothing in this module changed.
+
 ## Limitations
 
 - About 21 points, all on a scale fitted after the fact.

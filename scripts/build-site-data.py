@@ -515,6 +515,22 @@ def aeci_forecast_page() -> dict:
     }
 
 
+def aeci_history_page() -> list:
+    """The post's points from aeci_forecast.json history.points, for capability-forecast.html's AECI view."""
+    where = AECI_FORECAST_SRC
+    doc = json.loads(AECI_FORECAST.read_text(encoding="utf-8"))
+    out = []
+    for p in doc["history"]["points"]:
+        internal = p["kind"] == "internal"
+        d = p["internal_date"] if internal else p["public_date"]
+        check_date(d, f"{where} history.points {p['name']}")
+        if not isinstance(p["aeci"], (int, float)):
+            raise DataError(f"{where} history.points {p['name']}: no value")
+        out.append({"name": p["name"], "family": p["family"], "kind": p["kind"], "series": p["series"], "date": d,
+                    "internalDate": p["internal_date"], "aeci": p["aeci"]})
+    return out
+
+
 # ------------------------------------------------------------ board coverage
 
 def board_coverage(checks_doc, models, by_id) -> dict:
@@ -637,7 +653,9 @@ def build_regions() -> tuple[dict, str]:
         except KeyError:
             raise DataError(f"benchmarks.json: charts.{cid}.{key} is missing") from None
         regions[name] = ("benchmarks.json", const, strip_meta(value))
-    cap_regions = {"aeci-forecast": (AECI_FORECAST_SRC, "aeciForecast", forecast)}
+    # The capability page's AECI view also draws the post's own points (released at public dates, internal at
+    # internal dates), so its copy carries them; the model guide's copy is unchanged.
+    cap_regions = {"aeci-forecast": (AECI_FORECAST_SRC, "aeciForecast", dict(forecast, history=aeci_history_page()))}
     return {PAGE: regions, CAP_PAGE: cap_regions}, csv_text(models)
 
 

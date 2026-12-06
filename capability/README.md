@@ -1,29 +1,37 @@
 # Capability model
 
-**Current version: cap-v2.2** (default forecast identical to cap-v2.1; v2.2 adds the `with_model_4` what-if variant). cap-v1.0 was withdrawn after an independent review (`research/04-adversarial-review-v1.md`); its output is archived unedited in `history/capability_forecast_v1.0_withdrawn.json` and METHODS.md section 14 lists what changed.
+**Current version: cap-v2.3** (as of 2026-12-06). One capability forecast with two views:
 
-Forecasts the capability of Anthropic's next models and of the frontier through 2030: public ECI, AECI, and the benchmarks the
-site charts. Methods, tables and limitations are in [METHODS.md](METHODS.md); the research it rests on is in `research/`.
+- **Public ECI (default): cap-v2.3.** Epoch's public Capabilities Index for the next Opus, Sonnet, Haiku and Fable/Mythos, Anthropic's released frontier through 2030 (scenarios), and the benchmarks the site charts. Since v2.3 it also uses Anthropic's internal models (the three in the 2026-12-04 post), through a bridge (leave-one-out-checked in range, extrapolated above 179.4) from the post's AECI fit to public ECI. The page has an 'Internal models: in / out' control; 'in' is published and graded, 'out' (the trend method alone) is a display-only what-if (`v23.internal_models_out`).
+- **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.1.** cap-v2.3 forecasts no AECI of its own. It reads `aeci/output/aeci_forecast.json` as an input and shows it; aeci-v3.1 stays its own module with its own grading (`aeci/README.md`).
+
+What changed in v2.3 is in [CHANGELOG.md](CHANGELOG.md); methods, tables and limitations in [METHODS.md](METHODS.md) (section 16 is v2.3); the research is in `research/`. cap-v1.0 was withdrawn after an independent review (`research/04-adversarial-review-v1.md`); cap-v2.0 was superseded after a second (`research/05-adversarial-review-v2.md`); cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json`.
 
 ## Run
 
 ```
-python3 capability/run.py            # data layer -> backtests -> fit -> predictions -> projection -> outputs (1-2 min)
+python3 capability/run.py            # data layer -> backtests -> fit -> predictions -> projection -> outputs (about 1 minute)
 python3 capability/run.py --full     # rebuild data/irt_vintages.csv.gz (leave-future-out IRT refits; committed, covered by the input hash)
-python3 capability/run.py --check    # verify outputs are current (input hash), strict JSON, ordered intervals
+python3 capability/run.py --check    # read-only: outputs current (input hash), strict JSON, ordered intervals, AECI view = aeci-v3.1's
+                                     #   output, frozen snapshot = open predictions, supersession record consistent
 python3 -m unittest discover -s capability/tests -v
-python3 capability/grade.py          # resolve open predictions whose release has shipped -> scorecard.csv
+python3 capability/grade.py          # resolve open predictions whose value is now published -> scorecard.csv
 ```
 
-Needs Python 3.13 with numpy, scipy, pandas and Pillow. One fixed seed (`capmodel/common.py`); the same inputs give the same outputs.
+Needs Python 3.13 with numpy, scipy, pandas and Pillow. One fixed seed (`capmodel/common.py`); the same inputs give the same outputs. `run.py` writes the day's frozen snapshot `history/predictions_<as_of>_<version>.json` once and never overwrites it (`--refreeze` exists only for the window before a record is published).
 
-## The 'with Model 4' variant
+The input hash covers `forecast/output/forecast.json` and `data/benchmarks.json`, which the daily run updates, so `--check` reports the outputs as stale after a daily run. That is expected: the model is re-run only by hand (forecast/DAILY_RUNBOOK.md, section 13).
 
-Anthropic's unreleased internal research model (METR's "Model 4") is **not** in the default forecast. `output/capability_forecast.json`
-carries a what-if alongside it at `variants.with_model_4` (same shapes as the default's `headline`, `next_models`, `projection.series`,
-plus `delta_vs_default`, `components` and `p_sensitivity`). To flip a page or analysis to it, read those paths instead of the top-level
-ones; nothing needs re-running. To change its assumptions, edit the constants at the top of `capmodel/variant.py` (`P_RELEASE`,
-`REMAINING_LAG_MEAN_DAYS`, `MAX_TREND_SHIFT`) and re-run. The variant is never graded and issues no predictions. METHODS.md section 15.
+## How the internal models enter (v2.3)
+
+Pre-registered before any comparison (`capmodel/prereg_v23.py`, METHODS 16.1):
+
+1. **Bridge.** Public ECI = 39.11 + 0.737 x AECI_post, fitted on the 13 released models with both values in the last 24 months (in-sample RMSE 1.39, leave-one-out RMSE 1.78, largest residual +3.0 for Opus 4.1, scored without thinking in the post). The internal models map to public ECI 168.6 (Aug), 173.1 (Sep) and 176.4 (Nov; 80% 173.6-179.2, an extrapolation 6.9 AECI points above the fit).
+2. **Evidence.** aeci-v3.1's next-release distributions (case a: the November internal model ships; case b: another checkpoint), pushed through the bridge, form component B. cap-v2.2's trend method is component A. Release timing stays the release forecaster's; nothing of aeci-v3.1 is re-implemented.
+3. **Selection (not a test of the internal models).** On the 14 folds both models can score, the equal pool P (CRPS 1.12) was not beaten with a 90% interval below zero by A (1.25) or B (1.30), so P is published for Opus, Sonnet and Fable/Mythos. Haiku is A alone (aeci-v3.1 publishes no Haiku number). Fold-B had no case (a), the 'November internal model ships at 186.3' half that carries the live Opus and Fable forecasts, and it used the post's after-the-fact scale and today's Epoch fit: the comparison checks aeci-v3.1's trend through the bridge, optimistically, not the internal-model evidence. The intervals also look too wide there (80% coverage 14/14 for A, B and P; P's 50% coverage 0.86) and on the frontier folds (80% coverage 1.00 at 3, 6 and 12 months).
+4. **Frontier.** The released frontier is built from those next-model draws exactly as in cap-v2.2. Internal models are never added to the public frontier series. Scenarios, weights and the correction are unchanged.
+
+The internal models were published on 2026-12-04, after every backtest origin, so their effect has no real-time test; METHODS 16.6 gives the with/without table. The reconciliation with aeci-v3.1 (METHODS 16.7) is partly circular: half of P is aeci-v3.1 through the same bridge, so 'consistent' is close to guaranteed.
 
 ## Layout
 
@@ -33,32 +41,36 @@ ones; nothing needs re-running. To change its assumptions, edit the constants at
 | `capmodel/trend.py` | trend forms fitted to record-setters, subsample bootstrap, CRPS |
 | `capmodel/level.py` | the one level process: recent-trend fit, scenario paths, bias term; used by both the next-model layer and the projection |
 | `capmodel/families.py` | positive-step gain model for the next release; pooled family offsets (post-2027 family paths) |
-| `capmodel/aeci.py` | own-card AECI model, secondary Nov-6 mapping, refit table |
+| `capmodel/bridge.py` | v2.3: the AECI_post -> public ECI bridge, its leave-one-out test and the internal-model mapping |
+| `capmodel/v23.py` | v2.3: sampling aeci-v3.1's published distributions, the pre-registered selection, the 0-12 month backtest tables, reconciliation, the AECI view |
+| `capmodel/prereg_v23.py` | v2.3's pre-registration, verbatim |
+| `capmodel/aeci.py` | cap-v2.2's own-card AECI layer: superseded, kept for the record, not run |
 | `capmodel/links.py` | benchmark links with estimated ceilings; anchored predictions |
 | `capmodel/irt.py` | own IRT refit for leave-future-out vintages |
 | `capmodel/backtest.py` | backtest of the level process itself; release folds on all folds with baselines and paired differences; calibration |
-| `capmodel/variant.py` | the 'with Model 4' what-if: importance re-weighting of the default's paths |
 | `capmodel/predict.py` | release-date sampler over `../forecast/output/forecast.json` |
 | `capmodel/pipeline.py`, `report.py`, `plots.py` | orchestration, JSON and METHODS.md, PNG diagnostics |
-| `output/capability_forecast.json` | everything a page needs (see its `metadata`) |
-| `output/*.png` | diagnostic plots |
-| `history/predictions_<date>_<version>.json` | the open predictions as issued, for grading (withdrawn snapshots are kept and never graded) |
+| `output/capability_forecast.json` | everything a page needs (see its `metadata`; v2.3 additions under `v23`, the AECI view under `aeci`) |
+| `output/*.png` | diagnostic plots (`bridge.png` is new in v2.3) |
+| `history/predictions_<date>_<version>.json` | frozen predictions as issued (withdrawn snapshots are kept and never graded) |
+| `history/supersessions.json` | append-only record of superseded predictions (still graded under their own rules) |
 | `history/first_values.csv` | first published value seen for each graded quantity (grades never move with later refits) |
-| `scorecard.csv` | graded predictions (appended by `grade.py`) |
+| `scorecard.csv` | graded predictions (appended by `grade.py`), with `graded_as` and `superseded_by` |
+| `aeci/` | aeci-v3.1, the AECI view: its own README, METHODS, run, grade, tests |
 
-`data/raw/downloads/` (raw pages, 236 MB) is not committed. The one file the model needs from downloads, Epoch's
-posterior draws, is committed as `data/raw/eci_posterior_draws.csv.gz`.
+`data/raw/downloads/` (raw pages, 236 MB) is not committed. The one file the model needs from downloads, Epoch's posterior draws, is committed as `data/raw/eci_posterior_draws.csv.gz`.
+
+## Grading
+
+- `history/predictions_2026-12-06_cap-v2.3.json`: cap-v2.3's frozen predictions (public ECI of each family's next model, Humanity's Last Exam, and Anthropic's released frontier at 2026-12-31 and 2027-12-31). Frontier predictions resolve no earlier than 30 days after their date, once every Claude release Epoch can score in the window has a first value.
+- `history/predictions_2026-11-16_cap-v2.1.json`: cap-v2.2's predictions (issued under the id prefix cap-v2.1). Still open and graded as cap-v2.2. Its four own-card AECI rows are superseded by aeci-v3.1 (`history/supersessions.json`) and are graded under their original rule all the same; the scorecard marks them.
+- aeci-v3.1's predictions are graded by `python3 capability/aeci/grade.py`.
 
 ## When a new model ships
 
 1. Add the release to `data/models.json` (the site's normal process) and its chart rows to `data/benchmarks.json`.
-2. Refresh `capability/data/raw/eci_public.csv`, `eci_benchmarks.csv`, `eci_posterior_draws.csv.gz` from Epoch, and append the
-   card's AECI rows to `aeci_all.csv` (`own_card=1` for the new model's own value; a new `fit_card` needs an entry in
-   `AECI_FIT` in `build_data.py` and `FIT_ORDER` in `capmodel/aeci.py`).
-3. `python3 capability/grade.py` grades every open prediction that can now be resolved and appends to `scorecard.csv`.
-   The first value it sees for a quantity is stored in `history/first_values.csv` and is what gets graded. Predictions whose
-   value is not published yet stay open; after their `expires` date they are recorded as expired.
-4. Set `AS_OF` in `capmodel/common.py`, run `python3 capability/run.py`, and commit. The new run writes a new
-   `history/predictions_<date>_<version>.json`; earlier snapshots are left alone.
+2. Refresh `capability/data/raw/eci_public.csv`, `eci_benchmarks.csv`, `eci_posterior_draws.csv.gz` from Epoch, and append the card's AECI rows to `aeci_all.csv`.
+3. `python3 capability/grade.py` grades every open prediction that can now be resolved and appends to `scorecard.csv` (and `python3 capability/aeci/grade.py` for aeci-v3.1). The first value seen for a quantity is stored in `history/first_values.csv` and is what gets graded. Predictions whose value is not published yet stay open; after their `expires` date they are recorded as expired.
+4. A re-run is a reviewed step for the owner: set `AS_OF` (and the version, since a frozen snapshot is never rewritten) in `capmodel/common.py`, run `python3 capability/run.py`, and commit. If aeci-v3.1 is re-run, cap-v2.3's inputs change too (its hash covers aeci-v3.1's output), so re-run cap after it.
 
 Grade first, then re-run: the scorecard must be filled from predictions issued before the release.
