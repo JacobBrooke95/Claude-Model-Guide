@@ -106,34 +106,12 @@ class Outputs(unittest.TestCase):
                 self.assertAlmostEqual(f["t0"] + f["h"], f["t"], places=2)
                 self.assertLessEqual(f["cutoff"], t_all[t_all < f["t0"]].max() + 1e-4)
 
-    def test_mapping_error_holds_leave_one_out(self):
-        """Refit the ECI->AECI mapping without each overlap model in turn and check the
-        stated residual sd against the errors on the left-out model."""
-        from capmodel import aeci
-        a = self.J["aeci"]["nov6_mapping"]
-        tab = pd.DataFrame(a["overlap"])
-        p, sd = a["p_level_shift_form"], a["residual_sd_used"]
-        errs = []
-        for i in range(len(tab)):
-            keep = np.arange(len(tab)) != i
-            e = []
-            for form in ("hinge", "offset"):
-                q = aeci._fit(tab.eci.to_numpy()[keep], tab.aeci.to_numpy()[keep], form)
-                x = max(tab.eci[i] - q["k"], 0.0) if form == "hinge" else float(tab.eci[i] > q["k"])
-                e.append(tab.aeci[i] - (q["a0"] + tab.eci[i] + q["c"] * x))
-            errs.append((1 - p) * e[0] + p * e[1])
-        errs = np.abs(errs)
-        self.assertGreaterEqual(len(errs), 12)
-        self.assertGreaterEqual(float(np.mean(errs <= 1.2816 * sd)), 0.7)     # ~80% nominal
-        self.assertLessEqual(float(errs.max()), 3 * sd)
-
     def test_fable_and_mythos_are_one_entity(self):
         ents = self.J["next_models"]["entities"]
         self.assertEqual(set(ents), {"opus", "sonnet", "haiku", "fable_mythos"})
         ops = [p for p in self.J["open_predictions"] if p["entity"] == "fable_mythos"]
         self.assertEqual({p["family"] for p in ops if p["quantity"] == "eci_public"}, {"fable"})
-        self.assertEqual({p["family"] for p in ops if p["quantity"] == "aeci_own_card"}, {"mythos"})
-        self.assertFalse([p for p in self.J["open_predictions"] if p["family"] == "mythos" and p["quantity"] not in ("aeci_own_card",)])
+        self.assertFalse([p for p in self.J["open_predictions"] if p["family"] == "mythos"])      # cap-v2.3 issues no AECI predictions
 
     def test_regression_is_rare_but_possible(self):
         cl = self.d.claude().sort_values("t")
@@ -265,60 +243,242 @@ class Outputs(unittest.TestCase):
             self.assertLessEqual(len(f["benchmarks"]), 3)
 
 
-class Variant(unittest.TestCase):
+class V23(unittest.TestCase):
+    """cap-v2.3: the bridge, the internal-model layer, the AECI view and the reconciliation, re-derived from the raw inputs."""
     @classmethod
     def setUpClass(cls):
         cls.J = strict(ROOT / "output" / "capability_forecast.json")
-        cls.O = strict(ROOT / "history" / "capability_forecast_v2.1_superseded_by_addition.json")
-        cls.V = cls.J["variants"]["with_model_4"]
+        cls.V = cls.J["v23"]
+        cls.A = strict(ROOT / "aeci" / "output" / "aeci_forecast.json")
 
-    def test_default_is_numerically_identical_to_v2_1(self):
-        for key in ("next_models", "open_predictions", "links", "aeci", "families", "trend", "scale", "backtest"):
-            self.assertEqual(self.J[key], self.O[key], key)
-        self.assertEqual(self.J["projection"], self.O["projection"])
-        for key in ("families", "frontier", "backtested_through", "notes", "correction"):
-            self.assertEqual(self.J["headline"][key], self.O["headline"][key], key)
-        self.assertTrue(all(":cap-v2.1:" in p["id"] for p in self.J["open_predictions"]))
-        snap = strict(ROOT / "history" / "predictions_2026-11-16_cap-v2.1.json")
-        self.assertEqual(snap["open_predictions"], self.O["open_predictions"])
+    def _raw_pairs(self):
+        """Independent of capmodel.bridge: the post's values joined to Epoch's raw file by the crosswalk's names."""
+        post = pd.read_csv(ROOT / "aeci" / "data" / "models.csv")
+        xw = pd.read_csv(ROOT / "aeci" / "data" / "public_eci.csv")
+        raw = pd.read_csv(ROOT / "data" / "raw" / "eci_public.csv")
+        p = post[post.kind == "released"].merge(xw[["release_id", "eci_name"]], on="release_id").merge(
+            raw[["model", "eci"]], left_on="eci_name", right_on="model")
+        return p.rename(columns={"aeci": "x", "eci": "y"})
 
-    def test_variant_is_not_graded_and_has_the_default_shapes(self):
-        self.assertFalse(self.V["graded"])
-        self.assertNotIn("open_predictions", self.V)
-        d = self.J["headline"]
-        self.assertEqual([f["entity"] for f in self.V["headline"]["families"]], [f["entity"] for f in d["families"]])
-        self.assertEqual([f["date"] for f in self.V["headline"]["frontier"]], [f["date"] for f in d["frontier"]])
-        for a, b in zip(self.V["headline"]["families"], d["families"]):
-            self.assertEqual(set(a), set(b))
-        self.assertEqual(set(self.V["projection"]["series"]), set(self.J["projection"]["series"]))
-        self.assertEqual(self.V["projection"]["series"]["non_anthropic_frontier_eci"], self.J["projection"]["series"]["non_anthropic_frontier_eci"])
-        self.assertEqual(len(self.V["projection"]["series"]["anthropic_frontier_eci"]), len(self.J["projection"]["quarters"]))
+    def test_bridge_refit_from_raw_inputs(self):
+        p = self._raw_pairs()
+        t0 = yr(AS_OF)
+        w = p[(p.t_public < t0) & (p.t_public >= t0 - 2.0)]
+        b, a = np.polyfit(w.x, w.y, 1)
+        bd = self.V["bridge"]
+        self.assertEqual(bd["n"], len(w))
+        self.assertEqual(bd["n"], 13)                                   # the 13 models aeci-v3.1's mapping uses
+        self.assertAlmostEqual(bd["a"], a, places=2)
+        self.assertAlmostEqual(bd["b"], b, places=3)
+        res = w.y - (a + b * w.x)
+        self.assertAlmostEqual(bd["rmse_in_sample"], float(np.sqrt(np.mean(res ** 2))), places=2)
+        self.assertAlmostEqual(abs(bd["max_residual"]["residual"]), float(res.abs().max()), places=1)
+        loo = []
+        for i in w.index:
+            k = w.drop(i)
+            bb, aa = np.polyfit(k.x, k.y, 1)
+            loo.append(w.y[i] - (aa + bb * w.x[i]))
+        self.assertAlmostEqual(bd["loo_rmse"], float(np.sqrt(np.mean(np.square(loo)))), places=2)
+        self.assertGreaterEqual(bd["sd_used"], max(bd["loo_rmse"], bd["residual_sd"]) - 1e-6)
+        self.assertLess(b, 1.0)                                         # the scales part at the top
 
-    def test_variant_moves_the_right_way(self):
+    def test_bridge_error_holds_leave_one_out(self):
+        bd = self.V["bridge"]
+        loo = np.abs([r["loo_error"] for r in bd["sample"]])
+        self.assertGreaterEqual(float(np.mean(loo <= 1.2816 * bd["sd_used"])), 0.7)       # ~80% nominal
+        self.assertLessEqual(float(loo.max()), 3 * bd["sd_used"])
+
+    def test_internal_models_mapped_with_error_and_extrapolation_flagged(self):
+        bd = self.V["bridge"]
+        im = {r["name"]: r for r in self.V["internal_models"]}
+        self.assertEqual(set(im), {"Internal model Aug 2026", "Internal model Sep 2026", "Internal model Nov 2026"})
+        for r in im.values():
+            self.assertAlmostEqual(r["eci_mean"], bd["a"] + bd["b"] * r["aeci_post"], places=1)
+            self.assertTrue(r["lo95"] < r["lo80"] < r["eci_mean"] < r["hi80"] < r["hi95"])
+            self.assertGreaterEqual(r["predictive_sd"], bd["sd_used"])
+        nov = im["Internal model Nov 2026"]
+        self.assertAlmostEqual(nov["extrapolation_above_fit"], 186.3 - 179.4, places=1)
+        self.assertGreater(nov["predictive_sd"], im["Internal model Aug 2026"]["predictive_sd"])   # wider where it extrapolates
+
+    def test_bridge_is_undefined_on_thin_windows(self):
+        from capmodel import bridge as br
+        pairs = br.load_pairs()
+        self.assertFalse(br.Bridge(pairs, yr("2024-11-24")).ok)       # only four models in the window
+        self.assertTrue(br.Bridge(pairs, yr("2025-11-01")).ok)
+
+    def test_quantile_sampler_reproduces_aeci_v3_1(self):
+        from capmodel import v23
+        for fam in ("opus", "sonnet", "fable"):
+            e = self.A["next_release"][fam]
+            x = v23.aeci_next_draws(e, 200000, rng("t-" + fam))
+            q = np.quantile(x, [0.1, 0.5, 0.9])
+            m = e["mixture"]["aeci"]
+            self.assertLess(abs(q[1] - m["median"]), 0.4, fam)
+            self.assertLess(abs(q[0] - m["lo80"]), 0.8, fam)
+            self.assertLess(abs(q[2] - m["hi80"]), 0.8, fam)
+
+    def test_published_next_release_follows_the_preregistered_rule(self):
+        sel = self.V["selection"]
+        pa, pb = sel["paired"]
+        qual = [x for x in (pa, pb) if x["hi90"] < 0]
+        want = "P" if not qual else min(qual, key=lambda x: sel["summary"]["pooled"][x["a"]]["crps"])["a"]
+        self.assertEqual(sel["chosen"], want)
+        for e, v in self.J["next_models"]["entities"].items():
+            c = v["eci_components"]
+            if e == "haiku":
+                self.assertEqual(c["rule"], "A")
+                self.assertIsNone(c["bridged_aeci_B"])
+                self.assertEqual(v["eci"]["median"], c["trend_A"]["median"])
+                continue
+            self.assertEqual(c["rule"], want)
+            if want == "P":
+                lo, hi = sorted([c["trend_A"]["median"], c["bridged_aeci_B"]["median"]])
+                self.assertTrue(lo - 0.15 <= v["eci"]["median"] <= hi + 0.15, e)
+        # every shared fold scores all three candidates; no fold is dropped silently
+        self.assertEqual(len(sel["folds"]) + len(sel["skipped"]), len(pd.read_csv(ROOT / "aeci" / "output" / "backtest_next_release.csv")))
+        for f in sel["folds"]:
+            self.assertTrue(all(k in f for k in ("A", "B", "P", "two_line")))
+
+    def test_internal_models_are_not_in_the_public_frontier(self):
+        hist = self.J["history"]["claude"]
+        self.assertFalse([m for m in hist if "nternal" in str(m["model_id"])])
+        rec = max(m["eci"] for m in hist if m["eci"] is not None)
+        fr = [p for p in self.J["open_predictions"] if p["quantity"] == "anthropic_frontier_eci"]
+        self.assertEqual(len(fr), 2)
+        for p in fr:
+            self.assertAlmostEqual(p["prior_record"]["eci"], rec, places=2)       # released models only
+            self.assertTrue(p["target_date"] < p["expires"])
+        # the standing record is drawn from Epoch's posterior (Fable 5.2's sd is about 2.3), and the bridged Nov internal
+        # model is not a floor under the released frontier
+        b0 = self.J["projection"]["series"]["anthropic_frontier_eci"][0]
+        self.assertGreaterEqual(b0["lo95"], rec - 2 * 2.4)
+        nov = next(r for r in self.V["internal_models"] if r["name"] == "Internal model Nov 2026")
+        self.assertLess(b0["lo80"], nov["eci_mean"])
+
+    def test_aeci_view_is_aeci_v3_1_and_no_aeci_is_forecast_here(self):
+        self.assertFalse([p for p in self.J["open_predictions"] if "aeci" in p["quantity"]])
+        self.assertEqual(self.J["aeci"]["version"], self.A["metadata"]["model_version"])
+        for ent, fam in (("opus", "opus"), ("sonnet", "sonnet"), ("fable_mythos", "fable")):
+            av = self.J["next_models"]["entities"][ent]["aeci_view"]
+            self.assertEqual(av["case_a"], self.A["next_release"][fam]["case_a"]["aeci"])
+            self.assertEqual(av["mixture_graded"]["median"], self.A["next_release"][fam]["mixture"]["aeci"]["median"])
+        self.assertFalse(self.J["next_models"]["entities"]["haiku"]["aeci_view"]["number_published"])
+        txt = json.dumps(self.J)
+        self.assertNotIn("aeci_own_card\"", txt.replace("aeci_own_card rows", ""))
+        self.assertNotIn("variants", self.J)
+
+    def test_reconciliation_is_reported_and_true(self):
+        rc = self.V["reconciliation"]
+        bd = self.V["bridge"]
+        self.assertEqual({r["entity"] for r in rc["next_release"]}, {"opus", "sonnet", "fable_mythos"})
+        for r in rc["next_release"]:
+            back = (r["published"]["median"] - bd["a"]) / bd["b"]
+            self.assertAlmostEqual(back, r["published_median_on_aeci_scale"], places=1)
+            self.assertEqual(r["inside_aeci_v3_1_80"], r["aeci_mixture"]["lo80"] <= back <= r["aeci_mixture"]["hi80"])
+            self.assertTrue(r["reading"])
+        self.assertTrue(rc["released_frontier"])
+
+    def test_sensitivity_without_internal_evidence_is_trend_only(self):
+        rows = {r["variant"]: r for r in self.V["sensitivity"]["rows"]}
         nm = self.J["next_models"]["entities"]
-        v = self.V["next_models"]
-        self.assertGreaterEqual(v["fable_mythos"]["eci"]["median"], nm["fable_mythos"]["eci"]["median"])
-        self.assertGreaterEqual(v["fable_mythos"]["eci"]["lo80"], nm["fable_mythos"]["eci"]["lo80"])
-        self.assertLess(v["fable_mythos"]["eci"]["median"] - nm["fable_mythos"]["eci"]["median"], 3.0)     # a nudge, not a new forecast
-        for r in self.V["delta_vs_default"]["anthropic_frontier_eci"]:
-            self.assertGreaterEqual(r["difference"]["median"], -0.2)                                       # never lower, up to MC noise
-        w = self.V["assumptions"]["trend"]["weights_after"]
-        self.assertAlmostEqual(sum(w.values()), 1.0, places=3)
-        b = self.V["assumptions"]["trend"]["weights_before"]
-        self.assertGreaterEqual(w["reversion"], 0.5 * b["reversion"] - 1e-6)                               # the stated cap on the trend channel
-        self.assertEqual({k: w[k] for k in ("slowdown", "compounding", "explosive")}, {k: b[k] for k in ("slowdown", "compounding", "explosive")})
+        for e in ("opus", "sonnet", "fable_mythos"):
+            self.assertAlmostEqual(rows["without"]["next_eci"][e]["median"], nm[e]["eci_components"]["trend_A"]["median"], places=1)
+            self.assertAlmostEqual(rows["published"]["next_eci"][e]["median"], nm[e]["eci"]["median"], places=1)
+        for q in ("2026-12-31", "2027-12-31"):
+            pub = next(h for h in self.J["headline"]["frontier"] if h["date"] == q)["eci"]["median"]
+            self.assertAlmostEqual(rows["published"]["anthropic_frontier"][q]["median"], pub, places=1)
 
-    def test_components_combine_sensibly(self):
-        t = {r["components"]: r for r in self.V["components"]["table"]}
-        for y in ("2027", "2028", "2030"):
-            singles = [t[k]["frontier_shift"][y] for k in ("level_only", "next_release_only", "trend_only")]
-            allv = t["all"]["frontier_shift"][y]
-            self.assertGreaterEqual(allv, max(singles) - 0.5)
-            self.assertLessEqual(allv, sum(max(s_, 0) for s_ in singles) + 1.0)
-        self.assertGreater(t["next_release_only"]["fable_mythos_shift"], t["trend_only"]["fable_mythos_shift"])
-        self.assertTrue(all(r["effective_sample_size"] > 5000 for r in t.values()))
-        ps = self.V["p_sensitivity"]
-        self.assertLessEqual(ps[0]["next_models_eci_median"]["fable_mythos"], ps[-1]["next_models_eci_median"]["fable_mythos"] + 0.1)
+    def test_backtest_tables_cover_every_fold(self):
+        rt = {r["lead_months"]: r for r in self.V["release_backtest"]}
+        self.assertEqual(sorted(rt), [0, 1, 3, 6, 12])
+        rb = self.J["backtest"]["release"]["n_folds_by_lead"]
+        for k, lm in (("0.0", 0), ("0.25", 3), ("0.5", 6)):
+            self.assertEqual(rt[lm]["cap_v2_2"]["n"], rb[k])
+            self.assertEqual(rt[lm]["two_line"]["n"], rb[k])
+        self.assertEqual(rt[0]["cap_v2_3"]["n_folds_differing_from_v2_2"], 0)
+        self.assertEqual(rt[6]["cap_v2_3"]["n_folds_differing_from_v2_2"], 0)
+        fb = {r["horizon_months"]: r for r in self.V["frontier_backtest"]["table"]}
+        self.assertEqual(sorted(fb), [3, 6, 12])
+        self.assertTrue(all(r["cap_v2_3_differs_on"] == 0 for r in fb.values()))
+
+    def test_check_is_read_only(self):
+        import hashlib
+        import subprocess
+
+        def snap():
+            return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(ROOT.rglob("*")) if p.is_file() and "__pycache__" not in str(p)}
+        before = snap()
+        r = subprocess.run([sys.executable, str(ROOT / "run.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(before, snap())
+
+
+class Supersession(unittest.TestCase):
+    """cap-v2.2's records: frozen, unedited, still graded; the supersession is an appended record."""
+    @classmethod
+    def setUpClass(cls):
+        cls.S = strict(ROOT / "history" / "supersessions.json")
+        cls.F = ROOT / "history" / "predictions_2026-11-16_cap-v2.1.json"
+
+    def test_frozen_file_is_unedited(self):
+        import hashlib
+        rec = self.S["records"][0]
+        self.assertEqual(hashlib.sha256(self.F.read_bytes()).hexdigest(), rec["file_sha256"])
+        old = strict(ROOT / "history" / "capability_forecast_v2.2_superseded.json")
+        self.assertEqual(strict(self.F)["open_predictions"], old["open_predictions"])       # what cap-v2.2 published
+
+    def test_superseded_ids_are_exactly_the_own_card_rows(self):
+        own = {p["id"] for p in strict(self.F)["open_predictions"] if p["quantity"] == "aeci_own_card"}
+        self.assertEqual(set(self.S["records"][0]["prediction_ids"]), own)
+        self.assertEqual(len(own), 4)
+        self.assertEqual(self.S["records"][0]["superseded_by"], "aeci-v3.1")
+        self.assertEqual(self.S["labels"][self.F.name]["graded_as"], "cap-v2.2")
+
+    def test_v2_3_snapshot_is_frozen_and_new(self):
+        J = strict(ROOT / "output" / "capability_forecast.json")
+        snap = strict(ROOT / "history" / "predictions_2026-12-06_cap-v2.3.json")
+        self.assertTrue(snap["frozen"])
+        self.assertEqual(snap["open_predictions"], J["open_predictions"])
+        old_ids = {p["id"] for p in strict(self.F)["open_predictions"]}
+        self.assertFalse(old_ids & {p["id"] for p in snap["open_predictions"]})
+
+    def test_grader_grades_superseded_predictions_under_their_own_rule(self):
+        import grade
+        import io
+        import contextlib
+        fake = {"opus": {"model": "Claude Opus 5.6", "date": "2026-12-20", "family": "opus"}}
+        saved = (grade.next_release, grade.lookup, grade.FIRST)
+        try:
+            grade.next_release = lambda rels, fam, issued: fake.get(fam)
+            grade.lookup = lambda q, fam, rel: ((180.0, "test") if q in ("aeci_own_card", "eci_public") else (None, "test"))
+            grade.FIRST = ROOT / "history" / "__no_such_file__.csv"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                grade.main(["--dry-run", "--today", "2027-01-05"])
+        finally:
+            grade.next_release, grade.lookup, grade.FIRST = saved
+        out = buf.getvalue()
+        self.assertIn("2026-11-16:cap-v2.1:opus:next:aeci_own_card [cap-v2.2, superseded by aeci-v3.1]: predicted 177.94", out)
+        self.assertIn("2026-11-16:cap-v2.1:opus:next:eci [cap-v2.2]: predicted 173.86", out)
+        self.assertIn("2026-12-06:cap-v2.3:opus:next:eci [cap-v2.3]", out)
+
+    def test_frontier_grading_rule(self):
+        import grade
+        p = dict(target_date="2026-12-31", prior_record=dict(model="Claude Fable 5.2", eci=173.44))
+        rels = [dict(model="Claude Opus 5.6", date="2026-12-20", family="opus", access="ga"),
+                dict(model="Claude Mythos 5.3", date="2026-12-21", family="mythos", access="restricted")]
+        saved = grade.lookup
+        try:
+            grade.lookup = lambda q, fam, rel: (None, "not yet")
+            self.assertIsNone(grade.frontier_value(p, "2026-12-06", rels, {}, [], __import__("datetime").date(2027, 1, 5))[0])   # grace period
+            self.assertIsNone(grade.frontier_value(p, "2026-12-06", rels, {}, [], __import__("datetime").date(2027, 2, 5))[0])   # value missing
+            grade.lookup = lambda q, fam, rel: (176.0, "test") if rel["model"] == "Claude Opus 5.6" else (None, "never scored")
+            v = grade.frontier_value(p, "2026-12-06", rels, {}, [], __import__("datetime").date(2027, 2, 5))
+            self.assertEqual(v[0], 176.0)                                   # restricted Mythos skipped, max with the record
+            grade.lookup = lambda q, fam, rel: (170.0, "test")
+            self.assertEqual(grade.frontier_value(p, "2026-12-06", rels, {}, [], __import__("datetime").date(2027, 2, 5))[0], 173.44)
+        finally:
+            grade.lookup = saved
 
 
 class Units(unittest.TestCase):
@@ -370,14 +530,17 @@ class Units(unittest.TestCase):
 
     def test_grading_first_value_and_expiry(self):
         import grade
+        import re
         self.assertEqual(grade.main(["--dry-run"]), 0)
         import io
         import contextlib
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             grade.main(["--dry-run", "--today", "2029-01-01"])
-        n_open = len(strict(ROOT / "output" / "capability_forecast.json")["open_predictions"])
-        self.assertIn("expired %d" % n_open, buf.getvalue())
+        n_open = sum(len(strict(f)["open_predictions"]) for f in (ROOT / "history").glob("predictions_*.json") if not strict(f).get("withdrawn"))
+        m = re.search(r"graded (\d+), expired (\d+)", buf.getvalue())
+        self.assertEqual(int(m.group(1)) + int(m.group(2)), n_open)       # every open prediction is accounted for, none dropped
+        self.assertIn("0 still open", buf.getvalue())
 
     def test_grading_matches_chart_rows_by_model_name(self):
         import grade

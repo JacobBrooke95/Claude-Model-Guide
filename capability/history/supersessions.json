@@ -1,0 +1,35 @@
+{
+ "note": "Append-only. A supersession never edits a frozen file and never stops grading: a superseded prediction is still graded under its original rule, and grade.py writes its graded_as label and superseded_by into the scorecard. Each record names its frozen file by sha256 so an edit to that file would be caught (tests/test_capability.py, run.py --check).",
+ "labels": {
+  "predictions_2026-11-16_cap-v2.1.json": {
+   "graded_as": "cap-v2.2",
+   "why": "Issued on 2026-11-16 under the id prefix cap-v2.1; cap-v2.2 carried them unchanged (it added a what-if only), so they are cap-v2.2's open predictions."
+  }
+ },
+ "records": [
+  {
+   "recorded_on": "2026-12-06",
+   "file": "predictions_2026-11-16_cap-v2.1.json",
+   "file_sha256": "5e99d881d8c6d62307351717335f212b9548a55b54f2d5578715f1caaf7ae170",
+   "what": "cap-v2.2's AECI own-card layer and its open own-card AECI predictions",
+   "prediction_ids": [
+    "2026-11-16:cap-v2.1:opus:next:aeci_own_card",
+    "2026-11-16:cap-v2.1:sonnet:next:aeci_own_card",
+    "2026-11-16:cap-v2.1:haiku:next:aeci_own_card",
+    "2026-11-16:cap-v2.1:fable_mythos:next:aeci_own_card"
+   ],
+   "superseded_by": "aeci-v3.1",
+   "superseded_by_record": "capability/aeci/history/predictions_2026-12-05_aeci-v3.1.json",
+   "approved_by": "the owner, 2026-12-06 (cap-v2.3 plan)",
+   "reason": "The reviews called the own-card layer 'judgement, not a tested forecast' (eight cards, rolling RMSE 3.9). Anthropic's 2026-12-04 post put its November internal model at 186.3 on one fit, which made the own-card medians (next Opus 177.9, Fable/Mythos 182.5) look 5-8 points low. aeci-v3.1, reviewed twice ('publish with caveats'), forecasts AECI on that fit with the internal models; cap-v2.3 takes its AECI view from aeci-v3.1 and issues no AECI predictions of its own.",
+   "grading": "Still graded under the original rule (the AECI printed in the model's own system card; conditional rows expire unresolved if the card prints none), recorded as graded_as cap-v2.2 with superseded_by aeci-v3.1. Not withdrawn, not re-scored on another fit."
+  }
+ ],
+ "not_superseded": [
+  {
+   "file": "predictions_2026-11-16_cap-v2.1.json",
+   "what": "cap-v2.2's public-ECI and Humanity's Last Exam predictions",
+   "status": "Open and graded as cap-v2.2. cap-v2.3 issues its own frozen predictions alongside them (predictions_2026-12-06_cap-v2.3.json); both are scored, under their own ids."
+  }
+ ]
+}

@@ -4,7 +4,8 @@ JSON, plots and METHODS.md.
 
     python3 capability/run.py            regenerate everything (about 1-2 minutes)
     python3 capability/run.py --full     rebuild data/irt_vintages.csv.gz (the leave-future-out IRT refits) from scratch
-    python3 capability/run.py --check    verify the outputs are current and well-formed (no recompute)
+    python3 capability/run.py --check    verify the outputs are current and well-formed (no recompute; writes nothing)
+    python3 capability/run.py --refreeze rewrite today's frozen prediction snapshot (only before it is published)
 """
 from __future__ import annotations
 import json
@@ -57,6 +58,28 @@ def check():
     for p in J["metadata"]["plots"]:
         if not (OUT / p).exists():
             problems.append(f"missing plot {p}")
+    # cap-v2.3: the AECI view must be the aeci-v3.1 output it was built from; the frozen snapshot must match the open predictions;
+    # the supersession record must name only predictions that exist, unedited, in their frozen file
+    A = _strict_load(ROOT / "aeci" / "output" / "aeci_forecast.json")
+    if J.get("aeci", {}).get("version") != A["metadata"]["model_version"] or J["aeci"].get("as_of") != A["metadata"]["as_of"]:
+        problems.append("the AECI view does not match capability/aeci/output/aeci_forecast.json")
+    snap = ROOT / "history" / f"predictions_{J['metadata']['as_of']}_{J['metadata']['prediction_version']}.json"
+    if not snap.exists() or _strict_load(snap)["open_predictions"] != J["open_predictions"]:
+        problems.append(f"frozen snapshot {snap.name} is missing or differs from open_predictions")
+    sup = ROOT / "history" / "supersessions.json"
+    if sup.exists():
+        for rec in _strict_load(sup)["records"]:
+            S = _strict_load(ROOT / "history" / rec["file"])
+            ids = {p["id"] for p in S["open_predictions"]}
+            missing = [i for i in rec["prediction_ids"] if i not in ids]
+            if missing:
+                problems.append(f"supersessions.json names predictions not in {rec['file']}: {missing[:2]}")
+            if S.get("withdrawn"):
+                problems.append(f"supersessions.json points at a withdrawn snapshot {rec['file']}")
+    else:
+        problems.append("history/supersessions.json missing")
+    if any(p["quantity"] == "aeci_own_card" for p in J["open_predictions"]):
+        problems.append("cap-v2.3 issues no AECI predictions (the AECI view is aeci-v3.1's)")
     if not (ROOT / "METHODS.md").exists():
         problems.append("METHODS.md missing")
     if problems:
@@ -79,8 +102,13 @@ def main(argv):
     report.write_methods(_strict_load(OUT / "capability_forecast.json"))
     # snapshot of the open predictions for later grading (one file per as_of date)
     from capmodel.common import dump_json, AS_OF, PREDICTION_VERSION
-    dump_json(dict(as_of=AS_OF, model_version=PREDICTION_VERSION, open_predictions=J["open_predictions"]),
-              ROOT / "history" / f"predictions_{AS_OF}_{PREDICTION_VERSION}.json")
+    snap = ROOT / "history" / f"predictions_{AS_OF}_{PREDICTION_VERSION}.json"
+    frozen = _strict_load(snap) if snap.exists() else None
+    if frozen is None or "--refreeze" in argv:
+        dump_json(dict(as_of=AS_OF, model_version=PREDICTION_VERSION, frozen=True, open_predictions=J["open_predictions"]), snap)
+    elif frozen["open_predictions"] != _strict_load(OUT / "capability_forecast.json")["open_predictions"]:
+        print(f"NOT OVERWRITING frozen {snap.name}: the re-run changed the open predictions. A frozen record is never edited; bump "
+              "MODEL_VERSION/PREDICTION_VERSION (or AS_OF) for new predictions, or pass --refreeze only before the record is published.")
     print(f"wrote output/capability_forecast.json, METHODS.md and {len(names)} plots")
     return check()
 

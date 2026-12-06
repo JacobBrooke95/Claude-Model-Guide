@@ -231,17 +231,6 @@ def make_all(R):
                 "Bands: scenario mixture (central prior), calibrated on the backtest of this code. Axis stops at the display cap (%d)." % cap,
                 (110, cap), "Public ECI", hist_e, "main_eci.png", "eci",
                 "History: every Claude model Epoch scores (Mythos is not scored; its Fable twin is shown).", thr)
-    a6 = d.aeci("fable5.2")
-    pr_ = a6[a6.value_type.isin(["printed", "anchor_by_definition"]) & a6.t.notna()]
-    fr = a6[(a6.value_type == "figure_read") & a6.t.notna()]
-    hist_a = dict(points=[dict(t=r.t, v=r.value, family=fam(r.family)) for r in pr_.itertuples()],
-                  hollow=[dict(t=r.t, v=r.value) for r in fr.itertuples()], hollow_label="Figure read\n(not printed)")
-    acap = float(O["mp"].apply_point(np.array([cap]), "offset")[0])
-    _proj_chart(R, "anthropic_frontier_aeci_nov6_scale", "Anthropic frontier on the AECI scale (November 6 2026 fit), 2024-2030",
-                "Secondary: public-ECI paths carried through the ECI-to-AECI mapping. Squares are next-model values on this same scale.",
-                (120, round(acap, -1)), "AECI, Nov 6 fit", hist_a, "main_aeci.png", "aeci_nov6_scale",
-                "History: values printed in the Fable 5.2 / Mythos 5.2 card (filled) and figure reads (hollow). Later cards will re-estimate the scale.",
-                float(O["mp"].apply_point(np.array([thr]), "offset")[0]))
     # ---- scenario fan
     tq = np.array([yr(q) for q in P["quarters"]])
     c = Chart("Scenario paths: Anthropic frontier, public ECI", "Median path of each scenario (prior weight in the legend) and the 80% band of the mixture.",
@@ -364,27 +353,21 @@ def make_all(R):
         cc.legend_items = []
         sheet.paste(cc.img.convert("RGB").resize((cw, ch), Image.LANCZOS), ((i % cols) * cw, 40 + (i // cols) * ch))
     sheet.save(OUT / "benchmark_links.png", optimize=True)
-    # ---- AECI own-card gap
-    oc = R["aeci"]["own_card"]
-    n = len(oc["table"])
-    c = Chart("Own-card AECI minus public ECI, by system card", "One point per card that printed the model's own AECI. Band: the predicted gap for the next card (80%).",
-              xr=(-0.5, n + 0.8), yr_=(-10, 14), ylabel="AECI points", w=1000, h=560, right=40,
-              xticks=[(i, r["model_id"].replace("Claude ", "")) for i, r in enumerate(oc["table"])] + [(n, "next card")])
-    c.line([-0.5, n + 0.8], [0, 0], INK2, 1)
-    pg, sd = oc["summary"]["predicted_gap"], oc["summary"]["sd"]
-    c.band([n - 0.3, n + 0.3], [pg - 1.28 * sd] * 2, [pg + 1.28 * sd] * 2, _light(PAL[6], 0.6), 255)
-    c.line([n - 0.3, n + 0.3], [pg, pg], PAL[6], 2)
-    c.line(list(range(n)), [r["gap"] for r in oc["table"]], _light(PAL[0], 0.5), 2)
-    c.points(list(range(n)), [r["gap"] for r in oc["table"]], PAL[0], 5)
-    c.legend_items = []
-    c.save("aeci_own_card_gap.png")
-    ov = R["aeci"]["nov6_mapping"]["overlap"]
-    c = Chart("AECI (Nov 6 fit) against public ECI for the same Claude models (secondary mapping)", "Mythos values are paired with the Fable twin's public ECI.",
-              xr=(120, 190), yr_=(120, 200), xlabel="Public ECI", ylabel="AECI, November 6 2026 fit", w=900, h=700, right=220)
-    c.line([120, 190], [120, 190], INK2, 1, label="AECI = ECI")
-    gx = np.linspace(120, 190, 141)
-    c.line(gx, O["mp"].apply_point(gx, "hinge"), PAL[1], 2, label="hinge form")
-    c.line(gx, O["mp"].apply_point(gx, "offset"), PAL[2], 2, label="level-shift form")
-    c.points([o["eci"] for o in ov], [o["aeci"] for o in ov], PAL[0], 4, label="overlap models (n=%d)" % len(ov))
-    c.save("aeci_mapping.png")
+    # ---- cap-v2.3: the bridge from AECI on the post's fit to public ECI
+    BR, pairs = O["BR"], O["pairs"]
+    v = R["v23"]
+    c = Chart("Bridge: public ECI against AECI on the fit of Anthropic's 4 Dec 2026 post", "Fitted on the %d released models in the 24 months "
+              "before today (filled); earlier models (hollow) are not in the fit. Bars: internal models mapped, 80%% predictive interval." % BR.n,
+              xr=(115, 190), yr_=(115, 185), xlabel="AECI, post's fit", ylabel="Public ECI", w=900, h=700, right=230)
+    c.line([115, 190], [115, 190], INK2, 1, label="ECI = AECI")
+    gx = np.linspace(BR.x_range[0] - 2, 188, 120)
+    c.line(gx, BR.mean(gx), PAL[0], 2, label="bridge (straight line)")
+    fit = pairs[pairs.model_id.isin([r["model_id"] for r in v["bridge"]["sample"]])]
+    old = pairs[~pairs.model_id.isin(fit.model_id)]
+    c.points(list(fit.aeci_post), list(fit.eci), PAL[0], 4, label="in the fit (n=%d)" % len(fit))
+    c.points(list(old.aeci_post), list(old.eci), _light(PAL[0], 0.6), 3, label="before the window")
+    im = v["internal_models"]
+    c.err([r["aeci_post"] for r in im], [r["lo80"] for r in im], [r["hi80"] for r in im], PAL[3], 2)
+    c.points([r["aeci_post"] for r in im], [r["eci_mean"] for r in im], PAL[3], 5, square=True, label="internal models, mapped")
+    c.save("bridge.png")
     return sorted(p.name for p in OUT.glob("*.png"))
