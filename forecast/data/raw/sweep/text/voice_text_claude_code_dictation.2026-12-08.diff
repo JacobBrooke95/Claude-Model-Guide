@@ -1,0 +1,16 @@
+--- before
++++ after (2026-12-08)
+@@ -183,4 +183,6 @@
+ * **`Dictation error:
+-WebSocket error:` followed by a certificate error such as `unable to get local issuer certificate`**:
+-see [Dictation or the Web tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) on the VS Code page.
++Couldn’t connect to the speech service` or `Dictation error:
++WebSocket error:` behind a proxy**:
++check for a certificate error such as `unable to get local issuer certificate`.
++For where to look and the fix, see [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) on the VS Code page.
+ * **`Voice stream error:
+@@ -196,3 +198,3 @@
+ Speak closer to the microphone, reduce background noise, and confirm your [dictation language](#change-the-dictation-language) matches the language you are speaking.
+-* **`text kept, Enter to send` or `dictation stopped` in the terminal's footer**:
++* **`text kept · enter to send` or `dictation stopped` in the terminal's footer**:
+ your tap-mode recording stopped without a second tap.
