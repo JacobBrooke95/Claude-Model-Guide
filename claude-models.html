@@ -19,6 +19,18 @@
         .aeci-steps-summary { margin-top: 0.5rem; max-width: 70ch; color: #555; font-size: 0.86rem; }
         .aeci-steps-bar { cursor: pointer; }
         .aeci-steps-bar:hover .aeci-steps-hl, .aeci-steps-bar:focus .aeci-steps-hl { fill-opacity: 0.07; }
+        /* Frontier steps view toggle: the capability page's segmented pills */
+        .aeci-steps-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 0.6rem; }
+        .aeci-steps-ctl > span { font: 700 .68rem/1.3 Arial, sans-serif; letter-spacing: .8px; text-transform: uppercase; color: var(--color-text-muted); white-space: nowrap; }
+        .aeci-seg { display: inline-flex; max-width: 100%; border: 1px solid var(--color-border); border-radius: 999px; overflow: hidden; background: var(--color-bg-card-accent); }
+        .aeci-seg button { -webkit-appearance: none; appearance: none; border: 0; background: none; color: #5c4a3d; font: 600 .8rem/1.1 Arial, sans-serif;
+            padding: 7px 12px; min-height: 30px; cursor: pointer; }
+        .aeci-seg button + button { border-left: 1px solid var(--color-border); }
+        .aeci-seg button:hover { color: var(--color-primary-hover); }
+        .aeci-seg button[aria-pressed="true"] { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); color: #fff; }
+        .aeci-seg button:focus-visible { outline: 2px solid var(--color-primary-hover); outline-offset: -3px; border-radius: 999px; }
+        @media (pointer: coarse), (max-width: 768px) { .aeci-seg button { min-height: 38px; } }
+        @media (max-width: 560px) { .aeci-seg button { padding: 7px 10px; } }
         /* AECI forecast, zoomed: the second panel under the main chart */
         .aeci-zoom-title { font-size: 1.02em; font-weight: 600; color: #2d3436; margin: 1.8rem 0 0; text-align: center; }
         .aeci-zoom-caption { margin-top: 0.25rem; margin-bottom: 0.5rem; }
@@ -373,11 +385,12 @@
                     </div>
                 </div>
                 <h3 class="aeci-steps-title" id="aeci-steps">Frontier steps: how much each new frontier model <span class="info-tail">added&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-aeci-steps" aria-label="About frontier steps"><span aria-hidden="true">i</span></button></span></h3>
-                <div class="info-panel" id="info-aeci-steps" hidden="until-found"><p>Each bar is one step of the frontier: the gain in Anthropic ECI from the previous top released Claude model to the next, read off the line in the chart above. A bar floats from the old frontier score to the new one, so its height is the gain (the bold number) and the bars climb, together, from Claude 2's 117.0 to the latest frontier model. The grey block is the starting point, Claude 2, not a step.</p><p><strong>One scale.</strong> Every value is Anthropic's, as published, from Figure 2 of its <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">December 4, 2026 post</a>, the post's "top released models" on its single fit: the same scale as the chart above, and not comparable to Epoch's public ECI or to the system cards' own fits. Gains are worked out here, the newer score minus the older, to one decimal.</p><p><strong>Settings, dates and order.</strong> Claude models are scored at Anthropic's <strong>best internal settings</strong>. The frontier models and the order they come in are the post's. The dates in each tooltip, and the gaps in days between them, are public release dates, as on every chart here; the post itself dates all of them but Claude 2 at internal release.</p><p><strong>Fable, not Mythos.</strong> The post scores the Fable releases, not their Mythos twins, so the 5.x steps are Fable's. <strong>Fable 5.1*:</strong> the post marks its value (174.6) as from an earlier internal version of that model, so the steps into and out of Fable 5.1 lean on that point.</p><p><strong>Left out.</strong> Anthropic's internal models (the double rings above) are not releases, and only the post's line of top released models makes a step. So the post's "other released models" (Opus 4.1 without thinking, and Mythos Preview, which scored 168.0 but is not on that line), Sonnet 5.5 and Haiku 5.5 (hollow dots above, which the post does not score) and every model with no score are not steps.</p></div>
+                <div class="info-panel" id="info-aeci-steps" hidden="until-found"><p>Each bar is one step of the frontier: the gain in Anthropic ECI from the previous top released Claude model to the next, read off the line in the chart above. A bar floats from the old frontier score to the new one, so its height is the gain (the bold number) and the bars climb, together, from Claude 2's 117.0 to the latest frontier model. The grey block is the starting point, Claude 2, not a step.</p><p><strong>One scale.</strong> Every value is Anthropic's, as published, from Figure 2 of its <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">December 4, 2026 post</a>, the post's "top released models" on its single fit: the same scale as the chart above, and not comparable to Epoch's public ECI or to the system cards' own fits. Gains are worked out here, the newer score minus the older, to one decimal.</p><p><strong>Settings, dates and order.</strong> Claude models are scored at Anthropic's <strong>best internal settings</strong>. The frontier models and the order they come in are the post's. In the <strong>Released only</strong> view (the default), the dates in each tooltip, and the gaps in days between them, are public release dates, as on every chart here; the post itself dates all of them but Claude 2 at internal release.</p><p><strong>Fable, not Mythos.</strong> The post scores the Fable releases, not their Mythos twins, so the 5.x steps are Fable's. <strong>Fable 5.1*:</strong> the post marks its value (174.6) as from an earlier internal version of that model, so the steps into and out of Fable 5.1 lean on that point.</p><p><strong>Including internal models.</strong> The second view adds Anthropic's three internal models (the double rings above: 175.8 in August, 181.8 in September and 186.3 in November 2026) and moves every model to the post's own dates: released models to their internal-release dates, internal models to their deployment months, both as Anthropic's post gives them. All of them are sorted by date and kept as a running maximum, so a bar is drawn only where a model raised the best score so far; two models dated the same day are taken lowest score first. Internal-model bars are outlined and hatched in the rings' ink, labelled by month. They are <strong>unreleased and unnamed</strong>: Anthropic calls them only "Internal model" plus a month, and any link to Opus, Sonnet or Fable "Next" is speculation. Read the comparison with care: Anthropic has published internal models only for August to November 2026, so earlier internal frontiers, which would also have run ahead of the releases, are not visible. The late-2026 steps and pace in this view therefore mix a real change with a change in what is measured.</p><p><strong>Pace line.</strong> The thin line in the band above the bars is the frontier's pace at each bar, on the right-hand axis: the bar's new frontier score minus the frontier in force 90 days earlier, divided by 90, in points per day. It uses a trailing 90-day window rather than each step's gain over the days since the step before, because steps arrive unevenly: in the internal view the August internal model shares its date with Fable 5.1 (zero days, so no rate at all), and steps a couple of weeks apart would spike. A fixed window measures the staircase itself, the same way at every bar. The line starts at the first bar with a full 90 days of history behind it, and it follows the toggle: public dates in the released view, internal dates when internal models are included. Its scale is the same in both views.</p><p><strong>Left out.</strong> In the released view, Anthropic's internal models (the double rings above) are not releases, and only the post's line of top released models makes a step. So the post's "other released models" (Opus 4.1 without thinking, and Mythos Preview, which scored 168.0 but is not on that line), Sonnet 5.5 and Haiku 5.5 (hollow dots above, which the post does not score) and every model with no score are not steps.</p></div>
                 <div class="benchmark-chart-container">
+                    <div class="aeci-steps-ctl"><span id="aeci-steps-lab">View</span><div class="aeci-seg" role="group" aria-labelledby="aeci-steps-lab" id="aeci-steps-seg"><button type="button" data-v="released" aria-pressed="true">Released only</button><button type="button" data-v="internal" aria-pressed="false">Including internal models</button></div></div>
                     <div class="aeci-steps-scroll"><div id="aeci-steps-chart"></div></div>
                     <p class="chart-caveat aeci-steps-summary" id="aeci-steps-summary"></p>
-                    <p class="chart-caveat">Anthropic's ECI on one scale: its December 4, 2026 post (Figure 2, "top released models"; fit not stated), best internal settings, values as published. Each bar is the gain from the previous frontier model, worked out here. Colour: the family that took the frontier; grey: the starting point, Claude 2. *Fable 5.1: an earlier internal version. Hover or tap a bar for both models, their scores and their public release dates.</p>
+                    <p class="chart-caveat"><span data-steps-view="released">Anthropic's ECI on one scale: its December 4, 2026 post (Figure 2, "top released models"; fit not stated), best internal settings, values as published. Each bar is the gain from the previous frontier model, worked out here. Colour: the family that took the frontier; grey: the starting point, Claude 2. *Fable 5.1: an earlier internal version. Hover or tap a bar for both models, their scores and their public release dates.</span><span data-steps-view="internal" hidden>Anthropic's ECI on one scale: its December 4, 2026 post (Figure 2: "top released models" and internal models; fit not stated), best internal settings, values as published. Here every model is at the post's internal date: released models at internal release, internal models at their deployment month. Each bar is the gain from the previous frontier model, worked out here. Colour: the family that took the frontier; outlined and hatched: an unreleased, unnamed internal model. Anthropic has published internal models only for August to November 2026, so earlier internal frontiers are missing. *Fable 5.1: an earlier internal version. Hover or tap a bar for both models, their scores and internal dates.</span> Line above the bars: the frontier's rise over the previous 90 days, in points a day (right-hand axis).</p>
                 </div>
                 <h3 style="font-size: 1.05em; font-weight: 600; color: #2d3436; margin: 26px 0 6px;">Refit drift: how each model's score has moved since <span class="info-tail">release&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-refit-drift" aria-label="About refit drift"><span aria-hidden="true">i</span></button></span></h3>
                 <div class="info-panel" id="info-refit-drift" hidden="until-found"><p>Each model sits at its release date. The large dot is the score its own system card gave it. The pole above it carries every score Anthropic has published for that same model since, as the index was refitted. The height of the pole is how far the number moved without the model changing.</p><p><strong>Key.</strong> Large dot: the score in the model's own card. Small dots above it: the same model re-scored in later refits (ringed: the latest).</p><p>Anthropic's internal models are not on this panel: it tracks how released models' published scores move between refits, and each internal model has a single published value. They are on the chart above.</p></div>
@@ -1616,7 +1629,7 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
+            lastUpdated.textContent = 'December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic\'s three internal models, with every model at the post\'s internal dates); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
             // The stamp above is one hand-written line, "date (what changed; what changed; …)".
             // The date stays in view; the changes fold behind "What changed".
             const stamp = /^(.*?) \((.*)\)$/.exec(lastUpdated.textContent);
@@ -4594,58 +4607,146 @@
             setSvg('aeci-zoom-chart', aeciPanel(AECI_ZOOM_PANEL));
             renderAeciForecastExtras();
             // The frontier-steps waterfall reads the same generated series (aeciDec4)
-            renderAeciStepsChart(aeciDec4.points);
+            renderAeciStepsChart(aeciDec4.points, aeciInternal.points);
         }
 
-        // Frontier steps: a waterfall of the gain from each of the post's "top released
-        // models" to the next, on the same single scale as the chart above. Each bar floats
-        // from the old frontier score to the new one, coloured by the family that took the
-        // frontier; the grey block is the starting point. Everything here, the summary line
-        // under the chart included, is worked out from aeciDec4 (data/benchmarks.json,
-        // charts.aeci.released_dec4_post), so a new frontier model adds a bar on its own.
-        function renderAeciStepsChart(points) {
+        // Frontier steps: a waterfall of the gain from each new frontier model to the next, on
+        // the same single scale as the chart above. Each bar floats from the old frontier score
+        // to the new one, coloured by the family that took the frontier; the grey block is the
+        // starting point. Two views, chosen by the toggle above the chart:
+        //   released: the post's "top released models", at public release dates (as before);
+        //   internal: those models at the post's internal-release dates plus Anthropic's
+        //             internal models at their deployment dates, on one running maximum.
+        // A thin line in a band above the bars is the frontier's 90-day trailing pace.
+        // Everything here, the summary line included, is worked out from aeciDec4 and
+        // aeciInternal (data/benchmarks.json, charts.aeci.released_dec4_post and
+        // charts.aeci.internal_models), so a new frontier model adds a bar on its own.
+        const AECI_STEPS_KEY = 'aeciStepsView';
+        let aeciStepsView = 'released';
+        try { if (localStorage.getItem(AECI_STEPS_KEY) === 'internal') aeciStepsView = 'internal'; } catch (e) { /* no storage: default view */ }
+        let aeciStepsData = null;
+        (function wireAeciStepsToggle() {
+            const seg = document.getElementById('aeci-steps-seg');
+            if (!seg) return;
+            const sync = () => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === aeciStepsView)));
+            sync();
+            seg.addEventListener('click', e => {
+                const b = e.target.closest('button');
+                if (!b || b.dataset.v === aeciStepsView) return;
+                aeciStepsView = b.dataset.v;
+                try { localStorage.setItem(AECI_STEPS_KEY, aeciStepsView); } catch (err) { /* view still switches */ }
+                sync();
+                chartTip.hidden = true;
+                if (aeciStepsData) renderAeciStepsChart(aeciStepsData.points, aeciStepsData.internal);
+            });
+        })();
+
+        function renderAeciStepsChart(points, internalPoints) {
+            aeciStepsData = { points, internal: internalPoints };
             const colors = { legacy: '#8a7f78', mythos: '#5b8a9a', fable: '#c09a5b', opus: '#9d7bb0', sonnet: '#d4836a', haiku: '#8fa882' };
-            const START = '#d9cfc7';
-            const top = points.filter(p => p.series === 'top').sort((a, b) => a.date < b.date ? -1 : 1);
-            if (top.length < 2) return;
-            const DAY = 86400000;
+            const START = '#d9cfc7', INK = '#3a3330', PACE = '#5c4a3d';
+            const DAY = 86400000, YEAR_D = 365.25, WIN = 90;
             const t = d => new Date(d + 'T00:00:00').getTime();
             const fmtDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             const tag = p => p.model + (p.earlier_internal_version ? '*' : '');
             const full = p => (p.label || p.model) + (p.earlier_internal_version ? '*' : '');
-            const steps = top.slice(1).map((to, i) => {
-                const from = top[i];
-                return { from, to, gain: Math.round((to.score - from.score) * 10) / 10, days: Math.round((t(to.date) - t(from.date)) / DAY) };
-            });
+            const top = points.filter(p => p.series === 'top');
+            if (top.length < 2) return;
 
-            const W = UI.compact ? 400 : 800, H = UI.compact ? 480 : 420;
-            const pad = UI.compact ? { top: 30, right: 8, bottom: 104, left: 40 } : { top: 28, right: 15, bottom: 80, left: 50 };
-            const cw = W - pad.left - pad.right, ch = H - pad.top - pad.bottom;
-            const lo = Math.floor((top[0].score - 5) / 10) * 10;
-            const hi = Math.ceil((top[top.length - 1].score + 5) / 5) * 5;
-            const bw = cw / top.length;
-            const y = v => pad.top + ch - ((v - lo) / (hi - lo)) * ch;
+            // A view's frontier: its candidates sorted by date (a tie by score, lowest first,
+            // so two models dated the same day both count if both raise the frontier), kept
+            // only where they raise the running maximum. `when` is the date the view uses.
+            const frontierOf = cands => {
+                const s = cands.slice().sort((a, b) => a.when < b.when ? -1 : a.when > b.when ? 1 : a.score - b.score);
+                const out = [];
+                s.forEach(c => { if (!out.length || c.score > out[out.length - 1].score) out.push(c); });
+                return out;
+            };
+            const relPublic = frontierOf(top.map(p => Object.assign({}, p, { when: p.date })));
+            const relInternal = frontierOf(top.map(p => Object.assign({}, p, { when: p.internal_date || p.date })));
+            const combined = frontierOf(relInternal.concat((internalPoints || []).map(p => ({
+                model: 'Internal ' + p.date_given.slice(0, 3), label: p.label, score: p.score, when: p.date,
+                date_given: p.date_given, internal: true
+            }))));
+            const stepsOf = fr => fr.slice(1).map((to, i) => {
+                const from = fr[i];
+                return { from, to, gain: Math.round((to.score - from.score) * 10) / 10, days: Math.round((t(to.when) - t(from.when)) / DAY) };
+            });
+            // 90-day trailing pace at each bar: the bar's new frontier score minus the
+            // frontier in force 90 days earlier, over 90. Bars without a full window: null.
+            const paceOf = fr => fr.map(p => {
+                const t0 = t(p.when) - WIN * DAY;
+                if (t0 < t(fr[0].when)) return null;
+                let base = fr[0];
+                fr.forEach(q => { if (t(q.when) <= t0) base = q; });
+                return { perDay: (p.score - base.score) / WIN, base, baseDate: new Date(t0).toISOString().slice(0, 10) };
+            });
+            const internalView = aeciStepsView === 'internal';
+            const fr = internalView ? combined : relPublic;
+            const steps = stepsOf(fr);
+            const pace = paceOf(fr);
+            // One pace scale for both views, so the toggle does not rescale the line
+            const paceMax = Math.max(...paceOf(relPublic).concat(paceOf(combined)).filter(Boolean).map(p => p.perDay));
+            const pTop = Math.max(0.05, Math.ceil(paceMax / 0.05 - 1e-9) * 0.05);
+            const dateWord = internalView ? 'internal' : 'public release';
+
+            const W = UI.compact ? 400 : 800, H = UI.compact ? 560 : 500;
+            const pad = UI.compact ? { top: 30, right: 34, bottom: 104, left: 40 } : { top: 28, right: 46, bottom: 80, left: 50 };
+            // The pace band sits above the bars, under its own right-hand axis; the score
+            // plot starts below it
+            const bandTop = pad.top, bandH = UI.compact ? 50 : 56, gapH = UI.compact ? 30 : 30;
+            const plotTop = bandTop + bandH + gapH;
+            const cw = W - pad.left - pad.right, ch = H - plotTop - pad.bottom;
+            const lo = Math.floor((fr[0].score - 5) / 10) * 10;
+            const hi = Math.ceil((fr[fr.length - 1].score + 5) / 5) * 5;
+            const bw = cw / fr.length;
+            const y = v => plotTop + ch - ((v - lo) / (hi - lo)) * ch;
+            const yp = v => bandTop + bandH - (v / pTop) * bandH;
             const colX = i => pad.left + i * bw;
             const barX = i => colX(i) + bw * 0.2, barW = bw * 0.6;
-            const base = pad.top + ch;
+            const base = plotTop + ch;
             const k = UI.compact ? UI.k : 1;
+            const right = W - pad.right;
 
-            let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+            let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">` +
+                `<defs><pattern id="aeci-steps-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">` +
+                `<rect width="4" height="4" fill="#fffdfa" /><line x1="0" y1="0" x2="0" y2="4" stroke="${INK}" stroke-width="1" stroke-opacity="0.28" /></pattern></defs>`;
             for (let v = lo; v <= hi; v += 10) {
-                svg += `<line x1="${pad.left}" y1="${y(v)}" x2="${W - pad.right}" y2="${y(v)}" stroke="#e8d5c8" stroke-width="1" />`;
+                svg += `<line x1="${pad.left}" y1="${y(v)}" x2="${right}" y2="${y(v)}" stroke="#e8d5c8" stroke-width="1" />`;
                 svg += `<text x="${pad.left - (UI.compact ? 6 : 10)}" y="${y(v) + 4}" text-anchor="end" fill="#666" font-size="${UI.compact ? 10 : 12}">${v}</text>`;
             }
-            svg += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${base}" stroke="#d4c0b3" stroke-width="1.5" />`;
-            svg += `<line x1="${pad.left}" y1="${base}" x2="${W - pad.right}" y2="${base}" stroke="#d4c0b3" stroke-width="1.5" />`;
+            svg += `<line x1="${pad.left}" y1="${plotTop}" x2="${pad.left}" y2="${base}" stroke="#d4c0b3" stroke-width="1.5" />`;
+            svg += `<line x1="${pad.left}" y1="${base}" x2="${right}" y2="${base}" stroke="#d4c0b3" stroke-width="1.5" />`;
+
+            // Pace band: a right-hand axis in points per day (phones: its ends only), faint
+            // gridlines, and a title at each end
+            const axFs = UI.compact ? 9 : 10.5;
+            const pTicks = [];
+            for (let v = 0; v <= pTop + 1e-9; v += 0.05) pTicks.push(Math.round(v * 100) / 100);
+            (UI.compact ? [pTicks[0], pTicks[pTicks.length - 1]] : pTicks.filter((v, i) => i % 2 === 0 || i === pTicks.length - 1)).forEach(v => {
+                svg += `<line x1="${pad.left}" y1="${yp(v)}" x2="${right}" y2="${yp(v)}" stroke="#efe3da" stroke-width="1"${v ? ' stroke-dasharray="2 3"' : ''} />`;
+                svg += `<text x="${right + 4}" y="${yp(v) + 3.5}" text-anchor="start" fill="#7a6a5e" font-size="${axFs}">${v.toFixed(2)}</text>`;
+            });
+            svg += `<line x1="${right}" y1="${bandTop}" x2="${right}" y2="${bandTop + bandH}" stroke="#d4c0b3" stroke-width="1" />`;
+            svg += `<text x="${W - 2}" y="${bandTop - 10}" text-anchor="end" fill="#7a6a5e" font-size="${axFs}">points / day</text>`;
+            svg += `<text x="${pad.left}" y="${bandTop - 10}" text-anchor="start" fill="#7a6a5e" font-size="${axFs}" font-weight="600">Frontier pace, trailing ${WIN} days</text>`;
 
             // Gain labels sit centred over their bars. Where one would touch its left-hand
             // neighbour (a small step after a big one, on a phone), it is lifted clear of it;
-            // it is dropped only if that would push it out of the frame. The box widths are
-            // estimates from the type size, as in annotationBox.
+            // it is dropped only if that would push it out of the score plot, into the pace
+            // band. The box widths are estimates from the type size, as in annotationBox.
             const valFs = UI.compact ? 10 : 11.5, nameFs = UI.compact ? 9 : 11;
             const valPx = valFs * k;
             let prevBox = null;
+            // Where the columns are too narrow for a level "+x.x" to clear the next bar (a
+            // phone, with internal models in), the gain labels stand upright instead
+            const upright = UI.compact && (5 * valPx * 0.55) / 2 > 0.7 * bw + 0.5;
             const placeVal = (cx, barTop, text) => {
+                if (upright) {
+                    const w = text.length * valPx * 0.58, yb = barTop - 4;
+                    if (yb - w < bandTop + bandH + 6) return '';
+                    return `<text class="aeci-steps-val" x="${cx + valPx * 0.36}" y="${yb}" text-anchor="start" fill="#2d3436" font-size="${valFs}" font-weight="700" transform="rotate(-90 ${cx + valPx * 0.36} ${yb})">${text}</text>`;
+                }
                 const w = text.length * valPx * 0.6, h = valPx;
                 let baseline = barTop - 5;
                 const box = () => ({ x: cx - w / 2 - 1, y: baseline - h, w: w + 2, h: h + 2 });
@@ -4654,33 +4755,42 @@
                     baseline = prevBox.y - 2;
                     b = box();
                 }
-                if (b.y < 2) return '';
+                if (b.y < bandTop + bandH + 6) return '';
                 prevBox = b;
-                return `<text x="${cx}" y="${baseline}" text-anchor="middle" fill="#2d3436" font-size="${valFs}" font-weight="700">${text}</text>`;
+                return `<text class="aeci-steps-val" x="${cx}" y="${baseline}" text-anchor="middle" fill="#2d3436" font-size="${valFs}" font-weight="700">${text}</text>`;
             };
             const rot = UI.compact ? -55 : -35;
-            const nameLabel = (cx, text) => {
+            const nameLabel = (cx, text, ink) => {
                 const ny = base + (UI.compact ? 12 : 14), nx = cx + (UI.compact ? 3 : 4);
-                return `<text x="${nx}" y="${ny}" text-anchor="end" fill="#555" font-size="${nameFs}" transform="rotate(${rot} ${nx} ${ny})">${text}</text>`;
+                return `<text x="${nx}" y="${ny}" text-anchor="end" fill="${ink || '#555'}" font-size="${nameFs}" transform="rotate(${rot} ${nx} ${ny})">${text}</text>`;
             };
+            const hl = i => `<rect class="aeci-steps-hl" x="${colX(i)}" y="${bandTop}" width="${bw}" height="${H - bandTop - 2}" fill="#5c4a3d" fill-opacity="0" />`;
+            const whenOf = p => p.internal
+                ? `internal deployment ${p.date_given} (month as given; about ${fmtDay(p.when)})`
+                : internalView ? `internal release ${fmtDay(p.when)} (public ${fmtDay(p.date)})` : `public release ${fmtDay(p.when)}`;
 
             // Starting block: Claude 2, from the axis floor to its score. Not a step. (Its
             // label is nudged right where it would cross the y-axis.)
-            const s0 = top[0], c0 = colX(0) + bw / 2;
+            const s0 = fr[0], c0 = colX(0) + bw / 2;
             // (On a phone "117.0" would run into the next bar, so it is "117": the same value)
             const v0 = UI.compact && Number.isInteger(s0.score) ? String(s0.score) : s0.score.toFixed(1);
             const tip0 = `${full(s0)}: the starting point, AECI ${s0.score.toFixed(1)} on the December 4, 2026 post's scale, best internal settings. Public release ${fmtDay(s0.date)}. Not a step: every bar after it is a gain from one frontier model to the next.`;
-            svg += `<g class="aeci-steps-bar"><title>${tip0}</title>` +
-                `<rect class="aeci-steps-hl" x="${colX(0)}" y="${pad.top}" width="${bw}" height="${H - pad.top - 2}" fill="#5c4a3d" fill-opacity="0" />` +
+            svg += `<g class="aeci-steps-bar"><title>${tip0}</title>` + hl(0) +
                 `<rect x="${barX(0)}" y="${y(s0.score)}" width="${barW}" height="${base - y(s0.score)}" rx="2" fill="${START}" />` +
-                placeVal(Math.max(c0, pad.left + 2 + v0.length * valPx * 0.3), y(s0.score), v0) + nameLabel(c0, tag(s0)) + '</g>';
+                placeVal(upright ? c0 : Math.max(c0, pad.left + 2 + v0.length * valPx * 0.3), y(s0.score), v0) + nameLabel(c0, tag(s0)) + '</g>';
 
             steps.forEach((st, j) => {
                 const i = j + 1, cx = colX(i) + bw / 2, color = colors[st.to.fam] || colors.legacy;
                 const yTop = y(st.to.score), yBot = y(st.from.score);
                 const hBar = Math.max(yBot - yTop, 1.5);
-                let tip = `${full(st.from)} → ${full(st.to)} · ${st.from.score.toFixed(1)} → ${st.to.score.toFixed(1)} (+${st.gain.toFixed(1)}) · ` +
-                    `public release ${fmtDay(st.from.date)} and ${fmtDay(st.to.date)}, ${st.days} days apart`;
+                let tip = `${full(st.from)} → ${full(st.to)} · ${st.from.score.toFixed(1)} → ${st.to.score.toFixed(1)} (+${st.gain.toFixed(1)}) · `;
+                if (internalView) {
+                    tip += `${whenOf(st.from)} and ${whenOf(st.to)}, ${st.days} day${st.days === 1 ? '' : 's'} apart`;
+                    const im = [st.from, st.to].filter(p => p.internal);
+                    if (im.length) tip += ` · ${im.map(p => p.model).join(' and ')}: Anthropic's "${im.map(p => p.label).join('" and "')}", unreleased and unnamed; any link to a named model is speculation`;
+                } else {
+                    tip += `public release ${fmtDay(st.from.date)} and ${fmtDay(st.to.date)}, ${st.days} days apart`;
+                }
                 if (st.from.earlier_internal_version || st.to.earlier_internal_version) {
                     const m = st.from.earlier_internal_version ? st.from : st.to;
                     tip += ` · *the post's value for ${m.label || m.model} is from an earlier internal version`;
@@ -4688,35 +4798,77 @@
                 tip += '.';
                 // Thin dashed connector: the previous bar's top, carried across to this bar's start
                 svg += `<line x1="${barX(i - 1) + barW}" y1="${yBot}" x2="${barX(i)}" y2="${yBot}" stroke="#b8a99d" stroke-width="1" stroke-dasharray="2.5 2.5" />`;
-                svg += `<g class="aeci-steps-bar"><title>${tip}</title>` +
-                    `<rect class="aeci-steps-hl" x="${colX(i)}" y="${pad.top}" width="${bw}" height="${H - pad.top - 2}" fill="#5c4a3d" fill-opacity="0" />` +
-                    `<rect x="${barX(i)}" y="${yBot - hBar}" width="${barW}" height="${hBar}" rx="2" fill="${color}" />` +
-                    placeVal(cx, yBot - hBar, '+' + st.gain.toFixed(1)) + nameLabel(cx, tag(st.to)) + '</g>';
+                // Internal models are drawn as the chart above draws them: outlined in the
+                // rings' ink, lightly hatched, not filled with a family colour
+                const bar = st.to.internal
+                    ? `<rect x="${barX(i) + 0.7}" y="${yBot - hBar + 0.7}" width="${barW - 1.4}" height="${Math.max(hBar - 1.4, 0.5)}" rx="1.5" fill="url(#aeci-steps-hatch)" stroke="${INK}" stroke-width="1.4" />`
+                    : `<rect x="${barX(i)}" y="${yBot - hBar}" width="${barW}" height="${hBar}" rx="2" fill="${color}" />`;
+                svg += `<g class="aeci-steps-bar"><title>${tip}</title>` + hl(i) + bar +
+                    placeVal(cx, yBot - hBar, '+' + st.gain.toFixed(1)) + nameLabel(cx, tag(st.to), st.to.internal ? INK : null) + '</g>';
             });
+
+            // Pace line: one point over each bar with a full 90-day window
+            const pp = pace.map((p, i) => p && { i, p, px: colX(i) + bw / 2, py: yp(p.perDay) }).filter(Boolean);
+            if (pp.length) {
+                svg += `<polyline points="${pp.map(q => `${q.px},${q.py}`).join(' ')}" fill="none" stroke="${PACE}" stroke-width="1.3" stroke-opacity="0.85" stroke-linejoin="round" />`;
+                pp.forEach(q => {
+                    const m = fr[q.i], perYr = Math.round(q.p.perDay * YEAR_D);
+                    const ptip = `${WIN}-day pace to ${full(m)}: ${q.p.perDay.toFixed(2)} / day (≈ ${perYr} / yr) · the frontier from ${q.p.base.score.toFixed(1)} on ${fmtDay(q.p.baseDate)} (${full(q.p.base)}) to ${m.score.toFixed(1)} on ${fmtDay(m.when)}, ${internalView ? 'internal dates' : 'public release dates'}.`;
+                    svg += `<g><title>${ptip}</title><circle cx="${q.px}" cy="${q.py}" r="${Math.min(9, bw / 2)}" fill="#fff" fill-opacity="0" />` +
+                        `<circle cx="${q.px}" cy="${q.py}" r="2.2" fill="#fffdfa" stroke="${PACE}" stroke-width="1.2" /></g>`;
+                });
+            }
             svg += '</svg>';
             setSvg('aeci-steps-chart', svg);
 
             // Summary line, computed: average, largest and smallest steps, and the median step
-            // and gap in the latest year against the years before it
+            // and gap in the latest year against the years before it. Internal view: the same
+            // on the combined steps, then the pace over the latest half-year on internal dates.
             const n1 = v => v.toFixed(1);
             const median = a => { const b = a.slice().sort((p, q) => p - q), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
-            const avg = (top[top.length - 1].score - top[0].score) / steps.length;
+            const avg = (fr[fr.length - 1].score - fr[0].score) / steps.length;
             const largest = steps.reduce((a, b) => b.gain > a.gain ? b : a);
             const smallest = steps.reduce((a, b) => b.gain < a.gain ? b : a);
-            const yr = st => +st.to.date.slice(0, 4);
+            const yr = st => +st.to.when.slice(0, 4);
             const lastYr = yr(steps[steps.length - 1]);
             const late = steps.filter(st => yr(st) === lastYr), early = steps.filter(st => yr(st) < lastYr);
-            let text = `${steps.length} steps from ${n1(top[0].score)} to ${n1(top[top.length - 1].score)}: on average +${n1(avg)} each. ` +
+            let text = `${steps.length} steps from ${n1(fr[0].score)} to ${n1(fr[fr.length - 1].score)}: on average +${n1(avg)} each. ` +
                 `Largest +${n1(largest.gain)} (${tag(largest.from)} → ${tag(largest.to)}); smallest +${n1(smallest.gain)} (${tag(smallest.from)} → ${tag(smallest.to)}).`;
             if (early.length && late.length) {
                 const y0 = Math.min(...early.map(yr)), y1 = Math.max(...early.map(yr));
                 const span = y0 === y1 ? String(y0) : `${y0}–${String(y1).slice(2)}`;
                 const mE = median(early.map(st => st.gain)), mL = median(late.map(st => st.gain));
                 const dE = Math.round(median(early.map(st => st.days))), dL = Math.round(median(late.map(st => st.days)));
-                text += ` Median step in ${span}: +${n1(mE)}, ${dE} days apart (${early.length} steps); in ${lastYr}: +${n1(mL)}, ${dL} days apart (${late.length} steps).`;
+                text += ` Median step in ${span}: +${n1(mE)}, ${dE} days apart (${early.length} steps); in ${lastYr}: +${n1(mL)}, ${dL} days apart (${late.length} steps)${internalView ? ', on internal dates' : ''}.`;
                 if (mL < mE && dL < dE) text += ' Smaller steps, more often.';
             }
+            if (internalView) {
+                // Pace over the half-year holding the latest step: from the frontier in force
+                // at its start to the latest step (and a least-squares slope through the same
+                // frontier points), in points a year
+                const lastW = fr[fr.length - 1].when, H2 = +lastW.slice(5, 7) >= 7;
+                const hStart = lastW.slice(0, 4) + (H2 ? '-07-01' : '-01-01');
+                const halfPace = series => {
+                    const before = series.filter(p => p.when < hStart), inside = series.filter(p => p.when >= hStart);
+                    if (!before.length || !inside.length) return null;
+                    const pts = [before[before.length - 1]].concat(inside);
+                    const xs = pts.map(p => (t(p.when) - t(pts[0].when)) / DAY / YEAR_D), ys = pts.map(p => p.score);
+                    const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+                    const sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+                    const fit = sxx ? xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / sxx : null;
+                    return { from: pts[0], to: pts[pts.length - 1], n: pts.length, ends: (ys[ys.length - 1] - ys[0]) / xs[xs.length - 1], fit };
+                };
+                const c = halfPace(combined), ri = halfPace(relInternal), rp = halfPace(relPublic);
+                if (c && ri && rp) {
+                    const r0 = v => String(Math.round(v));
+                    const half = `${H2 ? 'second' : 'first'} half of ${lastW.slice(0, 4)}`;
+                    text += ` Pace in the ${half}, from the frontier at its start (${tag(c.from)}, ${n1(c.from.score)}) to the latest step, on internal dates: ` +
+                        `${r0(c.ends)} points a year to ${tag(c.to)} (${r0(c.fit)} on a straight-line fit through its ${c.n} frontier points); ` +
+                        `released models alone, on internal dates: ${r0(ri.ends)} (${r0(ri.fit)}); on public dates: ${r0(rp.ends)} (${r0(rp.fit)}).`;
+                }
+            }
             document.getElementById('aeci-steps-summary').textContent = text;
+            document.querySelectorAll('[data-steps-view]').forEach(el => { el.hidden = el.dataset.stepsView !== aeciStepsView; });
         }
 
         // AECI refit drift, per model. Everything a model has ever scored is drawn at that
