@@ -7,12 +7,6 @@
     <link rel="stylesheet" href="styles.css?v=8">
     <style>
         /* Board Coverage: page-specific. Shared tokens and components come from styles.css (see DESIGN.md). */
-        /* AECI forecast: next-release table under the chart (reuses the Board Coverage table) */
-        .aeci-next-wrap { margin-top: 0.6rem; }
-        .aeci-next td { line-height: 1.35; }
-        .aeci-next th { white-space: normal; }
-        .aeci-next-date { font-weight: 600; white-space: nowrap; }
-        .aeci-next-iv { white-space: nowrap; }
         /* AECI frontier steps: the waterfall under the main AECI chart */
         .aeci-steps-title { font-size: 1.15em; font-weight: 600; color: var(--color-section-title); margin: 28px 0 6px; }
         .aeci-steps-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -31,9 +25,6 @@
         .aeci-seg button:focus-visible { outline: 2px solid var(--color-primary-hover); outline-offset: -3px; border-radius: 999px; }
         @media (pointer: coarse), (max-width: 768px) { .aeci-seg button { min-height: 38px; } }
         @media (max-width: 560px) { .aeci-seg button { padding: 7px 10px; } }
-        /* AECI forecast, zoomed: the second panel under the main chart */
-        .aeci-zoom-title { font-size: 1.02em; font-weight: 600; color: #2d3436; margin: 1.8rem 0 0; text-align: center; }
-        .aeci-zoom-caption { margin-top: 0.25rem; margin-bottom: 0.5rem; }
         .bc-heading:first-child { margin-top: 0; padding-top: 0; border-top: none; }
         .bc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .bc-table { width: 100%; border-collapse: separate; border-spacing: 0 0.3rem; font-size: 0.78rem; }
@@ -119,7 +110,7 @@
 
             <div class="benchmark-section" id="calendar">
                 <h2 class="section-title">Release <span class="info-tail">Calendar&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-release-calendar" aria-label="About Release Calendar"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-release-calendar" hidden="until-found"><p>Six weeks back, and forward as far as the furthest estimate within four months, on one date axis — a lane per family, pivoting on today. An estimate further out than that is named at the right edge of its lane. Solid dots are releases that happened, with dotted ticks showing what the EWMA cadence model had called for them the day before they shipped. Hollow dots and bars come from the <a href="release-forecast.html">statistical forecast</a>: each hollow dot is the median date of the family's next release, and its bar spans the 80% window. The forecast updates weekly, and the calendar reads the latest run. A small grey tick under each lane marks the older EWMA estimate for comparison. If the forecast file can't load, the calendar falls back to the EWMA alone.</p><p><strong>Key.</strong> Solid dot: shipped (family colour). Dashed circle: predicted. Bar: estimate window. Dotted line: the model's past call &rarr; actual. Coral line: today.</p><p><strong>Statistical forecast.</strong> A backtested probabilistic model now runs alongside this cadence view. It combines family cadence, calendar effects and pre-release signals, and pools that 70/30 with the EWMA cadence estimate. <a href="release-forecast.html">See the full forecast, backtest and inputs &rarr;</a></p></div>
+                <div class="info-panel" id="info-release-calendar" hidden="until-found"><p>The last twelve weeks of Claude releases on one date axis, a lane per family, ending at today. Solid dots are releases that shipped; a white slash marks a preview-only or restricted-access drop. Hover over or tap a dot for its date.</p><p>For when each family is likely to ship next, see the <a href="release-forecast.html">Release Forecast</a>.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="release-calendar"></div>
                     <div class="benchmark-legend">
@@ -128,35 +119,10 @@
                             <span>Shipped</span>
                         </div>
                         <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: transparent; border: 2px dashed #9d7bb0;"></div>
-                            <span>Predicted</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: rgba(157,123,176,0.18); border: 1px dashed rgba(157,123,176,0.8); width: 26px; height: 11px; border-radius: 6px;"></div>
-                            <span>Estimate window</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: transparent; border-bottom: 2px dotted #9d7bb0; width: 20px; height: 2px; border-radius: 0;"></div>
-                            <span>Past call &rarr; actual</span>
-                        </div>
-                        <div class="benchmark-legend-item">
                             <div class="benchmark-legend-dot" style="background: #e07a5f; width: 2px; height: 14px; border-radius: 0;"></div>
                             <span>Today</span>
                         </div>
                     </div>
-
-                    <div class="stat-forecast" id="stat-forecast" hidden>
-                        <h4 class="forecast-heading">Statistical forecast <a href="release-forecast.html">Full forecast &rarr;</a></h4>
-                        <div id="stat-forecast-rows"></div>
-                    </div>
-                    <div class="ewma-fold">
-                        <button type="button" class="more-btn" aria-expanded="false" aria-controls="ewma-estimate">Older cadence estimate (EWMA), for comparison</button>
-                        <div class="more-panel" id="ewma-estimate" hidden="until-found">
-                            <div class="forecast-list" id="forecast-list"></div>
-                        </div>
-                    </div>
-
-                    <p class="benchmark-note" id="forecast-method"></p>
                 </div>
             </div>
 
@@ -177,8 +143,7 @@
             <div class="benchmark-section" id="shipping-pace">
                 <h2 class="section-title">Shipping <span class="info-tail">Pace&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-shipping-pace" aria-label="About Shipping Pace"><span aria-hidden="true">i</span></button></span></h2>
                 <div class="info-panel" id="info-shipping-pace" hidden="until-found"><p>Cumulative Claude releases over time, stacked by family. Each step up is a ship — the steeper the slope, the faster the pace. Numbers under the quarter bands show releases shipped that quarter. Fable and Mythos launched together three times (5, 5.1 and 5.2), so each pair counts as one step, colored Fable.</p>
-                <p>The dark line joins the count six months ago (182.5 days) to the count today, so its slope is the release rate over that window. It counts what the staircase counts: a Fable and Mythos pair is one release. The lighter segments do the same for each full year before that, counted back from where the dark line starts, so the windows shift every day and do not sit on calendar years. A year that reaches back before the first plotted release is not drawn, which leaves the opening months of 2024 without a segment. A rate from six months moves more than a rate from a year, so the latest period is flattered or punished more easily than the earlier ones. <span id="pace-rate-now"></span> The rate looks back, so it keeps rising for a while after a burst and falls only as old releases age out of the window.</p>
-                <p>The dashed part continues the same slope three months past today<span id="pace-proj-now"></span>. It is a straight-line extrapolation, not a prediction: releases come in bursts, not at a steady rate. The site's forecast is on the <a href="release-forecast.html">Release Forecast</a> page<span id="pace-forecast-now"></span>.</p></div>
+                <p>The dark line joins the count six months ago (182.5 days) to the count today, so its slope is the release rate over that window. It counts what the staircase counts: a Fable and Mythos pair is one release. The lighter segments do the same for each full year before that, counted back from where the dark line starts, so the windows shift every day and do not sit on calendar years. A year that reaches back before the first plotted release is not drawn, which leaves the opening months of 2024 without a segment. A rate from six months moves more than a rate from a year, so the latest period is flattered or punished more easily than the earlier ones. <span id="pace-rate-now"></span> The rate looks back, so it keeps rising for a while after a burst and falls only as old releases age out of the window.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="gap-chart"></div>
                     <div class="benchmark-legend">
@@ -189,10 +154,6 @@
                         <div class="benchmark-legend-item">
                             <div class="benchmark-legend-dot" style="background: #75604f; width: 20px; height: 2px; border-radius: 0;"></div>
                             <span>Lighter segments: pace in each earlier year</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: transparent; border-bottom: 2px dashed #2b2019; width: 20px; height: 2px; border-radius: 0;"></div>
-                            <span>Dashed: that pace continued 3 months</span>
                         </div>
                     </div>
                 </div>
@@ -296,13 +257,10 @@
 
             <div class="benchmark-section" id="aeci">
                 <h2 class="section-title">Anthropic <span class="info-tail">ECI&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-anthropic-eci" aria-label="About Anthropic ECI"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-anthropic-eci" hidden="until-found"><p>One number per model, fitted across hundreds of benchmarks: Anthropic's own composite index, a fork of Epoch's Capabilities Index built on internal results and not comparable to Epoch's public ECI. Every point here is Anthropic's value from Figure 2 of its <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">December 4, 2026 post</a>, so released and internal models are on <strong>one scale</strong>. The post does not state its fit. It is not the November 6 fit of the latest system card; those card values are in the refit-drift panel below.</p><p><strong>Key.</strong> Filled dot on the line: one of the post's "top released models", joined in date order. Striped dot: one of the post's "other released models" (Mythos Preview; Opus 4.1 without thinking), off the line. Hollow dot: a released Claude model the post does not plot, converted by this site (see below). Small grey dot: OpenAI, from the same figure. Double ring: an Anthropic internal model. 174.6*: the post's point for Fable 5.1 is from an earlier internal version of that model.</p><p><strong>OpenAI (public settings; not like-for-like, per Anthropic).</strong> The post's Figure 2 also plots OpenAI's top released models, on the same scale, and its caption warns that Claude models are tested at their best internal settings and OpenAI's at public settings, "so the two lines are not like-for-like". They are here as context, as in Anthropic's figure: small, grey, not joined, at the dates the post gives. Only the four Anthropic labels (GPT-4, o1, GPT-5, GPT-6.2 Astra) are named, where there is room; hover or tap any grey dot for its value.</p><p><strong>Hollow: converted, not Anthropic's.</strong> Sonnet 5.5 (about 175.8) and Haiku 5.5 (about 168.6) are not in the post. Their values come from the November 6 card fit (173.6 and 167.3, themselves this site's one-hop estimates from each model's own card, &plusmn;1.0) moved onto the post's scale by a mapping this site fitted on the 14 models that both scales score. The mapping is two joined straight lines, hinged at 160 (chosen before fitting, because the two scales agree within about a point below 160 and part by 1.2 to 2.6 points at the frontier); its fit has n = 14, RMSE 0.54 and a largest miss of 1.26 (Mythos Preview). Each hollow dot carries &plusmn;1.1: the mapping's RMSE and the estimate's &plusmn;1.0 combined. Sonnet 5.5 sits just under Opus 5.5 and is left unlabelled for room; hover or tap it.</p><p><strong>Dates.</strong> Released models sit at their <strong>public release</strong> dates, as on every chart here. Internal models sit at their <strong>internal deployment</strong> month. The post dates released models at internal release too, so on this time axis each released point sits after its own internal date, by a few days to about seven weeks (Fable 5.2: September internally, November 9 publicly). Each tooltip gives the post's internal date.</p><p><strong>As published.</strong> The values are Anthropic's, to one decimal, from the figure's own data: not rescaled and not read off the image. Claude models were tested at Anthropic's <strong>best internal settings</strong>. The internal models are <strong>unnamed</strong>: Anthropic calls them only "Internal model" plus a month, and any link to Opus, Sonnet or Fable "Next" is speculation.</p><p><strong>No dot: no AECI anywhere.</strong> Claude 1 / Instant, Claude 2.1, Claude 3 Sonnet, Claude 3 Haiku, Claude 3.5 Haiku, Sonnet 4, Opus 4.1 with thinking, Haiku 4.5, Sonnet 4.6 and Sonnet 5 have no AECI value in the post or in any system card (Sonnet 5's card: "we did not compile AECI for Sonnet 5, since it does not advance the frontier"). Sonnet 5.5's and Haiku 5.5's own card values (167.93 and 167.11, each on its own card's fit) are in the refit-drift panel below and in their <a href="https://www.anthropic.com/claude-sonnet-5-5-system-card" target="_blank" rel="noopener">Sonnet 5.5</a> and <a href="https://www.anthropic.com/claude-haiku-5-5-system-card" target="_blank" rel="noopener">Haiku 5.5</a> system cards (see also <a href="system-card-metrics.html">System Card Metrics</a>).</p><p><strong>Left out on purpose.</strong> The Mythos 5.x twins: the post scores the Fable releases, and the November 6 card scores only Mythos, with the very values the mapping pairs with Fable, so a converted Mythos dot would only repeat the Fable point (170.1, 174.6 and 179.8 against the post's 169.9, 174.6 and 179.4). The card's unreleased "Internal Model" (178.78) converts to 181.7, a tenth from the post's September ring (181.8) and dated within days of it, so it is almost certainly that ring already.</p><p id="aeci-forecast-what"></p><ul id="aeci-forecast-caveats"></ul><p>The 95% bands are left off the main chart for legibility (hover or tap a band for its values); the zoomed panel under it has the room and draws them faintly, with dotted edges. The <a href="capability-forecast.html">Capability Forecast</a> page shows this same forecast as its AECI view, beside a public-ECI forecast that takes these internal models in through a bridge between the two indices; public-ECI numbers are on a different scale.</p></div>
+                <div class="info-panel" id="info-anthropic-eci" hidden="until-found"><p>One number per model, fitted across hundreds of benchmarks: Anthropic's own composite index, a fork of Epoch's Capabilities Index built on internal results and not comparable to Epoch's public ECI. Every point here is Anthropic's value from Figure 2 of its <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">December 4, 2026 post</a>, so released and internal models are on <strong>one scale</strong>. The post does not state its fit. It is not the November 6 fit of the latest system card; those card values are in the refit-drift panel below.</p><p><strong>Key.</strong> Filled dot on the line: one of the post's "top released models", joined in date order. Striped dot: one of the post's "other released models" (Mythos Preview; Opus 4.1 without thinking), off the line. Hollow dot: a released Claude model the post does not plot, converted by this site (see below). Small grey dot: OpenAI, from the same figure. Double ring: an Anthropic internal model. 174.6*: the post's point for Fable 5.1 is from an earlier internal version of that model.</p><p><strong>OpenAI (public settings; not like-for-like, per Anthropic).</strong> The post's Figure 2 also plots OpenAI's top released models, on the same scale, and its caption warns that Claude models are tested at their best internal settings and OpenAI's at public settings, "so the two lines are not like-for-like". They are here as context, as in Anthropic's figure: small, grey, not joined, at the dates the post gives. Only the four Anthropic labels (GPT-4, o1, GPT-5, GPT-6.2 Astra) are named, where there is room; hover or tap any grey dot for its value.</p><p><strong>Hollow: converted, not Anthropic's.</strong> Sonnet 5.5 (about 175.8) and Haiku 5.5 (about 168.6) are not in the post. Their values come from the November 6 card fit (173.6 and 167.3, themselves this site's one-hop estimates from each model's own card, &plusmn;1.0) moved onto the post's scale by a mapping this site fitted on the 14 models that both scales score. The mapping is two joined straight lines, hinged at 160 (chosen before fitting, because the two scales agree within about a point below 160 and part by 1.2 to 2.6 points at the frontier); its fit has n = 14, RMSE 0.54 and a largest miss of 1.26 (Mythos Preview). Each hollow dot carries &plusmn;1.1: the mapping's RMSE and the estimate's &plusmn;1.0 combined. Sonnet 5.5 sits just under Opus 5.5 and is left unlabelled for room; hover or tap it.</p><p><strong>Dates.</strong> Released models sit at their <strong>public release</strong> dates, as on every chart here. Internal models sit at their <strong>internal deployment</strong> month. The post dates released models at internal release too, so on this time axis each released point sits after its own internal date, by a few days to about seven weeks (Fable 5.2: September internally, November 9 publicly). Each tooltip gives the post's internal date.</p><p><strong>As published.</strong> The values are Anthropic's, to one decimal, from the figure's own data: not rescaled and not read off the image. Claude models were tested at Anthropic's <strong>best internal settings</strong>. The internal models are <strong>unnamed</strong>: Anthropic calls them only "Internal model" plus a month, and any link to Opus, Sonnet or Fable "Next" is speculation.</p><p><strong>No dot: no AECI anywhere.</strong> Claude 1 / Instant, Claude 2.1, Claude 3 Sonnet, Claude 3 Haiku, Claude 3.5 Haiku, Sonnet 4, Opus 4.1 with thinking, Haiku 4.5, Sonnet 4.6 and Sonnet 5 have no AECI value in the post or in any system card (Sonnet 5's card: "we did not compile AECI for Sonnet 5, since it does not advance the frontier"). Sonnet 5.5's and Haiku 5.5's own card values (167.93 and 167.11, each on its own card's fit) are in the refit-drift panel below and in their <a href="https://www.anthropic.com/claude-sonnet-5-5-system-card" target="_blank" rel="noopener">Sonnet 5.5</a> and <a href="https://www.anthropic.com/claude-haiku-5-5-system-card" target="_blank" rel="noopener">Haiku 5.5</a> system cards (see also <a href="system-card-metrics.html">System Card Metrics</a>).</p><p><strong>Left out on purpose.</strong> The Mythos 5.x twins: the post scores the Fable releases, and the November 6 card scores only Mythos, with the very values the mapping pairs with Fable, so a converted Mythos dot would only repeat the Fable point (170.1, 174.6 and 179.8 against the post's 169.9, 174.6 and 179.4). The card's unreleased "Internal Model" (178.78) converts to 181.7, a tenth from the post's September ring (181.8) and dated within days of it, so it is almost certainly that ring already.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="aeci-chart"></div>
-                    <p class="chart-caveat">Anthropic's own index, not comparable to Epoch's public ECI. One scale: Anthropic's December 4, 2026 post (Figure 2; fit not stated), best internal settings, values as published, except the hollow dots, which are this site's conversion from the November 6 card fit (&plusmn;1.1). Grey: OpenAI at public settings, not like-for-like. Released models at public release, internal models (double rings) at internal deployment, so a released point sits after its own internal date. *Fable 5.1: an earlier internal version. Right of today: this site's forecast (aeci-v3.1), not data, to June 30, 2027 and cut at 200.</p>
-                    <h3 class="aeci-zoom-title" id="aeci-zoom-title">Forecast, zoomed</h3>
-                    <p class="chart-caveat aeci-zoom-caption">The same chart, zoomed to the forecast: this site's aeci-v3.1 forecast, not data, on the post's scale and cut at 200. The chart above shows the full history; the model's caveats are in the <a href="#info-anthropic-eci">(i) panel</a>. Faint, dotted-edged bands: 95%. Above each next-release diamond: case (b) as a bar over its 80% range with a tick at the median, and case (a), the November internal model shipping, as a small diamond; the key at top left gives both.</p>
-                    <div id="aeci-zoom-chart"></div>
+                    <p class="chart-caveat">Anthropic's own index, not comparable to Epoch's public ECI. One scale: Anthropic's December 4, 2026 post (Figure 2; fit not stated), best internal settings, values as published, except the hollow dots, which are this site's conversion from the November 6 card fit (&plusmn;1.1). Grey: OpenAI at public settings, not like-for-like. Released models at public release, internal models (double rings) at internal deployment, so a released point sits after its own internal date. *Fable 5.1: an earlier internal version. For forecasts, see the <a href="capability-forecast.html">Capability Forecast</a>.</p>
                     <div class="benchmark-legend">
                         <div class="benchmark-legend-item">
                             <div class="benchmark-legend-dot" style="background: #5b8a9a;"></div>
@@ -348,25 +306,7 @@
                             <svg class="benchmark-legend-dot" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px;"><circle cx="7" cy="7" r="6" fill="#fffdfa" stroke="#3a3330" stroke-width="1.4" /><circle cx="7" cy="7" r="2.8" fill="none" stroke="#3a3330" stroke-width="1.4" /></svg>
                             <span>Anthropic internal models (unreleased, unnamed)</span>
                         </div>
-                        <div class="benchmark-legend-item">
-                            <svg class="benchmark-legend-dot" width="30" height="14" viewBox="0 0 30 14" aria-hidden="true" style="width: 30px; height: 14px; border-radius: 0;"><rect x="1" y="1" width="28" height="12" fill="#3a3330" fill-opacity="0.075" /><rect x="1" y="4" width="28" height="6" fill="#3a3330" fill-opacity="0.12" /><line x1="1" y1="7" x2="29" y2="7" stroke="#3a3330" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5 4" /></svg>
-                            <span>Forecast, internal frontier: median, 50% and 80%</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <svg class="benchmark-legend-dot" width="30" height="14" viewBox="0 0 30 14" aria-hidden="true" style="width: 30px; height: 14px; border-radius: 0;"><rect x="1" y="1" width="28" height="12" fill="#a8968a" fill-opacity="0.2" /><rect x="1" y="4" width="28" height="6" fill="#a8968a" fill-opacity="0.3" /><line x1="1" y1="7" x2="29" y2="7" stroke="#8f7b6e" stroke-opacity="0.95" stroke-width="1.7" stroke-dasharray="5 4" /></svg>
-                            <span>Forecast, released frontier: median, 50% and 80%</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <svg class="benchmark-legend-dot" width="30" height="14" viewBox="0 0 30 14" aria-hidden="true" style="width: 30px; height: 14px; border-radius: 0;"><line x1="1" y1="9" x2="29" y2="9" stroke="#9a5a45" stroke-width="1.6" stroke-dasharray="3 2.5" /><path d="M10.5,9.5 L19.5,9.5 L15,2.75 Z" fill="#3a3330" stroke="#fffdfa" stroke-width="1" /></svg>
-                            <span>Fans cut at 200; triangle: a median reaches it</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <svg class="benchmark-legend-dot" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px; border-radius: 0;"><path d="M7,2 L12,7 L7,12 L2,7 Z" fill="#9d7bb0" stroke="#9d7bb0" stroke-width="1" /></svg>
-                            <span>Next release, median date (table below)</span>
-                        </div>
                     </div>
-                    <div class="bc-scroll aeci-next-wrap" id="aeci-next-table"></div>
-                    <p class="chart-caveat" id="aeci-scenario-note"></p>
                     <p class="benchmark-note">
                         The Anthropic ECI (AECI) is how Anthropic tracks "the rate of capability improvement of our models over time". It follows the method of Epoch AI's Epoch Capabilities Index, which fits one score per model from its results across many benchmarks, but it is fed with Anthropic's internal benchmark results. Each fit is pinned at two points, Claude Sonnet 3.5 at 130 and GPT-5 at 150, and every refit re-estimates the whole scale, so values from different fits are not comparable.<br>
                         <strong>One scale: Anthropic's December 4 post.</strong> Jared Kaplan's post <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">"Measuring model capabilities for pacing the frontier"</a> (December 4, 2026) plots AECI for 18 released Claude models and three internal ones in its Figure 2, and this chart plots exactly those values, from the data table behind the figure: the top released models from Claude 2 (117.0) to Fable 5.2 (179.4); the two "other released" points, Opus 4.1 without thinking (139.4) and Mythos Preview (168.0); the internal models at 175.8 (August 2026), 181.8 (September) and 186.3 (November); and the figure's 13 "OpenAI: top released models", from GPT-4 (120.2) to GPT-6.2 Astra (176.4). The post has no further Anthropic rows; every one of its data tables was checked. The post does not say which fit it uses. It is not the November 6 fit in the <a href="https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card" target="_blank" rel="noopener">Fable 5.2 / Mythos 5.2 system card</a>: at the frontier its values run 1.2 to 2.6 points higher (Opus 5.5 177.4 against 174.78; Fable 5.2 179.4 against Mythos 5.2's 177.12), and GPT-5 sits at 151.6 on it rather than the 150 anchor. Nothing from the post is rescaled. On this scale the November internal model is 6.9 points above Fable 5.2.<br>
@@ -961,7 +901,7 @@
         </div>
 
         <div class="footer">
-            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Tue 12•08•26</p>
+            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Wed 12•09•26</p>
             <p>Data sourced from <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic News</a></p>
         </div>
     </div>
@@ -1469,7 +1409,7 @@
             }
 
             // Cycle numbers come from the same forecast module that drives the freshness
-            // bar, the calendar and the forecast table. The cards used to run their own
+            // bar. The cards used to run their own
             // flat mean of all gaps here, which produced a second, contradictory cycle
             // model on the same page — an Opus card saying "125d, 10% Fresh" beside a
             // freshness bar saying "55d cycle, 22%", and a Mythos card counting the
@@ -1629,7 +1569,7 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic\'s three internal models, with every model at the post\'s internal dates); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
+            lastUpdated.textContent = 'December 9, 2026 (this page now shows released models and measured scores only, with forecasts on the Release Forecast and Capability Forecast pages: the Release Calendar shows the last twelve weeks of shipped releases up to today, without estimate windows, predicted dates, past calls, the statistical-forecast summary or the EWMA list; Shipping Pace drops its dashed three-month projection; and the aeci-v3.1 forecast left the Anthropic ECI chart: its fans, cap, next-release diamonds and table, the end-2027 scenario note and the zoomed forecast panel are gone, and the date axis again ends just after the newest point; the forecast stays on the Capability Forecast page); December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic\'s three internal models, with every model at the post\'s internal dates); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
             // The stamp above is one hand-written line, "date (what changed; what changed; …)".
             // The date stays in view; the changes fold behind "What changed".
             const stamp = /^(.*?) \((.*)\)$/.exec(lastUpdated.textContent);
@@ -2106,314 +2046,93 @@
             `;
         }
 
-        // Release Calendar — the last and next six weeks on a single date axis, one lane
-        // per family. This started as a month grid and that was the wrong shape: five
-        // events across ninety-one days left almost every cell empty, and a fifty-day
-        // estimate window drawn across seven identical cells read as a table rule rather
-        // than an interval. On a real axis, a window is just a bar of the right length.
+        // Release Calendar — the last twelve weeks of releases on a single date axis, one lane
+        // per family, ending at today. A record of what shipped, nothing forward-looking:
+        // the forecast of what ships next is on the Release Forecast page.
         function renderReleaseCalendar() {
             const H = ReleaseForecast.helpers;
-            const fcEwma = ReleaseForecast.forecastAll(modelData);
-            // Bars and hollow dots come from the statistical forecast
-            // (forecast/output/forecast.json, refreshed weekly) once it has loaded; the
-            // EWMA estimate stays as a small grey tick on each lane and in the list below.
-            // If the file can't be loaded, the calendar falls back to the EWMA alone.
-            const STAT = window.__statForecast || null;
-            const statDate = s => (!s || s[0] === '>') ? H.iso(H.addDays(H.parse(STAT.as_of), 400)) : s;
-            const fc = !STAT ? fcEwma : Object.assign({}, fcEwma, {
-                families: fcEwma.families.map(f => {
-                    const t = STAT.targets[f.key] && STAT.targets[f.key].with_signals;
-                    if (!t) return f;
-                    return Object.assign({}, f, {
-                        stat: true, ewmaDate: f.overdue ? fcEwma.asOf : f.predictedDate,
-                        predictedDate: statDate(t.median), windowStart: statDate(t.q10), windowEnd: statDate(t.q90),
-                        overdue: false, pBy: t.by || {}
-                    });
-                })
-            });
-            const today = H.parse(fc.asOf);
+            const today = startOfToday();
             const fmt = s => H.parse(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             const shortFmt = s => H.parse(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            // Window endpoints in a different year than today say so ("Jan 17, 2027")
-            const windowFmt = s => {
-                const d = H.parse(s);
-                return d.toLocaleDateString('en-US', d.getFullYear() === today.getFullYear()
-                    ? { month: 'short', day: 'numeric' }
-                    : { month: 'short', day: 'numeric', year: 'numeric' });
-            };
 
-            const WEEKS = 6;
+            const WEEKS = 12;
             const axisStart = H.addDays(today, -WEEKS * 7);
-            // The forward horizon stretches to cover each family's estimated date (past
-            // estimates plot as "overdue, due now" on today's line instead) plus a little
-            // margin. Never less than six weeks, and never more than HORIZON days: a family
-            // that has only just shipped (Haiku after 5.5, with a ~349-day cycle) would
-            // otherwise stretch the axis a year out and crush the near-term windows into
-            // slivers. A centre beyond the cap is noted at the lane's right edge instead.
-            const HORIZON = 120;
-            const horizonCap = H.addDays(today, HORIZON);
-            const lastCentre = fc.families.reduce((latest, f) => {
-                const centre = f.overdue ? today : H.parse(f.predictedDate);
-                return centre > latest && centre <= horizonCap ? centre : latest;
-            }, H.addDays(today, WEEKS * 7 - 10));
-            const axisEnd = H.addDays(lastCentre, 10);
+            // A few days past today, so the today rule and its flag sit inside the frame
+            const axisEnd = H.addDays(today, 4);
             const SPAN = H.diffDays(axisStart, axisEnd);    // days, end to end
 
             const laneOrder = ['mythos', 'fable', 'opus', 'sonnet', 'haiku'];
             // Phones get a narrower canvas with taller lanes for the larger type
             const W = UI.compact ? 460 : 880;
-            const pad = UI.compact ? { top: 64, right: 20, bottom: 30, left: 70 } : { top: 58, right: 30, bottom: 30, left: 82 };
+            const pad = UI.compact ? { top: 64, right: 20, bottom: 14, left: 70 } : { top: 58, right: 30, bottom: 14, left: 82 };
             const laneH = UI.compact ? 58 : 46;
             const plotW = W - pad.left - pad.right;
             const plotH = laneOrder.length * laneH;
             const chartH = pad.top + plotH + pad.bottom;
 
             const x = d => pad.left + (H.diffDays(axisStart, d) / SPAN) * plotW;
-            const clampX = v => Math.max(pad.left, Math.min(W - pad.right, v));
-            const laneTop = i => pad.top + i * laneH;
-            const laneY = i => laneTop(i) + laneH / 2;
+            const laneY = i => pad.top + i * laneH + laneH / 2;
             const xToday = x(today);
 
             let svg = `<svg viewBox="0 0 ${W} ${chartH}" xmlns="http://www.w3.org/2000/svg">`;
 
-            // The forecast half stands on its own ground. Semi-transparent, not a flat
-            // colour — the container behind it is a gradient, so a solid fill would drift
-            // out of step with it across the width.
-            svg += `<rect x="${xToday}" y="${pad.top}" width="${W - pad.right - xToday}" height="${plotH}" fill="rgba(184, 146, 104, 0.09)" />`;
-
-            // Lanes. No alternating bands: the family colour carries the row, and a band
-            // drawn over the forecast ground would erase the past/future split on that row.
+            // Lanes: the family colour carries the row
             laneOrder.forEach((fam, i) => {
                 svg += `<line x1="${pad.left}" y1="${laneY(i)}" x2="${W - pad.right}" y2="${laneY(i)}" stroke="${FAMILY_COLORS[fam]}" stroke-width="1" stroke-opacity="0.22" />`;
                 svg += `<text x="${pad.left - 14}" y="${laneY(i) + 4}" text-anchor="end" fill="${FAMILY_COLORS[fam]}" font-size="12.5" font-weight="700">${modelData[fam].name}</text>`;
             });
 
-            // Week gridlines. Date labels adapt to the axis length — every fortnight when
-            // six weeks forward, backing off to monthly-ish as the horizon stretches —
-            // and skip the today-adjacent slot, which the TODAY flag already dates.
-            // Whatever the span, labels keep at least ~48px (scaled) apart so they can't run
-            // together; the interval doubles until they do.
-            let labelEvery = SPAN > 130 || UI.compact ? 28 : 14;
+            // Week gridlines, counted back from today so the labelled ones fall on today's
+            // weekday. Labels keep at least ~48px (scaled) apart, and skip the slot next to
+            // the today rule, which the TODAY flag already dates.
+            let labelEvery = UI.compact ? 28 : 14;
             while ((labelEvery / SPAN) * plotW < 48 * UI.k) labelEvery *= 2;
-            for (let d = 0; d <= SPAN; d += 7) {
-                const at = H.addDays(axisStart, d);
+            for (let d = 0; d <= WEEKS * 7; d += 7) {
+                const at = H.addDays(today, -d);
                 const px = x(at);
                 const labelled = d % labelEvery === 0;
                 svg += `<line x1="${px}" y1="${pad.top}" x2="${px}" y2="${pad.top + plotH}" stroke="#dcc7b6" stroke-width="1" stroke-opacity="${labelled ? 0.65 : 0.3}" />`;
-                if (labelled && Math.abs(px - x(today)) > 34 * UI.k) {
+                if (labelled && Math.abs(px - xToday) > 34 * UI.k) {
                     svg += `<text x="${px}" y="${pad.top - 14}" text-anchor="middle" fill="#8a6f52" font-size="10.5" font-weight="600">${shortFmt(H.iso(at))}</text>`;
                 }
             }
 
-            // Today, the pivot the whole chart is built around
+            // Today
             svg += `<line x1="${xToday}" y1="${pad.top - 7}" x2="${xToday}" y2="${pad.top + plotH + 7}" stroke="#e07a5f" stroke-width="2" />`;
-            svg += `<text x="${xToday}" y="${pad.top - 30}" text-anchor="middle" fill="#e07a5f" font-size="10" font-weight="700" letter-spacing="0.9">TODAY</text>`;
-            svg += `<text x="${xToday}" y="${pad.top - 14}" text-anchor="middle" fill="#e07a5f" font-size="10.5" font-weight="600">${shortFmt(fc.asOf)}</text>`;
+            svg += `<text x="${xToday}" y="${pad.top - 30}" text-anchor="end" fill="#e07a5f" font-size="10" font-weight="700" letter-spacing="0.9">TODAY</text>`;
+            svg += `<text x="${xToday}" y="${pad.top - 14}" text-anchor="end" fill="#e07a5f" font-size="10.5" font-weight="600">${shortFmt(H.iso(today))}</text>`;
 
-            // Estimate windows, as intervals of their true length. The stretch of a window
-            // that has already elapsed without a release is real information — the window
-            // straddles today — but it is dead territory, so it draws faded, split at the
-            // today line, rather than as live "likely" ground.
-            fc.families.forEach(f => {
-                const lane = laneOrder.indexOf(f.key);
-                if (lane === -1) return;
-                const ws = H.parse(f.windowStart), we = H.parse(f.windowEnd);
-                if (we < axisStart || ws > axisEnd) return;
-
-                const x0 = clampX(x(ws)), x1 = clampX(x(we));
-                const y = laneY(lane), capH = 15;
-                const color = FAMILY_COLORS[f.key];
-                svg += `<g><title>${f.label} — ${f.stat ? `statistical forecast (as of ${fmt(STAT.as_of)}): 80% likely between ${windowFmt(f.windowStart)} and ${windowFmt(f.windowEnd)}, median ${fmt(f.predictedDate)}` : `likely between ${windowFmt(f.windowStart)} and ${windowFmt(f.windowEnd)}, centred on ${fmt(f.predictedDate)}`}</title>`;
-                if (x0 < xToday) {
-                    const split = Math.min(x1, xToday);
-                    svg += `<rect x="${x0}" y="${y - capH / 2}" width="${Math.max(3, split - x0)}" height="${capH}" rx="${capH / 2}" fill="${color}" fill-opacity="0.06" stroke="${color}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3.5,2.5" />`;
-                    if (x1 > xToday) {
-                        svg += `<rect x="${xToday}" y="${y - capH / 2}" width="${Math.max(3, x1 - xToday)}" height="${capH}" rx="${capH / 2}" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3.5,2.5" />`;
-                    }
-                } else {
-                    svg += `<rect x="${x0}" y="${y - capH / 2}" width="${Math.max(3, x1 - x0)}" height="${capH}" rx="${capH / 2}" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3.5,2.5" />`;
-                }
-                svg += `</g>`;
-                if (we > axisEnd) {
-                    svg += `<text x="${W - pad.right + 6}" y="${y + 4.5}" fill="${color}" font-size="13" font-weight="700" opacity="0.8">&#8250;</text>`;
-                }
-            });
-            // The old EWMA estimate, as a small grey tick under the lane, for comparison
-            if (STAT) fc.families.forEach(f => {
-                const lane = laneOrder.indexOf(f.key);
-                if (lane === -1 || !f.ewmaDate) return;
-                const at = H.parse(f.ewmaDate);
-                if (at < axisStart || at > axisEnd) return;
-                const ex = x(at), ey = laneY(lane);
-                svg += `<g><title>${f.label} — older EWMA cadence estimate: ${fmt(f.ewmaDate)}</title>`;
-                svg += `<line x1="${ex}" y1="${ey + 9}" x2="${ex}" y2="${ey + 17}" stroke="#9a8878" stroke-width="2" stroke-linecap="round" />`;
-                svg += `</g>`;
-            });
-            // A family whose whole window lies past the horizon still gets a word on its
-            // lane, at the right edge, so the lane doesn't read as "no forecast"
-            fc.families.forEach(f => {
-                const lane = laneOrder.indexOf(f.key);
-                if (lane === -1 || H.parse(f.windowStart) <= axisEnd) return;
-                const when = H.parse(f.predictedDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-                svg += `<g><title>${f.label} — likely between ${windowFmt(f.windowStart)} and ${windowFmt(f.windowEnd)}, centred on ${fmt(f.predictedDate)}: past the edge of this calendar</title>`;
-                svg += `<text x="${W - pad.right - 2}" y="${laneY(lane) + 4}" text-anchor="end" fill="${FAMILY_COLORS[f.key]}" font-size="10" font-weight="600" font-style="italic">${f.label} ? ${when}</text>`;
-                svg += `<text x="${W - pad.right + 6}" y="${laneY(lane) + 4.5}" fill="${FAMILY_COLORS[f.key]}" font-size="13" font-weight="700" opacity="0.8">&#8250;</text>`;
-                svg += `</g>`;
-            });
-
-            // Retrospective calls: for releases that shipped inside the visible window,
-            // where did this same model, run the day before, say they would land? The
-            // backtest is the page's honesty mechanism — putting its recent calls on the
-            // calendar lets a reader judge the forecast against outcomes at a glance.
-            ReleaseForecast.backtest(modelData).results.forEach(r => {
-                const key = Object.keys(modelData).find(k => modelData[k].name === r.family);
-                const lane = laneOrder.indexOf(key);
-                if (lane === -1) return;
-                const actual = H.parse(r.actual);
-                if (actual < axisStart || actual > today) return;
-
-                const color = FAMILY_COLORS[key];
-                const cy = laneY(lane) + 10;
-                const xa = clampX(x(actual));
-                const xp = clampX(x(H.parse(r.predicted)));
-                const early = r.errorDays < 0;
-                const desc = `${Math.abs(r.errorDays)}d ${early ? 'early' : 'late'}`;
-
-                svg += `<g><title>${r.version}: the model's day-before call was ${fmt(r.predicted)} — ${desc}</title>`;
-                svg += `<line x1="${xp}" y1="${cy - 4}" x2="${xp}" y2="${cy + 4}" stroke="${color}" stroke-width="1.6" />`;
-                svg += `<line x1="${xp}" y1="${cy}" x2="${xa}" y2="${cy}" stroke="${color}" stroke-width="1.1" stroke-dasharray="1.5,2.5" />`;
-                svg += `<line x1="${xa}" y1="${cy - 3}" x2="${xa}" y2="${cy + 3}" stroke="${color}" stroke-width="1.1" />`;
-                // On phones the caption would be wider than the lane allows; the tick stays,
-                // and tapping it gives the same words
-                if (!UI.compact) {
-                    const caption = `called ${shortFmt(r.predicted)} &middot; ${desc}`;
-                    const half = caption.replace(/&middot;/, '.').length * 4.6 / 2;
-                    let cxText = Math.max((xp + xa) / 2, pad.left + 40), capAnchor = 'middle';
-                    // Keep the caption off the today rule, as the shipped labels do
-                    if (cxText <= xToday && cxText + half > xToday - 3) { cxText = xToday - 4; capAnchor = 'end'; }
-                    svg += `<text x="${cxText}" y="${cy + 13}" text-anchor="${capAnchor}" fill="${color}" font-size="9" font-style="italic" opacity="0.85">${caption}</text>`;
-                }
-                svg += `</g>`;
-            });
-
-            // Point markers: what shipped, and where each estimate centres
-            const marks = [];
+            // What shipped
             Object.entries(modelData).forEach(([key, model]) => {
                 const lane = laneOrder.indexOf(key);
                 if (lane === -1) return;
                 model.releases.forEach(r => {
                     if (r.date === 'TBD' || r.predicted) return;
-                    const d = H.parse(r.date);
-                    if (d > today || d < axisStart || d > axisEnd) return;
-                    marks.push({
-                        lane, at: d, color: FAMILY_COLORS[key], shipped: true,
-                        label: r.version.replace('Claude ', ''),
-                        marked: !!(r.notReleased || r.restricted),
-                        tip: `${r.version} — shipped ${fmt(r.date)}`
-                    });
-                });
-            });
-            fc.families.forEach(f => {
-                const lane = laneOrder.indexOf(f.key);
-                if (lane === -1) return;
-                // An overdue family has no future centre to plot: it is due now, so it sits
-                // on the today line rather than at a date already behind us.
-                const centre = f.overdue ? today : H.parse(f.predictedDate);
-                if (centre < axisStart || centre > axisEnd) return;
-                marks.push({
-                    lane, at: centre, color: FAMILY_COLORS[f.key], shipped: false, overdue: f.overdue,
-                    label: f.overdue ? `${f.label} &middot; ${f.overdueBy}d overdue` : f.label,
-                    tip: f.stat
-                        ? `${f.label} — statistical forecast median ${fmt(f.predictedDate)}` + (STAT.checkpoints ? ` · ${STAT.checkpoints.map(c => `${Math.round(100 * (f.pBy[c] || 0))}% by ${shortFmt(c)}`).join(', ')}` : '') + ` · EWMA said ${fmt(f.ewmaDate)}`
-                        : `${f.label} — estimated ${fmt(f.predictedDate)}${f.overdue ? `, ${f.overdueBy} days overdue` : ''} (${f.confidence} confidence)`
-                });
-            });
-
-            marks.forEach(m => {
-                const cx = x(m.at), cy = laneY(m.lane);
-                svg += `<g><title>${m.tip}</title>`;
-                if (m.shipped) {
-                    svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${m.color}" stroke="white" stroke-width="2" />`;
-                    if (m.marked) {
+                    const at = H.parse(r.date);
+                    if (at > today || at < axisStart) return;
+                    const cx = x(at), cy = laneY(lane), color = FAMILY_COLORS[key];
+                    svg += `<g><title>${r.version} — shipped ${fmt(r.date)}</title>`;
+                    svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${color}" stroke="white" stroke-width="2" />`;
+                    if (r.notReleased || r.restricted) {
                         svg += `<line x1="${cx - 3.5}" y1="${cy + 3.5}" x2="${cx + 3.5}" y2="${cy - 3.5}" stroke="white" stroke-width="1.5" stroke-linecap="round" />`;
                     }
-                } else {
-                    svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="#fffdfa" stroke="${m.color}" stroke-width="2" stroke-dasharray="2.8,2.2" />`;
-                }
-
-                // Labels ride above their marker, nudged so they never run off either end.
-                // Overdue markers sit on the today rule, so their label goes beside it instead.
-                // The trailing "?" marks an estimate; an overdue label already says so in words
-                const text = m.label + (m.shipped || m.overdue ? '' : ' ?');
-                const width = text.length * 5.4 * UI.k;
-                let tx = cx, anchor = 'middle';
-                if (m.overdue) { tx = cx + 11; anchor = 'start'; }
-                else if (cx - width / 2 < pad.left + 2) { tx = pad.left + 2; anchor = 'start'; }
-                else if (cx + width / 2 > W - pad.right - 2) { tx = W - pad.right - 2; anchor = 'end'; }
-                // A release from the last few days would have the today rule through its
-                // name; end the label just short of the rule instead
-                else if (m.shipped && cx <= xToday && cx + width / 2 > xToday - 3) { tx = xToday - 4; anchor = 'end'; }
-                const style = m.shipped ? '' : ' font-style="italic"';
-                svg += `<text x="${tx}" y="${cy - 12 * UI.k}" text-anchor="${anchor}" fill="${m.color}" font-size="10" font-weight="${m.shipped ? 700 : 600}"${style}>${text}</text>`;
-                svg += `</g>`;
+                    // Labels ride above their dot, nudged so they never run off the left end or
+                    // through the today rule
+                    const text = r.version.replace('Claude ', '');
+                    const width = text.length * 5.4 * UI.k;
+                    let tx = cx, anchor = 'middle';
+                    if (cx - width / 2 < pad.left + 2) { tx = pad.left + 2; anchor = 'start'; }
+                    else if (cx + width / 2 > xToday - 3) { tx = xToday - 4; anchor = 'end'; }
+                    svg += `<text x="${tx}" y="${cy - 12 * UI.k}" text-anchor="${anchor}" fill="${color}" font-size="10" font-weight="700">${text}</text>`;
+                    svg += `</g>`;
+                });
             });
-
-            // Which way is which
-            const footY = pad.top + plotH + 20;
-            svg += `<text x="${pad.left}" y="${footY}" fill="#8a7565" font-size="10" font-style="italic">shipped</text>`;
-            svg += `<text x="${W - pad.right}" y="${footY}" text-anchor="end" fill="#8a7565" font-size="10" font-style="italic">${STAT ? `statistical forecast, as of ${shortFmt(STAT.as_of)}` : 'forecast (EWMA)'}</text>`;
 
             svg += '</svg>';
             setSvg('release-calendar', svg);
-
-            // Where the calendar scrolls (small tablets), open it on today rather than on
-            // the emptiest six weeks with the forecast hidden off to the right
+            // Where the calendar scrolls (small tablets), open it on today, at the right end
             const host = document.getElementById('release-calendar');
-            requestAnimationFrame(() => {
-                if (host.scrollWidth > host.clientWidth) {
-                    host.scrollLeft = (xToday / W) * host.scrollWidth - host.clientWidth * 0.3;
-                }
-            });
-
-            // Forecast table
-            const rowsHTML = fcEwma.families.map(f => {
-                const delta = f.overdue
-                    ? `<span class="forecast-delta overdue">${f.overdueBy}d overdue</span>`
-                    : `<span class="forecast-delta">in ${f.daysFromNow}d</span>`;
-                const basis = f.sampleSize === 0
-                    ? 'no prior gaps, baseline only'
-                    : f.baselineWeight === 0
-                    ? `${f.sampleSize} gaps, weighted ${f.ownEwma}d, own history only`
-                    : `${f.sampleSize} gap, weighted ${f.ownEwma}d, ${f.baselineWeight}% baseline`;
-                // Once the estimate passes, the window restarts from today (see forecastFamily),
-                // so say so — otherwise the row shows a date that falls outside its own window
-                const windowText = f.overdue
-                    ? `estimate passed, window re-opened today&ndash;${windowFmt(f.windowEnd)}`
-                    : `window ${windowFmt(f.windowStart)}&ndash;${windowFmt(f.windowEnd)}`;
-                return `
-                    <div class="forecast-row" style="--fam: ${FAMILY_COLORS[f.key]}">
-                        <span class="forecast-fam">${f.label}</span>
-                        <span class="forecast-date">${fmt(f.predictedDate)}</span>
-                        ${delta}
-                        <span class="forecast-basis">${f.gapDays}d cycle &middot; ${windowText} &middot; ${basis}</span>
-                        <span class="forecast-conf conf-${f.confidence}">${f.confidence}</span>
-                    </div>
-                `;
-            }).join('');
-            document.getElementById('forecast-list').innerHTML = rowsHTML;
-
-            const bt = ReleaseForecast.backtest(modelData).summary;
-            const latest = bt.latest;
-            const listNames = names => names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.join('');
-            const matureNames = listNames(fcEwma.families.filter(f => f.sampleSize >= 2).map(f => f.name));
-            const haikuRow = fcEwma.families.find(f => f.key === 'haiku');
-            document.getElementById('forecast-method').innerHTML =
-                `Each family's next release is estimated from a decayed average of its own release gaps &mdash; the most recent gap carries full weight, the one before it a quarter, the one before that a sixteenth. A family with two or more gaps stands entirely on its own history; a single-gap family is blended toward the lineup-wide baseline of ${fc.baselineGap} days. No family is in that position today: the 5.2 releases on November 9, 2026 gave Fable and Mythos their second gap (69 days, after 84), so both now stand on their own two gaps, at "low" confidence. Their one single-gap call, made for the 5.2 pair itself, was November 24; the release came 15 days earlier, inside the window. A family whose estimated date has already passed is marked overdue and plotted on today. Confidence labels reflect depth of history, not demonstrated accuracy: four or more gaps earn "high", three "medium", fewer "low". Haiku 5.5 (October 7, 2026) gave Haiku its third gap and moved it from "low" to "medium"; the one Haiku call scored with two gaps, Haiku 5.5 itself, landed 34 days after the estimate and had been flagged overdue since early September.`
-                + ` <strong>Track record</strong>, from replaying the ${bt.count} releases the model could forecast (family-firsts have nothing to forecast from): median error ${bt.medianAbsErrorDays} days overall, ~${Math.round(bt.matureMedianAbsErrorDays)} days across the ${bt.matureCount} forecasts made with two or more prior gaps &mdash; the regime ${matureNames} are in today. All but one of those forecasts are Opus and Sonnet calls; the exception is Haiku 5.5, so the figure says little yet about Haiku and nothing about Fable or Mythos, which reached two gaps only with the 5.2 releases. Scored the day before each release &mdash; a vantage from which a window can only miss early, never late &mdash; the window caught ${bt.datedHits} of ${bt.datedCount} dated calls. The harder, two-sided test replays every one of the ${bt.displayDays.toLocaleString('en-US')} days a forecast was on display: the window shown on a random historical day contained the eventual release date ${bt.dayWeightedCoverage}% of the time, and a "due now" flag was showing on ${bt.dueNowDays.toLocaleString('en-US')} of those days &mdash; the honest number, and the one to hold the chart to`
-                + (latest ? `. The most recent call, ${latest.version.replace('Claude ', '')}, was ${Math.abs(latest.errorDays)} day${Math.abs(latest.errorDays) === 1 ? '' : 's'} out` : '')
-                + `. The dotted ticks on the calendar are these retrospective calls drawn in place. The decay rate was picked by sweeping it against this backtest (so quoted accuracy is in-sample); the window width was widened August 2026 from &plusmn;35% after a review found the narrower bars caught only 4 of 7 dated calls, and the same review stopped full-history families being dragged toward the baseline, which had been manufacturing a phantom Haiku overdue call.`
-                + (haikuRow && haikuRow.overdue ? ` Haiku's overdue flag today is not that artifact: at ${haikuRow.daysSince} days against its own ${haikuRow.gapDays}-day cycle, it comes from Haiku's history alone.` : '')
-                + ` Run it yourself with <code>node scripts/predict-releases.js --backtest</code>, which lifts this code out of the page so the two can't disagree. Estimates only &mdash; Anthropic publishes no schedule.`;
+            requestAnimationFrame(() => { host.scrollLeft = host.scrollWidth; });
         }
 
         // OSWorld Benchmark Chart
@@ -2676,8 +2395,7 @@
         }
 
         // Shipping Pace - Cumulative Staircase with Quarter Bands, with the recent pace laid
-        // over it as one straight line and continued three months as a dashed projection
-        let paceProjectionEnd = null;   // where the dashed line ends; the (i) note compares the forecast to it
+        // over it as one straight line
         function renderGapChart() {
             const colors = { opus: '#9d7bb0', sonnet: '#d4836a', haiku: '#8fa882', fable: '#c09a5b', mythos: '#5b8a9a' };
             // Stack order, bottom-to-top. Mythos counts here: restricted access is still a
@@ -2714,11 +2432,10 @@
             // From the start of Q1 2024, so the first quarter's band is full width and its
             // count fits — starting at March left it a sliver too narrow to label.
             const MIN = parse('2024-01-01');
-            // NOW is where the data ends. The axis runs a quarter of a year further, to
-            // hold the dashed projection of the current pace.
+            // NOW is where the data ends; the axis stops two weeks past it, so the today
+            // rule sits just inside the frame.
             const NOW = today > parse('2026-04-01') ? today : parse('2026-06-30');
-            const PROJECT = 91.25 * 86400000;
-            const MAX = new Date(NOW.getTime() + PROJECT);
+            const MAX = new Date(NOW.getTime() + 14 * 86400000);
             const RANGE = MAX - MIN;
 
             const { W, H, pad } = frame(900, 360, { top: 32, right: 90, bottom: 54, left: 48 });
@@ -2746,13 +2463,11 @@
             const nowT = NOW.getTime();
             const rate = rateAt(nowT);
             // The solid line joins the count six months ago to the count today, so both ends
-            // sit on the staircase and its slope is exactly `rate`. The dashed part carries
-            // that slope on for a quarter of a year.
+            // sit on the staircase and its slope is exactly `rate`.
             const paceFrom = { t: nowT - WINDOW, n: countAt(nowT - WINDOW) };
-            const projected = total + rate * (PROJECT / (365 * 86400000));
-            paceProjectionEnd = MAX;
 
-            const yMax = Math.max(total, Math.ceil(projected)) + (UI.compact ? 2 : 1);
+            // Headroom over the top step, clear of the row of quarter labels
+            const yMax = total + (UI.compact ? 5 : 3);
             const y = v => pad.top + ch - (v / yMax) * ch;
 
             let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -2775,7 +2490,7 @@
                     quarterRanges.push({ qStart, qEnd, bandX, bandW });
                     // Quarter label at top of band
                     const q = Math.floor(qStart.getMonth() / 3) + 1;
-                    // (not for a quarter still wholly ahead: the projection ends up there)
+                    // (not for a quarter still wholly ahead, a sliver past today)
                     if (bandW > 26 && !UI.compact && qStart <= NOW) {
                         svg += `<text x="${bandX + bandW / 2}" y="${pad.top + 13}" text-anchor="middle" fill="#8a7355" font-size="10" font-weight="600">Q${q}</text>`;
                     }
@@ -2807,9 +2522,7 @@
                 }
             });
 
-            // The span past today is projection, not data: wash the bands out there and
-            svg += `<rect x="${xRaw(NOW)}" y="${pad.top}" width="${xRaw(MAX) - xRaw(NOW)}" height="${ch}" fill="#fdf8f4" fill-opacity="0.7" />`;
-            // mark the boundary. On desktop the divider starts under the row of quarter
+            // Today. On desktop the divider starts under the row of quarter
             // labels (today is usually mid-quarter, right where one sits) and is named at
             // its foot; a phone has no quarter labels and no room there, so it is named on top.
             svg += `<line x1="${xRaw(NOW)}" y1="${pad.top + (UI.compact ? -2 : 24)}" x2="${xRaw(NOW)}" y2="${pad.top + ch}" stroke="#8a6f5a" stroke-width="1" stroke-dasharray="2,3" />`;
@@ -2884,10 +2597,9 @@
             // casing so it stays legible across the family bands and reads as laid over
             // the stairs rather than part of them.
             const PACE = '#2b2019';
-            const p0 = [xRaw(paceFrom.t), y(paceFrom.n)], p1 = [xRaw(NOW), y(total)], p2 = [xRaw(MAX), y(projected)];
+            const p0 = [xRaw(paceFrom.t), y(paceFrom.n)], p1 = [xRaw(NOW), y(total)];
             svg += `<line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="#fdf8f4" stroke-opacity="0.85" stroke-width="5.5" stroke-linecap="round" />`;
             svg += `<line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="${PACE}" stroke-width="2.6" stroke-linecap="round" />`;
-            svg += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${PACE}" stroke-width="2" stroke-dasharray="5,4" />`;
 
             // The earlier history, as a chord per whole year (365 days), counted back from
             // where the solid line starts, so they join end to end along the stairs: how the
@@ -2919,38 +2631,19 @@
                      + `<title>${r.version} — ${formatDate(r.date)} (release ${i + 1})</title></circle>`;
             });
 
-            // Endpoint total label, at today's count: beside the end of the staircase and
-            // under the dashed line on desktop; on phones, where that span is a sliver,
-            // above the end of the staircase instead
+            // Endpoint total label, at today's count: in the right margin beside the end of
+            // the staircase on desktop; on phones, where that margin is narrow, above the end
+            // of the staircase instead
             const totalText = `${total} total`;
             const totalAt = UI.compact ? [xRaw(NOW) - 2, y(total) - 10] : [xRaw(NOW) + 8, y(total) + 16];
             svg += `<text x="${totalAt[0]}" y="${totalAt[1]}" text-anchor="${UI.compact ? 'end' : 'start'}" fill="#5b4636" font-size="13" font-weight="700">${totalText}</text>`;
 
-            // End of the projection: a hollow marker (nothing has shipped there) and what
-            // the pace implies. The rate is an even number, so a quarter of a year of it is
-            // a whole number of releases or a half; a half is given as the two it falls between.
             const fmtDay = t => new Date(t).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-            const projCount = Number.isInteger(projected) ? `≈${projected}` : `${Math.floor(projected)}–${Math.ceil(projected)}`;
-            const projMonth = MAX.toLocaleDateString('en-US', { month: 'short' });
-            const projWhen = (MAX.getDate() <= 10 ? 'early ' : MAX.getDate() <= 20 ? 'mid-' : 'late ') + projMonth;
-            svg += `<circle cx="${p2[0]}" cy="${p2[1]}" r="3.6" fill="#fdf8f4" stroke="${PACE}" stroke-width="1.6">`
-                 + `<title>${projCount} releases by ${fmtDay(MAX)} if the last six months' pace (${rate} a year) held. A straight-line extrapolation, not a forecast.</title></circle>`;
-            let projBox;
-            if (UI.compact) {
-                const text = `${projCount} by ${projMonth}`;
-                svg += `<text x="${p2[0] - 8}" y="${p2[1] - 3}" text-anchor="end" fill="${PACE}" font-size="11" font-weight="700" stroke="#fbf2ec" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${text}</text>`;
-                projBox = annotationBox(p2[0] - 8, p2[1] - 3, text, 11);
-            } else {
-                svg += `<text x="${p2[0] + 9}" y="${p2[1] + 1}" fill="${PACE}" font-size="13" font-weight="700">${projCount}</text>`
-                     + `<text x="${p2[0] + 9}" y="${p2[1] + 15}" fill="${PACE}" font-size="11">by ${projWhen}</text>`
-                     + `<text x="${p2[0] + 9}" y="${p2[1] + 28}" fill="#7a6957" font-size="10" font-style="italic">if pace holds</text>`;
-                projBox = { x: p2[0] + 9, y: p2[1] - 12, w: 70, h: 44 };
-            }
 
             // The rate, labelled on the solid line near its middle, and each earlier chord's
             // rate at its own middle, smaller in effect (one line, lighter ink), in the open
             // space above the stairs. The placer keeps them off the release dots, the
-            // stairs' outline, the chords and the two labels above.
+            // stairs' outline, the chords and the total label.
             const k = UI.k;
             const totalBox = UI.compact
                 ? annotationBox(totalAt[0], totalAt[1], totalText, 13)
@@ -2976,9 +2669,9 @@
                      px: w.at[0], py: w.at[1], color: PACE_PAST, series: 'past' + i,
                      name: `${w.rate} / yr`, value: '', prefer: 'above', tip: paceTip(w.rate, w.rate, 'year', w.to) }))],
                 { x: pad.left, y: pad.top + (UI.compact ? 0 : 16), w: cw, h: ch - (UI.compact ? 0 : 16) },
-                [totalBox, projBox,
+                [totalBox,
                  ...allReleases.map((r, i) => ({ x: x(r.date) - 6 * k, y: y(i + 1) - 6 * k, w: 12 * k, h: 12 * k })),
-                 ...lineObstacles([outline, [p0, p1, p2], ...pastWindows.map(w => [w.a, w.b])])],
+                 ...lineObstacles([outline, [p0, p1], ...pastWindows.map(w => [w.a, w.b])])],
                 [{ x: pad.left, y: pad.top, w: cw, h: ch }]);
 
             // The same figures in words: the legend's rate, and the (i) panel's sentences.
@@ -2990,8 +2683,6 @@
             setText('pace-rate-now', `As of ${fmtDay(nowT)} the pace is ${rate} a year (${rate / 2} release${rate === 2 ? '' : 's'} in six months)`
                 + past.map((r, i) => i === 0 ? `; in the year before that it was ${r}` : `${past.length > 2 ? ',' : ''} ${i === past.length - 1 ? 'and ' : ''}in the year before that ${r}`).join('')
                 + '.');
-            setText('pace-proj-now', `, to ${projCount.replace('≈', 'about ')} releases by ${fmtDay(MAX)}`);
-            renderPaceForecastNote();
 
             // Axis line
             svg += `<line x1="${pad.left}" y1="${pad.top + ch}" x2="${W - pad.right}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.2" />`;
@@ -3001,27 +2692,6 @@
 
             svg += '</svg>';
             setSvg('gap-chart', svg);
-        }
-
-        // One clause in the Shipping Pace (i) panel setting the dashed line beside the
-        // statistical forecast, once forecast.json has loaded (the loader at the foot of
-        // the page calls this again): which families' median next-release dates fall
-        // before the projection's end.
-        function renderPaceForecastNote() {
-            const el = document.getElementById('pace-forecast-now');
-            const F = window.__statForecast;
-            if (!el || !paceProjectionEnd) return;
-            el.textContent = '';
-            if (!F || !F.targets) return;
-            const end = paceProjectionEnd.getTime();
-            const fams = ['opus', 'sonnet', 'haiku', 'fable', 'mythos'].filter(f => {
-                const t = F.targets[f] && F.targets[f].with_signals;
-                return t && /^\d{4}-\d\d-\d\d$/.test(t.median || '') && new Date(t.median + 'T00:00:00').getTime() <= end;
-            }).map(f => f[0].toUpperCase() + f.slice(1));
-            const list = fams.length > 1 ? fams.slice(0, -1).join(', ') + ' and ' + fams[fams.length - 1] : fams[0];
-            el.textContent = fams.length
-                ? `; its median dates put the next ${list} release${fams.length > 1 ? 's' : ''} before the dashed line ends`
-                : `; its median dates put no family's next release before the dashed line ends`;
         }
 
         // Vending-Bench Earnings Chart (same style as OSWorld)
@@ -4074,538 +3744,196 @@
                 ]
             };
             // <<< generated:aeci-converted
-            // The aeci-v3.1 forecast (capability/aeci/): fans to display.main_chart_until, cut at
-            // display.cap, the next-release cases and the five caveats. Only what the chart needs;
-            // the page never fetches the model's JSON.
-            // >>> generated:aeci-forecast from capability/aeci/output/aeci_forecast.json by scripts/build-site-data.py. Do not edit here.
-            const aeciForecast = {
-                version: 'aeci-v3.1',
-                asOf: '2026-12-05',
-                dataCutoff: '2026-12-04',
-                caveats: [
-                    'All values are on the single AECI fit in Anthropic\'s 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable.',
-                    'In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025–26).',
-                    'Released-frontier band: an equal mix of a structural model and a simple trend model; the structural part lost its backtest at 6–12 months and its live form is untested.',
-                    'Next-release values are two cases: the November internal model ships (186.3), or another checkpoint does (modelled from 3–5 past offsets).',
-                    'Above about 200 the index itself is not well defined; the fan is cut at 200, and anything beyond mid-2027 is a scenario, not a tested forecast.'
-                ],
-                until: '2027-06-30',
-                scenarioUntil: '2027-12-31',
-                cap: 200.0,
-                capNote: 'Above about 200 the index itself stops being well defined (the post: many of its benchmarks are saturating). Draw the fan up to the cap and mark where it is cut.',
-                now: { internal: { value: 186.3, model: 'Internal model Nov 2026', date: '2026-11-10' }, released: { value: 179.4, model: 'Fable 5.2', date: '2026-11-09' } },
-                fan: {
-                    internal: [
-                        { date: '2026-12-31', lo95: 186.3, lo80: 186.3, lo50: 186.86, median: 188.92, hi50: 190.8, hi80: 192.6, hi95: 195.01 },
-                        { date: '2027-01-31', lo95: 186.3, lo80: 186.97, lo50: 189.37, median: 191.6, hi50: 193.75, hi80: 195.85, hi95: 198.6 },
-                        { date: '2027-02-28', lo95: 186.3, lo80: 188.56, lo50: 191.44, median: 194.04, hi50: 196.44, hi80: 198.68, hi95: 202.0 },
-                        { date: '2027-03-31', lo95: 186.8, lo80: 190.56, lo50: 193.8, median: 196.74, hi50: 199.38, hi80: 201.88, hi95: 205.84 },
-                        { date: '2027-04-30', lo95: 188.2, lo80: 192.17, lo50: 196.04, median: 199.35, hi50: 202.32, hi80: 205.16, hi95: 209.63 },
-                        { date: '2027-05-31', lo95: 189.5, lo80: 194.14, lo50: 198.37, median: 202.0, hi50: 205.35, hi80: 208.59, hi95: 213.89 },
-                        { date: '2027-06-30', lo95: 190.8, lo80: 195.92, lo50: 200.58, median: 204.61, hi50: 208.31, hi80: 211.95, hi95: 217.58 }
-                    ],
-                    released: [
-                        { date: '2026-12-31', lo95: 179.4, lo80: 179.4, lo50: 179.4, median: 183.32, hi50: 186.3, hi80: 186.65, hi95: 189.24 },
-                        { date: '2027-01-31', lo95: 179.4, lo80: 179.4, lo50: 183.3, median: 186.3, hi50: 187.5, hi80: 190.02, hi95: 192.83 },
-                        { date: '2027-02-28', lo95: 179.4, lo80: 182.09, lo50: 185.94, median: 186.99, hi50: 190.18, hi80: 192.87, hi95: 196.11 },
-                        { date: '2027-03-31', lo95: 179.4, lo80: 184.04, lo50: 186.3, median: 189.7, hi50: 193.04, hi80: 195.95, hi95: 199.68 },
-                        { date: '2027-04-30', lo95: 181.3, lo80: 185.76, lo50: 188.12, median: 192.14, hi50: 195.88, hi80: 199.03, hi95: 203.08 },
-                        { date: '2027-05-31', lo95: 182.55, lo80: 186.3, lo50: 190.18, median: 194.78, hi50: 198.72, hi80: 202.18, hi95: 206.59 },
-                        { date: '2027-06-30', lo95: 183.79, lo80: 187.85, lo50: 192.45, median: 197.26, hi50: 201.52, hi80: 205.1, hi95: 210.35 }
-                    ]
-                },
-                headline: { internal: { '2026-12-31': { median: 188.92, lo80: 186.3, hi80: 192.6 }, '2027-03-31': { median: 196.74, lo80: 190.56, hi80: 201.88 }, '2027-06-30': { median: 204.61, lo80: 195.92, hi80: 211.95 } }, released: { '2026-12-31': { median: 183.32, lo80: 179.4, hi80: 186.65 }, '2027-03-31': { median: 189.7, lo80: 184.04, hi80: 195.95 }, '2027-06-30': { median: 197.26, lo80: 187.85, hi80: 205.1 } } },
-                scenario: { date: '2027-12-31', internal: { median: 220.13, lo80: 206.75, hi80: 234.47 }, released: { median: 211.61, lo80: 197.0, hi80: 224.79 } },
-                next: [
-                    { family: 'opus', label: 'Opus', date: '2026-12-27', dateQ10: '2026-12-07', dateQ90: '2027-02-23', caseA: 186.3, caseAWeight: 0.5, caseB: { median: 185.83, lo80: 180.25, hi80: 192.26 }, headline: 'both cases', lowConfidence: false, overlayDate: '2027-01-10' },
-                    { family: 'fable', label: 'Fable / Mythos', date: '2027-02-01', dateQ10: '2026-12-16', dateQ90: '2027-04-15', caseA: 186.3, caseAWeight: 0.5, caseB: { median: 188.21, lo80: 182.17, hi80: 196.68 }, headline: 'both cases', lowConfidence: false },
-                    { family: 'sonnet', label: 'Sonnet', date: '2027-01-11', dateQ10: '2026-12-08', dateQ90: '2027-03-22', caseA: 186.3, caseAWeight: 0.1, caseB: { median: 184.79, lo80: 175.75, hi80: 193.14 }, headline: 'case b (low confidence: rests on three 2026 offsets)', lowConfidence: true }
-                ],
-                haiku: { family: 'haiku', label: 'Haiku', date: '2027-07-10', offset: { median: 10.01, lo80: 1.64, hi80: 16.0 }, nObserved: 2 }
-            };
-            // <<< generated:aeci-forecast
-
-            // The parts of the forecast that are text, not marks: the next-release table under the
-            // chart, the end-2027 scenario note and the (i) panel's paragraph with the five
-            // caveats, verbatim from display.caveats
-            function renderAeciForecastExtras() {
-                const F = aeciForecast;
-                const n1 = v => v.toFixed(1);
-                const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-                const day = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                const iv = q => `${n1(q.median)} <span class="bc-muted">(${n1(q.lo80)}–${n1(q.hi80)})</span>`;
-                const fam = { opus: '#9d7bb0', fable: '#c09a5b', sonnet: '#d4836a', haiku: '#8fa882' };
-                // Three columns, so a phone needs no sideways scroll: family and date share the first
-                const who = (label, d, extra) => `<td><span class="bc-model">${esc(label)}</span><br><span class="aeci-next-date">${esc(day(d))}</span>${extra || ''}</td>`;
-                const rows = F.next.map(r => `<tr style="--fam: ${fam[r.family]}">` +
-                    who(r.label, r.date, r.overlayDate ? `<br><span class="bc-muted">overlay ${esc(day(r.overlayDate))}</span>` : '') +
-                    `<td>${r.lowConfidence ? '<span class="bc-muted">unlikely</span>' : `<span class="bc-num">${n1(r.caseA)}</span>`}</td>` +
-                    `<td><span class="bc-num">${n1(r.caseB.median)}</span> <span class="bc-muted aeci-next-iv">(${n1(r.caseB.lo80)}–${n1(r.caseB.hi80)})</span>${r.lowConfidence ? '<br><span class="bc-chip bc-pending">low confidence</span>' : ''}</td></tr>`);
-                const hk = F.haiku;
-                rows.push(`<tr style="--fam: ${fam.haiku}">` + who('Haiku', hk.date) +
-                    `<td colspan="2">No number: offset below the frontier at its release, median ~${Math.round(hk.offset.median)} <span class="bc-muted">(80% ${n1(hk.offset.lo80)}–${n1(hk.offset.hi80)}, from ${hk.nObserved} observations)</span></td></tr>`);
-                document.getElementById('aeci-next-table').innerHTML =
-                    `<table class="bc-table aeci-next"><thead><tr><th>Next release, median date</th><th>(a) Nov internal model ships</th><th>(b) Another checkpoint: median (80%)</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
-                const sc = F.scenario;
-                document.getElementById('aeci-scenario-note').innerHTML =
-                    `<strong>Scenario, not on the chart:</strong> by ${esc(day(sc.date))}, internal ${iv(sc.internal)} and released ${iv(sc.released)}. ` +
-                    `Beyond mid-2027 and above ${F.cap} this is a labelled scenario, not a tested forecast.`;
-                document.getElementById('aeci-forecast-what').innerHTML =
-                    `<strong>The forecast fans.</strong> ${esc(F.version)} (as of ${esc(day(F.asOf))}) is this site's statistical forecast of Anthropic's internal and released AECI frontier on this chart's scale; its code, method and two independent reviews live in <code>capability/aeci/</code> in this site's repository. ` +
-                    `Right of today it draws, for each frontier, a dashed median and 50% and 80% bands to ${esc(day(F.until))}, cut at ${F.cap}: the dark fan grows from the internal rings, the tan one from the line of released models. Diamonds on the date axis mark each family's next release at its median expected date; the table under the chart gives both cases, and Sonnet's number is low confidence. The zoomed panel under the chart shows the same forecast from mid-2025, with the 95% bands and each next release's two cases drawn above its diamond. ` +
-                    `End-2027 is a scenario only: internal ${iv(sc.internal)}, released ${iv(sc.released)}. Its five caveats, as the model states them:`;
-                document.getElementById('aeci-forecast-caveats').innerHTML = F.caveats.map(c => `<li>${esc(c)}</li>`).join('');
-            }
-
             const colors = { legacy: '#8a7f78', mythos: '#5b8a9a', fable: '#c09a5b', opus: '#9d7bb0', sonnet: '#d4836a', haiku: '#8fa882' };
             const OAI = '#a9adb1', OAI_INK = '#7f858b';
             const fmtDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-            // The main chart: all of the post's history, from mid-2023 (Claude 2, its earliest
-            // Claude point) to just past the forecast's end (display.main_chart_until), which
-            // also leaves the labels of the newest releases room to their right. Tall, with a
-            // wide right margin of dates: five released models, two converted ones and three
-            // internal-model rings sit in the last six months, and their labels need the room.
-            // Up to the fans' cap: above about 200 the index itself is not well defined.
-            const aeciAllDates = aeciDec4.points.concat(aeciInternal.points, aeciOpenAI.points, aeciConverted.points).map(p => p.date);
-            const AECI_MAIN = {
-                id: 'aeci',
-                frame: frame(800, UI.compact ? 860 : 720, { top: 60, right: 25, bottom: 55, left: 55 }),
-                minDate: new Date('2023-05-01T00:00:00'),
-                maxDate: dateDomainEnd(aeciForecast.until > '2027-07-15' ? aeciForecast.until : '2027-07-15', aeciAllDates),
-                minScore: 110, maxScore: Math.max(190, aeciForecast.cap), step: 10,
-                firstTick: '2023-07-01', tickStride: 6
-            };
-            // The zoomed forecast panel under it: the window, in one place. The x-range runs
-            // from mid-2025 to the forecast's end; the y-range from minScore to the cap, so the
-            // fans and the last year and a half of points fill the panel. (From 150, not 160:
-            // at 160 the panel's first eight months would be empty.)
-            const AECI_ZOOM = { from: '2025-07-01', to: '2027-06-30', minScore: 150 };
-            // Slot hints for the zoom panel's labels (placeLabels' `first`), by model name or,
-            // for a ring, its month as given; the placer still checks every one
-            const AECI_ZOOM_FIRST = {
-                // (none needed so far: the rings are placed first, the rest work around them)
-                desktop: {},
-                phone: {}
-            };
-            const AECI_ZOOM_PANEL = {
-                id: 'aeci-zoom', zoom: true, from: AECI_ZOOM.from,
-                frame: frame(800, UI.compact ? 600 : 540, { top: 34, right: 25, bottom: 55, left: 55 }),
-                minDate: new Date(AECI_ZOOM.from + 'T00:00:00'),
-                maxDate: new Date(AECI_ZOOM.to + 'T00:00:00'),
-                minScore: AECI_ZOOM.minScore, maxScore: aeciForecast.cap, step: 5,
-                firstTick: '2025-10-01', tickStride: 3
-            };
-            {
-                const mon = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-                document.getElementById('aeci-zoom-title').textContent = `Forecast, zoomed: ${mon(AECI_ZOOM.from)} – ${mon(AECI_ZOOM.to)}`;
+            // All of the post's history, from mid-2023 (Claude 2, its earliest Claude point) to
+            // just past the newest point. Tall: five released models, two converted ones and
+            // three internal-model rings sit in the last six months, and their labels need the
+            // room. On desktop the right margin is a gutter for the newest labels, past the axis.
+            const { W, H, pad } = frame(800, UI.compact ? 760 : 640, { top: 60, right: 95, bottom: 55, left: 55 });
+            const cw = W - pad.left - pad.right;
+            const ch = H - pad.top - pad.bottom;
+            const minDate = new Date('2023-05-01T00:00:00');
+            const allDates = aeciDec4.points.concat(aeciInternal.points, aeciOpenAI.points, aeciConverted.points).map(p => p.date);
+            const maxDate = dateDomainEnd('2027-01-15', allDates);
+            const dateRange = maxDate - minDate;
+            const minScore = 110, maxScore = 190, step = 10;
+
+            function x(dateStr) {
+                const d = new Date(dateStr + 'T00:00:00');
+                return pad.left + ((d - minDate) / dateRange) * cw;
+            }
+            function y(score) {
+                return pad.top + ch - ((score - minScore) / (maxScore - minScore)) * ch;
             }
 
-            // One panel of the chart. The main chart and the zoomed forecast panel under it
-            // are the same drawing at two ranges; P says which (see the two calls below).
-            function aeciPanel(P) {
-                const FC = aeciForecast;
-                const { W, H, pad } = P.frame;
-                const cw = W - pad.left - pad.right;
-                const ch = H - pad.top - pad.bottom;
-                const minDate = P.minDate, maxDate = P.maxDate;
-                const dateRange = maxDate - minDate;
-                const minScore = P.minScore, maxScore = P.maxScore, step = P.step;
-                const id = P.id, zoom = !!P.zoom;
-                // The zoom panel shows only what falls inside its window; the main chart, everything
-                const inView = p => !zoom || (p.date >= P.from && p.score >= minScore);
+            let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+            // Striped fill for the post's "other released models", as in Anthropic's figure
+            svg += '<defs>' + ['opus', 'mythos'].map(f =>
+                `<pattern id="aeci-stripe-${f}" patternUnits="userSpaceOnUse" width="3.2" height="3.2" patternTransform="rotate(45)">` +
+                `<rect width="3.2" height="3.2" fill="#fffdfa" /><line x1="0" y1="0" x2="0" y2="3.2" stroke="${colors[f]}" stroke-width="2.2" /></pattern>`).join('') + '</defs>';
 
-                function x(dateStr) {
-                    const d = new Date(dateStr + 'T00:00:00');
-                    return pad.left + ((d - minDate) / dateRange) * cw;
-                }
-                function y(score) {
-                    return pad.top + ch - ((score - minScore) / (maxScore - minScore)) * ch;
-                }
-
-                let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-                // Striped fill for the post's "other released models", as in Anthropic's figure
-                svg += '<defs>' + ['opus', 'mythos'].map(f =>
-                    `<pattern id="${id}-stripe-${f}" patternUnits="userSpaceOnUse" width="3.2" height="3.2" patternTransform="rotate(45)">` +
-                    `<rect width="3.2" height="3.2" fill="#fffdfa" /><line x1="0" y1="0" x2="0" y2="3.2" stroke="${colors[f]}" stroke-width="2.2" /></pattern>`).join('') + '</defs>';
-
-                for (let s = minScore; s <= maxScore; s += step) {
-                    const yPos = y(s);
-                    svg += `<line x1="${pad.left}" y1="${yPos}" x2="${W - pad.right}" y2="${yPos}" stroke="#e8d5c8" stroke-width="1" />`;
-                    svg += `<text x="${pad.left - 10}" y="${yPos + 4}" text-anchor="end" fill="#666" font-size="12">${s}</text>`;
-                }
-
-                const dateLabels = monthTicks(P.firstTick, maxDate, P.tickStride, minDate);
-                dateLabels.forEach(dl => {
-                    const xPos = x(dl.date);
-                    svg += `<line x1="${xPos}" y1="${pad.top}" x2="${xPos}" y2="${pad.top + ch}" stroke="#e8d5c8" stroke-width="1" stroke-dasharray="4,4" />`;
-                    svg += `<text x="${xPos}" y="${H - pad.bottom + 20}" text-anchor="middle" fill="#666" font-size="12">${dl.label}</text>`;
-                });
-
-                svg += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.5" />`;
-                svg += `<line x1="${pad.left}" y1="${pad.top + ch}" x2="${W - pad.right}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.5" />`;
-
-                // ---- aeci-v3.1 forecast fans: internal and released frontier, from today to
-                // display.main_chart_until, cut at display.cap. Drawn under the observed data and
-                // lighter than it: bands at low opacity, medians dashed. The internal fan is in the
-                // rings' ink, the released fan in the frontier line's colour. No 95% band on the
-                // main chart: with two fans overlapping it stopped being legible (its values are in
-                // the tooltips). The zoom panel has the room, and draws it faint.
-                const fcStart = FC.asOf;
-                const fmtMon = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-                const n1 = v => v.toFixed(1);
-                const FAN = {
-                    internal: { ink: '#3a3330', band95: 0.035, band80: 0.075, band50: 0.12, med: '#3a3330', medOp: 0.8, name: 'Internal frontier', now: FC.now.internal },
-                    released: { ink: '#a8968a', band95: 0.1, band80: 0.2, band50: 0.3, med: '#8f7b6e', medOp: 0.95, name: 'Released frontier', now: FC.now.released }
-                };
-                const capY = y(FC.cap), fx0 = x(fcStart), fx1 = x(FC.until);
-                const capShort = FC.capNote.split('. ')[0].replace(/\.?$/, '.');  // its first sentence: why the cut
-                svg += `<defs><clipPath id="${id}-fan-clip"><rect x="${fx0 - 1}" y="${capY}" width="${fx1 - fx0 + 2}" height="${y(minScore) - capY}" /></clipPath></defs>`;
-                const fanLines = [], fanSoft = [], fanMarks = [];
-                ['internal', 'released'].forEach(key => {
-                    const st = FAN[key], v0 = st.now.value;
-                    const rows = [{ date: fcStart, lo95: v0, lo80: v0, lo50: v0, median: v0, hi50: v0, hi80: v0, hi95: v0 }].concat(FC.fan[key]);
-                    const at = (q) => rows.map(r => [x(r.date), y(r.date === fcStart ? v0 : r[q])]);
-                    const band = (lo, hi) => 'M' + at(hi).map(p => p.join(',')).join(' L') + ' L' + at(lo).reverse().map(p => p.join(',')).join(' L') + ' Z';
-                    const h = FC.headline[key], hd = Object.keys(h);
-                    const lastRow = rows[rows.length - 1];
-                    const q = (r, a, b) => `${n1(r[a])}–${n1(r[b])}`;
-                    const base = `${st.name}, aeci-v3.1 forecast from today (${fmtDay(fcStart)}), on the post's scale. Starts at ${n1(v0)} (${st.now.model}). `;
-                    const tip80 = base + `80% band: ` + hd.map(d => `${fmtDay(d)} ${n1(h[d].lo80)}–${n1(h[d].hi80)}`).join('; ') +
-                        `. 95% band${zoom ? '' : ' (not drawn)'} at ${fmtDay(lastRow.date)}: ${q(lastRow, 'lo95', 'hi95')}. Cut at ${FC.cap} on the chart. ${key === 'internal' ? 'In backtests this forecast ran low (about 10 points at 12 months).' : 'An equal mix of a structural model and a simple trend model.'}`;
-                    const tip95 = base + `95% band at ${fmtDay(lastRow.date)}: ${q(lastRow, 'lo95', 'hi95')}; ` + hd.map(d => { const r = FC.fan[key].find(z => z.date === d); return `${fmtDay(d)} ${q(r, 'lo95', 'hi95')}`; }).join('; ') + `. Cut at ${FC.cap} on the chart.`;
-                    const tip50 = base + `50% band at ${fmtDay(lastRow.date)}: ${q(lastRow, 'lo50', 'hi50')}. Cut at ${FC.cap} on the chart.`;
-                    const tipMed = base + `Median: ` + hd.map(d => `${fmtDay(d)} ${n1(h[d].median)}`).join('; ') + `. A forecast, not data; values above ${FC.cap} are cut.`;
-                    svg += `<g clip-path="url(#${id}-fan-clip)">`;
-                    // Zoomed, the 95% band has room: drawn faint under the others, edged by a hairline
-                    if (zoom) svg += `<g><title>${tip95}</title><path d="${band('lo95', 'hi95')}" fill="${st.ink}" fill-opacity="${st.band95}" stroke="${st.med}" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="2 2" /></g>`;
-                    svg += `<g><title>${tip80}</title><path d="${band('lo80', 'hi80')}" fill="${st.ink}" fill-opacity="${st.band80}" stroke="none" /></g>`;
-                    svg += `<g><title>${tip50}</title><path d="${band('lo50', 'hi50')}" fill="${st.ink}" fill-opacity="${st.band50}" stroke="none" /></g>`;
-                    const med = at('median');
-                    svg += `<g><title>${tipMed}</title><path d="M${med.map(p => p.join(',')).join(' L')}" fill="none" stroke="${st.med}" stroke-opacity="${st.medOp}" stroke-width="1.7" stroke-dasharray="5 4" stroke-linecap="round" />` +
-                        `<path d="M${med.map(p => p.join(',')).join(' L')}" fill="none" stroke="transparent" stroke-width="8" /></g>`;
-                    svg += `</g>`;
-                    fanLines.push(med.map(([px, py]) => [px, Math.max(py, capY)]));
-                    // The band's box, a little inset: a label may sit on a band (it gets a halo) but not on a median
-                    const tops = at('hi80'), bots = at('lo80');
-                    for (let i = 1; i < rows.length; i++) {
-                        const top = Math.max(capY, Math.min(tops[i - 1][1], tops[i][1])), bot = Math.max(bots[i - 1][1], bots[i][1]);
-                        fanSoft.push({ x: tops[i - 1][0], y: top, w: tops[i][0] - tops[i - 1][0], h: bot - top });
-                    }
-                    // Held flat from the last observation to today: ties the fan to its ring or line
-                    const hx = x(st.now.date), hy = y(v0);
-                    svg += `<g><title>${st.name} today: ${n1(v0)} (${st.now.model}, ${fmtDay(st.now.date)}). The forecast starts here.</title>` +
-                        `<line x1="${hx}" y1="${hy}" x2="${fx0}" y2="${hy}" stroke="${st.med}" stroke-opacity="${st.medOp}" stroke-width="1.5" stroke-dasharray="1.5 2.5" stroke-linecap="round" /></g>`;
-                    // Where the median reaches the cap: a small marker on the cap line
-                    for (let i = 1; i < rows.length; i++) {
-                        const a = rows[i - 1], b = rows[i], va = a.date === fcStart ? v0 : a.median;
-                        if (va < FC.cap && b.median >= FC.cap) {
-                            const t = (FC.cap - va) / (b.median - va);
-                            const ta = new Date(a.date + 'T00:00:00').getTime(), tb = new Date(b.date + 'T00:00:00').getTime();
-                            const dc = new Date(ta + t * (tb - ta)).toISOString().slice(0, 10);
-                            const cx = x(dc), s = 4.5;
-                            const tip = `${st.name} median reaches ${FC.cap} around ${fmtMon(dc)}; the fan is cut here. ${capShort}`;
-                            svg += `<g><title>${tip}</title><path d="M${cx - s},${capY + 0.5} L${cx + s},${capY + 0.5} L${cx},${capY - s * 1.5} Z" fill="${st.med}" stroke="#fffdfa" stroke-width="1" /></g>`;
-                            fanMarks.push({ x: cx - s - 2, y: capY - s * 1.5 - 2, w: 2 * s + 4, h: s * 1.5 + 4 });
-                            break;
-                        }
-                    }
-                });
-                // Desktop: each fan named once, in open space beside it (phones use the legend)
-                if (!UI.compact) {
-                    const rl = FC.fan.released[FC.fan.released.length - 1], il = FC.fan.internal[FC.fan.internal.length - 1];
-                    // The internal label hugs the band's upper-left edge: it ends where the 80% band's top
-                    // reaches 10.5 points above today's value, and sits just above that
-                    const iv = FC.now.internal.value + 10.5;
-                    let ix = fx1;
-                    [{ date: fcStart, hi80: FC.now.internal.value }].concat(FC.fan.internal).some((r, i, a) => {
-                        if (i && a[i - 1].hi80 < iv && r.hi80 >= iv) {
-                            const t = (iv - a[i - 1].hi80) / (r.hi80 - a[i - 1].hi80);
-                            ix = x(a[i - 1].date) + t * (x(r.date) - x(a[i - 1].date));
-                            return true;
-                        }
-                        return false;
-                    });
-                    // The released label, on two lines, tucks in at the right edge just under the band's
-                    // lower edge at its own left end (the edge only rises to the right), clear of the
-                    // labels of the newest releases
-                    const fs = 11, lw = t => t.length * fs * 0.53;
-                    const relW = lw('Released'), relX = fx1 - relW;
-                    const relRows = [{ date: fcStart, lo80: FC.now.released.value }].concat(FC.fan.released);
-                    let relLo = FC.now.released.value;
-                    relRows.forEach((r, i) => {
-                        if (!i) return;
-                        const xa = x(relRows[i - 1].date), xb = x(r.date);
-                        if (relX >= xa && relX <= xb) relLo = relRows[i - 1].lo80 + (r.lo80 - relRows[i - 1].lo80) * (relX - xa) / (xb - xa);
-                    });
-                    const fl = [
-                        { lines: ['Internal forecast'], fill: FAN.internal.med, x: ix - 4, y: y(iv) + 4,
-                          tip: `Internal-frontier forecast (aeci-v3.1): median ${n1(il.median)} by ${fmtDay(il.date)} (80% ${n1(il.lo80)}–${n1(il.hi80)}), cut at ${FC.cap} on the chart.` },
-                        { lines: ['Released', 'forecast'], fill: FAN.released.med, x: fx1, y: y(relLo) + fs + 3,
-                          tip: `Released-frontier forecast (aeci-v3.1): median ${n1(rl.median)} by ${fmtDay(rl.date)} (80% ${n1(rl.lo80)}–${n1(rl.hi80)}), cut at ${FC.cap} on the chart.` }
-                    ];
-                    fl.forEach(l => {
-                        const w = Math.max(...l.lines.map(lw)), h = fs * 1.15 * l.lines.length, bx = l.x - w;
-                        svg += `<g><title>${l.tip}</title>` + l.lines.map((t, i) =>
-                            `<text x="${l.x}" y="${l.y + i * fs * 1.15}" text-anchor="end" font-size="${fs}" font-weight="600" font-style="italic" fill="${l.fill}">${t}</text>`).join('') +
-                            `<rect x="${bx}" y="${l.y - fs}" width="${w}" height="${h + 3}" fill="transparent" /></g>`;
-                        fanMarks.push({ x: bx - 2, y: l.y - fs - 2, w: w + 4, h: h + 6, hard: true });
-                    });
-                }
-                // The cap itself: a dashed rule over the forecast span, labelled above the plot
-                const capTip = `Forecast fans cut at ${FC.cap}. ${capShort} Beyond mid-2027 is a scenario, not a tested forecast.`;
-                svg += `<g><title>${capTip}</title><line x1="${fx0}" y1="${capY}" x2="${fx1}" y2="${capY}" stroke="#9a5a45" stroke-width="1.6" stroke-dasharray="3 2.5" />` +
-                    `<line x1="${fx0}" y1="${capY}" x2="${fx1}" y2="${capY}" stroke="transparent" stroke-width="9" /></g>`;
-                const capText = UI.compact ? `Fans cut at ${FC.cap}` : `Fans cut at ${FC.cap}: above it the index is not well defined`;
-                const capFs = 11, capW = capText.length * capFs * UI.k * 0.5;
-                svg += `<g><title>${capTip}</title><text x="${fx1}" y="${capY - 9 * UI.k}" text-anchor="end" font-size="${capFs}" font-weight="600" fill="#9a5a45">${capText}</text>` +
-                    `<rect x="${fx1 - capW}" y="${capY - 9 * UI.k - capFs * UI.k}" width="${capW}" height="${capFs * UI.k + 3}" fill="transparent" /></g>`;
-                fanMarks.push({ x: fx1 - capW - 3, y: capY - 9 * UI.k - capFs * UI.k - 2, w: capW + 6, h: capFs * UI.k + 6, hard: true });
-                fanMarks.push(...lineObstacles([[[fx0, capY], [fx1, capY]]]).map(b => ({ ...b, passable: true })));
-
-                // Next release per family, at its median expected date: a small diamond on the date
-                // axis (the values are in the table under the chart; on the plot they would crowd
-                // the rings). Sonnet hollow: its number is low confidence. Haiku is past the chart.
-                const axisY = pad.top + ch, rowEnds = [], nextMarks = [];
-                FC.next.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(r => {
-                    if (r.date > FC.until) return;
-                    const dx0 = x(r.date), s = 4.6 * (UI.compact ? 1.15 : 1), c = colors[r.family];
-                    // Dates a few days apart would overlap: each diamond takes the lowest free row,
-                    // rows stacking up from the axis
-                    let row = rowEnds.findIndex(e => e < dx0 - 2 * s - 1);
-                    if (row < 0) { row = rowEnds.length; rowEnds.push(0); }
-                    rowEnds[row] = dx0;
-                    const dx = dx0;
-                    const dy = row * (2 * s + 2.5);
-                    const cb = r.caseB;
-                    const tip = `Next ${r.label}: median release date ${fmtDay(r.date)} (10–90%: ${fmtDay(r.dateQ10)} – ${fmtDay(r.dateQ90)})` +
-                        (r.overlayDate ? `; ${fmtDay(r.overlayDate)} with the Opus judgement overlay` : '') + `. ` +
-                        (r.lowConfidence
-                            ? `(a) the Nov internal model shipping as ${r.label} is unlikely. (b) another checkpoint: ${n1(cb.median)} (80% ${n1(cb.lo80)}–${n1(cb.hi80)}), low confidence.`
-                            : `(a) if the Nov internal model ships: ${n1(r.caseA)}. (b) another checkpoint: ${n1(cb.median)} (80% ${n1(cb.lo80)}–${n1(cb.hi80)}).`) +
-                        ` aeci-v3.1, on the post's scale. See the table under the chart.`;
-                    const cy = axisY - dy;
-                    if (zoom) nextMarks.push({ r, dx, tip, c, cy, s });
-                    svg += `<g><title>${tip}</title><path d="M${dx},${cy - s} L${dx + s},${cy} L${dx},${cy + s} L${dx - s},${cy} Z" fill="${r.lowConfidence ? '#fffdfa' : c}" stroke="${c}" stroke-width="${r.lowConfidence ? 1.8 : 1}" />` +
-                        `<circle cx="${dx}" cy="${cy}" r="${s + 2}" fill="transparent" /></g>`;
-                    fanMarks.push({ x: dx - s - 1, y: cy - s - 1, w: 2 * s + 2, h: dy + 2 * s + 2 });
-                });
-                // Zoomed, each next release also shows its value above its diamond: case (b), another
-                // checkpoint, as a bar over its 80% range with a tick at the median (dashed for
-                // Sonnet, whose number is low confidence), and case (a), the November internal model
-                // shipping, as a small diamond at its value just left of the bar (none for Sonnet,
-                // where that case is unlikely). A faint dotted stem ties the marks to the date.
-                // Their numbers are in a key; Haiku, past the panel's end, is a line in it, no number.
-                const nextItems = [], nextLines = [];
-                if (zoom) {
-                    const off = UI.compact ? 3.6 : 7, ds = UI.compact ? 3 : 4.4, tw = UI.compact ? 3.6 : 7;
-                    nextMarks.forEach(({ r, dx, tip, c, cy, s }) => {
-                        const cb = r.caseB, yLo = y(cb.lo80), yHi = Math.max(y(cb.hi80), capY), ym = y(cb.median);
-                        const dash = r.lowConfidence ? ' stroke-dasharray="2.5 2"' : '';
-                        let g = `<line x1="${dx}" y1="${yLo + 2}" x2="${dx}" y2="${cy - s - 1}" stroke="${c}" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="1 2.5" />` +
-                            `<line x1="${dx}" y1="${yHi}" x2="${dx}" y2="${yLo}" stroke="${c}" stroke-opacity="0.85" stroke-width="${UI.compact ? 2 : 2.6}"${dash} />` +
-                            `<line x1="${dx - 1}" y1="${ym}" x2="${dx + tw}" y2="${ym}" stroke="${c}" stroke-width="2.6" />`;
-                        if (!r.lowConfidence) {
-                            const ax = dx - off, ay = y(r.caseA);
-                            g += `<path d="M${ax},${ay - ds} L${ax + ds},${ay} L${ax},${ay + ds} L${ax - ds},${ay} Z" fill="${c}" stroke="#fffdfa" stroke-width="0.8" />`;
-                        }
-                        // A wide transparent target over the whole mark, under the placer's own
-                        g += `<rect x="${dx - off - ds - 1}" y="${yHi - 2}" width="${off + ds + tw + 2}" height="${yLo - yHi + 4}" fill="transparent" />`;
-                        svg += `<g><title>${tip}</title>${g}</g>`;
-                        nextLines.push([[dx, yHi], [dx, yLo]], [[dx, ym], [dx + tw, ym]]);
-                        // The placer's dot rules keep labels and connectors off the marks; their
-                        // numbers go in the key below, so the marks themselves stay unlabelled
-                        nextItems.push({ px: dx, py: ym, color: c, series: 'next', name: r.label, value: '', tip, nolabel: true, r: 4, hit: 6, z: 5 });
-                    });
-                    // The key, in the empty top-left corner: one line per family, in date order, in
-                    // its colour, each with the mark's tooltip. Haiku's is a note: no number.
-                    const md = d => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-                    const hk = FC.haiku;
-                    const hTip = `Next Haiku: median release date ${fmtDay(hk.date)}${hk.date > AECI_ZOOM.to ? ', past this panel' : ''}. No AECI number: at its release a Haiku has sat below the released frontier by a median of about ${Math.round(hk.offset.median)} points (80% ${n1(hk.offset.lo80)}–${n1(hk.offset.hi80)}, from ${hk.nObserved} observations). aeci-v3.1.`;
-                    const keyRows = [{ t: UI.compact ? 'Next release: (a) · (b)' : 'Next release (median date): (a) · (b)', fill: '#7a6a60', weight: 600,
-                        tip: 'Next release per family at its median expected date. (a): the November internal model ships, at 186.3. (b): another checkpoint ships, median and 80% range. aeci-v3.1, on the post\'s scale; the table under the chart has the same numbers.' }]
-                        .concat(nextMarks.map(({ r, tip, c }) => ({
-                            // (Phones: shorter, to stay clear of the fans)
-                            t: UI.compact ? `${r.label.split(' ')[0]} ${md(r.date)}: ` + (r.lowConfidence ? `${n1(r.caseB.median)}, low conf.` : `${n1(r.caseA)} · ${n1(r.caseB.median)}`)
-                                : `${r.label.split(' ')[0]}, ${md(r.date)}: ` + (r.lowConfidence ? `b ${n1(r.caseB.median)}, low confidence` : `a ${n1(r.caseA)} · b ${n1(r.caseB.median)}`),
-                            fill: c, weight: 600, tip })))
-                        .concat([{ t: UI.compact ? `Haiku ${md(hk.date)}: no number` : `Haiku, ${md(hk.date)}${hk.date > AECI_ZOOM.to ? ' (past the panel)' : ''}: no number, ~${Math.round(hk.offset.median)} below`, fill: colors.haiku, weight: 600, tip: hTip }]);
-                    const kFs = UI.compact ? 9.5 : 10.5, kx = pad.left + 10;
-                    keyRows.forEach((row, i) => {
-                        const ky = pad.top + (14 + i * (kFs + 3.5)) * UI.k;
-                        const w = row.t.length * kFs * UI.k * 0.5, kb = annotationBox(kx + w, ky, row.t, kFs);
-                        svg += `<g><title>${row.tip}</title><text x="${kx}" y="${ky}" font-size="${kFs}" font-weight="${row.weight}" fill="${row.fill}"${i ? '' : ' font-style="italic"'}>${row.t}</text>` +
-                            `<rect x="${kx}" y="${kb.y}" width="${w}" height="${kb.h}" fill="transparent" /></g>`;
-                        fanMarks.push({ x: kx - 3, y: kb.y - 2, w: w + 6, h: kb.h + 4, hard: true });
-                    });
-                }
-
-                // One neutral line through the post's "top released models", in public-date
-                // order, as the figure joins that series; the striped "other released" points
-                // stay off it. It leads the eye only: it is not Anthropic's fitted trend.
-                const pts = aeciDec4.points.slice().sort((a, b) => a.date < b.date ? -1 : 1);
-                const top = pts.filter(p => p.series === 'top');
-                const lineSegPoints = [top.map(p => [x(p.date), y(p.score)])];
-                const pathD = top.map((p, i) => (i === 0 ? 'M' : 'L') + `${x(p.date)},${y(p.score)}`).join(' ');
-                // (Zoomed, the line runs in from below and the left: clipped to the plot)
-                if (zoom) svg += `<defs><clipPath id="${id}-plot-clip"><rect x="${pad.left}" y="${pad.top}" width="${cw}" height="${ch}" /></clipPath></defs>`;
-                svg += `<path d="${pathD}" fill="none" stroke="#b8a99d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"${zoom ? ` clip-path="url(#${id}-plot-clip)"` : ''} />`;
-
-                // Marks are drawn back to front: OpenAI context, converted, striped, the line's
-                // dots. Labels are placed in the opposite order of importance: the line first,
-                // then (desktop only) striped, converted and the few OpenAI names Anthropic prints.
-                const labelItems = [], otherItems = [], convItems = [], oaiItems = [];
-                // Desktop slot hints for the crowded top-right corner (placeLabels' `first`): the
-                // newest labels go out to the free column right of the data, each connector
-                // threading between the marks; the placer still checks every one.
-                const FIRST = zoom ? (UI.compact ? AECI_ZOOM_FIRST.phone : AECI_ZOOM_FIRST.desktop) : UI.compact ? {
-                    // Phone: both newest labels to the left, stacked, each connector level:
-                    // Fable 5.2's passes above Opus 5.5 and below the September ring, Opus 5.5's
-                    // between the September and August rings
-                    'Fable 5.2': [[-29, 0, 'end']],
-                    'Opus 5.5': [[-21, 6, 'end']]
-                } : {
-                    // (Fable 5.2 goes below-right: the forecast's medians start just right of its dot)
-                    'Fable 5.2': [[14, 18, 'start']],
-                    'Fable 5.1': [[40, 16, 'start']],
-                    'Opus 5.5': [[-30, -52, 'end']],
-                    'Opus 5': [[14, 31, 'start']],
-                    'Haiku 5.5': [[27, 3, 'start']],
-                    'Fable 5': [[-6, -16, 'end'], [-9, -30, 'end']]
-                };
-
-                // OpenAI: small grey dots, never joined. Labelled only where Anthropic's own
-                // figure labels them (GPT-4, o1, GPT-5, GPT-6.2 Astra), only on desktop and
-                // only where there is a clean slot.
-                aeciOpenAI.points.forEach(p => {
-                    if (!inView(p)) return;
-                    const px = x(p.date), py = y(p.score);
-                    const tip = `${p.model} (OpenAI) — AECI ${p.score.toFixed(1)}, from Anthropic's December 4, 2026 post (Figure 2, "OpenAI: top released models"), at OpenAI's public settings. ` +
-                        `Not like-for-like with the Claude points, which are at Anthropic's best internal settings (Anthropic's caption). Drawn at the post's date, ${p.month} (about ${fmtDay(p.date)}).`;
-                    svg += `<circle cx="${px}" cy="${py}" r="3.3" fill="${OAI}" stroke="#fffdfa" stroke-width="1"><title>${tip}</title></circle>`;
-                    const lab = !UI.compact && p.labelled_by_anthropic;
-                    oaiItems.push({ px, py, color: OAI_INK, series: 'oai-' + p.model, name: p.model, value: p.score.toFixed(1), tip,
-                        nolabel: !lab, optional: true, hit: 5, z: 3, r: 4.3, prefer: 'below' });
-                });
-
-                // Converted: hollow, in the family colour. This site's conversion, not Anthropic's.
-                const mp = aeciConverted.mapping;
-                aeciConverted.points.forEach(p => {
-                    if (!inView(p)) return;
-                    const px = x(p.date), py = y(p.score), color = colors[p.fam];
-                    const name = p.label || p.model;
-                    const tip = `${name} — about ${p.score.toFixed(1)} ±${p.pm.toFixed(1)}: converted from the November 6 card fit (${p.nov6.toFixed(1)}) to the post's scale, ±${p.pm.toFixed(1)}. ` +
-                        `This site's conversion, not Anthropic's figure: the post does not plot ${name}.` +
-                        (p.nov6_pm ? ` The November 6 value is itself this site's estimate (±${p.nov6_pm.toFixed(1)}) from the ${name} card's own fit, not a value the November 6 card prints.` : '') +
-                        ` Mapping: two joined straight pieces (hinge at ${mp.hinge}), fitted on the ${mp.n} models both scales score; RMSE ${mp.rmse.toFixed(2)}, largest miss ${mp.max_residual.toFixed(2)} (${mp.max_residual_model}). ` +
-                        `Plotted at public release, ${fmtDay(p.date)}.`;
-                    svg += `<circle cx="${px}" cy="${py}" r="4.6" fill="#fffdfa" stroke="${color}" stroke-width="1.9"><title>${tip}</title></circle>`;
-                    convItems.push({ px, py, color, series: 'conv-' + p.model, name, value: '≈' + p.score.toFixed(1), tip,
-                        nolabel: UI.compact, optional: true, hit: 7, z: 2, r: 4.6, first: UI.compact ? undefined : FIRST[p.model] });
-                });
-
-                pts.forEach(p => {
-                    if (!inView(p)) return;
-                    const px = x(p.date), py = y(p.score), color = colors[p.fam];
-                    const name = p.label || p.model;
-                    const other = p.series === 'other';
-                    const when = p.post_date_basis === 'public release'
-                        ? `Public release ${fmtDay(p.date)}; the post also dates ${p.post_label} at public release`
-                        : `Plotted at public release, ${fmtDay(p.date)}. The post dates it at internal release: ${p.internal_month} (its x coordinate is about ${fmtDay(p.internal_date)})`;
-                    let tip = `${name} — AECI ${p.score.toFixed(1)}, Anthropic's figure from its December 4, 2026 post (Figure 2, "Anthropic: ${other ? 'other' : 'top'} released models"${p.post_label !== name ? `, as "${p.post_label}"` : ''}), at best internal settings. ${when}`;
-                    if (p.earlier_internal_version) tip += `. The post's value is from an earlier internal version of ${name}, not the released model`;
-                    // The card's own value on its November 6 fit, where it has one: tabled values are
-                    // also in the refit-drift panel; figure reads and the anchor are not
-                    if (p.nov6 != null) {
-                        if (p.nov6_basis.startsWith('card table')) tip += `. November 6 card fit, a different scale: ${p.nov6}${/Mythos/.test(p.nov6_basis) ? ` (${p.nov6_basis.replace('card table, ', '')}, the restricted twin)` : ''}; see the refit-drift panel`;
-                        else if (p.nov6_basis.startsWith('anchor')) tip += `. 130 by definition on the system cards' fits, where it is an anchor`;
-                        else tip += `. November 6 card fit, a different scale: about ${p.nov6}, read off the card's figure`;
-                    }
-                    tip += '.';
-                    if (other) {
-                        otherItems.push({ px, py, color, series: 'other-' + p.model, name, value: p.score.toFixed(1), tip, prefer: 'below',
-                            nolabel: UI.compact, hit: 8, z: 1, r: 5.4,
-                            mark: `<circle cx="${px}" cy="${py}" r="5.4" fill="url(#${id}-stripe-${p.fam})" stroke="${color}" stroke-width="1.8"><title>${tip}</title></circle>` });
-                    } else {
-                        // Desktop: Opus 5.5 sits almost directly under the September ring, so a label
-                        // above would run its connector through the ring. It goes below-right, and
-                        // Fable 5.2's to the right of its own dot, clear of both
-                        const first = FIRST[p.model];
-                        labelItems.push({ px, py, color, name, value: p.score.toFixed(1) + (p.earlier_internal_version ? '*' : ''), tip, first, r: 5, hit: 8,
-                            mark: `<circle cx="${px}" cy="${py}" r="5" fill="${color}" stroke="white" stroke-width="2"><title>${tip}</title></circle>` });
-                        // The newest release shares its date with the November ring, so its label
-                        // goes below and is placed first: a label above would run its leader
-                        // through the ring
-                        if (p === top[top.length - 1]) labelItems.unshift(Object.assign(labelItems.pop(), UI.compact ? { prefer: 'below' } : {}));
-                    }
-                });
-                otherItems.forEach(it => { svg += it.mark; });
-                labelItems.forEach(it => { svg += it.mark; });
-
-                // Anthropic's internal models: double rings, as in Anthropic's own figure. Off the
-                // line and on their internal-deployment dates; same scale as the released points.
-                // Rings are `hard` obstacles: no label and no connector may cross one.
-                const ref = Object.fromEntries(aeciDec4.points.map(r => [r.post_label, r]));
-                const intItems = [], ringObstacles = [], ringItems = [];
-                const ringPad = 7.5;
-                aeciInternal.points.forEach(p => {
-                    const px = x(p.date), py = y(p.score), ink = '#3a3330';
-                    const f52 = ref['Fable 5.2'];
-                    const tip = `${p.label}: an unreleased, unnamed Anthropic internal model, not a released product. ` +
-                        `AECI ${p.score.toFixed(1)} from Anthropic's December 4, 2026 post (Figure 2), the same scale as the released points here; at best internal settings. ` +
-                        `Dated at internal deployment, ${p.date_given} (month as given; drawn at about ${fmtDay(p.date)}), where released points here sit at public release. ` +
-                        `For comparison, Fable 5.2 is ${f52.score.toFixed(1)}, internal ${f52.internal_month}, public ${fmtDay(f52.date)}`;
-                    svg += `<g><title>${tip}</title><circle cx="${px}" cy="${py}" r="6.4" fill="#fffdfa" stroke="${ink}" stroke-width="1.6" /><circle cx="${px}" cy="${py}" r="3.2" fill="none" stroke="${ink}" stroke-width="1.6" /></g>`;
-                    // Zoomed, there is room for the placer to label the rings like any other mark
-                    // (phones: the newest only); its dot rules keep labels and connectors off them
-                    if (zoom) {
-                        ringItems.push({ px, py, color: ink, series: 'ring', name: `Internal ${p.date_given.slice(0, 3)}`, value: p.score.toFixed(1), tip,
-                            first: FIRST[p.date_given], r: 7, hit: 7, z: 4 });
-                        return;
-                    }
-                    ringObstacles.push({ x: px - ringPad, y: py - ringPad, w: 2 * ringPad, h: 2 * ringPad, hard: true });
-                    // Also a mark to the placer: no label may sit nearer a ring than its own dot
-                    // without a connector, and no connector may cross one. The placer draws its
-                    // tap target too.
-                    ringItems.push({ px, py, color: ink, series: 'ring-' + p.date, name: p.label, value: p.score.toFixed(1), tip, nolabel: true, r: 7, hit: 7, z: 4 });
-                    intItems.push({ px, py, ink, mon: p.date_given.slice(0, 3), value: p.score.toFixed(1), tip });
-                });
-                // The rings sit in a tight cluster above the released points, so their labels are
-                // set by hand and the placer works the released labels around them. Phones label
-                // the newest ring only, as they do every series.
-                const ringFs = (UI.compact ? 9.5 : 11) * UI.k, ringW = ringFs * (UI.compact ? 0.6 : 0.565);
-                intItems.forEach((it, i) => {
-                    const newest = i === intItems.length - 1;
-                    if (UI.compact && !newest) return;
-                    const text = UI.compact ? `Internal, ${it.mon} ${it.value}` : `${it.mon} · ${it.value}`, tw = text.length * ringW;
-                    // Desktop: the earliest ring's label to its left, the later ones' to their
-                    // right. Phone: the one label above its ring. Kept inside the frame.
-                    // (Desktop: the newest above too, since the forecast's flat start runs out to its right.)
-                    const above = UI.compact || newest, ty = above ? it.py - 11 * UI.k : i === 0 ? it.py - 8 : it.py + 4 * UI.k;
-                    // (Phone, and the newest ring on desktop: ending just past the ring, clear of the
-                    // forecast fan that starts to its right.)
-                    const left = Math.min(UI.compact || newest ? it.px + (UI.compact ? 1 : 8) - tw : above ? it.px - tw / 2 : i === 0 ? it.px - 9 - tw : it.px + 10 * UI.k, W - 4 - tw);
-                    svg += `<text x="${left}" y="${ty}" text-anchor="start" font-size="${ringFs}" font-weight="700" fill="${it.ink}" stroke="#fffdfa" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><title>${it.tip}</title>${text}</text>`;
-                    ringObstacles.push({ x: left - 2, y: ty - ringFs - 4, w: tw + 4, h: ringFs + 8, hard: true });
-                });
-
-                // Placement order is priority: the line's labels, then striped, converted and
-                // OpenAI, each only where the earlier ones left room. Every mark keeps a tap
-                // target; small marks' targets sit on top so a big neighbour never hides them.
-                // (Zoomed, the rings and the next releases come right after the line.)
-                const items = zoom ? ringItems.concat(labelItems, nextItems, otherItems, convItems, oaiItems)
-                                   : labelItems.concat(otherItems, convItems, oaiItems, ringItems);
-                items.forEach(it => { it.strict = true; });
-                svg += placeLabels(items, { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch },
-                    lineObstacles(lineSegPoints).concat(ringObstacles, lineObstacles(fanLines).map(b => ({ ...b, passable: true })), lineObstacles(nextLines), fanMarks), fanSoft);
-
-                svg += '</svg>';
-                return svg;
+            for (let s = minScore; s <= maxScore; s += step) {
+                const yPos = y(s);
+                svg += `<line x1="${pad.left}" y1="${yPos}" x2="${W - pad.right}" y2="${yPos}" stroke="#e8d5c8" stroke-width="1" />`;
+                svg += `<text x="${pad.left - 10}" y="${yPos + 4}" text-anchor="end" fill="#666" font-size="12">${s}</text>`;
             }
 
-            setSvg('aeci-chart', aeciPanel(AECI_MAIN));
-            setSvg('aeci-zoom-chart', aeciPanel(AECI_ZOOM_PANEL));
-            renderAeciForecastExtras();
+            const dateLabels = monthTicks('2023-07-01', maxDate, 6, minDate);
+            dateLabels.forEach(dl => {
+                const xPos = x(dl.date);
+                svg += `<line x1="${xPos}" y1="${pad.top}" x2="${xPos}" y2="${pad.top + ch}" stroke="#e8d5c8" stroke-width="1" stroke-dasharray="4,4" />`;
+                svg += `<text x="${xPos}" y="${H - pad.bottom + 20}" text-anchor="middle" fill="#666" font-size="12">${dl.label}</text>`;
+            });
+
+            svg += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.5" />`;
+            svg += `<line x1="${pad.left}" y1="${pad.top + ch}" x2="${W - pad.right}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.5" />`;
+
+            // One neutral line through the post's "top released models", in public-date
+            // order, as the figure joins that series; the striped "other released" points
+            // stay off it. It leads the eye only: it is not Anthropic's fitted trend.
+            const pts = aeciDec4.points.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+            const top = pts.filter(p => p.series === 'top');
+            const lineSegPoints = [top.map(p => [x(p.date), y(p.score)])];
+            const pathD = top.map((p, i) => (i === 0 ? 'M' : 'L') + `${x(p.date)},${y(p.score)}`).join(' ');
+            svg += `<path d="${pathD}" fill="none" stroke="#b8a99d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />`;
+
+            // Marks are drawn back to front: OpenAI context, converted, striped, the line's
+            // dots. Labels are placed in the opposite order of importance: the line first,
+            // then (desktop only) striped, converted and the few OpenAI names Anthropic prints.
+            const labelItems = [], otherItems = [], convItems = [], oaiItems = [];
+            // Slot hints for the crowded top-right corner (placeLabels' `first`): the newest
+            // labels go out to open space (the gutter on desktop, the left on phones), each
+            // connector threading between the marks; the placer still checks every one.
+            const FIRST = UI.compact ? {
+                // Phone: both newest labels to the left, stacked, each connector level:
+                // Fable 5.2's passes above Opus 5.5 and below the September ring, Opus 5.5's
+                // between the September and August rings
+                'Fable 5.2': [[-29, 0, 'end']],
+                'Opus 5.5': [[-21, 6, 'end']]
+            } : {
+                // Desktop: Fable 5.2 and Fable 5.1 go out to the gutter right of the axis, under
+                // the two newest rings' labels, each connector running level between the marks;
+                // Opus 5.5 goes up-left, between the September ring and the August ring's label
+                'Fable 5.2': [[14, 8, 'start']],
+                'Fable 5.1': [[50, 8, 'start']],
+                'Opus 5.5': [[-12, -10, 'end']],
+                // and Opus 5 under them, its connector passing over Haiku 5.5, whose own label
+                // sits below-right of its dot
+                'Opus 5': [[69, 20, 'start']],
+                'Haiku 5.5': [[14, 40, 'start']]
+            };
+
+            // OpenAI: small grey dots, never joined. Labelled only where Anthropic's own
+            // figure labels them (GPT-4, o1, GPT-5, GPT-6.2 Astra), only on desktop and
+            // only where there is a clean slot.
+            aeciOpenAI.points.forEach(p => {
+                const px = x(p.date), py = y(p.score);
+                const tip = `${p.model} (OpenAI) — AECI ${p.score.toFixed(1)}, from Anthropic's December 4, 2026 post (Figure 2, "OpenAI: top released models"), at OpenAI's public settings. ` +
+                    `Not like-for-like with the Claude points, which are at Anthropic's best internal settings (Anthropic's caption). Drawn at the post's date, ${p.month} (about ${fmtDay(p.date)}).`;
+                svg += `<circle cx="${px}" cy="${py}" r="3.3" fill="${OAI}" stroke="#fffdfa" stroke-width="1"><title>${tip}</title></circle>`;
+                const lab = !UI.compact && p.labelled_by_anthropic;
+                oaiItems.push({ px, py, color: OAI_INK, series: 'oai-' + p.model, name: p.model, value: p.score.toFixed(1), tip,
+                    nolabel: !lab, optional: true, hit: 5, z: 3, r: 4.3, prefer: 'below', first: FIRST[p.model] });
+            });
+
+            // Converted: hollow, in the family colour. This site's conversion, not Anthropic's.
+            const mp = aeciConverted.mapping;
+            aeciConverted.points.forEach(p => {
+                const px = x(p.date), py = y(p.score), color = colors[p.fam];
+                const name = p.label || p.model;
+                const tip = `${name} — about ${p.score.toFixed(1)} ±${p.pm.toFixed(1)}: converted from the November 6 card fit (${p.nov6.toFixed(1)}) to the post's scale, ±${p.pm.toFixed(1)}. ` +
+                    `This site's conversion, not Anthropic's figure: the post does not plot ${name}.` +
+                    (p.nov6_pm ? ` The November 6 value is itself this site's estimate (±${p.nov6_pm.toFixed(1)}) from the ${name} card's own fit, not a value the November 6 card prints.` : '') +
+                    ` Mapping: two joined straight pieces (hinge at ${mp.hinge}), fitted on the ${mp.n} models both scales score; RMSE ${mp.rmse.toFixed(2)}, largest miss ${mp.max_residual.toFixed(2)} (${mp.max_residual_model}). ` +
+                    `Plotted at public release, ${fmtDay(p.date)}.`;
+                svg += `<circle cx="${px}" cy="${py}" r="4.6" fill="#fffdfa" stroke="${color}" stroke-width="1.9"><title>${tip}</title></circle>`;
+                convItems.push({ px, py, color, series: 'conv-' + p.model, name, value: '≈' + p.score.toFixed(1), tip,
+                    nolabel: UI.compact, optional: true, hit: 7, z: 2, r: 4.6, first: UI.compact ? undefined : FIRST[p.model] });
+            });
+
+            pts.forEach(p => {
+                const px = x(p.date), py = y(p.score), color = colors[p.fam];
+                const name = p.label || p.model;
+                const other = p.series === 'other';
+                const when = p.post_date_basis === 'public release'
+                    ? `Public release ${fmtDay(p.date)}; the post also dates ${p.post_label} at public release`
+                    : `Plotted at public release, ${fmtDay(p.date)}. The post dates it at internal release: ${p.internal_month} (its x coordinate is about ${fmtDay(p.internal_date)})`;
+                let tip = `${name} — AECI ${p.score.toFixed(1)}, Anthropic's figure from its December 4, 2026 post (Figure 2, "Anthropic: ${other ? 'other' : 'top'} released models"${p.post_label !== name ? `, as "${p.post_label}"` : ''}), at best internal settings. ${when}`;
+                if (p.earlier_internal_version) tip += `. The post's value is from an earlier internal version of ${name}, not the released model`;
+                // The card's own value on its November 6 fit, where it has one: tabled values are
+                // also in the refit-drift panel; figure reads and the anchor are not
+                if (p.nov6 != null) {
+                    if (p.nov6_basis.startsWith('card table')) tip += `. November 6 card fit, a different scale: ${p.nov6}${/Mythos/.test(p.nov6_basis) ? ` (${p.nov6_basis.replace('card table, ', '')}, the restricted twin)` : ''}; see the refit-drift panel`;
+                    else if (p.nov6_basis.startsWith('anchor')) tip += `. 130 by definition on the system cards' fits, where it is an anchor`;
+                    else tip += `. November 6 card fit, a different scale: about ${p.nov6}, read off the card's figure`;
+                }
+                tip += '.';
+                if (other) {
+                    otherItems.push({ px, py, color, series: 'other-' + p.model, name, value: p.score.toFixed(1), tip, prefer: 'below',
+                        nolabel: UI.compact, hit: 8, z: 1, r: 5.4, first: FIRST[p.model],
+                        mark: `<circle cx="${px}" cy="${py}" r="5.4" fill="url(#aeci-stripe-${p.fam})" stroke="${color}" stroke-width="1.8"><title>${tip}</title></circle>` });
+                } else {
+                    labelItems.push({ px, py, color, name, value: p.score.toFixed(1) + (p.earlier_internal_version ? '*' : ''), tip, first: FIRST[p.model], r: 5, hit: 8,
+                        mark: `<circle cx="${px}" cy="${py}" r="5" fill="${color}" stroke="white" stroke-width="2"><title>${tip}</title></circle>` });
+                    // The newest release shares its date with the November ring, so its label
+                    // is placed first: a label above would run its leader through the ring
+                    if (p === top[top.length - 1]) labelItems.unshift(Object.assign(labelItems.pop(), UI.compact ? { prefer: 'below' } : {}));
+                }
+            });
+            otherItems.forEach(it => { svg += it.mark; });
+            labelItems.forEach(it => { svg += it.mark; });
+
+            // Anthropic's internal models: double rings, as in Anthropic's own figure. Off the
+            // line and on their internal-deployment dates; same scale as the released points.
+            // Rings are `hard` obstacles: no label and no connector may cross one.
+            const ref = Object.fromEntries(aeciDec4.points.map(r => [r.post_label, r]));
+            const intItems = [], ringObstacles = [], ringItems = [];
+            const ringPad = 7.5;
+            aeciInternal.points.forEach(p => {
+                const px = x(p.date), py = y(p.score), ink = '#3a3330';
+                const f52 = ref['Fable 5.2'];
+                const tip = `${p.label}: an unreleased, unnamed Anthropic internal model, not a released product. ` +
+                    `AECI ${p.score.toFixed(1)} from Anthropic's December 4, 2026 post (Figure 2), the same scale as the released points here; at best internal settings. ` +
+                    `Dated at internal deployment, ${p.date_given} (month as given; drawn at about ${fmtDay(p.date)}), where released points here sit at public release. ` +
+                    `For comparison, Fable 5.2 is ${f52.score.toFixed(1)}, internal ${f52.internal_month}, public ${fmtDay(f52.date)}`;
+                svg += `<g><title>${tip}</title><circle cx="${px}" cy="${py}" r="6.4" fill="#fffdfa" stroke="${ink}" stroke-width="1.6" /><circle cx="${px}" cy="${py}" r="3.2" fill="none" stroke="${ink}" stroke-width="1.6" /></g>`;
+                ringObstacles.push({ x: px - ringPad, y: py - ringPad, w: 2 * ringPad, h: 2 * ringPad, hard: true });
+                // Also a mark to the placer: no label may sit nearer a ring than its own dot
+                // without a connector, and no connector may cross one. The placer draws its
+                // tap target too.
+                ringItems.push({ px, py, color: ink, series: 'ring-' + p.date, name: p.label, value: p.score.toFixed(1), tip, nolabel: true, r: 7, hit: 7, z: 4 });
+                intItems.push({ px, py, ink, mon: p.date_given.slice(0, 3), value: p.score.toFixed(1), tip });
+            });
+            // The rings sit in a tight cluster above the released points, so their labels are
+            // set by hand and the placer works the released labels around them. Phones label
+            // the newest ring only, as they do every series.
+            const ringFs = (UI.compact ? 9.5 : 11) * UI.k, ringW = ringFs * (UI.compact ? 0.6 : 0.565);
+            intItems.forEach((it, i) => {
+                const newest = i === intItems.length - 1;
+                if (UI.compact && !newest) return;
+                const text = UI.compact ? `Internal, ${it.mon} ${it.value}` : `${it.mon} · ${it.value}`, tw = text.length * ringW;
+                // Desktop: the two newest rings' labels to their right, towards the gutter; any
+                // earlier ones to their left. Phone: the one label above its ring, ending just
+                // past it. Kept inside the frame.
+                const right = !UI.compact && i >= intItems.length - 2;
+                const ty = UI.compact ? it.py - 11 * UI.k : it.py + 4;
+                const left = Math.min(UI.compact ? it.px + 1 - tw : right ? it.px + 10 : it.px - 10 - tw, W - 4 - tw);
+                svg += `<text x="${left}" y="${ty}" text-anchor="start" font-size="${ringFs}" font-weight="700" fill="${it.ink}" stroke="#fffdfa" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><title>${it.tip}</title>${text}</text>`;
+                ringObstacles.push({ x: left - 2, y: ty - ringFs - 4, w: tw + 4, h: ringFs + 8, hard: true });
+            });
+
+            // Placement order is priority: the line's labels, then striped, converted and
+            // OpenAI, each only where the earlier ones left room. Every mark keeps a tap
+            // target; small marks' targets sit on top so a big neighbour never hides them.
+            const items = labelItems.concat(otherItems, convItems, oaiItems, ringItems);
+            items.forEach(it => { it.strict = true; });
+            svg += placeLabels(items, { x: pad.left - 2, y: 4, w: W - pad.left - 2, h: pad.top + ch }, lineObstacles(lineSegPoints).concat(ringObstacles));
+
+            svg += '</svg>';
+            setSvg('aeci-chart', svg);
             // The frontier-steps waterfall reads the same generated series (aeciDec4)
             renderAeciStepsChart(aeciDec4.points, aeciInternal.points);
         }
@@ -5987,42 +5315,6 @@
             chartTip.hidden = true;
             renderCharts();
         });
-    </script>
-    <script>
-        // Headline numbers from the statistical forecaster (forecast/output/forecast.json,
-        // written by forecast/live.py). The page still works if the file is missing.
-        (function () {
-            const box = document.getElementById('stat-forecast-rows');
-            // Without the statistical forecast, the EWMA list is the only estimate: show it.
-            const showEwma = () => {
-                const b = document.querySelector('[aria-controls="ewma-estimate"]');
-                if (b && b.getAttribute('aria-expanded') !== 'true' && document.getElementById('stat-forecast').hidden) b.click();
-            };
-            if (!box || !window.fetch) { showEwma(); return; }
-            const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-            const fmt = s => s && s[0] !== '>' ? MON[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8)) : 'later';
-            fetch('forecast/output/forecast.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(F => {
-                if (!F) { showEwma(); return; }
-                window.__statForecast = F;
-                if (typeof renderPaceForecastNote === 'function') renderPaceForecastNote();
-                if (typeof renderReleaseCalendar === 'function') {
-                    try { renderReleaseCalendar(); } catch (e) { window.__statForecast = null; renderReleaseCalendar(); }
-                }
-                const C2 = F.checkpoints ? F.checkpoints[1] : null;
-                const rows = ['fable', 'opus', 'sonnet', 'haiku', 'mythos'].map(f => {
-                    const t = F.targets[f].with_signals;
-                    const p = C2 && t.by ? t.by[C2] : t.by_dec31;
-                    return '<span style="display:inline-block;margin-right:14px;white-space:nowrap"><b>' + f[0].toUpperCase() + f.slice(1) +
-                        '</b> ' + Math.round(100 * p) + '% by ' + (C2 ? fmt(C2) : 'Dec 31') + ' &middot; median ' + fmt(t.median) + '</span>';
-                });
-                box.innerHTML = rows.join('') + '<div style="color:#8a7565;font-size:0.9em;margin-top:4px">As of ' + fmt(F.as_of) + '</div>';
-                document.getElementById('stat-forecast').hidden = false;
-                return fetch('forecast/output/voice_forecast.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(V => {
-                    const a = V && V.rungs && V.rungs.A, h = a && !a.resolved && V.horizons[V.horizons.length - 1], b = h && a.by[h];
-                    if (b) box.insertAdjacentHTML('beforeend', '<div style="margin-top:4px"><b>Voice model</b> (an Anthropic-built speech model) ' + Math.round(100 * b.final) + '% by ' + fmt(h) + ', ' + h.slice(0, 4) + ', range ' + Math.round(100 * b.low) + '&ndash;' + Math.round(100 * b.high) + '% &middot; <a href="release-forecast.html#h-voice">details</a></div>');
-                });
-            }).catch(showEwma);
-        })();
     </script>
 </body>
 </html>

@@ -19,7 +19,8 @@ Outputs:
     claude-models.html                    the regions between
                                           "// >>> generated:NAME" and
                                           "// <<< generated:NAME"
-    capability-forecast.html              the same, for the aeci-v3.1 summary card
+    capability-forecast.html              the same, for the aeci-v3.1 forecast (the only
+                                          page that draws it)
     forecast/data/anthropic_releases.csv  the whole file
 
 The data stays inline in the page on purpose: scripts/predict-releases.js lifts
@@ -436,7 +437,7 @@ QUANTS = ("lo95", "lo80", "lo50", "median", "hi50", "hi80", "hi95")
 
 
 def aeci_forecast_page() -> dict:
-    """What the pages need of capability/aeci/output/aeci_forecast.json: the display rules,
+    """What capability-forecast.html needs of capability/aeci/output/aeci_forecast.json: the display rules,
     the fans up to display.main_chart_until, the headline, the end-2027 scenario and the
     next-release cases. The model itself is never re-run here."""
     where = AECI_FORECAST_SRC
@@ -645,17 +646,16 @@ def build_regions() -> tuple[dict, str]:
                            board_coverage(checks, models, by_id)),
         "aeci-converted": ("benchmarks.json", "aeciConverted", aeci_converted_page(bench["charts"]["aeci"])),
     }
-    forecast = aeci_forecast_page()
-    regions["aeci-forecast"] = (AECI_FORECAST_SRC, "aeciForecast", forecast)
     for name, cid, key, const in CHART_REGIONS:
         try:
             value = bench["charts"][cid][key]
         except KeyError:
             raise DataError(f"benchmarks.json: charts.{cid}.{key} is missing") from None
         regions[name] = ("benchmarks.json", const, strip_meta(value))
-    # The capability page's AECI view also draws the post's own points (released at public dates, internal at
-    # internal dates), so its copy carries them; the model guide's copy is unchanged.
-    cap_regions = {"aeci-forecast": (AECI_FORECAST_SRC, "aeciForecast", dict(forecast, history=aeci_history_page()))}
+    # The AECI forecast is drawn only on the capability page (the model guide's AECI chart shows
+    # observed data only). Its AECI view also draws the post's own points (released at public dates,
+    # internal at internal dates), so the region carries them too.
+    cap_regions = {"aeci-forecast": (AECI_FORECAST_SRC, "aeciForecast", dict(aeci_forecast_page(), history=aeci_history_page()))}
     return {PAGE: regions, CAP_PAGE: cap_regions}, csv_text(models)
 
 
