@@ -1,0 +1,7 @@
+--- before
++++ after (2026-12-10)
+@@ -186,3 +186,3 @@
+ check for a certificate error such as `unable to get local issuer certificate`.
+-For where to look and the fix, see [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) on the VS Code page.
++For where to look and the fix, see [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code-troubleshooting.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy).
+ * **`Voice stream error:

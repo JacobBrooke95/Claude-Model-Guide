@@ -184,7 +184,7 @@ Before v2.1.200, a silent microphone could report a connection failure, which su
 Couldn’t connect to the speech service` or `Dictation error:
 WebSocket error:` behind a proxy**:
 check for a certificate error such as `unable to get local issuer certificate`.
-For where to look and the fix, see [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) on the VS Code page.
+For where to look and the fix, see [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code-troubleshooting.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy).
 * **`Voice stream error:
 WebSocket upgrade rejected with HTTP `**:
 a server refused your connection with the HTTP status shown, so this isn't a network outage.
