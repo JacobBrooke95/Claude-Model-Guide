@@ -332,6 +332,24 @@ def validate_aeci_dec4(aeci, models) -> None:
             raise DataError(f"{where}: disagrees with internal_models.same_figure")
     if len(rows) != len(same):
         raise DataError("benchmarks.json aeci: released_dec4_post and internal_models.same_figure list different models")
+    # The working paper's extra internal models: read off a figure, so kept under their own
+    # key (the forecasts read only internal_models.points) and always marked as read-offs
+    im = aeci["internal_models"]
+    for row in im.get("paper_points", []):
+        where = f"benchmarks.json aeci.internal_models.paper_points {row.get('model')!r}"
+        for k in ("model", "paper_name", "short", "chart_label", "date", "score", "on_frontier", "value_type", "source"):
+            if k not in row:
+                raise DataError(f"{where}: missing {k!r}")
+        check_date(row["date"], where)
+        if row["value_type"] != "read_off_vector":
+            raise DataError(f"{where}: value_type must be 'read_off_vector'")
+    for row in im["points"]:
+        if row.get("value_type") != "exact":
+            raise DataError(f"benchmarks.json aeci.internal_models.points {row.get('model')!r}: only published values belong here "
+                            "(the forecasts read this list); put read-offs in paper_points")
+    shorts = [r.get("short") for r in im["points"] + im.get("paper_points", [])]
+    if len(set(shorts)) != len(shorts):
+        raise DataError("benchmarks.json aeci.internal_models: short labels must be unique")
 
 
 def nov6_mapping(aeci) -> tuple:
