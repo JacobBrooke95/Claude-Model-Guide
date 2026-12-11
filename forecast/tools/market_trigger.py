@@ -61,8 +61,19 @@ def rungs(now):
 def twap(token, end_ts):
     """Time-weighted average YES price (0-100) over the WINDOW_H hours ending at end_ts."""
     start = end_ts - WINDOW_H * 3600
-    h = get(f"https://clob.polymarket.com/prices-history?market={token}&startTs={start}&endTs={end_ts}&fidelity=10").get("history") or []
-    pts = sorted((p["t"], p["p"]) for p in h if start <= p["t"] <= end_ts)
+    # clob.polymarket.com/prices-history was retired (HTTP 410, seen 2026-12-11); its
+    # replacement takes token_id/start/end/bucket_seconds and pages through a cursor.
+    base = (f"https://data-api.polymarket.com/v2/prices-history?token_id={token}"
+            f"&start={start}&end={end_ts}&bucket_seconds=600&limit=500")
+    h, cursor = [], None
+    for _ in range(20):
+        j = get(base + (f"&cursor={urllib.parse.quote(cursor)}" if cursor else ""))
+        h += j.get("data") or []
+        pg = j.get("pagination") or {}
+        cursor = pg.get("next_cursor")
+        if not (pg.get("has_more") and cursor):
+            break
+    pts = sorted((p["timestamp"], float(p["price"])) for p in h if start <= p["timestamp"] <= end_ts)
     if not pts:
         return None, 0
     total, acc = 0.0, 0.0
