@@ -3453,9 +3453,13 @@
                 'Haiku 5.5': [12, 37, 'start'], 'Fable 5.1': [-9, -26, 'end'],
                 // and two late-2025 points where three lines cross: Haiku 4.5, whose line
                 // comes in steeply from 3 Haiku, under its dot, and Opus 4.5 above and right
-                'Haiku 4.5': [0, 35, 'middle'], 'Opus 4.5': [9, -12, 'start']
+                'Haiku 4.5': [0, 35, 'middle'], 'Opus 4.5': [9, -12, 'start'],
+                // Owner asked for these three by name (2026-12-11): Sonnet 4.5 below-left of
+                // its dot, clear of the Haiku line; Opus 4.8 below-right, under the Fable 5
+                // line; Sonnet 5 straight under its dot, above the Opus 4.7 leader
+                'Sonnet 4.5': [-8, 24, 'end'], 'Opus 4.8': [8, 26, 'start'], 'Sonnet 5': [0, 26, 'middle']
             };
-            const OPTIONAL = UI.compact ? [] : ['Opus 4.8', 'Fable 5', 'Opus 5', 'Sonnet 5', 'Sonnet 4.5'];
+            const OPTIONAL = UI.compact ? [] : ['Fable 5', 'Opus 5'];
             const items = [];
             const all = Object.values(fbData).flat();
             const lowest = all.reduce((a, b) => b.score < a.score ? b : a);
