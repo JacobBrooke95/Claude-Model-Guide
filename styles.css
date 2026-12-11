@@ -2172,18 +2172,13 @@ a:hover {
   }
 }
 
-/* Small tablets sit between the phone layout and the desktop one. The calendar and
-   radar carry the densest type, so there they scroll inside their box at a legible
-   size rather than shrink. */
+/* Small tablets sit between the phone layout and the desktop one. The radar carries
+   the densest type, so there it scrolls inside its box at a legible size rather
+   than shrinks. */
 @media (min-width: 601px) and (max-width: 768px) {
-  #release-calendar,
   #radar-chart {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-  }
-
-  #release-calendar svg {
-    min-width: 620px;
   }
 
   #radar-chart svg {

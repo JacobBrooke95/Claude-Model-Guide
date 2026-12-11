@@ -108,24 +108,6 @@
                 <!-- Cards will be populated by JavaScript -->
             </div>
 
-            <div class="benchmark-section" id="calendar">
-                <h2 class="section-title">Release <span class="info-tail">Calendar&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-release-calendar" aria-label="About Release Calendar"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-release-calendar" hidden="until-found"><p>The last twelve weeks of Claude releases on one date axis, a lane per family, ending at today. Solid dots are releases that shipped; a white slash marks a preview-only or restricted-access drop. Hover over or tap a dot for its date.</p><p>For when each family is likely to ship next, see the <a href="release-forecast.html">Release Forecast</a>.</p></div>
-                <div class="benchmark-chart-container">
-                    <div id="release-calendar"></div>
-                    <div class="benchmark-legend">
-                        <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: #7a6957;"></div>
-                            <span>Shipped</span>
-                        </div>
-                        <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: #e07a5f; width: 2px; height: 14px; border-radius: 0;"></div>
-                            <span>Today</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="benchmark-section" id="release-timeline">
                 <h2 class="section-title">Release <span class="info-tail">Timeline&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-release-timeline" aria-label="About Release Timeline"><span aria-hidden="true">i</span></button></span></h2>
                 <div class="info-panel" id="info-release-timeline" hidden="until-found"><p>Every Claude model release plotted chronologically; a white slash marks preview-only or restricted-access drops. Hover over or tap a point for the date.</p></div>
@@ -137,6 +119,7 @@
                             <span>White slash: preview-only or restricted access</span>
                         </div>
                     </div>
+                    <p class="chart-caveat">For when each family is likely to ship next, see the <a href="release-forecast.html">Release Forecast</a>.</p>
                 </div>
             </div>
 
@@ -526,9 +509,10 @@
                         </div>
                     </div>
                     <p class="benchmark-note">
-                        Mean final balance (USD) on Andon Labs' <strong>Vending-Bench 2</strong> — each model runs a simulated vending business autonomously for a simulated year, and the figure is the average across its leaderboard runs, pulled from the live board July 29, 2026. Where a model is listed at several reasoning tiers, its strongest is plotted (Opus 4.8 High $5,787 — its Max run collapses to $2,992, which Andon attributes to ~5&times; the reasoning tokens forcing twice the context compactions; Fable 5 High $5,680 across five tiers).<br>
+                        Mean final balance (USD) on Andon Labs' <strong>Vending-Bench 2</strong> — each model runs a simulated vending business autonomously for a simulated year, and the figure is the average across its leaderboard runs, pulled from the live board July 29, 2026 and last re-read December 11, 2026. Where a model is listed at several reasoning tiers, its strongest is plotted (Opus 4.8 High $5,787 — its Max run collapses to $2,992, which Andon attributes to ~5&times; the reasoning tokens forcing twice the context compactions; Fable 5 High $5,680 across five tiers).<br>
                         Every released Claude model except Mythos now has a score, and the line is anything but monotone: Opus 4.7 hit $10,937, Opus 4.8 then <em>fell</em> to $5,787 — Anthropic's Opus 5 era notes say training "focused on business skills and robustness against adversarial agents" was removed from 4.8 because it fed misaligned behavior — and Opus 5 recovered at $11,182, the highest any Claude model has recorded (three models from other labs, led by GPT-6 Astra at $15,515, now sit above it). Both newer flagships then fell back: Fable 5.1 (Sep 1, 2026) averages $5,422, slightly below Fable 5's $5,680, and Opus 5.5 (Sep 22) $9,235 (&plusmn;$785), $1,947 under Opus 5 and ninth of 69 on the October 10 board. That is the second time in three Opus releases that a newer model earned less than the one before. Both were added from the board on September 28 as single untiered entries over six runs. Mythos 5 has never been run.<br>
-                        <strong>Sonnet 5.5 and Haiku 5.5 joined the board by October 10</strong>, each over six runs. Sonnet 5.5 (Sep 28) averages $11,165 (&plusmn;$1,585), $17 under Opus 5's Claude record and fifth on the board, a $4,787 step over Sonnet 5. Haiku 5.5 (Oct 7) averages $3,602 (&plusmn;$691), almost eight times Haiku 4.5's $459 and close to Sonnet 4.5's $3,839, though still 46th of 69 entries. Haiku 4.5 remains the small tier's floor. Fable 5.2 (Nov 9, 2026) has no run yet (board checked November 9, 2026), so the Fable line ends at Fable 5.1.<br>
+                        <strong>Sonnet 5.5 and Haiku 5.5 joined the board by October 10</strong>, each over six runs. Sonnet 5.5 (Sep 28) averages $11,165 (&plusmn;$1,585), $17 under Opus 5's Claude record and fifth on the board, a $4,787 step over Sonnet 5. Haiku 5.5 (Oct 7) averages $3,602 (&plusmn;$691), almost eight times Haiku 4.5's $459 and close to Sonnet 4.5's $3,839, though still 46th of 69 entries. Haiku 4.5 remains the small tier's floor.<br>
+                        <strong>Fable 5.2 (Nov 9, 2026) averages $9,628 (&plusmn;$726)</strong>, a single untiered entry, 13th on the board when read on December 11. That is $4,206 over Fable 5.1 and the first Fable result above $6,000, though still under Opus 5 ($11,182) and Sonnet 5.5 ($11,165). The board gives no date for the entry; it was not there on November 9 and this site first saw it on December 9.<br>
                         <strong>This chart previously mixed three incompatible boards</strong> — the deprecated original Vending-Bench, VB2, and Arena rounds — which produced both a bogus "flattening" story and several figures matching no published number. It is now VB2-only. The original board (deprecated Nov 2025) is a different environment whose Claude figures — 3.5 Sonnet $2,218, Sonnet 4.5 $2,465, 3.7 Sonnet $1,568, Sonnet 4 $968, 3.5 Haiku $373, Opus 4 $2,077 — are not comparable and stay here in the note.
                     </p>
                     <div class="benchmark-paper-links">
@@ -590,10 +574,10 @@
 
             <div class="benchmark-section" id="forecastbench">
                 <h2 class="section-title"><span class="info-tail">ForecastBench&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-forecastbench" aria-label="About ForecastBench"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-forecastbench" hidden="until-found"><p>ForecastBench, from the Forecasting Research Institute, asks for probabilities on questions about the future that have no answer yet, 500 of them every two weeks, and scores each forecaster as the questions resolve. The score is a Brier Index: 100 is perfect foresight, 50 is what answering 50% to everything earns, 0 is confidently wrong every time. Plotted: each Claude model's best run on the baseline board, where models answer with no tools and no added context. Read November 15, 2026.</p><p><strong>Key.</strong> Solid: baseline board, no tools. Hollow: tournament board, the model given web search; a different board with its own scale, never joined to the lines. Gold dashed lines: the median forecast of superforecasters and of the general public, as the baseline board scores them. Grey dotted line: the same superforecasters as the tournament board scores them.</p></div>
+                <div class="info-panel" id="info-forecastbench" hidden="until-found"><p>ForecastBench, from the Forecasting Research Institute, asks for probabilities on questions about the future that have no answer yet, 500 of them every two weeks, and scores each forecaster as the questions resolve. The score is a Brier Index: 100 is perfect foresight, 50 is what answering 50% to everything earns, 0 is confidently wrong every time. Plotted: each Claude model's best run by the ForecastBench team on the tournament board, the only overall leaderboard it still publishes. Read December 11, 2026.</p><p><strong>Key.</strong> Dots: tournament board, the model's best ForecastBench-run row. A white centre: that run had web search, which ForecastBench has used from Opus 4.8 on; the older models were run without tools. Gold dashed lines: the median forecast of superforecasters and of the general public, as this board scores them. Until December 11, 2026 the solid lines came from a no-tools baseline board, which is no longer published; those values are not drawn, because that board was on a different scale.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="forecastbench-chart"></div>
-                    <p class="chart-caveat">Baseline board: no tools. Setups differ by model. Hollow points are a different board.</p>
+                    <p class="chart-caveat">Tournament board. Setups differ by model: white centres had web search.</p>
                     <div class="benchmark-legend">
                         <div class="benchmark-legend-item">
                             <div class="benchmark-legend-dot" style="background: #c09a5b;"></div>
@@ -616,18 +600,18 @@
                             <span>Claude 2.1</span>
                         </div>
                         <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: #fffdfa; border: 2px dashed #8a7f78;"></div>
-                            <span>Hollow: tournament board, with web search</span>
+                            <div class="benchmark-legend-dot" style="background: radial-gradient(circle, #fff 0 28%, #8a7f78 30%);"></div>
+                            <span>White centre: run with web search</span>
                         </div>
                     </div>
                     <p class="benchmark-note">
                         The Forecasting Research Institute describes ForecastBench as "a dynamic, continuously-updated benchmark designed to measure the accuracy of ML systems on a constantly changing set of forecasting questions". Half the questions are "automatically generated from real-world time series (ACLED, DBnomics, and FRED)", such as whether a series will be higher on a given date; half are "drawn from leading prediction platforms: Kalshi, Metaculus, and Polymarket". Nothing can be memorised, because the answers do not exist when the forecast is made. The Brier Index is (1 &minus; &radic;Brier score) &times; 100, and the Overall figure plotted here is "the equal-weighted average of their dataset and market difficulty-adjusted Brier scores, converted to Brier Indices". It is not a percent correct: a forecaster who says 51% to everything that happens and 49% to everything that does not is right every time and scores 51.<br>
-                        <strong>What the lines show.</strong> The baseline board is "run solely by the ForecastBench team. Models are evaluated out of the box, without extra tools, context, or scaffolding." Seventeen Claude models have a row on it. Claude 2.1 (52.8) and Claude 3 Haiku (52.0) are barely above the 50 that answering 50% every time earns, and Claude 3 Opus is at 57.0. Then it stops moving: the fourteen models from Claude 3.5 Sonnet (June 2024) to Sonnet 5 (June 2026) all score between 58.0 and 60.3. The highest is Claude 3.7 Sonnet's 60.3, from February 2025; the two newest, Opus 4.8 and Sonnet 5, are at 58.6 and 58.9. The board's own 95% intervals run about half a point to a point and a half either side, so most of the movement along these lines is noise. Every Claude row is below both human lines, the public median at 62.0 and the superforecaster median at 67.0, and the board's significance test finds no Claude row ahead of the public median. This is not a Claude result alone: the best baseline row from any lab is OpenAI's o3 at 61.1.<br>
-                        <strong>The setups differ.</strong> No single configuration covers all seventeen, because ForecastBench changed how it runs models over the three years. Each point is the model's best baseline row, and the setup is in its tooltip: a plain zero-shot prompt for Claude 2.1, 3 Opus, 3 Haiku, Sonnet 4, Opus 4.1 and Opus 4.5; a scratchpad prompt for both versions of 3.5 Sonnet, 3.7 Sonnet and Opus 4; zero-shot with a 1,024-token output cap for Sonnet 4.5, Haiku 4.5, Opus 4.6 and Opus 4.7; adaptive thinking for Sonnet 4.6, Opus 4.8 and Sonnet 5. The setup can matter more than the model: Claude 3.7 Sonnet scores 60.3 with the scratchpad prompt and 57.1 without it, a wider gap than any step between models since 3.5 Sonnet. All 26 Claude rows on the board are in <code>data/benchmarks.json</code>.<br>
-                        <strong>The hollow points, and what search adds.</strong> The tournament board is "open to external submissions. Teams may enhance models however they choose", and on it "Models submitted by the ForecastBench team receive the crowd forecast as context for market questions": they are told roughly what the market thinks. Rows that got the crowd forecast carry a &dagger;; the benchmark's code shows the unmarked twin is the same run without it. For the seventeen baseline models the tournament rows use no tools at all, only that hint, and it lifts the fourteen since 3.5 Sonnet to between 62.3 and 64.6. Those rows are not drawn: much of what they measure is the hint. What is drawn hollow is the four Claude models ForecastBench has run with web search and without the crowd forecast: Opus 4.8 65.6, Fable 5 66.0, Opus 5 66.5 and Fable 5.1 65.9 (Fable 5 and Opus 5 also had code execution). Opus 4.8 is the one model with every cell filled: 58.6 with no tools, 62.3 with the crowd forecast, 65.6 with web search, 66.0 with both. So search is worth far more than anything gained between Claude 3.5 Sonnet and Sonnet 5 without it: about seven points across the two boards, or 3.7 on the tournament board alone once the crowd forecast is already in hand.<br>
-                        <strong>Hollow points are measured against a different line.</strong> The two boards adjust for question difficulty differently, and the tournament board scores the same human forecasts higher: superforecasters 68.1, the public 62.9. That is the grey dotted line. Against it the four Claude runs sit 1.6 to 2.5 points under the superforecaster median and 2.7 to 3.6 above the public one. The board's test puts superforecasters "likely" ahead of Opus 5 (p&nbsp;=&nbsp;0.02) and Opus 5 ahead of the public (p&nbsp;&lt;&nbsp;0.001). The top row on that board, from an anonymous team, is 69.5. The two Fable runs are configured with a server-side fallback to an Opus model (Opus 4.8 for Fable 5, Opus 5 for Fable 5.1); how often it was used is not published.<br>
-                        <strong>The human lines are from 2024.</strong> They are the rows "Superforecaster median forecast" and "Public median forecast", each resting on 578 questions. In the board's words, the human groups "were last surveyed in July 2024 and therefore answered a different set of questions than models evaluated after that date", and are placed on the same scale by a statistical adjustment for question difficulty. Their intervals are wide: 63.8 to 70.5 for superforecasters and 59.4 to 64.6 for the public on the baseline board.<br>
-                        <strong>Who is missing, and why.</strong> "To ensure leaderboard stability, models are included on the leaderboard 50 days after forecast submission." Before that a model appears only on a preliminary board, which "ranks models on all resolved dataset questions" and warns that "Rankings are not finalized". That is where the 5.5 generation is on November 15, 2026, all run with web search: Opus 5.5 61.8, Haiku 5.5 61.0, Sonnet 5.5 60.9, beside Opus 5 at 62.0 and Fable 5.1 at 61.1 on the same dataset-only measure, where superforecasters score 63.4 and the public 59.0. Those are not plotted, because a dataset-only score is not the Overall score on this axis. Fable 5, Opus 5 and Fable 5.1 have no solid point because ForecastBench has only run them with tools, which the baseline board excludes; unless that changes, the solid lines end at Sonnet 5. Fable 5.2, released November 9, has no row on any of the three boards, and ForecastBench's public code defines no run for it yet. No Mythos model can be run by an outside board. Claude 3 Sonnet has no row, and Claude 3.5 Haiku has only an outside team's tournament entry (56.3). The data files carry no dates for when a row was added.
+                        <strong>Which board.</strong> The tournament board is "open to external submissions. Teams may enhance models however they choose", and "Models submitted by the ForecastBench team receive the crowd forecast as context for market questions": they are told roughly what the market thinks. Every point here is a row the ForecastBench team ran; outside teams' Claude entries (two for Sonnet 5, one for Fable 5) are not drawn. Each point is the model's best such row, with its setup in the tooltip. This chart used to plot a separate baseline board, where models ran "out of the box, without extra tools, context, or scaffolding". By December 9, 2026 ForecastBench had stopped publishing it (the leaderboards page offers only Tournament and Preliminary, and the baseline data file returns 404), so the chart moved to the tournament board on December 11. The old baseline values, last read November 15, are not drawn as a frozen series: the two boards adjust for question difficulty differently, so they sat on different scales and could not share this axis. They are kept in <code>data/benchmarks.json</code>.<br>
+                        <strong>The setups differ.</strong> The models up to Sonnet 5 were run without tools: a plain zero-shot prompt, a scratchpad prompt, a 1,024-token output cap or adaptive thinking, depending on when they were run. From Opus 4.8 on, ForecastBench's best row for each model had web search (Fable 5 and Opus 5 also had code execution), marked with a white centre. Search matters more than anything between Claude 3.5 Sonnet and Sonnet 5: Opus 4.8 scores 65.6 with web search and 62.1 with adaptive thinking and no tools. The board used to mark which rows were given the crowd forecast with a dagger; it no longer does, and each tool setup now has one row, so the site cannot tell which of these points had it.<br>
+                        <strong>What the lines show.</strong> Claude 3 Haiku (54.3) is barely above the 50 that answering 50% every time earns; Claude 2.1 (58.2) and Claude 3 Opus (61.8) come next. Then it stops moving: the thirteen models run without tools from Claude 3.5 Sonnet (June 2024) to Sonnet 5 (June 2026) all sit between 62.4 and 64.2, mostly inside each other's 95% intervals, which run about half a point to a point and a half either side. The runs with search lift the newest models to 63.8 (Haiku 5.5) through 65.9 (Opus 5 and Opus 5.5, tied, 20th of 301 rows). The board's test still puts superforecasters ahead of every Claude row: "Likely" for Opus 5 (p&nbsp;=&nbsp;0.01) and "Yes" for the rest. Against the public median (62.7) it finds the five search runs from Opus 4.8 to Opus 5.5 ahead, Claude 3.7 Sonnet, Opus 4.1 and Opus 4.5 "likely" ahead, and the rest not clearly ahead, Sonnet 5.5 and Haiku 5.5 included (p&nbsp;=&nbsp;0.12). The top of the board is an outside team's ensemble at 68.6, just above the superforecaster median.<br>
+                        <strong>Moves since November 15.</strong> Scores shift as more questions resolve: Opus 5 has gone from 66.5 to 65.9, Fable 5 from 66.0 to 65.2 and Fable 5.1 from 65.9 to 65.2, while Opus 4.8 is unchanged at 65.6. The human rows moved too, superforecasters from 68.1 to 67.8 and the public from 62.9 to 62.7. Opus 5.5 (65.9), Sonnet 5.5 (63.9) and Haiku 5.5 (63.8) reached the board by December 9, all at high effort with web search, each scored on fewer questions so far (639 to 1,277) than most older models. The two Fable runs are configured with a server-side fallback to an Opus model (Opus 4.8 for Fable 5, Opus 5 for Fable 5.1); how often it was used is not published.<br>
+                        <strong>The human lines are from 2024.</strong> They are the rows "Superforecaster median forecast" and "Public median forecast", each resting on 578 questions. In the board's words, the human groups "were last surveyed in July 2024 and therefore answered a different set of questions than models evaluated after that date", and are placed on the same scale by a statistical adjustment for question difficulty. Their intervals are wide: 66.3 to 69.4 for superforecasters and 61.2 to 64.2 for the public.<br>
+                        <strong>Who is missing, and why.</strong> "To ensure leaderboard stability, models are included on the leaderboard 50 days after forecast submission." Before that a model appears only on a preliminary board, which "ranks models on all resolved dataset questions" and warns that "Rankings are not finalized". Fable 5.2 (November 9) is there on December 11, at high effort with web search: 62.8 on dataset questions over 247 of them, beside Opus 5.5 at 61.7 on the same measure, where superforecasters score 63.4 and the public 59.0. It is not plotted, because a dataset-only score is not the Overall score on this axis. No Mythos model can be run by an outside board. Claude 3 Sonnet and Claude 3.5 Haiku have no row on either board. The data files carry no dates for when a row was added.
                     </p>
                     <div class="benchmark-paper-links">
                         <div class="benchmark-paper-link-row">
@@ -689,7 +673,7 @@
 
             <div class="benchmark-section" id="remote-labor-index">
                 <h2 class="section-title">Remote Labor <span class="info-tail">Index&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-remote-labor-index" aria-label="About Remote Labor Index"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-remote-labor-index" hidden="until-found"><p>Share of 240 real freelance projects delivered to a paying-client standard. The runs along this line do not share a harness &mdash; scaffolds improved alongside the models (details in notes). The hollow point is a Scale run that Anthropic has reported and Scale's board has not listed yet.</p><p><strong>Key.</strong> Hollow: Scale run reported by Anthropic, not yet on Scale's board.</p></div>
+                <div class="info-panel" id="info-remote-labor-index" hidden="until-found"><p>Share of 240 real freelance projects delivered to a paying-client standard, every point from Scale's board, read December 11, 2026. The runs along this line do not share a harness &mdash; scaffolds improved alongside the models (details in notes).</p></div>
                 <div class="benchmark-chart-container">
                     <div id="rli-chart"></div>
                     <p class="chart-caveat">The runs along this line do not share a harness.</p>
@@ -706,17 +690,13 @@
                             <div class="benchmark-legend-dot" style="background: #d4836a;"></div>
                             <span>Sonnet</span>
                         </div>
-                        <div class="benchmark-legend-item">
-                            <div class="benchmark-legend-dot" style="background: #fffdfa; border: 2px solid #c09a5b;"></div>
-                            <span>Hollow: reported by Anthropic</span>
-                        </div>
                     </div>
                     <p class="benchmark-note">
                         The Remote Labor Index is the bluntest economic eval on this page: 240 real freelance projects bought off Upwork &mdash; 3D and CAD, architecture, graphic design, video, audio, data analysis, web apps &mdash; where human graders judge each deliverable against the professional work the client originally paid for. The automation rate is the share finished to a standard a paying client would actually accept. Nothing partial counts.<br>
-                        On Scale's board Claude has gone from 2.08% (Sonnet 4.5) to 21.25% (Opus 5.5) in a year, and the whole field topped out at 2.5% when Scale AI and CAIS launched the index in October 2025. Opus 5.5 leads the board as published, just ahead of GPT 6 Astra at 20.83%, with Fable 5.1 third at 17.92%. For scale: Manus 1.6 Max sits at 2.92% and Gemini 3 Pro at 1.25%. The leader on the board fails about four projects in five, and Fable 5.2's reported 41.3% still fails nearly three in five &mdash; this is the eval where frontier models look furthest from doing a job end to end.<br>
-                        <strong>Fable 5.2 (Nov 9, 2026) is plotted at 41.3%, as a hollow point, from Anthropic's system card rather than from the board.</strong> The <a href="https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card" target="_blank" rel="noopener">card</a> (section 8.14.7) reports 99 of 240 projects from an evaluation Scale AI ran at its default settings: "high effort, a 200k-token context window, and a limit of 32k tokens per response". It is on the chart because it is the same kind of run the board publishes: the card's figures for Fable 5.1 (17.9) and Opus 5.5 (21.3) match Scale's board (17.92, 21.25) to rounding, so this is a Scale result that Anthropic published first. Scale's own leaderboard had no Fable 5.2 row when checked on November 9, 2026, and still listed Opus 5.5 first; the point stays hollow, on a dashed segment, until it does, and will take the board's figure then. Treat the size of the step with caution. 17.9 to 41.3 in ten weeks is far larger than any other step on this chart, the runs here do not share a harness, and Scale's board gives no harness details for the Fable 5.1 and Opus 5.5 runs, so some of the gain may be configuration rather than model.<br>
-                        <strong>Read the slope carefully.</strong> These runs do not share a harness. Opus 4.5 and Sonnet 4.5 were plain model runs; Opus 4.6's 4.17% used the Claude Cowork scaffold; and the next two, Opus 4.8 and Fable 5, were run in industry scaffolds &mdash; Claude Code for the Anthropic models &mdash; modified to add a native computer-use tool, with up to 24 hours of wall-clock per project. Fable 5 also got a $150 per-project budget against the standard $50. The board does not say what harness or budget the Fable 5.1 and Opus 5.5 runs used. Part of this curve is the models getting better and part is the harness around them getting better, and the index does not separate the two.<br>
-                        <strong>Not on the board</strong> (checked November 9, 2026): Fable 5.2, plotted from the system card as above; Mythos 5.2 (November 9); Opus 5, which shipped on July 24, three weeks after the July results were published, so the Opus line runs straight from 4.8 to 5.5; Mythos 5.1 (September 1); Sonnet 5.5 (September 28); Haiku 5.5 (October 7); Sonnet 5; Haiku 4.5; and Mythos 5. CAIS's announcement post quotes Fable 5 at 16.1% and the accompanying write-up 15.8%; the leaderboard lists 15.83%, which is the figure plotted here.
+                        On Scale's board Claude has gone from 2.08% (Sonnet 4.5) to 41.25% (Fable 5.2) in just over a year, and the whole field topped out at 2.5% when Scale AI and CAIS launched the index in October 2025. Fable 5.2 leads the board, well clear of Gemini 4 Neon at 23.33%; Opus 5.5 is third at 21.25%, just ahead of GPT 6 Astra at 20.83%, and Fable 5.1 is sixth at 17.92%. For scale: Manus 1.6 Max sits at 2.92% and Gemini 3 Pro at 1.25%. Even the leader fails nearly three projects in five &mdash; this is the eval where frontier models look furthest from doing a job end to end.<br>
+                        <strong>Fable 5.2 (Nov 9, 2026) is at 41.25%, 99 of 240 projects, from Scale's board.</strong> Scale created the row on November 9 (the board's own timestamp), a few hours after this site's check that day found nothing, and the site first saw it on December 9. Until December 11 the chart showed the same run as a hollow point at 41.3%, the figure Anthropic's <a href="https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card" target="_blank" rel="noopener">system card</a> (section 8.14.7) printed for an evaluation Scale AI ran at its default settings: "high effort, a 200k-token context window, and a limit of 32k tokens per response". The board's figure is the same run unrounded, so the point is now solid like every other. Treat the size of the step with caution. 17.92 to 41.25 in ten weeks is far larger than any other step on this chart, the runs here do not share a harness, and Scale's board gives no harness details for the Fable 5.1, Opus 5.5 and Fable 5.2 runs, so some of the gain may be configuration rather than model.<br>
+                        <strong>Read the slope carefully.</strong> These runs do not share a harness. Opus 4.5 and Sonnet 4.5 were plain model runs; Opus 4.6's 4.17% used the Claude Cowork scaffold; and the next two, Opus 4.8 and Fable 5, were run in industry scaffolds &mdash; Claude Code for the Anthropic models &mdash; modified to add a native computer-use tool, with up to 24 hours of wall-clock per project. Fable 5 also got a $150 per-project budget against the standard $50. The board does not say what harness or budget the Fable 5.1, Opus 5.5 and Fable 5.2 runs used. Part of this curve is the models getting better and part is the harness around them getting better, and the index does not separate the two.<br>
+                        <strong>Not on the board</strong> (checked December 11, 2026): Mythos 5.2 (November 9); Opus 5, which shipped on July 24, three weeks after the July results were published, so the Opus line runs straight from 4.8 to 5.5; Mythos 5.1 (September 1); Sonnet 5.5 (September 28); Haiku 5.5 (October 7); Sonnet 5; Haiku 4.5; and Mythos 5. CAIS's announcement post quotes Fable 5 at 16.1% and the accompanying write-up 15.8%; the leaderboard lists 15.83%, which is the figure plotted here.
                     </p>
                     <div class="benchmark-paper-links">
                         <div class="benchmark-paper-link-row">
@@ -1573,7 +1553,7 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'December 11, 2026 (three more Anthropic internal models on the Anthropic ECI chart and in the frontier-steps waterfall\'s internal view, from Figure 1 of Anthropic\'s December 10 working paper, read off its figure: Model 2 early, Model 5, a dashed ring since the paper puts it below the frontier, and Model 6; every internal ring is now labelled by the paper\'s code names, M2 to M7); December 9, 2026 (this page now shows released models and measured scores only, with forecasts on the Release Forecast and Capability Forecast pages: the Release Calendar shows the last twelve weeks of shipped releases up to today, without estimate windows, predicted dates, past calls, the statistical-forecast summary or the EWMA list; Shipping Pace drops its dashed three-month projection; and the aeci-v3.1 forecast left the Anthropic ECI chart: its fans, cap, next-release diamonds and table, the end-2027 scenario note and the zoomed forecast panel are gone, and the date axis again ends just after the newest point; the forecast stays on the Capability Forecast page); December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic\'s three internal models, with every model at the post\'s internal dates); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
+            lastUpdated.textContent = 'December 11, 2026 (the Release Calendar section is gone, since without forecasts it repeated the Release Timeline, and the link to the Release Forecast page now sits under the timeline; the Remote Labor Index plots Fable 5.2 at 41.25% from Scale\'s board, which now lists it, in place of the system card\'s 41.3 as a hollow point; Vending-Bench 2 adds Fable 5.2 at $9,628; ForecastBench moves to the tournament board, since the no-tools baseline board it plotted is no longer published: every point is now each model\'s best ForecastBench-run tournament row, read December 11, with the 5.5 generation added (Opus 5.5 65.9, Sonnet 5.5 63.9, Haiku 5.5 63.8), Fable 5.1 at 65.2, white centres for runs with web search and that board\'s human medians, and the old baseline values no longer drawn; three more Anthropic internal models on the Anthropic ECI chart and in the frontier-steps waterfall\'s internal view, from Figure 1 of Anthropic\'s December 10 working paper, read off its figure: Model 2 early, Model 5, a dashed ring since the paper puts it below the frontier, and Model 6; every internal ring is now labelled by the paper\'s code names, M2 to M7); December 9, 2026 (this page now shows released models and measured scores only, with forecasts on the Release Forecast and Capability Forecast pages: the Release Calendar shows the last twelve weeks of shipped releases up to today, without estimate windows, predicted dates, past calls, the statistical-forecast summary or the EWMA list; Shipping Pace drops its dashed three-month projection; and the aeci-v3.1 forecast left the Anthropic ECI chart: its fans, cap, next-release diamonds and table, the end-2027 scenario note and the zoomed forecast panel are gone, and the date axis again ends just after the newest point; the forecast stays on the Capability Forecast page); December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic\'s three internal models, with every model at the post\'s internal dates); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
             // The stamp above is one hand-written line, "date (what changed; what changed; …)".
             // The date stays in view; the changes fold behind "What changed".
             const stamp = /^(.*?) \((.*)\)$/.exec(lastUpdated.textContent);
@@ -2048,95 +2028,6 @@
                     </div>
                 </div>
             `;
-        }
-
-        // Release Calendar — the last twelve weeks of releases on a single date axis, one lane
-        // per family, ending at today. A record of what shipped, nothing forward-looking:
-        // the forecast of what ships next is on the Release Forecast page.
-        function renderReleaseCalendar() {
-            const H = ReleaseForecast.helpers;
-            const today = startOfToday();
-            const fmt = s => H.parse(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            const shortFmt = s => H.parse(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
-            const WEEKS = 12;
-            const axisStart = H.addDays(today, -WEEKS * 7);
-            // A few days past today, so the today rule and its flag sit inside the frame
-            const axisEnd = H.addDays(today, 4);
-            const SPAN = H.diffDays(axisStart, axisEnd);    // days, end to end
-
-            const laneOrder = ['mythos', 'fable', 'opus', 'sonnet', 'haiku'];
-            // Phones get a narrower canvas with taller lanes for the larger type
-            const W = UI.compact ? 460 : 880;
-            const pad = UI.compact ? { top: 64, right: 20, bottom: 14, left: 70 } : { top: 58, right: 30, bottom: 14, left: 82 };
-            const laneH = UI.compact ? 58 : 46;
-            const plotW = W - pad.left - pad.right;
-            const plotH = laneOrder.length * laneH;
-            const chartH = pad.top + plotH + pad.bottom;
-
-            const x = d => pad.left + (H.diffDays(axisStart, d) / SPAN) * plotW;
-            const laneY = i => pad.top + i * laneH + laneH / 2;
-            const xToday = x(today);
-
-            let svg = `<svg viewBox="0 0 ${W} ${chartH}" xmlns="http://www.w3.org/2000/svg">`;
-
-            // Lanes: the family colour carries the row
-            laneOrder.forEach((fam, i) => {
-                svg += `<line x1="${pad.left}" y1="${laneY(i)}" x2="${W - pad.right}" y2="${laneY(i)}" stroke="${FAMILY_COLORS[fam]}" stroke-width="1" stroke-opacity="0.22" />`;
-                svg += `<text x="${pad.left - 14}" y="${laneY(i) + 4}" text-anchor="end" fill="${FAMILY_COLORS[fam]}" font-size="12.5" font-weight="700">${modelData[fam].name}</text>`;
-            });
-
-            // Week gridlines, counted back from today so the labelled ones fall on today's
-            // weekday. Labels keep at least ~48px (scaled) apart, and skip the slot next to
-            // the today rule, which the TODAY flag already dates.
-            let labelEvery = UI.compact ? 28 : 14;
-            while ((labelEvery / SPAN) * plotW < 48 * UI.k) labelEvery *= 2;
-            for (let d = 0; d <= WEEKS * 7; d += 7) {
-                const at = H.addDays(today, -d);
-                const px = x(at);
-                const labelled = d % labelEvery === 0;
-                svg += `<line x1="${px}" y1="${pad.top}" x2="${px}" y2="${pad.top + plotH}" stroke="#dcc7b6" stroke-width="1" stroke-opacity="${labelled ? 0.65 : 0.3}" />`;
-                if (labelled && Math.abs(px - xToday) > 34 * UI.k) {
-                    svg += `<text x="${px}" y="${pad.top - 14}" text-anchor="middle" fill="#8a6f52" font-size="10.5" font-weight="600">${shortFmt(H.iso(at))}</text>`;
-                }
-            }
-
-            // Today
-            svg += `<line x1="${xToday}" y1="${pad.top - 7}" x2="${xToday}" y2="${pad.top + plotH + 7}" stroke="#e07a5f" stroke-width="2" />`;
-            svg += `<text x="${xToday}" y="${pad.top - 30}" text-anchor="end" fill="#e07a5f" font-size="10" font-weight="700" letter-spacing="0.9">TODAY</text>`;
-            svg += `<text x="${xToday}" y="${pad.top - 14}" text-anchor="end" fill="#e07a5f" font-size="10.5" font-weight="600">${shortFmt(H.iso(today))}</text>`;
-
-            // What shipped
-            Object.entries(modelData).forEach(([key, model]) => {
-                const lane = laneOrder.indexOf(key);
-                if (lane === -1) return;
-                model.releases.forEach(r => {
-                    if (r.date === 'TBD' || r.predicted) return;
-                    const at = H.parse(r.date);
-                    if (at > today || at < axisStart) return;
-                    const cx = x(at), cy = laneY(lane), color = FAMILY_COLORS[key];
-                    svg += `<g><title>${r.version} — shipped ${fmt(r.date)}</title>`;
-                    svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${color}" stroke="white" stroke-width="2" />`;
-                    if (r.notReleased || r.restricted) {
-                        svg += `<line x1="${cx - 3.5}" y1="${cy + 3.5}" x2="${cx + 3.5}" y2="${cy - 3.5}" stroke="white" stroke-width="1.5" stroke-linecap="round" />`;
-                    }
-                    // Labels ride above their dot, nudged so they never run off the left end or
-                    // through the today rule
-                    const text = r.version.replace('Claude ', '');
-                    const width = text.length * 5.4 * UI.k;
-                    let tx = cx, anchor = 'middle';
-                    if (cx - width / 2 < pad.left + 2) { tx = pad.left + 2; anchor = 'start'; }
-                    else if (cx + width / 2 > xToday - 3) { tx = xToday - 4; anchor = 'end'; }
-                    svg += `<text x="${tx}" y="${cy - 12 * UI.k}" text-anchor="${anchor}" fill="${color}" font-size="10" font-weight="700">${text}</text>`;
-                    svg += `</g>`;
-                });
-            });
-
-            svg += '</svg>';
-            setSvg('release-calendar', svg);
-            // Where the calendar scrolls (small tablets), open it on today, at the right end
-            const host = document.getElementById('release-calendar');
-            requestAnimationFrame(() => { host.scrollLeft = host.scrollWidth; });
         }
 
         // OSWorld Benchmark Chart
@@ -2723,7 +2614,8 @@
                 ],
                 fable: [
                     { model: 'Fable 5', date: '2026-06-09', score: 5680 },
-                    { model: 'Fable 5.1', date: '2026-09-01', score: 5422 }
+                    { model: 'Fable 5.1', date: '2026-09-01', score: 5422 },
+                    { model: 'Fable 5.2', date: '2026-11-09', score: 9628 }
                 ]
             };
             // <<< generated:vending-bench-2
@@ -3425,68 +3317,69 @@
             setSvg('hle-chart', svg);
         }
 
-        // ForecastBench (Forecasting Research Institute). Solid points: each model's best
-        // run on the BASELINE board, no tools. Hollow points: the tournament board's
-        // web-search runs, a different board with its own scale, so they are never joined
-        // to the lines and carry that board's superforecaster mark. The preliminary board
-        // (dataset questions only) is in the note and in data/benchmarks.json,
-        // charts.forecastbench, not here.
+        // ForecastBench (Forecasting Research Institute). One point per model: its best
+        // ForecastBench-run row on the TOURNAMENT board, the only Overall board still
+        // published; a white centre marks a run with web search. The baseline board this
+        // chart plotted until 2026-12-11 is no longer published and is not drawn. The
+        // preliminary board (dataset questions only) is in the note and in
+        // data/benchmarks.json, charts.forecastbench, not here.
         function renderForecastBenchChart() {
             // >>> generated:forecastbench from data/benchmarks.json by scripts/build-site-data.py. Do not edit here.
             const fbData = {
                 legacy: [
-                    { model: '2.1', label: 'Claude 2.1', date: '2023-11-21', score: 52.8, config: 'zero-shot prompt', dataset: 52.7, market: 53.0, n: 1509, runs: 1 }
+                    { model: '2.1', label: 'Claude 2.1', date: '2023-11-21', score: 58.2, config: 'zero-shot prompt', dataset: 52.6, market: 64.7, n: 1510, runs: 1 }
+                ],
+                fable: [
+                    { model: 'Fable 5', date: '2026-06-09', score: 65.2, config: 'max effort, web search and code execution', tools: true, dataset: 61.1, market: 69.8, n: 1754, runs: 2 },
+                    { model: 'Fable 5.1', date: '2026-09-01', score: 65.2, config: 'medium effort, web search', tools: true, dataset: 60.9, market: 70.1, n: 1895, runs: 1 }
                 ],
                 opus: [
-                    { model: '3 Opus', date: '2024-03-04', score: 57.0, config: 'zero-shot prompt', dataset: 58.2, market: 55.8, n: 7552, runs: 2 },
-                    { model: 'Opus 4', date: '2025-05-22', score: 59.8, config: 'scratchpad prompt', dataset: 60.7, market: 58.9, n: 1518, runs: 1 },
-                    { model: 'Opus 4.1', date: '2025-08-05', score: 60.2, config: 'zero-shot prompt', dataset: 60.0, market: 60.3, n: 14857, runs: 2 },
-                    { model: 'Opus 4.5', date: '2025-11-24', score: 59.0, config: 'zero-shot prompt', dataset: 59.8, market: 58.3, n: 4218, runs: 1 },
-                    { model: 'Opus 4.6', date: '2026-02-05', score: 58.4, config: 'zero-shot, 1,024-token output cap', dataset: 59.7, market: 57.1, n: 6561, runs: 1 },
-                    { model: 'Opus 4.7', date: '2026-04-16', score: 58.9, config: 'zero-shot, 1,024-token output cap', dataset: 60.0, market: 57.9, n: 7157, runs: 1 },
-                    { model: 'Opus 4.8', date: '2026-05-28', score: 58.6, config: 'zero-shot, adaptive thinking at high effort, 24k-token cap', dataset: 58.2, market: 59.0, n: 4551, runs: 2 }
+                    { model: '3 Opus', date: '2024-03-04', score: 61.8, config: 'zero-shot prompt', dataset: 58.1, market: 65.9, n: 7553, runs: 6 },
+                    { model: 'Opus 4', date: '2025-05-22', score: 63.7, config: 'scratchpad prompt, crowd forecast supplied', dataset: 60.6, market: 67.1, n: 1519, runs: 1 },
+                    { model: 'Opus 4.1', date: '2025-08-05', score: 64.0, config: 'zero-shot prompt', dataset: 60.0, market: 68.5, n: 15324, runs: 2 },
+                    { model: 'Opus 4.5', date: '2025-11-24', score: 64.2, config: 'zero-shot prompt', dataset: 59.7, market: 69.5, n: 4370, runs: 1 },
+                    { model: 'Opus 4.6', date: '2026-02-05', score: 62.7, config: 'zero-shot, 1,024-token output cap', dataset: 59.6, market: 65.9, n: 6584, runs: 1 },
+                    { model: 'Opus 4.7', date: '2026-04-16', score: 62.4, config: 'zero-shot, 1,024-token output cap', dataset: 59.9, market: 65.1, n: 9333, runs: 1 },
+                    { model: 'Opus 4.8', date: '2026-05-28', score: 65.6, config: 'adaptive thinking at max effort, web search', tools: true, dataset: 61.4, market: 70.3, n: 1722, runs: 3 },
+                    { model: 'Opus 5', date: '2026-07-24', score: 65.9, config: 'adaptive thinking at max effort, web search and code execution', tools: true, dataset: 61.9, market: 70.4, n: 1754, runs: 1 },
+                    { model: 'Opus 5.5', date: '2026-09-22', score: 65.9, config: 'high effort, web search', tools: true, dataset: 61.5, market: 71.0, n: 1277, runs: 1 }
                 ],
                 sonnet: [
-                    { model: '3.5 Sonnet', date: '2024-06-20', score: 58.0, config: 'scratchpad prompt', dataset: 58.5, market: 57.5, n: 18271, runs: 2 },
-                    { model: 'Claude 3.5 Sonnet (Oct)', label: '3.5 Sonnet (Oct)', date: '2024-10-22', score: 59.3, config: 'scratchpad prompt', dataset: 58.5, market: 60.1, n: 10732, runs: 2 },
-                    { model: '3.7 Sonnet', date: '2025-02-24', score: 60.3, config: 'scratchpad prompt', dataset: 60.1, market: 60.5, n: 10732, runs: 2 },
-                    { model: 'Sonnet 4', date: '2025-05-22', score: 58.9, config: 'zero-shot prompt', dataset: 58.8, market: 59.1, n: 7245, runs: 2 },
-                    { model: 'Sonnet 4.5', date: '2025-09-29', score: 59.7, config: 'zero-shot, 1,024-token output cap', dataset: 59.8, market: 59.5, n: 22737, runs: 1 },
-                    { model: 'Sonnet 4.6', date: '2026-02-17', score: 60.0, config: 'zero-shot, adaptive thinking, 16k-token cap', dataset: 60.0, market: 60.0, n: 4551, runs: 2 },
-                    { model: 'Sonnet 5', date: '2026-06-30', score: 58.9, config: 'zero-shot, adaptive thinking, 16k-token cap', dataset: 59.8, market: 58.0, n: 4551, runs: 1 }
+                    { model: '3.5 Sonnet', date: '2024-06-20', score: 62.5, config: 'zero-shot prompt', dataset: 58.4, market: 67.1, n: 19769, runs: 7 },
+                    { model: 'Claude 3.5 Sonnet (Oct)', label: '3.5 Sonnet (Oct)', date: '2024-10-22', score: 63.1, config: 'scratchpad prompt, crowd forecast supplied', dataset: 58.5, market: 68.4, n: 10733, runs: 2 },
+                    { model: '3.7 Sonnet', date: '2025-02-24', score: 64.2, config: 'scratchpad prompt, crowd forecast supplied', dataset: 60.0, market: 69.0, n: 10733, runs: 2 },
+                    { model: 'Sonnet 4', date: '2025-05-22', score: 63.5, config: 'zero-shot prompt', dataset: 58.7, market: 69.0, n: 7543, runs: 2 },
+                    { model: 'Sonnet 4.5', date: '2025-09-29', score: 63.5, config: 'zero-shot, 1,024-token output cap', dataset: 59.7, market: 67.7, n: 24753, runs: 1 },
+                    { model: 'Sonnet 4.6', date: '2026-02-17', score: 63.6, config: 'zero-shot, adaptive thinking, 16k-token cap', dataset: 59.8, market: 67.8, n: 6226, runs: 2 },
+                    { model: 'Sonnet 5', date: '2026-06-30', score: 62.8, config: 'zero-shot, adaptive thinking, 16k-token cap', dataset: 59.6, market: 66.3, n: 6226, runs: 1 },
+                    { model: 'Sonnet 5.5', date: '2026-09-28', score: 63.9, config: 'high effort, web search', tools: true, dataset: 60.5, market: 67.5, n: 639, runs: 1 }
                 ],
                 haiku: [
-                    { model: '3 Haiku', date: '2024-03-13', score: 52.0, config: 'zero-shot prompt', dataset: 51.0, market: 53.1, n: 7552, runs: 2 },
-                    { model: 'Haiku 4.5', date: '2025-10-15', score: 58.9, config: 'zero-shot, 1,024-token output cap', dataset: 58.6, market: 59.2, n: 23766, runs: 1 }
+                    { model: '3 Haiku', date: '2024-03-13', score: 54.3, config: 'zero-shot prompt', dataset: 50.9, market: 57.9, n: 7553, runs: 6 },
+                    { model: 'Haiku 4.5', date: '2025-10-15', score: 62.7, config: 'zero-shot, 1,024-token output cap', dataset: 58.5, market: 67.5, n: 25783, runs: 1 },
+                    { model: 'Haiku 5.5', date: '2026-10-07', score: 63.8, config: 'high effort, web search', tools: true, dataset: 60.4, market: 67.5, n: 639, runs: 1 }
                 ]
             };
             // <<< generated:forecastbench
-            // >>> generated:forecastbench-tournament from data/benchmarks.json by scripts/build-site-data.py. Do not edit here.
-            const fbTournament = [
-                { model: 'Opus 4.8', fam: 'opus', date: '2026-05-28', score: 65.6, config: 'adaptive thinking at max effort, web search', dataset: 61.6, market: 70.0, n: 1705, crowd: 66.0 },
-                { model: 'Fable 5', fam: 'fable', date: '2026-06-09', score: 66.0, config: 'max effort, web search and code execution', dataset: 61.5, market: 71.2, n: 1644, crowd: 65.7 },
-                { model: 'Opus 5', fam: 'opus', date: '2026-07-24', score: 66.5, config: 'adaptive thinking at max effort, web search and code execution', dataset: 62.2, market: 71.4, n: 1644, crowd: 66.5 },
-                { model: 'Fable 5.1', fam: 'fable', date: '2026-09-01', score: 65.9, config: 'medium effort, web search', dataset: 61.8, market: 70.5, n: 599, crowd: 65.9 }
-            ];
-            // <<< generated:forecastbench-tournament
             // >>> generated:forecastbench-ref from data/benchmarks.json by scripts/build-site-data.py. Do not edit here.
-            const fbRef = { baseline: { superforecaster: { score: 67.0, ci: '[63.8, 70.5]', dataset: 63.6, market: 70.8, n: 578, n_dataset: 521, n_market: 57, rank: 1 }, public: { score: 62.0, ci: '[59.4, 64.6]', dataset: 59.2, market: 65.0, n: 578, n_dataset: 521, n_market: 57, rank: 2 } }, tournament: { superforecaster: { score: 68.1, ci: '[66.7, 69.7]', dataset: 63.4, market: 73.6, n: 578, n_dataset: 521, n_market: 57, rank: 8 }, public: { score: 62.9, ci: '[61.3, 64.5]', dataset: 59.0, market: 67.3, n: 578, n_dataset: 521, n_market: 57, rank: 307 } } };
+            const fbRef = { superforecaster: { score: 67.8, ci: '[66.3, 69.4]', dataset: 63.4, market: 72.9, n: 578, n_dataset: 521, n_market: 57, rank: 3 }, public: { score: 62.7, ci: '[61.2, 64.2]', dataset: 59.0, market: 66.7, n: 578, n_dataset: 521, n_market: 57, rank: 145 } };
             // <<< generated:forecastbench-ref
-
             const colors = { legacy: '#8a7f78', fable: '#c09a5b', opus: '#9d7bb0', sonnet: '#d4836a', haiku: '#8fa882' };
 
-            const { W, H, pad } = frame(800, 470, { top: 40, right: 25, bottom: 55, left: 55 });
+            // Taller than its neighbours: the 5.x models sit within four points of each
+            // other and of the two human lines, and their labels need the height
+            const { W, H, pad } = frame(800, UI.compact ? 500 : 600, { top: 40, right: 25, bottom: 55, left: 55 });
             const cw = W - pad.left - pad.right;
             const ch = H - pad.top - pad.bottom;
 
-            const allDates = Object.values(fbData).flat().concat(fbTournament).map(p => p.date);
+            const allDates = Object.values(fbData).flat().map(p => p.date);
             const minDate = new Date('2023-09-01T00:00:00');
-            // Room on the right for the hollow points' labels, and for the next models
-            const maxDate = dateDomainEnd('2027-02-01', allDates);
+            // Room on the right for the newest labels, and for the next models
+            const maxDate = dateDomainEnd('2027-03-01', allDates);
             const dateRange = maxDate - minDate;
 
             // 50 to 70, not a tight zoom: on this scale 50 is what answering 50% to every
-            // question earns, and two years of Claude models sit inside two points of 59.
+            // question earns.
             const minScore = 50, maxScore = 70, step = 5;
 
             function x(dateStr) {
@@ -3521,11 +3414,11 @@
             svg += `<text x="${W - pad.right - 4}" y="${floorTextY}" text-anchor="end" fill="#8a7565" font-size="10.5" font-style="italic">${floorText}</text>`;
             obstacles.push(annotationBox(W - pad.right - 4, floorTextY, floorText, 10.5));
 
-            // Human reference rows as the BASELINE board prints them, drawn as the RLI chart
-            // draws its launch line
+            // Human reference rows as the tournament board prints them, drawn as the RLI
+            // chart draws its launch line. Captions at the left, where the lines are empty.
             [['superforecaster', UI.compact ? 'Superforecasters' : 'Superforecaster median'],
              ['public', UI.compact ? 'Public' : 'Public median']].forEach(([key, name]) => {
-                const v = fbRef.baseline[key].score, ry = y(v);
+                const v = fbRef[key].score, ry = y(v);
                 svg += `<line x1="${pad.left}" y1="${ry}" x2="${W - pad.right}" y2="${ry}" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.65" />`;
                 const text = `${name} ${v.toFixed(1)}`;
                 const right = pad.left + 6 + annotationBox(0, 0, text, 10.5).w;
@@ -3534,31 +3427,10 @@
                 refLines.push([[pad.left, ry], [W - pad.right, ry]]);
             });
 
-            // The tournament board scores the same superforecasters higher, so the hollow
-            // points get that board's mark: a short line over their own stretch of the chart
-            const tDates = fbTournament.map(p => p.date).sort();
-            if (tDates.length) {
-                const tv = fbRef.tournament.superforecaster.score, ty = y(tv);
-                const start = new Date(tDates[0] + 'T00:00:00');
-                start.setDate(start.getDate() - 45);
-                const tx1 = pad.left + ((start - minDate) / dateRange) * cw;
-                svg += `<line x1="${tx1}" y1="${ty}" x2="${W - pad.right}" y2="${ty}" stroke="#8a7f78" stroke-width="1.4" stroke-dasharray="2,3" />`;
-                // Caption to the left of the line's start, level with it: the space above
-                // and below belongs to the hollow points' labels
-                // (Phones have no room there: the caption goes above the line's right end.)
-                const text = UI.compact ? `${tv.toFixed(1)} on tournament board` : `Superforecasters, tournament board ${tv.toFixed(1)}`;
-                const tRight = UI.compact ? W - pad.right - 2 : tx1 - 6, tBase = UI.compact ? ty - 6 : ty + 3.5;
-                svg += `<text x="${tRight}" y="${tBase}" text-anchor="end" fill="#8a7f78" font-size="10.5" font-style="italic">${text}</text>`;
-                obstacles.push(annotationBox(tRight, tBase, text, 10.5));
-                refLines.push([[tx1, ty], [W - pad.right, ty]]);
-            }
-
             svg += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.5" />`;
             svg += `<line x1="${pad.left}" y1="${pad.top + ch}" x2="${W - pad.right}" y2="${pad.top + ch}" stroke="#d4c0b3" stroke-width="1.5" />`;
 
             const lineSegPoints = [];
-            const softSegPoints = [];
-            const base = {};
             Object.entries(fbData).forEach(([series, points]) => {
                 const color = colors[series];
                 if (points.length > 1) {
@@ -3566,80 +3438,52 @@
                     const pathD = points.map((p, i) => (i === 0 ? 'M' : 'L') + `${x(p.date)},${y(p.score)}`).join(' ');
                     svg += `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
                 }
-                points.forEach(p => { base[p.model] = p; });
-            });
-
-            // A model with both a baseline and a tournament point gets a dotted stem between
-            // them, as ARC-AGI-3 joins its two harnesses
-            fbTournament.forEach(p => {
-                const b = base[p.model];
-                if (!b) return;
-                const px = x(p.date);
-                // A soft line (a label may sit on it, with a halo): as a hard obstacle the
-                // stem walled off the corner and labels piled up on either side of it
-                softSegPoints.push([[px, y(b.score)], [px, y(p.score)]]);
-                svg += `<line x1="${px}" y1="${y(b.score)}" x2="${px}" y2="${y(p.score)}" stroke="${colors[p.fam]}" stroke-width="1.6" stroke-dasharray="1.5,4" stroke-linecap="round" stroke-opacity="0.9" />`;
             });
 
             // Phones label each family's newest point plus the lowest and highest on the
             // chart; the rest are a tap away. (placeLabels labels the latest of each `series`.)
-            const solidItems = [];
-            let hollowSvg = '';
-            const solid = Object.values(fbData).flat();
-            const lowest = solid.reduce((a, b) => b.score < a.score ? b : a);
-            const highest = solid.reduce((a, b) => b.score > a.score ? b : a);
+            // On the desktop canvas eight points crowd into mid-2026, inside 80 units of
+            // width. The newest of each family gets a first slot ([dx, dy, anchor], in
+            // placeLabels' units): Opus 5.5 and Sonnet 5.5 to the right, where the plot is
+            // empty, Haiku 5.5 under the public line, Fable 5.1 above the Opus line. The
+            // four older ones there, and Sonnet 4.5, are labelled only where a clean slot
+            // is left; the rest are a hover or tap away.
+            const HINTS = UI.compact ? {} : {
+                'Opus 5.5': [12, -12, 'start'], 'Sonnet 5.5': [9, -12, 'start'],
+                'Haiku 5.5': [12, 37, 'start'], 'Fable 5.1': [-9, -26, 'end'],
+                // and two late-2025 points where three lines cross: Haiku 4.5, whose line
+                // comes in steeply from 3 Haiku, under its dot, and Opus 4.5 above and right
+                'Haiku 4.5': [0, 35, 'middle'], 'Opus 4.5': [9, -12, 'start']
+            };
+            const OPTIONAL = UI.compact ? [] : ['Opus 4.8', 'Fable 5', 'Opus 5', 'Sonnet 5', 'Sonnet 4.5'];
+            const items = [];
+            const all = Object.values(fbData).flat();
+            const lowest = all.reduce((a, b) => b.score < a.score ? b : a);
+            const highest = all.reduce((a, b) => b.score > a.score || (b.score === a.score && b.date > a.date) ? b : a);
             Object.entries(fbData).forEach(([series, points]) => {
                 const color = colors[series];
                 points.forEach(p => {
                     const px = x(p.date), py = y(p.score);
                     const name = p.label || p.model;
-                    const tip = `${/^\d/.test(name) ? 'Claude ' : ''}${name} — ${p.score.toFixed(1)} on ForecastBench's baseline board, no tools: ${p.config}`
-                        + (p.runs > 1 ? `, the best of its ${p.runs} runs there` : '')
+                    const tip = `${/^\d/.test(name) ? 'Claude ' : ''}${name} — ${p.score.toFixed(1)} on ForecastBench's tournament board: ${p.config}`
+                        + (p.runs > 1 ? `, the best of its ${p.runs} rows there` : '')
                         + ` (dataset questions ${p.dataset.toFixed(1)}, market questions ${p.market.toFixed(1)})`;
                     svg += `<circle cx="${px}" cy="${py}" r="5" fill="${color}" stroke="white" stroke-width="2"><title>${tip}</title></circle>`;
-                    solidItems.push({ px, py, color, name, value: p.score.toFixed(1), tip,
-                                      series: p === lowest ? 'lowest' : p === highest ? 'highest' : series,
-                                      prefer: !UI.compact ? undefined : p === highest ? 'above' : p === lowest ? 'below' : undefined });
+                    // A white centre: the run had web search
+                    if (p.tools) svg += `<circle cx="${px}" cy="${py}" r="1.9" fill="white" pointer-events="none" />`;
+                    items.push({ px, py, color, name, value: p.score.toFixed(1), tip,
+                                 series: UI.compact && p === lowest ? 'lowest' : UI.compact && p === highest ? 'highest' : series,
+                                 prefer: !UI.compact ? undefined : p === highest ? 'above' : p === lowest ? 'below' : undefined,
+                                 first: HINTS[p.model] ? [HINTS[p.model]] : undefined,
+                                 optional: OPTIONAL.includes(p.model) });
                 });
             });
 
-            // Hollow points are labelled first: they have the least room. Phones label only
-            // the highest of them; the others keep a tap target.
-            const hollowItems = [], hollowDots = [];
-            const topHollow = fbTournament.reduce((a, b) => b.score > a.score ? b : a, fbTournament[0]);
-            fbTournament.forEach(p => {
-                const px = x(p.date), py = y(p.score), color = colors[p.fam];
-                const tip = `${p.model} — ${p.score.toFixed(1)} on ForecastBench's tournament board with tools: ${p.config}, no crowd forecast`
-                    + (p.crowd != null ? ` (${p.crowd.toFixed(1)} when also given the crowd forecast)` : '')
-                    + `. On that board the superforecaster median is ${fbRef.tournament.superforecaster.score.toFixed(1)}`;
-                hollowSvg += `<circle cx="${px}" cy="${py}" r="4.5" fill="#fffdfa" stroke="${color}" stroke-width="2" stroke-dasharray="2.4,2"><title>${tip}</title></circle>`;
-                const paired = !!base[p.model];
-                if (UI.compact && p !== topHollow) {
-                    hollowDots.push({ x: px - 7, y: py - 7, w: 14, h: 14 });
-                    hollowSvg += `<circle cx="${px}" cy="${py}" r="11" fill="transparent"><title>${tip}</title></circle>`;
-                    return;
-                }
-                if (paired) {
-                    // Its model is named at the other end of the stem, so this point gets
-                    // the number alone, beside it: one more two-line label did not fit
-                    const text = p.score.toFixed(1);
-                    hollowSvg += `<text x="${px - 9}" y="${py + 4}" text-anchor="end" fill="${color}" font-size="10.5" opacity="0.85">${text}</text>`
-                               + `<circle cx="${px}" cy="${py}" r="11" fill="transparent"><title>${tip}</title></circle>`;
-                    hollowDots.push({ x: px - 7, y: py - 7, w: 14, h: 14 }, annotationBox(px - 9, py + 4, text + '0', 10.5));
-                    return;
-                }
-                // Neighbours a few weeks apart: alternate below and above, so their labels
-                // fan out and leave the band under them to the Sonnet labels
-                hollowItems.push({ px, py, color, tip, series: 'hollow-' + p.model, name: p.model,
-                                   value: UI.compact ? `${p.score.toFixed(1)} with search` : p.score.toFixed(1),
-                                   prefer: UI.compact || hollowItems.length % 2 === 0 ? 'below' : 'above' });
-            });
-
-            svg += hollowSvg;
-            svg += placeLabels(hollowItems.concat(solidItems), { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch },
-                obstacles.concat(hollowDots, lineObstacles(lineSegPoints),
-                    lineObstacles(refLines).map(b => ({ ...b, passable: true }))),
-                lineObstacles(softSegPoints));
+            // Hinted labels go down first, so the crowd fits around them
+            items.sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0));
+            svg += placeLabels(items, { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch },
+                obstacles.concat(lineObstacles(lineSegPoints),
+                    lineObstacles(refLines).map(b => ({ ...b, passable: true }))));
 
             svg += '</svg>';
             setSvg('forecastbench-chart', svg);
@@ -4636,8 +4480,8 @@
         }
 
         // Remote Labor Index — share of 240 real freelance projects completed to a standard
-        // a paying client would accept. This chart plots the public board; the one exception
-        // is a row flagged reported_by (see below). Sourcing and the check log: data/benchmarks.json, charts.rli
+        // a paying client would accept. This chart plots the public board (a row flagged
+        // reported_by, see below, would be the exception; none is today). Sourcing and the check log: data/benchmarks.json, charts.rli
         function renderRliChart() {
             // >>> generated:rli from data/benchmarks.json by scripts/build-site-data.py. Do not edit here.
             const rliData = {
@@ -4653,7 +4497,7 @@
                 fable: [
                     { model: 'Fable 5', date: '2026-06-09', score: 15.83 },
                     { model: 'Fable 5.1', date: '2026-09-01', score: 17.92 },
-                    { model: 'Fable 5.2', date: '2026-11-09', score: 41.3, reported_by: 'anthropic' }
+                    { model: 'Fable 5.2', date: '2026-11-09', score: 41.25 }
                 ]
             };
             // <<< generated:rli
@@ -4669,7 +4513,7 @@
             const maxDate = dateDomainEnd('2026-08-15', Object.values(rliData).flat().map(p => p.date));
             const dateRange = maxDate - minDate;
 
-            // 48 since Fable 5.2's 41.3 (it was 24 while Opus 5.5's 21.25 was the top)
+            // 48 since Fable 5.2's 41.25 (it was 24 while Opus 5.5's 21.25 was the top)
             const minScore = 0, maxScore = 48, step = 8;
 
             function x(dateStr) {
@@ -5096,7 +4940,7 @@
         function renderSectionIndex() {
             const select = document.getElementById('section-index');
             const GROUPS = [
-                ['Releases', ['calendar', 'release-timeline', 'shipping-pace']],
+                ['Releases', ['release-timeline', 'shipping-pace']],
                 ['Pricing', ['api-pricing']],
                 ['Coverage', ['board-coverage']]
             ];
@@ -5139,11 +4983,11 @@
                 { id: 'aa-suite', name: 'Artificial Analysis model records', short: 'AA suite', url: 'https://artificialanalysis.ai/models', feeds: 'Capability Profile (nine of ten axes)', lastChecked: '2026-12-09' },
                 { id: 'arc-agi-2', name: 'ARC Prize ARC-AGI-2', short: 'ARC-AGI-2', url: 'https://arcprize.org/leaderboard', feeds: 'ARC-AGI-2 chart', lastChecked: '2026-12-09' },
                 { id: 'arc-agi-3', name: 'ARC Prize ARC-AGI-3', short: 'ARC-AGI-3', url: 'https://arcprize.org/leaderboard', feeds: 'ARC-AGI-3 chart', lastChecked: '2026-12-09' },
-                { id: 'scale-rli', name: 'Scale AI / CAIS Remote Labor Index', short: 'Scale RLI', url: 'https://labs.scale.com/leaderboard/rli', feeds: 'Remote Labor Index chart', lastChecked: '2026-12-09' },
+                { id: 'scale-rli', name: 'Scale AI / CAIS Remote Labor Index', short: 'Scale RLI', url: 'https://labs.scale.com/leaderboard/rli', feeds: 'Remote Labor Index chart', lastChecked: '2026-12-11' },
                 { id: 'scale-hle', name: 'Scale AI / CAIS Humanity\'s Last Exam', short: 'Scale HLE', url: 'https://labs.scale.com/leaderboard/humanitys_last_exam', feeds: 'Humanity\'s Last Exam chart (context only: the chart plots Anthropic\'s system-card figures)', lastChecked: '2026-12-09' },
-                { id: 'andon-vb2', name: 'Andon Labs Vending-Bench 2', short: 'Vending-Bench 2', url: 'https://andonlabs.com/evals/vending-bench-2', feeds: 'Vending-Bench Earnings chart', lastChecked: '2026-12-09' },
+                { id: 'andon-vb2', name: 'Andon Labs Vending-Bench 2', short: 'Vending-Bench 2', url: 'https://andonlabs.com/evals/vending-bench-2', feeds: 'Vending-Bench Earnings chart', lastChecked: '2026-12-11' },
                 { id: 'andon-arena', name: 'Andon Labs Vending-Bench Arena', short: 'VB Arena', url: 'https://andonlabs.com/evals/vending-bench-arena', feeds: 'Vending-Bench Arena chart', lastChecked: '2026-12-09' },
-                { id: 'forecastbench', name: 'ForecastBench (Forecasting Research Institute)', short: 'ForecastBench', url: 'https://www.forecastbench.org/leaderboards/', feeds: 'ForecastBench chart', lastChecked: '2026-12-09' },
+                { id: 'forecastbench', name: 'ForecastBench (Forecasting Research Institute)', short: 'ForecastBench', url: 'https://www.forecastbench.org/leaderboards/', feeds: 'ForecastBench chart', lastChecked: '2026-12-11' },
                 { id: 'osworld-verified', name: 'OSWorld-Verified', short: 'OSWorld-Verified', url: 'https://os-world.github.io/', feeds: 'OSWorld chart (context only: the chart plots Anthropic\'s own figures)', lastChecked: '2026-12-09' },
                 { id: 'swebench-com', name: 'swebench.com', short: 'swebench.com', url: 'https://www.swebench.com/', feeds: 'SWE-bench Pro chart (context only: the chart plots Anthropic\'s system-card figures)', lastChecked: '2026-12-09' },
                 { id: 'lmarena', name: 'LMArena', short: 'LMArena', url: 'https://lmarena.ai/leaderboard', feeds: 'no chart', lastChecked: null }
@@ -5166,8 +5010,8 @@
                 { model: 'fable5', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-06-09', lastChecked: '2026-12-09', value: 1618, note: 'On the chart in the release-day commit; that commit does not say when the board was read, so it stays an upper bound.' },
                 { model: 'fable5', board: 'arc-agi-2', status: 'listed', firstListed: '2026-08-03', basis: 'ARC Prize verified Fable 5 on Aug 3, 2026 (chart note)', firstSeen: '2026-09-02', lastChecked: '2026-12-09', value: 89.2 },
                 { model: 'fable5', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No v3 row; a dash in both ARC-AGI-3 columns of the leaderboard table on 2026-11-09. Fable 5.2 is the first Fable with a verified score.' },
-                { model: 'fable5', board: 'scale-rli', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-09', value: 15.83, note: 'In the July 2026 results; first read 2026-07-29.' },
-                { model: 'fable5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-09', value: 5680, note: 'On the July 29 pull, when the chart moved to the VB2 board.' },
+                { model: 'fable5', board: 'scale-rli', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-11', value: 15.83, note: 'In the July 2026 results; first read 2026-07-29.' },
+                { model: 'fable5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-11', value: 5680, note: 'On the July 29 pull, when the chart moved to the VB2 board.' },
                 { model: 'fable5', board: 'andon-arena', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-09', value: 4244, note: 'In the round Andon dates 2026-06-09.' },
                 { model: 'mythos5', board: 'vals-tb21', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
                 { model: 'mythos5', board: 'aa-gdpval', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
@@ -5180,25 +5024,25 @@
                 { model: 'sonnet5', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-07-01', lastChecked: '2026-12-09', value: 1470, note: 'First on the chart in the 2026-07-01 commit.' },
                 { model: 'sonnet5', board: 'arc-agi-2', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No entry in the data files on any read through 2026-11-09.' },
                 { model: 'sonnet5', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'Not on the ARC Prize board at all (no v1, v2 or v3 row) on 2026-11-09.' },
-                { model: 'sonnet5', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on any read through 2026-11-09.' },
-                { model: 'sonnet5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', notListedAsOf: '2026-07-01', lastChecked: '2026-12-09', value: 6378, note: 'Not yet run on Vending-Bench on 2026-07-01; on the July 29 pull.' },
+                { model: 'sonnet5', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-11', lastChecked: '2026-12-11', note: 'No row on any read through 2026-11-09.' },
+                { model: 'sonnet5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', notListedAsOf: '2026-07-01', lastChecked: '2026-12-11', value: 6378, note: 'Not yet run on Vending-Bench on 2026-07-01; on the July 29 pull.' },
                 { model: 'sonnet5', board: 'andon-arena', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'Has never entered a round.' },
                 { model: 'opus5', board: 'vals-tb21', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-09', value: 84.6, note: 'On the chart\'s first pull of the board, 2026-07-25, the day after release.' },
                 { model: 'opus5', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-09', value: 1730, note: 'First on the chart in the 2026-07-25 commit.' },
                 { model: 'opus5', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-09', value: 90.4, note: 'First on the chart in the 2026-07-25 commit, the day after release.' },
                 { model: 'opus5', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-09', value: 30.16, note: 'High, the only effort run; on the July 29 read of v3.json. The results page says it was the top score as of July 24, which is a claim about rank, not a stated listing date.' },
-                { model: 'opus5', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'Shipped three weeks after the July results; no row since.' },
-                { model: 'opus5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-09', value: 11182, note: 'On the July 29 pull.' },
+                { model: 'opus5', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-11', lastChecked: '2026-12-11', note: 'Shipped three weeks after the July results; no row since.' },
+                { model: 'opus5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-11', value: 11182, note: 'On the July 29 pull.' },
                 { model: 'opus5', board: 'andon-arena', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-09', value: 7044, note: 'In the round Andon dates 2026-07-24.' },
                 { model: 'fable51', board: 'vals-tb21', status: 'listed', firstListed: '2026-08-31', basis: 'Vals board update of Aug 31, 2026, as recorded when the row was read on Sep 2', firstSeen: '2026-09-02', lastChecked: '2026-12-09', value: 85.0, note: 'The update stamp is the day before the Sep 1 release.' },
                 { model: 'fable51', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-09-02', lastChecked: '2026-12-09', value: 1763, note: 'On the Sep 2 (v2) pull.' },
                 { model: 'fable51', board: 'arc-agi-2', status: 'listed', firstListed: '2026-09-01', basis: 'ARC Prize verified Fable 5.1 on its Sep 1 release day (chart note)', firstSeen: '2026-09-02', lastChecked: '2026-12-09', value: 90.0 },
                 { model: 'fable51', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No v3 row; its results page shows a dash under ARC-AGI-3 (2026-11-09).' },
-                { model: 'fable51', board: 'scale-rli', status: 'listed', firstListed: '2026-09-17', basis: 'the board entry\'s createdAt, 2026-09-17', firstSeen: '2026-10-10', lastChecked: '2026-12-09', value: 17.92 },
+                { model: 'fable51', board: 'scale-rli', status: 'listed', firstListed: '2026-09-17', basis: 'the board entry\'s createdAt, 2026-09-17', firstSeen: '2026-10-10', lastChecked: '2026-12-11', value: 17.92 },
                 { model: 'fable51', board: 'scale-hle', status: 'listed', firstListed: '2026-09-03', basis: 'the board entry\'s createdAt, 2026-09-03', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 46.5, note: 'Listed as \'Fable 5.1 (xhigh)\'. Not the figure the chart plots (60.9, Anthropic\'s).' },
-                { model: 'fable51', board: 'andon-vb2', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-09', value: 5422, note: 'Added from the board on Sep 28.' },
+                { model: 'fable51', board: 'andon-vb2', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-11', value: 5422, note: 'Added from the board on Sep 28.' },
                 { model: 'fable51', board: 'andon-arena', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-09', value: 5719, note: 'Round 12, which Andon pins to 2026-09-04.' },
-                { model: 'fable51', board: 'forecastbench', status: 'listed', firstSeen: '2026-11-15', lastChecked: '2026-12-09', value: 65.9, note: 'Tournament board, medium effort with web search, no crowd forecast: the hollow point on the chart. No baseline-board row; ForecastBench has only run it with tools. The data file gives no date for the row. The value is the chart\'s (2026-11-15 read); on 2026-12-09 the same row reads 65.2.' },
+                { model: 'fable51', board: 'forecastbench', status: 'listed', firstSeen: '2026-11-15', lastChecked: '2026-12-11', value: 65.2, note: 'Tournament board, row \'claude-fable-5-1-medium-web-search-64k\' (ForecastBench-run), Overall 65.2 (dataset 60.9, market 70.1, N 1895) on 2026-12-09 and 2026-12-11; it read 65.9 on 2026-11-15, when the chart drew it as a hollow point. No baseline-board row; ForecastBench has only run it with tools. The data file gives no date for the row.' },
                 { model: 'mythos51', board: 'vals-tb21', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
                 { model: 'mythos51', board: 'aa-gdpval', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
                 { model: 'mythos51', board: 'arc-agi-2', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
@@ -5211,41 +5055,41 @@
                 { model: 'opus55', board: 'aa-suite', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-09', note: 'On the radar from the 2026-09-28 rebuild.' },
                 { model: 'opus55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-09-28', notListedAsOf: '2026-09-22', lastChecked: '2026-12-09', value: 93.3, note: 'No entry on release day; read from the data files on Sep 28.' },
                 { model: 'opus55', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No v3 row; its results page lists five ARC-AGI-1 and -2 runs and a dash under ARC-AGI-3 (re-checked 2026-11-09).' },
-                { model: 'opus55', board: 'scale-rli', status: 'listed', firstListed: '2026-10-07', basis: 'the board entry\'s createdAt, 2026-10-07', firstSeen: '2026-10-10', lastChecked: '2026-12-09', value: 21.25 },
+                { model: 'opus55', board: 'scale-rli', status: 'listed', firstListed: '2026-10-07', basis: 'the board entry\'s createdAt, 2026-10-07', firstSeen: '2026-10-10', lastChecked: '2026-12-11', value: 21.25 },
                 { model: 'opus55', board: 'scale-hle', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on 2026-11-09.' },
-                { model: 'opus55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-09', value: 9235, note: 'Added from the board on Sep 28.' },
+                { model: 'opus55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-11', value: 9235, note: 'Added from the board on Sep 28.' },
                 { model: 'opus55', board: 'andon-arena', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-09', value: 8094, note: 'Round 13, which Andon gives no date.' },
-                { model: 'opus55', board: 'forecastbench', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-15', lastChecked: '2026-12-09', value: 65.9, note: 'Tournament board, row \'claude-opus-5-5-high-web-search-128k\' (ForecastBench-run, no dagger), Overall 65.9 (dataset 61.5, market 71.0, N 1275), rank 20. No baseline board exists any more. The data file gives no date for the row. Not yet on the chart.' },
+                { model: 'opus55', board: 'forecastbench', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-15', lastChecked: '2026-12-11', value: 65.9, note: 'Tournament board, row \'claude-opus-5-5-high-web-search-128k\' (ForecastBench-run, no dagger), Overall 65.9 (dataset 61.5, market 71.0, N 1275), rank 20. No baseline board exists any more. The data file gives no date for the row. Re-read 2026-12-11: 65.9 (N 1277); on the chart since then.' },
                 { model: 'sonnet55', board: 'vals-tb21', status: 'listed', firstListed: '2026-09-27', basis: 'Vals\'s September 27 update, per the chart note', firstSeen: '2026-09-28', lastChecked: '2026-12-09', value: 83.1, note: 'The update stamp is the day before the Sep 28 release.' },
                 { model: 'sonnet55', board: 'aa-gdpval', status: 'listed', firstListed: '2026-09-28', basis: 're-read Sep 28, 2026, release day, to add it; AA ran it on a pre-release deployment', firstSeen: '2026-09-28', lastChecked: '2026-12-09', value: 1838 },
                 { model: 'sonnet55', board: 'aa-suite', status: 'listed', firstListed: '2026-09-28', basis: 'AA values for it were read on Sep 28, 2026, release day (the Nov 9 pull log compares against them)', firstSeen: '2026-09-28', lastChecked: '2026-12-09' },
                 { model: 'sonnet55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-09', value: 83.9, note: 'Listed some time between the Oct 10 and Nov 9 reads.' },
                 { model: 'sonnet55', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 24.31, note: 'XHigh, Standard harness (72.44 with the Provider Adapter). The board states no result date.' },
-                { model: 'sonnet55', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on 2026-10-10 or 2026-11-09.' },
+                { model: 'sonnet55', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-11', lastChecked: '2026-12-11', note: 'No row on 2026-10-10, 2026-11-09 or 2026-12-11.' },
                 { model: 'sonnet55', board: 'scale-hle', status: 'listed', firstListed: '2026-10-12', basis: 'the board entry\'s createdAt, 2026-10-12', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 46.12, note: 'Listed as \'Sonnet 5.5 (xhigh)\'. Not the figure the chart plots (56.9, Anthropic\'s).' },
-                { model: 'sonnet55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-10-10', notListedAsOf: '2026-09-28', lastChecked: '2026-12-09', value: 11165, note: 'No run on Sep 28, release day; on the board by Oct 10.' },
+                { model: 'sonnet55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-10-10', notListedAsOf: '2026-09-28', lastChecked: '2026-12-11', value: 11165, note: 'No run on Sep 28, release day; on the board by Oct 10.' },
                 { model: 'sonnet55', board: 'andon-arena', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No round on 2026-10-10 or 2026-11-09.' },
-                { model: 'sonnet55', board: 'forecastbench', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-15', lastChecked: '2026-12-09', value: 63.9, note: 'Tournament board, row \'claude-sonnet-5-5-high-web-search-128k\' (ForecastBench-run, no dagger), Overall 63.9 (dataset 60.5, market 67.5, N 637), rank 94. The data file gives no date for the row. Not yet on the chart.' },
+                { model: 'sonnet55', board: 'forecastbench', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-15', lastChecked: '2026-12-11', value: 63.9, note: 'Tournament board, row \'claude-sonnet-5-5-high-web-search-128k\' (ForecastBench-run, no dagger), Overall 63.9 (dataset 60.5, market 67.5, N 637), rank 94. The data file gives no date for the row. Re-read 2026-12-11: 63.9 (N 639); on the chart since then.' },
                 { model: 'haiku55', board: 'vals-tb21', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No run on 2026-10-10 or 2026-11-09 (Haiku 4.5 Thinking is still the board\'s newest Haiku).' },
                 { model: 'haiku55', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-10-10', lastChecked: '2026-12-09', value: 1631, note: 'On AA\'s October 10 board at 1618; no read between release and then.' },
                 { model: 'haiku55', board: 'aa-suite', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-09', note: 'On 2026-10-10 AA showed only an Intelligence Index for it.' },
                 { model: 'haiku55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-09', value: 61.3, note: 'Listed some time between the Oct 10 and Nov 9 reads.' },
                 { model: 'haiku55', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 0.45, note: 'Max, Standard harness, the only effort run (2.82 with the Provider Adapter). The board states no result date.' },
-                { model: 'haiku55', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on 2026-10-10 or 2026-11-09.' },
+                { model: 'haiku55', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-11', lastChecked: '2026-12-11', note: 'No row on 2026-10-10, 2026-11-09 or 2026-12-11.' },
                 { model: 'haiku55', board: 'scale-hle', status: 'listed', firstListed: '2026-10-08', basis: 'the board entry\'s createdAt, 2026-10-08', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 30.12, note: 'Not the figure the chart plots (45.9, Anthropic\'s).' },
-                { model: 'haiku55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-10-10', lastChecked: '2026-12-09', value: 3602, note: 'On the board by Oct 10, flagged New.' },
+                { model: 'haiku55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-10-10', lastChecked: '2026-12-11', value: 3602, note: 'On the board by Oct 10, flagged New.' },
                 { model: 'haiku55', board: 'andon-arena', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No round on 2026-10-10 or 2026-11-09.' },
-                { model: 'haiku55', board: 'forecastbench', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-15', lastChecked: '2026-12-09', value: 63.8, note: 'Tournament board, row \'claude-haiku-5-5-high-web-search-128k\' (ForecastBench-run, no dagger), Overall 63.8 (dataset 60.4, market 67.5, N 637), rank 99. The data file gives no date for the row. Not yet on the chart.' },
+                { model: 'haiku55', board: 'forecastbench', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-15', lastChecked: '2026-12-11', value: 63.8, note: 'Tournament board, row \'claude-haiku-5-5-high-web-search-128k\' (ForecastBench-run, no dagger), Overall 63.8 (dataset 60.4, market 67.5, N 637), rank 99. The data file gives no date for the row. Re-read 2026-12-11: 63.8 (N 639); on the chart since then.' },
                 { model: 'fable52', board: 'vals-tb21', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on the Vals 2.1 board or tbench.ai\'s 2.1 leaderboard; Vals\'s Fable 5.2 page lists Terminal-Bench 4.0 only (65.15%).' },
                 { model: 'fable52', board: 'aa-gdpval', status: 'listed', firstListed: '2026-11-09', basis: 'read from the board on release day: "Claude Fable 5.2 (Max, Default Fallback)" 1830.73', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 1831 },
                 { model: 'fable52', board: 'aa-suite', status: 'listed', firstListed: '2026-11-09', basis: 'read from AA\'s model records on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-09' },
                 { model: 'fable52', board: 'arc-agi-2', status: 'listed', firstListed: '2026-11-09', basis: 'verified by ARC Prize and read from its data files on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 93.8 },
                 { model: 'fable52', board: 'arc-agi-3', status: 'listed', firstListed: '2026-11-09', basis: 'read from evaluations.json (v3_Semi_Private) on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-09', value: 81.17, note: 'XHigh, Standard harness; the chart labels it 81.2. 97.72 with the Provider Adapter (High).' },
-                { model: 'fable52', board: 'scale-rli', status: 'listed', firstListed: '2026-11-09', basis: 'the board entry\'s createdAt, 2026-11-09T20:13Z', firstSeen: '2026-12-09', notListedAsOf: '2026-11-09', lastChecked: '2026-12-09', value: 41.25, note: '\'Claude Fable 5.2\', rank 1 on the board. The site\'s Nov 9 read found no row; the entry was created later that day. The chart still plots the system card\'s 41.3 as a hollow point (reported_by anthropic) until it is switched to this row.' },
+                { model: 'fable52', board: 'scale-rli', status: 'listed', firstListed: '2026-11-09', basis: 'the board entry\'s createdAt, 2026-11-09T20:13Z', firstSeen: '2026-12-09', notListedAsOf: '2026-11-09', lastChecked: '2026-12-11', value: 41.25, note: '\'Claude Fable 5.2\', rank 1 on the board. The site\'s Nov 9 read found no row; the entry was created later that day. Re-read 2026-12-11 (unchanged, now rank 1 ahead of Gemini 4 Neon 23.33). The chart plots this row since 2026-12-11; from 2026-11-09 it showed the system card\'s 41.3 as a hollow point.' },
                 { model: 'fable52', board: 'scale-hle', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on release day.' },
-                { model: 'fable52', board: 'andon-vb2', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-09', lastChecked: '2026-12-09', value: 9628, note: '$9,628.48 (+/- $726 SEM), rank 13, untiered, flagged New. The board states no date for the entry. Not yet on the chart.' },
+                { model: 'fable52', board: 'andon-vb2', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-09', lastChecked: '2026-12-11', value: 9628, note: '$9,628.48 (+/- $726 SEM), rank 13, untiered, flagged New. The board states no date for the entry. Re-read 2026-12-11 (unchanged); on the chart since then.' },
                 { model: 'fable52', board: 'andon-arena', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'Round 14 has been added with no Claude entrant; no round includes Fable 5.2.' },
-                { model: 'fable52', board: 'forecastbench', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No row on any board on 2026-11-15 or on the tournament or preliminary board on 2026-12-09. A model reaches the preliminary board about 10 days after its first submission and the tournament board after 50.' },
+                { model: 'fable52', board: 'forecastbench', status: 'pending', notListedAsOf: '2026-12-11', lastChecked: '2026-12-11', note: 'No row on any board on 2026-11-15 or on the tournament or preliminary board on 2026-12-09. On 2026-12-11 the preliminary board has \'claude-fable-5-2-high-web-search-128k\' (dataset questions only, 62.8, N 247, rank 10), which counts as pending; no tournament row. A model reaches the preliminary board about 10 days after its first submission and the tournament board after 50.' },
                 { model: 'fable52', board: 'osworld-verified', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'Inconclusive on 2026-11-09 (the board\'s data loads dynamically). Read rendered on 2026-12-09: no Fable 5.2 row; the newest Claude rows are claude-fable-5[1m] 86.0% and claude-opus-5[1m] 83.4%, both dated Aug 1, 2026.' },
                 { model: 'fable52', board: 'swebench-com', status: 'pending', notListedAsOf: '2026-12-09', lastChecked: '2026-12-09', note: 'No entry.' },
                 { model: 'fable52', board: 'lmarena', status: 'uncheckable', lastChecked: '2026-11-09', note: '403 to the automated fetch.' },
@@ -5371,7 +5215,6 @@
 
         // Initialize
         function renderCharts() {
-            renderReleaseCalendar();
             renderTimelineChart();
             renderGapChart();
             renderPricingChart();

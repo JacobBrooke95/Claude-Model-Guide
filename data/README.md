@@ -130,22 +130,25 @@ column in the table; move it forward when the table gets too wide for a phone.
 - **ARC-AGI-3 (`arc_agi_3`)**: `series` is each model's best Standard-harness
   score, `adapter` its best Provider Adapter score (hollow, never joined), and
   `configurations` every Claude run on the board.
-- **ForecastBench (`forecastbench`) plots the baseline board, one best run per
-  model.** `series` is each model's best Overall Brier Index on the no-tools
-  baseline board, with the setup in `config`; setups differ by model, so every
-  configuration goes in `configurations`. `tournament` is the best
-  ForecastBench-run tournament row with tools and without the crowd forecast
-  (no dagger on the board), drawn hollow and never joined: that board has its
-  own scale, so `reference` carries both boards' human rows. Rows given the
-  crowd forecast, outside teams' rows and the dataset-only preliminary board
-  are recorded and not plotted. To re-pull: fetch the three
-  `assets/js/leaderboard_*_full.js` files and read the `const data` literal;
-  the rows carry no dates, so a new listing is `first_seen_by_site`.
+- **ForecastBench (`forecastbench`) plots the tournament board, one best run per
+  model.** `series` is each model's best Overall Brier Index among the rows the
+  ForecastBench team ran on the tournament board, with the setup in `config` and
+  `tools: true` on a run with web search (drawn with a white centre); setups
+  differ by model, so every Claude row goes in `configurations`. `reference`
+  carries that board's two human rows. The no-tools baseline board the chart
+  plotted until 2026-12-11 is no longer published (its data file returns 404);
+  its last read is frozen under `discontinued_baseline` and not drawn, since
+  that board used a different difficulty adjustment. Outside teams' rows and the
+  dataset-only preliminary board are recorded and not plotted. To re-pull: fetch
+  `assets/js/leaderboard_tournament_full.js` and `leaderboard_preliminary_full.js`
+  and read the `const data` literal; the rows carry no dates, so a new listing
+  is `first_seen_by_site`.
 - **A first-party figure on a board-sourced chart** gets `"reported_by":
-  "anthropic"` on its row (today: Fable 5.2 on `rli`). The chart draws it hollow
-  on a dashed segment. When the board lists the model, switch `score` and
-  `source` to the board's and delete the flag; the point turns solid. Its
-  Board Coverage row stays `pending` until then.
+  "anthropic"` on its row (none today; Fable 5.2 on `rli` carried it from
+  2026-11-09 to 2026-12-11). The chart draws it hollow on a dashed segment. When
+  the board lists the model, switch `score` and `source` to the board's and
+  delete the flag; the point turns solid. Its Board Coverage row stays `pending`
+  until then.
 
 ## Still manual
 

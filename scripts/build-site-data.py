@@ -65,7 +65,6 @@ CHART_REGIONS = [
     ("arc-agi-3-adapter", "arc_agi_3",         "adapter", "arc3Adapter"),
     ("hle",              "hle",                "series", "hleData"),
     ("forecastbench",    "forecastbench",      "series", "fbData"),
-    ("forecastbench-tournament", "forecastbench", "tournament", "fbTournament"),
     ("forecastbench-ref", "forecastbench",     "reference", "fbRef"),
     ("aeci-dec4",        "aeci",               "released_dec4_post", "aeciDec4"),
     ("aeci-drift",       "aeci",               "drift",  "aeciDrift"),
