@@ -38,7 +38,7 @@ FALSE_FAM = {
 # "UNRELEASED Fable 5.5 (aka 5.2)" resolved on 2026-11-09 as Claude Fable 5.2 + Mythos 5.2 (see MAP);
 # two of its rows were judged not to point at that release and carry DUPLICATE: / UNMAPPED:
 # ids, which no table here lists, so they are dropped.
-LIVE = {"OPEN: 'Claude Next' routed under Opus 5.5": ["opus"], "UNRELEASED Opus 5.6": ["opus"], "UNRELEASED Sonnet 5.6": ["sonnet"], "UNRELEASED Fable next": ["fable"], "UNRELEASED Haiku next": ["haiku"]}
+LIVE = {"OPEN: 'Claude Next' routed under Opus 5.5": ["opus"], "UNRELEASED Opus 5.6": ["opus"], "UNRELEASED Sonnet 5.6": ["sonnet"], "UNRELEASED Fable next": ["fable"], "UNRELEASED Haiku next": ["haiku"], "UNRELEASED Haiku 5.6": ["haiku"]}
 
 
 def code(r):
@@ -60,6 +60,9 @@ RETRACTED = {
     ("UNRELEASED Opus 5.6", "https://x.com/legit_api/status/2126260111437930877", "2026-11-27"),
     ("UNRELEASED Opus 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
     ("UNRELEASED Sonnet 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
+    # 2026-12-11, Jacob: withdrawn. claude-nougat-eap was the April Opus 4.7 partner id (LiveBench 4/17, lyra 12-10,
+    # chetaslua 12-10) and appeared beside the old fruitcake (Fable 5) id, so it is a stale codename, not an Opus 5.6 artifact.
+    ("UNRELEASED Opus 5.6", "https://downloads.cursor.com/production/c46d33c724e6701d300a14fedf90b9b3af416377/linux/x64/deb/amd64/deb/cursor_3.34.8_amd64.deb", "2026-12-10"),
 }
 fam_of =dict(zip(rel.release_id, rel.family))
 date_of = dict(zip(rel.release_id, rel.date))
