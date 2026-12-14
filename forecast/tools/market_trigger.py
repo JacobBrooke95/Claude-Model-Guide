@@ -25,8 +25,10 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 THRESHOLD = 10.0
 WINDOW_H = 24
-RUNG = re.compile(r"^Next Claude (Opus|Sonnet|Fable|Haiku|Mythos)(?: Model)? \(5\.\d\+\) released by (\w+ \d{1,2}), (\d{4})\?$")
-QUERIES = ["Claude Opus", "Claude Sonnet", "Claude Fable", "Claude Haiku", "Claude Mythos"]
+# Polymarket words the families differently: "Next Claude Opus (5.6+) ..." but "Next Fable Model (5.3+) ...".
+# Until 2026-12-14 this pattern required "Claude", so Fable and Mythos were never checked.
+RUNG = re.compile(r"^Next (?:Claude )?(Opus|Sonnet|Fable|Haiku|Mythos)(?: Model)? \(5\.\d\+\) released by (\w+ \d{1,2}), (\d{4})\?$")
+QUERIES = ["Claude Opus", "Claude Sonnet", "Claude Fable", "Claude Haiku", "Claude Mythos", "Fable Model", "Mythos Model"]
 
 
 def get(url):
