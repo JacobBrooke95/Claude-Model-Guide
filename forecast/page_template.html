@@ -340,6 +340,10 @@ const DATA = /*__DATA__*/null;
   const isHoliday = s => { const y = +s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8); const tg = thanksgiving(y); return (m === 12 && d >= 20) || (m === 1 && d <= 4) || (m === 11 && (d === tg || d === tg + 1)) || (m === 11 && y % 2 === 0 && d === electionDay(y)); };
 
   // ---------- CDF chart ----------
+  const CDF_MARKERS = [
+    { date: "2027-01-11", label: "Jan 11: 6 wks after Pace the Frontier Pt 2",
+      title: "Jan 11: six weeks after Dario Amodei's 'We Must Pace the Frontier, Part 2' (Nov 30). The essay's six weeks delay pretraining of the next model from November to January (extendable); the release pause has no stated end date." }
+  ];
   (function () {
     const D = 120, fr = frame(820, 330, { l: 46, r: 16, t: 14, b: 34 });
     const x = i => fr.pad.l + fr.iw * i / D, y = p => fr.pad.t + fr.ih * (1 - p);
@@ -347,6 +351,10 @@ const DATA = /*__DATA__*/null;
     shadeDays(F.as_of, D, isHoliday).forEach(([a, b]) => s += `<rect x="${x(a)}" y="${fr.pad.t}" width="${x(b) - x(a)}" height="${fr.ih}" fill="${css("--rule-soft")}" />`);
     [0, .25, .5, .75, 1].forEach(p => s += `<line x1="${fr.pad.l}" x2="${fr.W - fr.pad.r}" y1="${y(p)}" y2="${y(p)}" stroke="${css("--rule")}" stroke-width="${p === .5 ? 1.2 : .6}" ${p === .5 ? "" : 'stroke-dasharray="3 4"'} /><text x="${fr.pad.l - 8}" y="${y(p) + 4}" text-anchor="end" font-size="11" fill="${css("--ink-muted")}">${p * 100}%</text>`);
     monthTicks(F.as_of, D).forEach(([i, lab]) => s += `<line x1="${x(i)}" x2="${x(i)}" y1="${fr.pad.t}" y2="${fr.pad.t + fr.ih}" stroke="${css("--rule")}" stroke-width=".6" /><text x="${x(i) + 3}" y="${fr.H - 12}" font-size="11" fill="${css("--ink-muted")}">${lab} 1</text>`);
+    // Reference dates (owner's request, 2026-12-15). A marker, not a model input: the six weeks in
+    // "We Must Pace the Frontier, Part 2" are a delay to pretraining the NEXT model (November -> January),
+    // not an end date for the release pause, which has none.
+    CDF_MARKERS.forEach(m => { const i = Math.round((Date.parse(m.date) - Date.parse(F.as_of)) / 864e5); if (i > 0 && i < D) s += `<line x1="${x(i)}" x2="${x(i)}" y1="${fr.pad.t}" y2="${fr.pad.t + fr.ih}" stroke="${css("--ink-muted")}" stroke-width="1.2" stroke-dasharray="2 3"><title>${esc(m.title)}</title></line><text x="${x(i) - 4}" y="${fr.pad.t + 28}" text-anchor="end" font-size="10.5" fill="${css("--ink-muted")}">${esc(m.label)}</text>`; });
     FAMS.forEach(f => {
       const c = F.targets[f].with_signals.cdf180.slice(0, D);
       s += `<polyline fill="none" stroke="${css("--" + f)}" stroke-width="2.4" points="${c.map((p, i) => x(i).toFixed(1) + "," + y(p).toFixed(1)).join(" ")}" />`;
