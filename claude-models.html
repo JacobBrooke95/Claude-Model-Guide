@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Claude Model Guide - Release Cycle Tracker</title>
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=9">
     <style>
         /* Board Coverage: page-specific. Shared tokens and components come from styles.css (see DESIGN.md). */
         /* AECI frontier steps: the waterfall under the main AECI chart */
@@ -99,10 +99,9 @@
             <div class="fleet-freshness" id="fleet-freshness"></div>
 
             <p class="last-updated">Last updated <strong id="last-updated"></strong>
-                <button type="button" class="more-btn" aria-expanded="false" aria-controls="update-log">What changed</button>
+                <a class="log-link" href="changelog.html">Change log</a>
                 <label class="section-index"><span class="visually-hidden">Jump to a section</span>
                     <select id="section-index"><option value="">Jump to&hellip;</option></select></label></p>
-            <div class="more-panel update-log" id="update-log" hidden="until-found"><ul id="update-log-list"></ul></div>
 
             <div class="model-grid" id="model-grid">
                 <!-- Cards will be populated by JavaScript -->
@@ -885,7 +884,7 @@
         </div>
 
         <div class="footer">
-            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Fri 12•11•26</p>
+            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Tue 12•15•26</p>
             <p>Data sourced from <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic News</a></p>
         </div>
     </div>
@@ -1402,7 +1401,9 @@
             const fRow = forecastRow; // passed through from render()
             const daysSinceRelease = fRow ? fRow.daysSince : daysBetween(lastRelease, today);
             const avgDays = fRow ? fRow.gapDays : 0;
-            const cyclePercent = avgDays > 0 ? Math.min(Math.round((daysSinceRelease / avgDays) * 100), 100) : 0;
+            // Not capped at 100: a family that runs past its estimated cycle should say by how much
+            // (owner's request, 2026-12-15). The rail marker still stops at the right edge.
+            const cyclePercent = avgDays > 0 ? Math.round((daysSinceRelease / avgDays) * 100) : 0;
 
             // Determine status
             let status, badgeClass;
@@ -1436,6 +1437,29 @@
             const stats = calculateModelStats(model, forecastRow);
             const today = startOfToday();
             const releases = model.releases;
+            const H = ReleaseForecast.helpers;
+
+            // Longest- and shortest-lived models in the family (owner's request, 2026-12-15):
+            // days each shipped version led its family before its successor. Counts only what
+            // the cycle counts (no previews, no TBD rows), and needs two finished lifespans so
+            // the two tags never land on the same row. The current model can take "Longest"
+            // once it has outlasted every predecessor; it can never be "Shortest" mid-run.
+            const shippedRows = H.shipped(model, H.iso(today));
+            const lifeTags = new Map();
+            if (shippedRows.length >= 3) {
+                const lives = shippedRows.slice(0, -1).map((r, i) => ({
+                    r, days: H.diffDays(H.parse(r.date), H.parse(shippedRows[i + 1].date)), ongoing: false
+                }));
+                const cur = shippedRows[shippedRows.length - 1];
+                const curLife = { r: cur, days: H.diffDays(H.parse(cur.date), today), ongoing: true };
+                const longest = [...lives, curLife].reduce((a, b) => b.days > a.days ? b : a);
+                const shortest = lives.reduce((a, b) => b.days < a.days ? b : a);
+                const key = r => r.version + '|' + r.date;
+                lifeTags.set(key(longest.r), { cls: 'longest', text: 'Longest',
+                    title: `Longest-lived ${model.name}: ${longest.days} days${longest.ongoing ? ' so far, and still the latest' : ' before its successor'}` });
+                lifeTags.set(key(shortest.r), { cls: 'shortest', text: 'Shortest',
+                    title: `Shortest-lived ${model.name}: ${shortest.days} days before its successor` });
+            }
 
             // Build release list with days between
             const releaseListHTML = releases
@@ -1474,9 +1498,12 @@
                         ? ' <span style="font-size:0.8em;color:#96700a;">(not released)</span>'
                         : (r.restricted ? ' <span style="font-size:0.8em;color:#96700a;">(restricted access)</span>' : '');
 
+                    const life = lifeTags.get(r.version + '|' + r.date);
+                    const lifeTag = life ? ` <span class="life-tag ${life.cls}" title="${life.title}">${life.text}</span>` : '';
+
                     return `
                         <li>
-                            <span class="release-version"><a href="${r.url}" target="_blank" rel="noopener">${r.version}</a>${notReleasedTag}</span>
+                            <span class="release-version"><a href="${r.url}" target="_blank" rel="noopener">${r.version}</a>${notReleasedTag}${lifeTag}</span>
                             <span class="release-meta">
                                 <span class="release-days ${daysClass}">${daysText}</span>
                                 <span class="release-date">${formatDate(r.date)}</span>
@@ -1493,6 +1520,25 @@
             // A release shipped today is a real 0% of its cycle, so rawPct may be 0.
             const hasCycle = stats.avgDays && stats.avgDays !== '—';
             const dotLabel = hasCycle ? `${rawPct}%` : '—';
+            const markerTitle = hasCycle
+                ? `${stats.status}: ${stats.daysSinceRelease} of an estimated ${stats.avgDays} days (${rawPct}%)${rawPct > 100 ? ', past the estimate' : ''}`
+                : stats.status;
+
+            // What "Est. Cycle" is, in this family's own numbers (owner's request, 2026-12-15).
+            let cycleInfo = '';
+            if (forecastRow && hasCycle) {
+                const gaps = H.gapsFor(model, H.iso(today)).map(g => g.days);
+                const n = gaps.length;
+                // weight of the newest gap in the decayed mean: 1 / (1 + d + d^2 + ...)
+                const lastW = n ? Math.round(100 / gaps.reduce((a, _, i) => a + Math.pow(0.25, i), 0)) : 0;
+                const own = n
+                    ? `${model.name}'s gaps between releases, oldest to newest: ${gaps.join(', ')} days. `
+                    : `${model.name} has no gap of its own yet. `;
+                const how = n >= 2
+                    ? `It is not a plain or rolling average: each gap counts four times as much as the one before it, so the latest gap (${gaps[n - 1]} days) carries about ${lastW}% of the weight and older history fades fast. That gives ${stats.avgDays} days.`
+                    : `With ${n ? 'one gap' : 'no gaps'}, it borrows the lineup's typical gap between versions of one family (the median of the six most recent such gaps across all families), weighted ${forecastRow.baselineWeight}%, which gives ${stats.avgDays} days.`;
+                cycleInfo = `<div class="info-panel cycle-info" id="info-cycle-${key}" hidden="until-found"><p>The estimated number of days between ${model.name} releases. ${own}${how} The bar above is days since the latest release divided by this number (Fresh under 25%, Current to 50%, Aging to 75%, Dated beyond), and it keeps counting past 100% when a release runs late. It looks back only; the <a href="release-forecast.html">Release Forecast</a> page is the forward-looking model.</p></div>`;
+            }
 
             return `
                 <div class="model-card">
@@ -1512,7 +1558,7 @@
                                 <span class="rail-tick" style="left: 25%"></span>
                                 <span class="rail-tick" style="left: 50%"></span>
                                 <span class="rail-tick" style="left: 75%"></span>
-                                <div class="status-rail-marker ${stats.badgeClass}" style="left: ${markerPct}%" title="${stats.status}">
+                                <div class="status-rail-marker ${stats.badgeClass}" style="left: ${markerPct}%" title="${markerTitle}">
                                     ${dotLabel}
                                 </div>
                             </div>
@@ -1525,9 +1571,10 @@
                             </div>
                             <div class="stat-box">
                                 <div class="stat-value">${stats.avgDays || '&mdash;'}</div>
-                                <div class="stat-label">Est. Cycle (days)</div>
+                                <div class="stat-label"><span class="info-tail">Est. Cycle (days)${cycleInfo ? `&nbsp;<button type="button" class="info-btn info-btn--sm" aria-expanded="false" aria-controls="info-cycle-${key}" aria-label="About the ${model.name} cycle estimate"><span aria-hidden="true">i</span></button>` : ''}</span></div>
                             </div>
                         </div>
+                        ${cycleInfo}
 
                         <div class="latest-release">
                             <h4>Latest Version</h4>
@@ -1553,16 +1600,9 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'December 11, 2026 (the Release Calendar section is gone, since without forecasts it repeated the Release Timeline, and the link to the Release Forecast page now sits under the timeline; the Remote Labor Index plots Fable 5.2 at 41.25% from Scale\'s board, which now lists it, in place of the system card\'s 41.3 as a hollow point; Vending-Bench 2 adds Fable 5.2 at $9,628; ForecastBench moves to the tournament board, since the no-tools baseline board it plotted is no longer published: every point is now each model\'s best ForecastBench-run tournament row, read December 11, with the 5.5 generation added (Opus 5.5 65.9, Sonnet 5.5 63.9, Haiku 5.5 63.8), Fable 5.1 at 65.2, white centres for runs with web search and that board\'s human medians, and the old baseline values no longer drawn; three more Anthropic internal models on the Anthropic ECI chart and in the frontier-steps waterfall\'s internal view, from Figure 1 of Anthropic\'s December 10 working paper, read off its figure: Model 2 early, Model 5, a dashed ring since the paper puts it below the frontier, and Model 6; every internal ring is now labelled by the paper\'s code names, M2 to M7); December 9, 2026 (this page now shows released models and measured scores only, with forecasts on the Release Forecast and Capability Forecast pages: the Release Calendar shows the last twelve weeks of shipped releases up to today, without estimate windows, predicted dates, past calls, the statistical-forecast summary or the EWMA list; Shipping Pace drops its dashed three-month projection; and the aeci-v3.1 forecast left the Anthropic ECI chart: its fans, cap, next-release diamonds and table, the end-2027 scenario note and the zoomed forecast panel are gone, and the date axis again ends just after the newest point; the forecast stays on the Capability Forecast page); December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post\'s top released Claude models to the next, on the post\'s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic\'s three internal models, with every model at the post\'s internal dates); December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release\'s two cases); December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model\'s five caveats; three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan\'s December 4 post, on that post\'s scale and at internal dates; the same chart then gained the post\'s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post\'s scale); November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data; Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile; GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile; three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity\'s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card\'s November 6 fit, with a second panel showing every AECI value published across eight cards; Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale\'s board has no row for it yet; Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9; Vending-Bench 2 rows October 10; Terminal-Bench 2.1 rows September 28; Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15; ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board\'s web-search runs, with the superforecaster and public medians as reference lines, read November 15; forecast computed on view)';
-            // The stamp above is one hand-written line, "date (what changed; what changed; …)".
-            // The date stays in view; the changes fold behind "What changed".
-            const stamp = /^(.*?) \((.*)\)$/.exec(lastUpdated.textContent);
-            if (stamp) {
-                lastUpdated.textContent = stamp[1];
-                const log = document.getElementById('update-log-list');
-                log.textContent = '';
-                stamp[2].split('; ').forEach(item => { const li = document.createElement('li'); li.textContent = item; log.appendChild(li); });
-            }
+            lastUpdated.textContent = 'December 15, 2026';
+            // The date only. What changed goes in changelog.html, newest entry first
+            // (moved off this page on 2026-12-15 at the owner's request).
 
             // Create cards for each model, all reading cycles from the one forecast
             const cardForecast = ReleaseForecast.forecastAll(modelData);
@@ -1991,7 +2031,15 @@
                     </div>
                 </div>
 
-                <div class="info-panel" id="info-fleet" hidden="until-found"><p>The left dot measures the newest release of any family against that family's own release cycle (${n.version} is ${n.daysSince} day${n.daysSince === 1 ? '' : 's'} into an estimated ${n.cycleDays}-day ${n.family} cycle). The right dot measures the average age of the ${f.modelCount} family flagships (${a.ageDays} days) against how long a family typically goes between refreshes (${a.cycleDays} days). ${agreement}. For reference, something in the lineup ships about every ${f.shipCadence} days.</p></div>
+                <div class="info-panel" id="info-fleet" hidden="until-found">
+                    <p>Two dots on one scale. Each measures an age against a typical gap between releases, as a percentage: under 25% is Fresh, 25&ndash;50% Current, 50&ndash;75% Aging, 75% and beyond Dated. The gaps are the same <em>Est. Cycle</em> figures shown on each family card below.</p>
+                    <ul class="fleet-how">
+                        <li><b>Newest release</b> (left dot): ${n.version} is ${n.daysSince} day${n.daysSince === 1 ? '' : 's'} old, against the ${n.cycleDays}-day ${n.family} cycle: ${n.percent}%. It says how fresh the most recent launch still is.</li>
+                        <li><b>Lineup average</b> (right dot): the ${f.modelCount} family flagships average ${a.ageDays} days old, against an average family cycle of ${a.cycleDays} days: ${a.percent}%. It says how fresh the lineup is as a whole.</li>
+                        <li><b>Ship cadence</b>: something in the lineup ships about every ${f.shipCadence} days (the median gap between recent ship dates of any family). It is context only and moves neither dot.</li>
+                    </ul>
+                    <p>${agreement}.</p>
+                </div>
 
                 <div class="fleet-rail">
                     <div class="fleet-rail-labels">

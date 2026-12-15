@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Log - Claude Model Guide</title>
+    <meta name="description" content="What changed on the Claude Model Guide page, update by update.">
+    <link rel="stylesheet" href="styles.css?v=9">
+    <style>
+        /* Page-specific styles. Shared tokens and components come from styles.css (see DESIGN.md). */
+        .cl-entry { padding: 1rem 0 0.4rem; border-top: 1px solid var(--color-border-section); }
+        .cl-entry:first-of-type { border-top: 0; }
+        .cl-date { font-size: 1.05rem; margin: 0 0 0.5rem; color: var(--color-section-title); }
+        .cl-list { margin: 0; padding-left: 1.2rem; color: var(--color-text); line-height: 1.55; }
+        .cl-list li { margin-bottom: 0.45rem; max-width: 80ch; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Jacob Brooke</h1>
+            <ul class="nav-links">
+                <li><a href="claude-models.html">Claude Guide</a></li>
+                <li><a href="release-forecast.html">Release Forecast</a></li>
+                <li><a href="capability-forecast.html">Capability Forecast</a></li>
+                <li><a href="system-card-metrics.html">System Card Metrics</a></li>
+                <li><a href="release-deltas.html">Release Deltas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-wide">
+        <div class="page-card">
+            <div class="page-header">
+                <h1>Change Log</h1>
+                <p>What changed on the <a href="claude-models.html">Claude Model Guide</a>, newest first</p>
+            </div>
+
+            <!-- Newest entry first. Add a new <section class="cl-entry"> at the top for each
+                 update, and set the matching date in claude-models.html (lastUpdated). The
+                 entries through December 11, 2026 were recovered from the page's old
+                 "Last updated (...)" stamp in git history; each change is listed under the
+                 update that first carried it. -->
+                <section class="cl-entry">
+                    <h2 class="cl-date">December 15, 2026</h2>
+                    <ul class="cl-list">
+                        <li>The change log moved here from the guide page, which now shows only the date of the last update with a link to this page.</li>
+                        <li>Family cards: the cycle percentage keeps counting past 100% when a family runs late (the marker stays at the right end of the bar); the oldest-to-newest release history tags each family&rsquo;s longest- and shortest-lived model; an (i) beside Est. Cycle explains how the figure is worked out, with that family&rsquo;s own gaps.</li>
+                        <li>Lineup Freshness: the (i) explanation now spells out what each dot measures, the zone cut-offs and what the ship cadence is for.</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">December 11, 2026</h2>
+                    <ul class="cl-list">
+                        <li>the Release Calendar section is gone, since without forecasts it repeated the Release Timeline, and the link to the Release Forecast page now sits under the timeline</li>
+                        <li>the Remote Labor Index plots Fable 5.2 at 41.25% from Scale&#x27;s board, which now lists it, in place of the system card&#x27;s 41.3 as a hollow point</li>
+                        <li>Vending-Bench 2 adds Fable 5.2 at $9,628</li>
+                        <li>ForecastBench moves to the tournament board, since the no-tools baseline board it plotted is no longer published: every point is now each model&#x27;s best ForecastBench-run tournament row, read December 11, with the 5.5 generation added (Opus 5.5 65.9, Sonnet 5.5 63.9, Haiku 5.5 63.8), Fable 5.1 at 65.2, white centres for runs with web search and that board&#x27;s human medians, and the old baseline values no longer drawn</li>
+                        <li>three more Anthropic internal models on the Anthropic ECI chart and in the frontier-steps waterfall&#x27;s internal view, from Figure 1 of Anthropic&#x27;s December 10 working paper, read off its figure: Model 2 early, Model 5, a dashed ring since the paper puts it below the frontier, and Model 6</li>
+                        <li>every internal ring is now labelled by the paper&#x27;s code names, M2 to M7)</li>
+                        <li>December 9, 2026 (this page now shows released models and measured scores only, with forecasts on the Release Forecast and Capability Forecast pages: the Release Calendar shows the last twelve weeks of shipped releases up to today, without estimate windows, predicted dates, past calls, the statistical-forecast summary or the EWMA list</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">December 9, 2026</h2>
+                    <ul class="cl-list">
+                        <li>this page now shows released models and measured scores only, with forecasts on the Release Forecast and Capability Forecast pages: the Release Calendar shows the last twelve weeks of shipped releases up to today, without estimate windows, predicted dates, past calls, the statistical-forecast summary or the EWMA list</li>
+                        <li>Shipping Pace drops its dashed three-month projection</li>
+                        <li>and the aeci-v3.1 forecast left the Anthropic ECI chart: its fans, cap, next-release diamonds and table, the end-2027 scenario note and the zoomed forecast panel are gone, and the date axis again ends just after the newest point</li>
+                        <li>the forecast stays on the Capability Forecast page)</li>
+                        <li>December 8, 2026 (the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post&#x27;s top released Claude models to the next, on the post&#x27;s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic&#x27;s three internal models, with every model at the post&#x27;s internal dates)</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">December 8, 2026</h2>
+                    <ul class="cl-list">
+                        <li>the Anthropic ECI section gained a frontier-steps waterfall under its main chart: the gain from each of the December 4 post&#x27;s top released Claude models to the next, on the post&#x27;s scale, with a computed summary line, a thin 90-day trailing pace line above the bars, and a toggle that adds Anthropic&#x27;s three internal models, with every model at the post&#x27;s internal dates)</li>
+                        <li>December 6, 2026 (the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release&#x27;s two cases)</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">December 6, 2026</h2>
+                    <ul class="cl-list">
+                        <li>the Anthropic ECI chart gained a zoomed forecast panel, July 2025 to June 2027, with the 95% bands and each next release&#x27;s two cases)</li>
+                        <li>December 5, 2026 (the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model&#x27;s five caveats</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">December 5, 2026</h2>
+                    <ul class="cl-list">
+                        <li>the Anthropic ECI chart gained the aeci-v3.1 forecast: internal and released frontier fans to June 30, 2027, cut at 200, a next-release table and the model&#x27;s five caveats</li>
+                        <li>three Anthropic internal models added to the Anthropic ECI chart as double rings, from Figure 2 of Jared Kaplan&#x27;s December 4 post, on that post&#x27;s scale and at internal dates</li>
+                        <li>the same chart then gained the post&#x27;s 13 OpenAI points as grey context dots and Sonnet 5.5 and Haiku 5.5 as hollow dots, converted from the November 6 card fit to the post&#x27;s scale)</li>
+                        <li>November 9, 2026 (Fable 5.2 and Mythos 5.2 added to the release data</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">November 9, 2026</h2>
+                    <ul class="cl-list">
+                        <li>Fable 5.2 and Mythos 5.2 added to the release data</li>
+                        <li>Fable 5.2 added to pricing, SWE-bench Pro, OSWorld, GDPval, ARC-AGI-2 and the Capability Profile</li>
+                        <li>GDPval, ARC-AGI-2 and the Capability Profile re-pulled whole from their boards, which also brought Sonnet 5.5 and Haiku 5.5 onto ARC-AGI-2 and Haiku 5.5 onto the Capability Profile</li>
+                        <li>three charts added: ARC-AGI-3, which leaves the ARC-AGI-2 chart for its own with seven Claude models, Humanity&#x27;s Last Exam from the system cards, and the Anthropic ECI from the Fable 5.2 card&#x27;s November 6 fit, with a second panel showing every AECI value published across eight cards</li>
+                        <li>Fable 5.2 plotted on the Remote Labor Index as a hollow point from the system card, since Scale&#x27;s board has no row for it yet</li>
+                        <li>Terminal-Bench 2.1, Vending-Bench 2, the Arena and RLI re-checked, with no Fable 5.2 run on any of those boards yet, all November 9</li>
+                        <li>Vending-Bench 2 rows October 10</li>
+                        <li>Terminal-Bench 2.1 rows September 28</li>
+                        <li>Shipping Pace gained a pace line on the staircase, joining the count six months ago to the count today and continued three months as a dashed projection, with lighter segments showing the pace in each earlier year, computed on view from the release data, November 15</li>
+                        <li>ForecastBench chart added, the first decision-making benchmark here: seventeen Claude models on the no-tools baseline board, four more as hollow points from the tournament board&#x27;s web-search runs, with the superforecaster and public medians as reference lines, read November 15</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">October 10, 2026</h2>
+                    <ul class="cl-list">
+                        <li>Haiku 5.5 added to the release data, pricing, SWE-bench Pro, OSWorld, GDPval and Vending-Bench 2, with Sonnet 5.5 also added to Vending-Bench 2, and the other charts re-checked for Haiku 5.5, all October 10</li>
+                        <li>Sonnet 5.5 added, Capability Profile rebuilt on ten axes, SWE-bench Verified replaced by SWE-bench Pro, OSWorld 2.1 points added, and Terminal-Bench, ARC-AGI-2 and Vending-Bench Arena updated, September 28</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">September 28, 2026</h2>
+                    <ul class="cl-list">
+                        <li>Sonnet 5.5 added and pricing updated</li>
+                        <li>Capability Profile rebuilt on ten axes for the newest model in each family, SWE-bench Verified replaced by SWE-bench Pro, OSWorld 2.1 points added, and GDPval, Terminal-Bench, ARC-AGI-2 and both Vending-Bench charts updated, all September 28</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">September 22, 2026</h2>
+                    <ul class="cl-list">
+                        <li>Opus 5.5 added and pricing updated</li>
+                        <li>GDPval moved to v2.1 and re-pulled September 22</li>
+                        <li>Capability Profile, Terminal-Bench and ARC-AGI-2 last updated September 2</li>
+                        <li>other benchmarks July 29</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">September 2, 2026</h2>
+                    <ul class="cl-list">
+                        <li>Fable 5.1 and Mythos 5.1 added</li>
+                        <li>Capability Profile and GDPval re-pulled September 2, other benchmarks July 29</li>
+                    </ul>
+                </section>
+                <section class="cl-entry">
+                    <h2 class="cl-date">August 5, 2026</h2>
+                    <ul class="cl-list">
+                        <li>benchmarks pulled July 29</li>
+                        <li>forecast computed on view</li>
+                    </ul>
+                </section>
+        </div>
+
+        <div class="footer">
+            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Tue 12•15•26</p>
+        </div>
+    </div>
+</body>
+</html>
