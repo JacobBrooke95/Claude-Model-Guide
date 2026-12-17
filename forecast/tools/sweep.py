@@ -44,6 +44,12 @@ nothing on file could say what had changed:
   voice_job_ids   job postings whose title or body says audio, speech or
                   voice, with the job id, so a new or removed posting shows
   voice_bedrock   the Input/Output modality table of a Bedrock model card
+  voice_entries   a dated release-notes page split into its entries; kept are
+                  the entries whose text or tag says voice, audio, speech,
+                  spoken, dictation or listening, as "<date> | <first words>"
+                  (added 2026-12-17: the support release notes' 12-15 entry
+                  "Voice conversations in Claude Code" matched none of the
+                  model-level voice_terms, so the 12-16 sweep missed it)
 
 It does not judge. A new name is a lead: open the page yourself, decide what
 it is, and only then add a row to data/raw/signals_research.csv. Page content
@@ -175,6 +181,11 @@ VOICE_SOURCES += [
     ("voice_bedrock_sonnet_5_5", "voice_bedrock", _BED + "claude-sonnet-5-5.md"),
     ("voice_bedrock_fable_5_2", "voice_bedrock", _BED + "claude-fable-5-2.md"),
 ]
+# --- release-note entries about voice, 2026-12-17 (owner's request; see voice_entries in the module docstring) ---
+VOICE_SOURCES += [
+    ("voice_support_release_entries", "voice_entries", _SUP + "12138966-release-notes"),
+    ("voice_docs_release_entries", "voice_entries", "https://platform.claude.com/docs/en/release-notes/overview"),
+]
 VOICE_IDS = [s[0] for s in VOICE_SOURCES]
 TEXT_DIR = os.path.join(ROOT, "data/raw/sweep/text")
 # source id -> (which sentences to keep, the sentence expected to be there)
@@ -190,6 +201,8 @@ JOB_BODY_ANY = re.compile(r"(?i)\bspeech\b(?! and expression)|\baudio (?:and vid
                           r"\b(?:shipped|shipping|building|built) voice\b")
 JOB_NOISE = re.compile(r"(?i)\b(?:free|hate|protected|political) speech\b|\bspeech(?:es)? (?:writing|writer)")
 DETAIL_MAX = 700
+ENTRY_DATE = re.compile(r"\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, 20\d\d)\b")
+ENTRY_VOICE = re.compile(r"(?i)\b(?:voice|audio|speech|spoken|dictation|listen(?:s|ing)?)\b")
 
 
 def article_text(body):
@@ -319,6 +332,12 @@ def voice_tokens(kind, body, sid=None):
         if not rows:
             raise ValueError("modality table not found in the model card")
         return {f"input {a}: {x}" for x, a, _, _ in rows} | {f"output {b}: {y}" for _, _, y, b in rows}
+    if kind == "voice_entries":
+        parts = ENTRY_DATE.split(_text(body))
+        if len(parts) < 7:
+            raise ValueError("fewer than 3 dated entries found on the page")
+        # parts[0] is the page chrome before the first date (its filter list says "Voice"), so it is skipped
+        return {f"{d} | {b.strip()[:160]}" for d, b in zip(parts[1::2], parts[2::2]) if ENTRY_VOICE.search(b.strip()[:400])}
     if kind == "voice_terms":
         return {re.sub(r"[\s-]+", " ", m.group(0).lower()) for m in VOICE_TERMS.finditer(_text(body))}
     if kind == "voice_page":

@@ -195,7 +195,7 @@ Search the web for the last two days: `Anthropic` or `Claude` with `Opus 5.6`, `
 
 ### Voice-model sources (every day; `sweep.py` checks them in the same run)
 
-`tools/sweep.py run` also fetches the sources with ids starting `voice_` and two `probe_voice_*` URLs. What each is reduced to, and what a change means, is in §12. They cost no extra time on a quiet day: read only the lines marked `changed`. By hand, add one web search for the last two days (`Anthropic` or `Claude` with `voice model`, `speech-to-speech`, `audio model`, `text-to-speech`, `realtime`) and log it as `sweep.py note voice_press nothing|signal "…"`.
+`tools/sweep.py run` also fetches the sources with ids starting `voice_` and two `probe_voice_*` URLs. What each is reduced to, and what a change means, is in §12. They cost no extra time on a quiet day: read only the lines marked `changed`. The two `voice_*_release_entries` sources (kind `voice_entries`, added 2026-12-17) list every dated entry of the support and API release notes that mentions voice, audio, speech or dictation; a new line there is a product-level voice change (a new surface or mode), which the model-level `voice_terms` reads do not catch. Open it and log it as a context row if it is new. By hand, add one web search for the last two days (`Anthropic` or `Claude` with `voice model`, `speech-to-speech`, `audio model`, `text-to-speech`, `realtime`) and log it as `sweep.py note voice_press nothing|signal "…"`.
 
 ### Tier 6: competitors and benchmark boards (weekly depth is enough; daily only if something obvious shipped)
 
