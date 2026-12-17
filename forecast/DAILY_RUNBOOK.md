@@ -116,6 +116,7 @@ Results are `nothing`, `signal`, `release`, `error` or `skipped`. Use the source
 - Anthropic code: `sdk_python_models`, `sdk_typescript_models`, `claude_code_changelog`; with anonymous git (no API, no token): `git_litellm_prices` (Claude commits to LiteLLM's price file, dated), `git_sdk_python`, `git_sdk_typescript`, and their `…_branches`.
 - Clients (a partial stand-in for the paused desk checks; they show public model lists, not `-eap` strings): `copilot_models`, `github_changelog`, `cursor_models`, `cursor_changelog`, `devin_cli_changelog`, `devin_desktop_models`.
 - Status, app: `status_claude`, `app_store_ios` (replaces the hand-read `voice_app_store`).
+- Product launches: `claude_com_articles` (added 2026-12-17), the article cards on claude.com/resources/articles, where Anthropic announces app and product launches. Each new card is a lead; one marked `VOICE` is read for §12 and, if it announces a voice feature, logged as a context row in `data/voice_signals.csv`. A card that names a model is read like any first-party artifact.
 - Relays and leads: `hn_stories`, `bsky_testingcatalog`, `bsky_btibor91`.
 - Competitors (tier 6): `comp_openai_news`, `comp_deepmind_blog`, `comp_google_ai_blog`, `comp_mistral_news`, `comp_gemini_changelog`, `comp_xai_release_notes`, `comp_deepseek_updates`, `comp_meta_research`.
 - Voice: `voice_subprocessors` (loaded in plain headless Chromium by `tools/jsfetch.js`; was "skipped: script shell" every day).

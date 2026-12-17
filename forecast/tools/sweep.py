@@ -412,6 +412,10 @@ def next_name_probes():
 #   git_log     commits of the last few days in a public GitHub repo, read with anonymous git (no API, no token),
 #               whose subject names Claude/a family; optionally only commits touching one path
 #   git_heads   the branch names of a public GitHub repo (git ls-remote)
+#   article_links  (2026-12-17) the article cards of a listing page: "<date> | <slug> | <title>", plus "| VOICE" when the
+#               card mentions voice, audio, speech, dictation, talking or translation. Used for claude.com's articles,
+#               where Anthropic announces product launches (the 12-17 voice launch was there and nowhere else that day);
+#               its RSS feed lagged the listing by a day, so the listing is read.
 #   js_lines    a script-rendered page loaded once in plain headless Chromium (tools/jsfetch.js); the lines of
 #               one section of its visible text. A bot challenge is logged as an error and not retried.
 # The feed-like kinds are rolling windows: an item ageing out is not news, only additions are reported.
@@ -442,6 +446,8 @@ _AUTO = [
     ("aws_whats_new", "feed", "https://aws.amazon.com/about-aws/whats-new/recent/feed/"),
     ("azure_updates", "feed", "https://www.microsoft.com/releasecommunications/api/v2/azure/rss"),
     ("status_claude", "feed", "https://status.claude.com/history.rss"),
+    # --- claude.com articles: product launches (owner's request, 2026-12-17) ---
+    ("claude_com_articles", "article_links", "https://claude.com/resources/articles"),
     # --- app store ---
     ("app_store_ios", "app_store", "https://itunes.apple.com/lookup?id=6473753684"),
     # --- relays and leads ---
@@ -465,8 +471,8 @@ VOICE_SOURCES += [("voice_subprocessors", "js_lines", "https://trust.anthropic.c
 VOICE_IDS = [s[0] for s in VOICE_SOURCES]
 JS_SECTIONS = {"voice_subprocessors": "All subprocessors"}
 
-AUTO_KINDS = {"feed", "feed_all", "headings", "app_store", "hn", "bsky", "git_log", "git_heads", "js_lines"}
-ROLLING = {"feed", "feed_all", "headings", "hn", "bsky", "git_log"}
+AUTO_KINDS = {"feed", "feed_all", "headings", "app_store", "hn", "bsky", "git_log", "git_heads", "js_lines", "article_links"}
+ROLLING = {"feed", "feed_all", "headings", "hn", "bsky", "git_log", "article_links"}
 FEED_DAYS = 21
 GIT_DAYS = 7
 MODEL_KW = re.compile(r"(?i)\b(anthropic|claude|opus|sonnet|haiku|fable|mythos)\b|claude-")
@@ -608,7 +614,36 @@ def read_source(sid, kind, url):
 CURRENT_DATE = [""]
 
 
+ARTICLE_VOICE = re.compile(r"(?i)\b(?:voice|audio|speech|spoken|dictat\w*|talk\w*|translat\w*|listen\w*)\b")
+
+
+def article_links(body):
+    """'<date> | <slug> | <title>' for each article card on a listing page, '| VOICE' added when the card mentions voice."""
+    cards = {}
+    for m in re.finditer(r'(?is)<a\b[^>]*href="(?:https://claude\.com)?/resources/articles/([a-z0-9-]+)/?"[^>]*>(.*?)</a>', body):
+        t = " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).split())
+        if len(t) > len(cards.get(m.group(1), "")):
+            cards[m.group(1)] = t
+    if len(cards) < 5:
+        raise ValueError(f"only {len(cards)} article links found on the page")
+    out = set()
+    for slug, t in cards.items():
+        d = ENTRY_DATE.search(t)
+        day = _day(d.group(1)) if d else ""
+        if not day and d:
+            from datetime import datetime as _dt
+            try:
+                day = _dt.strptime(d.group(1).replace("Sept", "Sep")[:3] + d.group(1)[d.group(1).index(" "):], "%b %d, %Y").strftime("%Y-%m-%d")
+            except ValueError:
+                day = ""
+        title = (t[d.end():] if d else t).strip()[:100]
+        out.add(f"{day} | {slug} | {title}" + (" | VOICE" if ARTICLE_VOICE.search(slug + " " + t) else ""))
+    return out
+
+
 def auto_tokens(kind, body, sid, date):
+    if kind == "article_links":
+        return article_links(body)
     if kind in ("feed", "feed_all"):
         return feed_items(body, date, keyword=(kind == "feed"))
     if kind == "headings":

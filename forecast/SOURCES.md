@@ -29,6 +29,7 @@ Fixed today: the two blind catalogs (replaced), the subprocessor list (headless 
 |---|---|---|---|---|---|
 | `anthropic_news`, `docs_*`, `support_release_notes`, `page_*`, `anthropic_system_cards`, `probe_*` | FIRST_PARTY_DOC, "coming weeks" = 6–18 d; a page heading ahead of release led Mythos 5.2 by 8 d | `tokens`, probes | 10/10 days, no errors | readable | none |
 | `status_claude` (new) | a model name in an incident title: release-day confirmation, ~0 d | `feed` | new | 200, 16 items naming a model | auto |
+| `claude_com_articles` (new, 2026-12-17) | product launches announced on claude.com (the 12-17 voice launch, V13, was announced there first) | `article_links` | new | 200, 20 cards, 1 marked VOICE | auto. The site's RSS (claude.com/resources/articles/rss.xml) lagged the listing by a day on 12-17, so the listing is read |
 | `voice_subprocessors` | a new speech vendor (voice question) | `js_lines` (new; was manual) | 10/10 **skipped** ("script shell") | curl gets a 7 KB shell; plain headless Chromium gets the full list (22 vendors, 74 lines) | auto |
 | `exec_statement` (darioamodei.com) | EXEC_TEASE, 34 d (n=1); delay statements | manual | 2 days logged | 200, readable | auto-able (a post-list diff); not done today |
 | investors.anthropic.com | corporate context only | manual | 11 days "no response" | **host does not exist** (NXDOMAIN) | stop checking it; whoever knows the real investor-relations URL should replace it (worker can find it from the exchange listing) |
