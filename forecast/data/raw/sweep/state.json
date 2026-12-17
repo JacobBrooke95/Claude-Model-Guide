@@ -2,8 +2,8 @@
  "anthropic_news": {
   "final_url": "https://www.anthropic.com/news",
   "last_changed": "2026-12-06",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "3fad60d4f015a1bc",
   "tokens": [
@@ -29,8 +29,8 @@
  "anthropic_system_cards": {
   "final_url": "https://www.anthropic.com/system-cards",
   "last_changed": "2026-11-30",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "12ed7f7ce927b618",
   "tokens": [
@@ -77,8 +77,8 @@
  "app_store_ios": {
   "final_url": "https://itunes.apple.com/lookup?id=6473753684",
   "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "7c27ae66aed40003",
   "tokens": [
@@ -89,8 +89,8 @@
  "aws_whats_new": {
   "final_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
   "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "08f3fed1e8d3b4f5",
   "tokens": [
@@ -125,8 +125,8 @@
  "azure_foundry_partners": {
   "final_url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "d31d7641a5a93649",
   "tokens": [
@@ -164,8 +164,8 @@
  "azure_updates": {
   "final_url": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "1f6ceb3b6eded3f9",
   "tokens": [
@@ -186,8 +186,8 @@
  "bedrock_model_cards": {
   "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "c5139b6de9598a3f",
   "tokens": [
@@ -238,8 +238,8 @@
  "bench_artificial_analysis": {
   "final_url": "https://artificialanalysis.ai/models",
   "last_changed": "2026-12-14",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "2ff4e4b3bea1ef0d",
   "tokens": [
@@ -257,8 +257,8 @@
  "bsky_btibor91": {
   "final_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=btibor91.blaho.me&limit=40&filter=posts_no_replies",
   "last_changed": "2026-12-14",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e6af251431402da9",
   "tokens": [
@@ -286,8 +286,8 @@
  "bsky_testingcatalog": {
   "final_url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=testingcatalog.com&limit=40&filter=posts_no_replies",
   "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "bba53a052da8da32",
   "tokens": [
@@ -311,8 +311,8 @@
  "claude_code_changelog": {
   "final_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
   "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "4345e8b4264df905",
   "tokens": [
@@ -363,11 +363,11 @@
  },
  "comp_deepmind_blog": {
   "final_url": "https://deepmind.google/blog/rss.xml",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "a8650650c6fb43b5",
+  "sha": "e2cc7172cc7e1ee6",
   "tokens": [
    "2026-11-11 | AlphaGenome 2: Deciphering how cells read DNA to better understand disease | https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
    "2026-11-12 | Introducing Gemini 4 Hydrogen | https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
@@ -384,15 +384,17 @@
    "2026-12-11 | Easing power grid congestion | https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
    "2026-12-15 | Gemini Decision 2: A frontier decision model | https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
    "2026-12-15 | How Gemini 4 is helping scientists accelerate their research | https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-   "2026-12-15 | Lyria 4: Evolving music generation into co-production | https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+   "2026-12-15 | Lyria 4: Evolving music generation into co-production | https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+   "2026-12-16 | Advancing frontier cyber defense with Gemini Titanium | https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+   "2026-12-16 | Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 | https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   ],
   "url": "https://deepmind.google/blog/rss.xml"
  },
  "comp_deepseek_updates": {
   "final_url": "https://api-docs.deepseek.com/updates/",
   "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "c9c09838640be06b",
   "tokens": [
@@ -434,11 +436,11 @@
  },
  "comp_gemini_changelog": {
   "final_url": "https://aistudio.google.com/docs/changelog",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "28305d2a8d8ef5f2",
+  "sha": "b133dda532244132",
   "tokens": [
    "August 13, 2026 | * **Gemini 3.7 Flash generally available (GA)**: Released our most intelligent workhorse model yet for coding and agents: * **Gemini 3.7 Fla",
    "August 26, 2026 | * **Gemini 3.5 Transcribe generally available (GA)**: Released two dedicated speech-to-text models based on Gemini's audio understanding: *",
@@ -451,6 +453,7 @@
    "December 11, 2026 {#12-11-2026} | * **Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027)**: Starting January 12, 2027, cache writes on",
    "December 11, 2026 | * **Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027)**: Starting January 12, 2027, cache writes on",
    "December 15, 2026 {#12-15-2026} | * **Gemini 4 Argon deprecation**: `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models) and is no longer available to select",
+   "December 16, 2026 {#12-16-2026} | * **Gemini Live 1 (`gemini-live-1`) generally available (GA)**: Released [Gemini Live 1](/docs/models/gemini-live-1), our production real-ti",
    "December 2, 2026 {#12-02-2026} | * **Gemini 4 Live (`gemini-4-live`)**: Released [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) on the [Gemini Live API](/docs",
    "December 2, 2026 | * **Gemini 4 Live (`gemini-4-live`)**: Released [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) on the [Gemini Live API](/docs",
    "December 3, 2026 {#12-03-2026} | * **Mid-conversation system instructions (Public Preview)**: The Interactions API now supports `system_input` steps (`v1beta`). Send new sys",
@@ -513,11 +516,11 @@
  },
  "comp_google_ai_blog": {
   "final_url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "5be8920fadb1ba82",
+  "sha": "cad257ba74d95f9f",
   "tokens": [
    "2026-11-11 | Experience the art and legacy of Dr. Esther Mahlangu | https://blog.google/company-news/outreach-and-initiatives/arts-culture/esther-mahlangu/",
    "2026-11-11 | Gemini Decisions API: Fast, calibrated multimodal decisions | https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
@@ -547,27 +550,30 @@
    "2026-12-15 | 3 things we learned from 60 million AI interactions | https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
    "2026-12-15 | A more helpful creative agent in Google Flow | https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
    "2026-12-15 | How Gemini 4 is helping scientists accelerate their research | https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-   "2026-12-15 | How scientists really use AI, according to new data | https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+   "2026-12-15 | How scientists really use AI, according to new data | https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+   "2026-12-16 | Advancing frontier cyber defense with Gemini Titanium | https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   ],
   "url": "https://blog.google/technology/ai/rss/"
  },
  "comp_meta_research": {
   "final_url": "https://research.meta.ai/",
-  "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "fe186292c58f0ffd",
+  "sha": "02c67f7c2df94b12",
   "tokens": [
    "AI Research | Overview Projects Resources & Tools Publications GitHub AI Developers AI Research",
    "AI Research | Overview Projects Resources & Tools Publications GitHub AI Developers Try Muse",
    "Accelerating Scientific Research in Health Data Science With Muse Models | October 12, 2026",
    "Accelerating Scientific Research in Health Data Science With Muse Models | October 14, 2026",
+   "Accelerating Scientific Research in Health Data Science With Muse Models | Show more Showing 9 of 23 research stories",
    "Addressing an issue involving a third-party cyber evaluation of Muse Spark 1.1 | August 14, 2026",
    "Bringing Specialized Models to Muse and Meta AI | November 6, 2026",
    "Bringing Specialized Models to Muse and Meta AI | October 28, 2026",
    "Bringing Your Muse to Life | September 23, 2026",
    "Bringing Your Muse to Life | Show more Showing 9 of 19 research stories",
+   "Building personal superintelligence for everyone. | Featured December 16, 2026",
    "Building personal superintelligence for everyone. | Featured December 8, 2026",
    "Building personal superintelligence for everyone. | Featured October 12, 2026",
    "Code Proof For Everybody | December 11, 2026",
@@ -587,6 +593,8 @@
    "Introducing Muse Spark Open, The Most Capable US Open\u2011Weight Model to Date | October 14, 2026",
    "Introducing Muse Spark Open, The Most Capable US Open\u2011Weight Model to Date | October 15, 2026",
    "Introducing Muse Spark: Scaling Towards Personal Superintelligence | April 8, 2026",
+   "Introducing Muse Video 2 and Muse Image 2 | December 14, 2026",
+   "Introducing Muse Video 2 and Muse Image 2 | Turn an idea into a film, in Muse or with your agent. Featured December 8, 2026",
    "Introducing Muse Voice Transcribe | September 1, 2026",
    "Introducing Our Smallest, Most Efficient Model: Muse Ember | Muse Ember is our smallest and most efficient model, designed for complex reasoning execution and the work agents repeat all day. Featured O",
    "Introducing Our Smallest, Most Efficient Model: Muse Ember | November 6, 2026",
@@ -615,8 +623,8 @@
  "comp_mistral_news": {
   "final_url": "https://mistral.ai/news/rss",
   "last_changed": "2026-12-04",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "aaec374bc93d2e94",
   "tokens": [
@@ -631,11 +639,11 @@
  },
  "comp_openai_news": {
   "final_url": "https://openai.com/news/rss.xml",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "e2869aea8d4b65ff",
+  "sha": "7a3b08ef8afc86e4",
   "tokens": [
    "2026-11-11 | ChatGPT Plus for veterans and servicemembers | https://openai.com/index/chatgpt-plus-for-veterans",
    "2026-11-11 | JioStar\u2019s chief architect on AI discovery at 500M-user scale | https://openai.com/index/jiostar-vijay-seshadri",
@@ -728,15 +736,17 @@
    "2026-12-15 | Dynamic Weird Machine Programming | https://openai.com/index/dynamic-weird-machine-programming",
    "2026-12-15 | How Meesho lets AI clear low-risk pull requests | https://openai.com/business/customer-stories/meesho-code-review-codex",
    "2026-12-15 | The judgement bubble | https://openai.com/index/the-judgement-bubble",
-   "2026-12-16 | How Deutsche Telekom turns conversation into connection | https://openai.com/business/customer-stories/deutsche-telekom-iaw"
+   "2026-12-16 | How Brex is testing Daybreak to speed up security reviews | https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+   "2026-12-16 | How Deutsche Telekom turns conversation into connection | https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+   "2026-12-17 | PerfectTed is making AI everyone\u2019s advantage | https://openai.com/business/customer-stories/perfectted"
   ],
   "url": "https://openai.com/news/rss.xml"
  },
  "comp_xai_release_notes": {
   "final_url": "https://docs.grok.com/developers/release-notes.md",
   "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e6a06c6189394a2a",
   "tokens": [
@@ -778,8 +788,8 @@
  "copilot_models": {
   "final_url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "3797e342e42551be",
   "tokens": [
@@ -809,8 +819,8 @@
  "cursor_changelog": {
   "final_url": "https://cursor.com/changelog/rss.xml",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -819,8 +829,8 @@
  "cursor_models": {
   "final_url": "https://docs.grok.com/build/agents-window/models-and-pricing",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "efb670e0865162f4",
   "tokens": [
@@ -861,8 +871,8 @@
  "devin_cli_changelog": {
   "final_url": "https://docs.devin.ai/cli/changelog/stable.md",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "75de9704350aaa93",
   "tokens": [
@@ -875,8 +885,8 @@
  "devin_desktop_models": {
   "final_url": "https://docs.devin.ai/desktop/models",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "dac1464eaa2345aa",
   "tokens": [
@@ -976,8 +986,8 @@
  "docs_deprecations": {
   "final_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
   "last_changed": "2026-12-04",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "f4449cf7e333e7a3",
   "tokens": [
@@ -1062,8 +1072,8 @@
  "docs_models_overview": {
   "final_url": "https://platform.claude.com/docs/en/models/overview",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "a5b2894054bafeb8",
   "tokens": [
@@ -1130,8 +1140,8 @@
  "docs_pricing": {
   "final_url": "https://platform.claude.com/docs/en/about-claude/pricing",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "4958fb8beefc36b2",
   "tokens": [
@@ -1195,8 +1205,8 @@
  "docs_release_notes": {
   "final_url": "https://platform.claude.com/docs/en/release-notes/overview",
   "last_changed": "2026-12-01",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "db477975e0a6b5e9",
   "tokens": [
@@ -1270,11 +1280,11 @@
  },
  "git_litellm_prices": {
   "final_url": "https://github.com/BerriAI/litellm",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "ec552e13eddabd84",
+  "sha": "069216f8a2d5bb17",
   "tokens": [
    "2026-12-01 | ce824dc | fix(model_prices): drop removed fast mode from claude-opus-4-8 (#55288)",
    "2026-12-02 | 2908e22 | fix(anthropic)!: map reasoning effort none to supported thinking modes (#55848)",
@@ -1282,15 +1292,16 @@
    "2026-12-02 | ee38a52 | fix(messages): send Claude Code's effort beside a thinking budget and default effortless adaptive thinking to high (#55707)",
    "2026-12-03 | 29466f7 | fix(cost_map): accept reasoning_effort xhigh on Claude 5+ models newer than the cost map (#55880)",
    "2026-12-04 | c0667e9 | fix(cost-map): add Databricks priority rates for 13 open rows, the Grok promotional price and long context rates, and the databricks-claude-sonnet-4-5 retiremen",
-   "2026-12-15 | 85dd075 | feat(cost-map): add Bedrock in.anthropic.claude-haiku-5-5 India geo profile row (#58924)"
+   "2026-12-15 | 85dd075 | feat(cost-map): add Bedrock in.anthropic.claude-haiku-5-5 India geo profile row (#58924)",
+   "2026-12-16 | c4b0175 | feat(anthropic_google_cloud): add Anthropic-managed Claude on Google Cloud as a provider (#57694)"
   ],
   "url": "https://github.com/BerriAI/litellm#model_prices_and_context_window.json"
  },
  "git_livebench": {
   "final_url": "https://github.com/LiveBench/LiveBench",
   "last_changed": "2026-12-03",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -1299,8 +1310,8 @@
  "git_sdk_python": {
   "final_url": "https://github.com/anthropics/anthropic-sdk-python",
   "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "53f0b4fa26c7a303",
   "tokens": [
@@ -1318,8 +1329,8 @@
  "git_sdk_python_branches": {
   "final_url": "https://github.com/anthropics/anthropic-sdk-python",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "d2d031320e441a81",
   "tokens": [
@@ -1368,8 +1379,8 @@
  "git_sdk_typescript": {
   "final_url": "https://github.com/anthropics/anthropic-sdk-typescript",
   "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "26908c2cc0cd548e",
   "tokens": [
@@ -1388,8 +1399,8 @@
  "git_sdk_typescript_branches": {
   "final_url": "https://github.com/anthropics/anthropic-sdk-typescript",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "a200533993955841",
   "tokens": [
@@ -1416,8 +1427,8 @@
  "github_changelog": {
   "final_url": "https://blog.github.com/changelog/feed/",
   "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "9fd592b4aa5191fb",
   "tokens": [
@@ -1427,12 +1438,12 @@
   "url": "https://github.blog/changelog/feed/"
  },
  "hn_stories": {
-  "final_url": "https://hn.algolia.com/api/v1/search_by_date?query=anthropic+claude+opus+sonnet+haiku+fable+mythos&optionalWords=anthropic+claude+opus+sonnet+haiku+fable+mythos&tags=story&hitsPerPage=200&numericFilters=created_at_i%3E1797248470",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "final_url": "https://hn.algolia.com/api/v1/search_by_date?query=anthropic+claude+opus+sonnet+haiku+fable+mythos&optionalWords=anthropic+claude+opus+sonnet+haiku+fable+mythos&tags=story&hitsPerPage=200&numericFilters=created_at_i%3E1797334887",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "b0b56ea6019f67e2",
+  "sha": "1cb0633926687907",
   "tokens": [
    "2026-11-30 | Anthropic announces six-week delay for latest frontier model to address security | https://news.ycombinator.com/item?id=50706246",
    "2026-11-30 | Anthropic delays AI model training to address safety,\"self improvement\" concerns | https://news.ycombinator.com/item?id=50706980",
@@ -1498,15 +1509,23 @@
    "2026-12-15 | Haiku OS Bans AI, Prompting Board Member Resignation [video] | https://news.ycombinator.com/item?id=50899768",
    "2026-12-15 | I dropped Fable, Opus, and Sonnet into a startup's worst weeks. | https://news.ycombinator.com/item?id=50911665",
    "2026-12-15 | Migrating our Claude Code traffic from Opus to self-hosted GLM | https://news.ycombinator.com/item?id=50907187",
-   "2026-12-15 | Using a \"chaos loop\" to harden the Claude Docs launch | https://news.ycombinator.com/item?id=50900138"
+   "2026-12-15 | Using a \"chaos loop\" to harden the Claude Docs launch | https://news.ycombinator.com/item?id=50900138",
+   "2026-12-16 | Anthropic API traps: 5x Haiku cliff, cache minimums, and Jan 2027 sunsets | https://news.ycombinator.com/item?id=50922008",
+   "2026-12-16 | Anthropic and Arm Co-Developed Model Hardware Standard for AI Agents | https://news.ycombinator.com/item?id=50925687",
+   "2026-12-16 | GPT-6.3 Astra vs. Claude Opus 5.5 for code review: 2x the bugs, 5.9x the cost | https://news.ycombinator.com/item?id=50918309",
+   "2026-12-16 | Most of your Claude bill is probably the model rereading the conversation | https://news.ycombinator.com/item?id=50918288",
+   "2026-12-16 | Most of your Claude bill is probably the model rereading the conversation | https://news.ycombinator.com/item?id=50927762",
+   "2026-12-16 | New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark | https://news.ycombinator.com/item?id=50922254",
+   "2026-12-17 | Sabi-Noema-1.5: open 27B beats GPT-6 Luna and Claude Haiku 5.5 on 8 of 11 | https://news.ycombinator.com/item?id=50933079",
+   "2026-12-17 | Show HN: German 4B Modell Beats Fable/Astra on Perplexity Browsersafe Benchmark | https://news.ycombinator.com/item?id=50928664"
   ],
   "url": "https://hn.algolia.com/api/v1/search_by_date"
  },
  "litellm_prices": {
   "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "last_changed": "2026-12-03",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "c01c841c59fce556",
   "tokens": [
@@ -1592,8 +1611,8 @@
  "npm_anthropic_sdk": {
   "final_url": "https://registry.npmjs.org/@anthropic-ai/sdk/latest",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -1602,8 +1621,8 @@
  "npm_claude_code": {
   "final_url": "https://registry.npmjs.org/@anthropic-ai/claude-code/latest",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -1612,8 +1631,8 @@
  "openrouter_models": {
   "final_url": "https://openrouter.ai/api/v1/models",
   "last_changed": "2026-12-05",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "8b963a9b1d9bbe7f",
   "tokens": [
@@ -1657,8 +1676,8 @@
  "page_fable": {
   "final_url": "https://www.anthropic.com/claude/fable",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "f0ed27d678e3325b",
   "tokens": [
@@ -1682,8 +1701,8 @@
  "page_haiku": {
   "final_url": "https://www.anthropic.com/claude/haiku",
   "last_changed": "2026-11-30",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "36acf7c46c8724e9",
   "tokens": [
@@ -1704,8 +1723,8 @@
  "page_mythos": {
   "final_url": "https://www.anthropic.com/claude/mythos",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "9fac2c3460e4b1f4",
   "tokens": [
@@ -1726,8 +1745,8 @@
  "page_opus": {
   "final_url": "https://www.anthropic.com/claude/opus",
   "last_changed": "2026-11-30",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "fb99471b6af7f2a6",
   "tokens": [
@@ -1750,8 +1769,8 @@
  "page_sonnet": {
   "final_url": "https://www.anthropic.com/claude/sonnet",
   "last_changed": "2026-11-30",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "d41cb3ab9f7532b4",
   "tokens": [
@@ -1774,224 +1793,224 @@
  },
  "probe_fable_5-3_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-5-3-system-card"
  },
  "probe_fable_5-3_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-fable-5-3"
  },
  "probe_fable_5-5_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-5-5-system-card"
  },
  "probe_fable_5-5_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-fable-5-5"
  },
  "probe_fable_6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-6-system-card"
  },
  "probe_fable_6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-fable-6"
  },
  "probe_fable_mythos_5-3_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-5-3-mythos-5-3-system-card"
  },
  "probe_fable_mythos_5-3_page": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-3"
  },
  "probe_fable_mythos_5-5_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-5-5-mythos-5-5-system-card"
  },
  "probe_fable_mythos_5-5_page": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-5"
  },
  "probe_fable_mythos_6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-6-mythos-6-system-card"
  },
  "probe_fable_mythos_6_page": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-fable-and-mythos-6"
  },
  "probe_haiku_5-6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-haiku-5-6-system-card"
  },
  "probe_haiku_5-6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-haiku-5-6"
  },
  "probe_haiku_6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-haiku-6-system-card"
  },
  "probe_haiku_6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-haiku-6"
  },
  "probe_mythos_5-3_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-mythos-5-3-system-card"
  },
  "probe_mythos_5-3_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-mythos-5-3"
  },
  "probe_mythos_5-5_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-mythos-5-5-system-card"
  },
  "probe_mythos_5-5_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-mythos-5-5"
  },
  "probe_mythos_6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-mythos-6-system-card"
  },
  "probe_mythos_6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-mythos-6"
  },
  "probe_opus_5-6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-opus-5-6-system-card"
  },
  "probe_opus_5-6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-opus-5-6"
  },
  "probe_opus_6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-opus-6-system-card"
  },
  "probe_opus_6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-opus-6"
  },
  "probe_sonnet_5-6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-sonnet-5-6-system-card"
  },
  "probe_sonnet_5-6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-sonnet-5-6"
  },
  "probe_sonnet_6_card": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude-sonnet-6-system-card"
  },
  "probe_sonnet_6_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-sonnet-6"
  },
  "probe_voice_news": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/news/claude-voice"
  },
  "probe_voice_page": {
   "last_changed": null,
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "last_status": 404,
   "live": false,
   "url": "https://www.anthropic.com/claude/voice"
@@ -1999,8 +2018,8 @@
  "sdk_python_models": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/model_param.py",
   "last_changed": "2026-12-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "af5630a92da4fcc0",
   "tokens": [
@@ -2027,8 +2046,8 @@
  "sdk_typescript_models": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/src/resources/messages/messages.ts",
   "last_changed": "2026-12-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "af5630a92da4fcc0",
   "tokens": [
@@ -2055,8 +2074,8 @@
  "status_claude": {
   "final_url": "https://status.claude.com/history.rss",
   "last_changed": "2026-12-11",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "79d7b6b1be89b7ba",
   "tokens": [
@@ -2085,8 +2104,8 @@
  "support_release_notes": {
   "final_url": "https://claude.com/changelog",
   "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "38419b566366a9a0",
   "tokens": [
@@ -2140,8 +2159,8 @@
  "testingcatalog_anthropic": {
   "final_url": "https://www.testingcatalog.com/tag/anthropic/",
   "last_changed": "2026-12-15",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "790e6d727e343fa2",
   "tokens": [
@@ -2165,11 +2184,11 @@
  },
  "the_information": {
   "final_url": "https://www.theinformation.com/feed",
-  "last_changed": "2026-12-16",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_changed": "2026-12-17",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
-  "sha": "30cb0fc3262ab95d",
+  "sha": "dd7028278498fe8d",
   "tokens": [
    "2026-11-13 | Inside Anthropic\u2019s Lavish Roadshow Event at J.P. Morgan\u2019s Headquarters | https://www.theinformation.com/briefings/inside-anthropics-lavish-roadshow-event-j-p-morgans-headquarters",
    "2026-11-13 | White House AI Task Force Discussed Cyber Threats, Critical Infrastructure at Second Meeting | https://www.theinformation.com/briefings/white-house-ai-task-force-discussed-cyber-threats-critical-infrastructure-second-meeting",
@@ -2241,15 +2260,19 @@
    "2026-12-14 | OpenAI Posts New Math Solutions, Including Approach to Riemann Hypothesis | https://www.theinformation.com/briefings/openai-posts-new-math-solutions-including-approach-riemann-hypothesis",
    "2026-12-15 | Aon Expects Rising Hacks to Drive Up Cyber Insurance Premiums | https://www.theinformation.com/articles/aon-expects-rising-hacks-drive-cyber-insurance-premiums",
    "2026-12-15 | Microsoft Copilot Surpasses 80 Million Weekly Users | https://www.theinformation.com/briefings/microsoft-copilot-surpasses-80-million-weekly-users",
-   "2026-12-16 | Anthropic Data Supplier Mercor Hacked For Second Time This Year | https://www.theinformation.com/briefings/anthropic-data-supplier-mercor-hacked-second-time-year"
+   "2026-12-16 | Anthropic Data Supplier Mercor Hacked For Second Time This Year | https://www.theinformation.com/briefings/anthropic-data-supplier-mercor-hacked-second-time-year",
+   "2026-12-16 | Anthropic to Help TeraWulf Pay for Interest on Data Center-Related Bonds | https://www.theinformation.com/briefings/anthropic-help-terawulf-pay-interest-data-center-related-bonds",
+   "2026-12-16 | U.S. States Seek to Force Anthropic and Others to Cede Safety Oversight to Independent Evaluators | https://www.theinformation.com/briefings/u-s-states-seek-force-anthropic-ai-developers-cede-ai-safety-oversight-independent-firms",
+   "2026-12-16 | Why Private Equity Firms Are Buying Their Own Palantir-Style AI Consultants | https://www.theinformation.com/articles/private-equity-firms-buying-palantir-style-ai-consultants",
+   "2026-12-17 | Anthropic\u2019s Rally and OpenAI\u2019s IPO Timing | https://www.theinformation.com/articles/anthropics-rally-openais-ipo-timing"
   ],
   "url": "https://www.theinformation.com/feed"
  },
  "vertex": {
   "final_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/claude",
   "last_changed": "2026-12-09",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "b4ced49c20784562",
   "tokens": [
@@ -2277,8 +2300,8 @@
  "voice_anthropic_news": {
   "final_url": "https://www.anthropic.com/news",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2287,8 +2310,8 @@
  "voice_bedrock_fable_5_2": {
   "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "3ef3024e79ecb8dc",
   "tokens": [
@@ -2308,8 +2331,8 @@
  "voice_bedrock_opus_5_5": {
   "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "3ef3024e79ecb8dc",
   "tokens": [
@@ -2329,8 +2352,8 @@
  "voice_bedrock_sonnet_5_5": {
   "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "3ef3024e79ecb8dc",
   "tokens": [
@@ -2350,8 +2373,8 @@
  "voice_claude_code_dictation": {
   "final_url": "https://code.claude.com/docs/en/voice-dictation.md",
   "last_changed": "2026-12-08",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "202a06199fc6b868",
   "tokens": [
@@ -2382,8 +2405,8 @@
  "voice_docs_index": {
   "final_url": "https://platform.claude.com/llms.txt",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2392,8 +2415,8 @@
  "voice_docs_index_lines": {
   "final_url": "https://platform.claude.com/llms.txt",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2402,8 +2425,8 @@
  "voice_docs_models": {
   "final_url": "https://platform.claude.com/docs/en/models/overview",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2412,8 +2435,8 @@
  "voice_docs_pricing": {
   "final_url": "https://platform.claude.com/docs/en/about-claude/pricing",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2422,8 +2445,8 @@
  "voice_docs_release_notes": {
   "final_url": "https://platform.claude.com/docs/en/release-notes/overview",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2432,8 +2455,8 @@
  "voice_job_ids": {
   "final_url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
   "last_changed": "2026-12-09",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "36252d82be1f69c9",
   "tokens": [
@@ -2446,8 +2469,8 @@
  "voice_jobs": {
   "final_url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
   "last_changed": "2026-12-09",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "ac16d593c54783c4",
   "tokens": [
@@ -2458,8 +2481,8 @@
  "voice_litellm": {
   "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2468,8 +2491,8 @@
  "voice_models_modality_line": {
   "final_url": "https://platform.claude.com/docs/en/models/overview.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "3a81fe9f093faecd",
   "tokens": [
@@ -2482,8 +2505,8 @@
  "voice_openrouter": {
   "final_url": "https://openrouter.ai/api/v1/models",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2492,8 +2515,8 @@
  "voice_pricing_lines": {
   "final_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2502,8 +2525,8 @@
  "voice_privacy_training_line": {
   "final_url": "https://privacy.claude.com/en/articles/10067979-what-personal-data-is-collected-when-using-dictation-on-the-claude-mobile-apps",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "8c2881757e700ab9",
   "tokens": [
@@ -2515,8 +2538,8 @@
  "voice_sdk_python_api": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/api.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2525,8 +2548,8 @@
  "voice_sdk_python_changelog": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2535,8 +2558,8 @@
  "voice_sdk_typescript_api": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/api.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2545,8 +2568,8 @@
  "voice_sdk_typescript_changelog": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2555,8 +2578,8 @@
  "voice_subprocessors": {
   "final_url": "https://trust.anthropic.com/subprocessors",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "8332922fafcf7965",
   "tokens": [
@@ -2640,8 +2663,8 @@
  "voice_support_recordings": {
   "final_url": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "b0020c3beabafec8",
   "tokens": [
@@ -2655,8 +2678,8 @@
  "voice_support_release_notes": {
   "final_url": "https://claude.com/changelog",
   "last_changed": "2026-11-10",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2665,8 +2688,8 @@
  "voice_support_voice_mode": {
   "final_url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
   "last_changed": "2026-12-04",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "f93c5205c663b697",
   "tokens": [
@@ -2689,8 +2712,8 @@
  "voice_testingcatalog": {
   "final_url": "https://www.testingcatalog.com/tag/anthropic/",
   "last_changed": "2026-12-11",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "e3b0c44298fc1c14",
   "tokens": [],
@@ -2699,8 +2722,8 @@
  "voice_text_claude_code_dictation": {
   "final_url": "https://code.claude.com/docs/en/voice-dictation.md",
   "last_changed": "2026-12-11",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "be194c1b320647d0",
   "tokens": [
@@ -2955,8 +2978,8 @@
  "voice_text_dictation_mobile": {
   "final_url": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile",
   "last_changed": "2026-12-02",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "2a3c2c010b63b35e",
   "tokens": [
@@ -2994,8 +3017,8 @@
  "voice_text_meetings": {
   "final_url": "https://support.claude.com/en/articles/18325154-use-claude-meetings",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "b1214ef1bd2b664c",
   "tokens": [
@@ -3073,8 +3096,8 @@
  "voice_text_recordings": {
   "final_url": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic",
   "last_changed": "2026-11-17",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "23d869c676302d64",
   "tokens": [
@@ -3121,8 +3144,8 @@
  "voice_text_voice_mode": {
   "final_url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
   "last_changed": "2026-12-04",
-  "last_checked": "2026-12-16",
-  "last_ok": "2026-12-16",
+  "last_checked": "2026-12-17",
+  "last_ok": "2026-12-17",
   "last_status": 200,
   "sha": "c180bbe7b00bf77e",
   "tokens": [
