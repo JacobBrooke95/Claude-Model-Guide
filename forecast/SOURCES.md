@@ -98,6 +98,8 @@ Fixed today: the two blind catalogs (replaced), the subprocessor list (headless 
 
 All `voice_*` sources are automated and healthy (10/10), except two job-board errors on 11-30 (HTTP 406, once). `voice_subprocessors` moved from skipped to automated (above). `voice_app_store` is replaced by `app_store_ios`. `voice_vertex` and `voice_foundry` are manual reads of the same catalog pages; `bedrock_model_cards` and `azure_foundry_partners` now cover the catalog side.
 
+2026-12-18: `voice_bedrock_*` parser fixed. Bedrock's cards changed to "Audio — No" cells, and the old pattern then read the endpoint and region tables' bare Yes/No instead (tokens like "input No: not-supported"). It now reads only the table under the Input/Output Modalities header, cell by cell, as "input audio: not-supported", and errors if a modality name comes out as Yes/No. The 12-19 read will show every token as changed (new names, lower case): a one-time format change, not news. Checked live 12-18: Opus 5.5, Sonnet 5.5 and Fable 5.2 show audio and speech not supported, in and out.
+
 2026-12-17: added `voice_support_release_entries` and `voice_docs_release_entries` (kind `voice_entries`). The support release notes' 12-15 entry "Voice conversations in Claude Code" was missed on 12-16 because `voice_support_release_notes` keeps only model-level terms (speech-to-speech, audio input, realtime api, ...). The new kind keeps every dated entry whose text or tag says voice, audio, speech, spoken, dictation or listening. First read is a baseline; the 12-15 entry is logged as V12.
 
 ## What changed in the sweep, in numbers

@@ -43,7 +43,9 @@ nothing on file could say what had changed:
                   the two SDKs' changelogs and API listings
   voice_job_ids   job postings whose title or body says audio, speech or
                   voice, with the job id, so a new or removed posting shows
-  voice_bedrock   the Input/Output modality table of a Bedrock model card
+  voice_bedrock   the Input/Output modality table of a Bedrock model card, as
+                  "input audio: not-supported" (cell by cell; both the old and the
+                  2026-12-18 "Audio — No" markup)
   voice_entries   a dated release-notes page split into its entries; kept are
                   the entries whose text or tag says voice, audio, speech,
                   spoken, dictation or listening, as "<date> | <first words>"
@@ -328,10 +330,39 @@ def voice_tokens(kind, body, sid=None):
                 out.add(f"{j.get('id')} | {title} | body")
         return out
     if kind == "voice_bedrock":
-        rows = re.findall(r"!\[(supported|not-supported)\]\([^)]*\)\s*([A-Za-z]+)\s*\|\s*!\[(supported|not-supported)\]\([^)]*\)\s*([A-Za-z]+)", body)
-        if not rows:
+        # Each table row holds an input cell and an output cell: "![supported](icon) Audio" until 2026-12, then
+        # "![not-supported](icon) Audio — No" (seen 2026-12-18; the old pattern then read "No"/"Yes" as the
+        # modality name). Read cell by cell, by column, so either form gives "input audio: not-supported".
+        CELL = re.compile(r"!\[(supported|not-supported)\]\([^)]*\)\s*([A-Za-z][A-Za-z ]*?)\s*(?:[\u2014\u2013-]\s*(Yes|No))?\s*$")
+        # Only the table under the "Input Modalities | Output Modalities" header: the card's other tables
+        # (endpoints, APIs, regions) use the same icons with a bare Yes/No, which the old pattern picked up.
+        lines = body.splitlines()
+        start = next((i for i, ln in enumerate(lines) if re.search(r"(?i)input modalit.*output modalit", ln)), None)
+        if start is None:
+            raise ValueError("modality table header not found in the model card")
+        table = []
+        for ln in lines[start + 1:]:
+            if not ln.strip().startswith("|"):
+                break
+            table.append(ln)
+        out = set()
+        for ln in table:
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) != 2 or "![" not in ln:
+                continue
+            for side, cell in zip(("input", "output"), cells):
+                m = CELL.match(cell)
+                if not m:
+                    continue
+                icon, name, word = m.group(1), m.group(2).strip().lower(), m.group(3)
+                if name in ("yes", "no"):
+                    raise ValueError("modality name not found in the table cell (markup changed again?)")
+                if word and (word == "Yes") != (icon == "supported"):
+                    icon = f"{icon} (text says {word})"
+                out.add(f"{side} {name}: {icon}")
+        if not out:
             raise ValueError("modality table not found in the model card")
-        return {f"input {a}: {x}" for x, a, _, _ in rows} | {f"output {b}: {y}" for _, _, y, b in rows}
+        return out
     if kind == "voice_entries":
         parts = ENTRY_DATE.split(_text(body))
         if len(parts) < 7:
