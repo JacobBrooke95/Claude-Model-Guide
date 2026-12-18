@@ -1,6 +1,6 @@
+Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans).
 Support for languages other than English is in beta.
-Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 Dictation is different from voice mode.
 Dictation turns your speech into text so you can send a written prompt, and Claude replies in text.
 Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools.
@@ -16,10 +16,11 @@ To cancel without sending, tap the "X" icon.
 Your prompt will automatically appear as text in the chat window.
 Claude will respond to your prompt in text format.
 Supported languages Dictation is currently available in these languages:
-English French German Hindi Italian Japanese Korean Portuguese Russian Spanish Turkish Ukrainian Change your language settings To change your dictation language on Claude for iOS or Android:
+Amharic, Arabic, Armenian, Assamese, Belarusian, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese After you dictate in some languages, we may ask you how it went.
+Change your language settings To change your dictation language on Claude for iOS or Android:
 Open the side menu and tap the gear (or your initials or photo) to open Settings.
-On Free, Pro, Max, and Ultra plans, tap “Voice and dictation,” then “Language” under Dictation.
-On Team and Enterprise plans, tap “Voice,” then “Language.” Choose your preferred language.
+Tap "Voice and dictation," then "Language" under Dictation .
+Choose your preferred language.
 Data privacy By default, after converting your speech input to text, we delete your audio recording.
 Your prompt is saved as text in your chat history.
 On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode.

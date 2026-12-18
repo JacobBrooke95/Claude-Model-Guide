@@ -1,0 +1,19 @@
+--- before
++++ after (2026-12-18)
+@@ -1,4 +1,4 @@
++Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
+ Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans).
+ Support for languages other than English is in beta.
+-Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
+ Dictation is different from voice mode.
+@@ -18,6 +18,7 @@
+ Supported languages Dictation is currently available in these languages:
+-English French German Hindi Italian Japanese Korean Portuguese Russian Spanish Turkish Ukrainian Change your language settings To change your dictation language on Claude for iOS or Android:
++Amharic, Arabic, Armenian, Assamese, Belarusian, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese After you dictate in some languages, we may ask you how it went.
++Change your language settings To change your dictation language on Claude for iOS or Android:
+ Open the side menu and tap the gear (or your initials or photo) to open Settings.
+-On Free, Pro, Max, and Ultra plans, tap “Voice and dictation,” then “Language” under Dictation.
+-On Team and Enterprise plans, tap “Voice,” then “Language.” Choose your preferred language.
++Tap "Voice and dictation," then "Language" under Dictation .
++Choose your preferred language.
+ Data privacy By default, after converting your speech input to text, we delete your audio recording.

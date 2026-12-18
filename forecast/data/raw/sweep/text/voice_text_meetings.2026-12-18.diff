@@ -1,0 +1,7 @@
+--- before
++++ after (2026-12-18)
+@@ -19,2 +19,4 @@
+ Owners can't set auto-join for you.
++When an invite lists only people from your organization, Claude may add these to the invite:
++a link to the meeting page before the call, if auto-join is on, and links to the notes and any whiteboard afterward.
+ Claude usually joins without having to ask.
