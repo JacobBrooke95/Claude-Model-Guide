@@ -71,7 +71,15 @@ if OVS is None:
         OVS = {}
 scp = os.path.join(ROOT, "output/scorecard.json")
 OV_SCORES = (json.load(open(scp)).get("overlays") or {}) if os.path.exists(scp) else {}
-data = dict(forecast=F, backtest=B, registry=R, meta=meta, grades=G, voice=V, voice_tracking=VT,
+# Interaction watch (data/interaction_watch.json; DAILY_RUNBOOK.md section 13): a no-probability tracker of what
+# Claude models can take in and give out in real time, and of interaction-model rumors. Optional: hidden when missing.
+iwp = os.path.join(ROOT, "data/interaction_watch.json")
+try:
+    IW = json.load(open(iwp)) if os.path.exists(iwp) else None
+except Exception as e:                     # informational: never stop the page
+    print(f"interaction watch not shown: {type(e).__name__}: {e}")
+    IW = None
+data = dict(forecast=F, backtest=B, registry=R, meta=meta, grades=G, voice=V, voice_tracking=VT, interaction=IW,
             overlays=OVS or {}, overlays_source=OV_SRC, overlay_scores=OV_SCORES)
 blob = json.dumps(data, default=str, separators=(",", ":")).replace("</", "<\\/")
 tpl = open(os.path.join(ROOT, "page_template.html")).read()

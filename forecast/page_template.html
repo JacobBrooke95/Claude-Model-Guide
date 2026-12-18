@@ -118,6 +118,16 @@ ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
 .voice-track { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; }
 .voice-track b.p { font-size: 1.15em; color: var(--ink-strong, inherit); }
 table.fit { min-width: 0; } table.fit td { white-space: nowrap; }
+.iw-st { display: inline-block; font-size: .78em; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); white-space: nowrap; }
+.iw-st.no { color: var(--bad); border-color: var(--bad); } .iw-st.yes { color: var(--good); border-color: var(--good); } .iw-st.product { color: var(--ink-soft); }
+#iw-claude td, #iw-peers td { white-space: normal; vertical-align: top; } #iw-claude td.l, #iw-peers td.l { min-width: 9em; }
+#iw-claude .tiny, #iw-peers .tiny { display: block; margin-top: 2px; } #iw-peers td.num { white-space: nowrap; }
+@media (max-width: 600px) {
+  #iw-claude, #iw-peers { min-width: 0; width: 100%; } #iw-claude thead, #iw-peers thead { display: none; }
+  #iw-claude tr, #iw-peers tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
+  #iw-claude td, #iw-peers td { display: block; border: 0; padding: 2px 0; text-align: left; }
+  #iw-peers td[data-l]::before { content: attr(data-l) ": "; color: var(--ink-muted); font-size: .86em; }
+}
 .info-panel .tbl table { min-width: 460px; } .info-panel .tbl td.num { white-space: nowrap; }
 .reg-cat { margin-top: 14px; }
 .reg-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 14px; font-size: .88em; padding: 6px 0; border-bottom: 1px solid var(--rule-soft); }
@@ -190,6 +200,30 @@ footer.rf-foot { text-align: center; color: var(--ink-muted); font-size: .85em; 
         <p class="note" id="voice-movers"></p>
       </div></div>
     </div>
+  </section>
+
+  <section class="rf-card" aria-labelledby="h-iw" id="iw-card" hidden>
+    <h2 id="h-iw">Interaction <span class="info-tail">watch&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-iw" aria-label="About the interaction watch: what it tracks and how it is kept"><span aria-hidden="true">i</span></button></span></h2>
+    <div class="info-panel" id="info-iw" hidden="until-found"></div>
+    <p class="note" id="iw-lede"></p>
+    <div class="callout" id="iw-bottom"></div>
+    <h3>What Claude models can do today</h3>
+    <div class="tbl"><table id="iw-claude"></table></div>
+    <div class="folds">
+      <div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="iw-peers-panel" id="iw-peers-btn">What other labs have shipped</button>
+      <div class="more-panel" id="iw-peers-panel" hidden="until-found">
+        <div class="tbl"><table id="iw-peers"></table></div>
+      </div></div>
+      <div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="iw-rumors" id="iw-rumors-btn">Anthropic signals and rumors</button>
+      <div class="more-panel" id="iw-rumors" hidden="until-found">
+        <div id="iw-signals"></div>
+      </div></div>
+      <div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="iw-signs">What would change this</button>
+      <div class="more-panel" id="iw-signs" hidden="until-found">
+        <ul class="tight" id="iw-first"></ul>
+      </div></div>
+    </div>
+    <p class="tiny" id="iw-foot"></p>
   </section>
 
   <section class="rf-card" aria-labelledby="h-params">
@@ -501,6 +535,33 @@ const DATA = /*__DATA__*/null;
       `<div class="tbl"><table><thead><tr><th>Lab</th><th>First own speech model of the assistant era</th><th>Date</th><th>Days from first assistant</th></tr></thead><tbody>` +
       V.reference_class.map(r => `<tr><td class="l">${esc(r.lab)}</td><td class="l">${r.status === "shipped" ? `<a href="${esc(r.url)}">${esc(r.model)}</a> <span class="tiny">${esc(r.kind)}</span>` : "none yet"}</td><td class="num">${r.first_speech_date ? fmtD(r.first_speech_date) : "—"}</td><td class="num">${r.days}${r.status === "shipped" ? "" : "+"}</td></tr>`).join("") + `</tbody></table></div>` +
       `<p class="tiny">Model ${esc(V.model_version)}, as of ${fmtD(V.as_of)}. Every daily forecast is frozen and will be graded against these criteria.</p>`;
+  })();
+
+  // ---------- interaction watch (data/interaction_watch.json; no probability, never an input to any forecast) ----------
+  (function () {
+    const W = DATA.interaction;
+    if (!W || !W.claude) return;
+    $("iw-card").hidden = false;
+    const yr = s => fmtD(s) + (s && s.slice(0, 4) === "2026" ? ", 2026" : "");
+    const ST = { no: "Not yet", yes: "Yes", product: "In the apps, not the model", partial: "Partly" };
+    $("iw-lede").innerHTML = `Can Claude itself hear, see video, and talk back in real time, the way an interaction model does? And is there any sign Anthropic is building one? This section tracks both. It is a watch list, not a forecast: no probability, and nothing here feeds the numbers above. The voice card covers the narrower question of an Anthropic speech model.`;
+    $("iw-bottom").innerHTML = `<b>Bottom line, ${yr(W.checked)}.</b> ${esc(W.bottom_line)}`;
+    $("iw-claude").innerHTML = `<thead><tr><th>Capability</th><th>Claude</th><th>Evidence</th></tr></thead><tbody>` +
+      W.claude.map(r => `<tr><td class="l"><b>${esc(r.capability)}</b></td><td class="l"><span class="iw-st ${esc(r.status)}">${ST[r.status] || esc(r.status)}</span></td>` +
+        `<td class="l">${esc(r.detail)}${r.quote ? ` <span class="tiny">“${esc(r.quote)}”</span>` : ""}<span class="tiny"><a href="${esc(r.url)}">${esc(r.source)}</a> · checked ${fmtD(r.checked)}${r.voice_signal ? ` · voice ${esc(r.voice_signal)}` : ""}</span></td></tr>`).join("") + `</tbody>`;
+    const P = (W.peers || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+    $("iw-peers-btn").textContent = `What other labs have shipped (${P.length})`;
+    $("iw-peers").innerHTML = `<thead><tr><th>Lab and model</th><th>Date</th><th>Full duplex</th><th>Sees video</th><th>Access</th></tr></thead><tbody>` +
+      P.map(r => `<tr><td class="l"><b>${esc(r.lab)}</b><br>${esc(r.name)}<span class="tiny">${esc(r.what)} <a href="${esc(r.url)}">source</a> (grade ${esc(r.grade)})</span></td>` +
+        `<td class="num" data-l="Date">${fmtD(r.date)}</td><td class="l" data-l="Full duplex">${esc(r.full_duplex)}</td><td class="l" data-l="Sees video">${esc(r.video_in)}</td><td class="l" data-l="Access">${esc(r.access)}</td></tr>`).join("") + `</tbody>`;
+    const A = (W.anthropic || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+    $("iw-rumors-btn").textContent = `Anthropic signals and rumors (${A.length})`;
+    $("iw-signals").innerHTML = A.map(r => `<div class="sig"><span class="d">${fmtD(r.date)}</span><span class="c">${esc(r.kind)} · ${esc(r.grade)}</span><span class="what">${esc(r.headline)} <b>${esc(r.verdict)}.</b> <a href="${esc(r.url)}">source</a>${r.voice_signal ? ` <span class="tiny">(voice ${esc(r.voice_signal)})</span>` : ""}</span></div>`).join("") +
+      `<p class="tiny">Grades as in the voice card: A = first-party artifact fetched by this project, B = verified third-party artifact or named outlet, C = screenshot or claim. Rows are never deleted; a rumor that turns out false keeps its row with a new verdict.</p>`;
+    $("iw-first").innerHTML = (W.first_signs || []).map(x => `<li>${esc(x)}</li>`).join("");
+    $("info-iw").innerHTML = `<p><b>What it tracks.</b> Two things the voice rungs leave out: whether a Claude model itself takes audio or video in, speaks, or holds a full-duplex conversation (listening while it talks, taking interruptions, jumping in); and any sign that Anthropic is building an interaction model like Thinking Machines' Inkling Interaction, set against what other labs have shipped.</p>` +
+      `<p><b>How it is kept.</b> A status changes only when a first-party page says so; each row keeps its source and the date it was checked. Leaks, job postings and press reports go in the rumor list with a grade, never in the status table. There is no probability here on purpose: an interaction model is a first-of-kind event for Anthropic, and putting a number on it would be a judgement call for the site's owner.</p>`;
+    $("iw-foot").innerHTML = `Watch list added ${fmtD(W.added)}; last checked ${yr(W.checked)}. Data: <code>forecast/data/interaction_watch.json</code>.`;
   })();
 
   // ---------- parameters ----------

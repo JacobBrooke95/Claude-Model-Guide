@@ -1,0 +1,190 @@
+{
+ "_about": "Interaction watch: a no-probability tracker shown on the release forecast page under the voice card. It follows two things the voice rungs do not: (1) what Claude models themselves can take in and give out in real time (audio, video, full-duplex conversation), and (2) rumors or signals that Anthropic is building something like Thinking Machines' interaction models, set against what peer labs have shipped. It never feeds the family forecast or the voice rungs (voice.py) and carries no probability; a forecast here would be a model change for Jacob. Upkeep is in DAILY_RUNBOOK.md section 13. Rules: open the primary before changing a status; every row keeps its source URL and the date it was checked; rumor rows are append-only (change `verdict` with a dated note, never delete); a voice or audio item that is also a voice signal is logged in data/voice_signals.csv as well, and its id goes in `voice_signal`.",
+ "added": "2026-12-18",
+ "added_by": "owner's request, 2026-12-18 (\"tracking audio/video processing updates to Claude models and any rumors about things similar to Thinking Machines Lab's interaction model\")",
+ "checked": "2026-12-18",
+ "claude": [
+  {
+   "id": "audio_in",
+   "capability": "Audio input to the model",
+   "status": "no",
+   "detail": "Claude models take text and images, not audio. Voice mode turns speech into text before the model sees it.",
+   "quote": "All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
+   "source": "Claude API docs, models overview",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "checked": "2026-12-18",
+   "watch": "voice_models_modality_line, voice_bedrock_* and voice_sdk_* in the sweep (section 12) already flag this."
+  },
+  {
+   "id": "audio_out",
+   "capability": "Spoken output from the model",
+   "status": "no",
+   "detail": "Claude models output text. Voice mode reads the reply aloud with a separate text-to-speech step; which company's speech model does that is not documented today (ElevenLabs was named for it in 2025).",
+   "quote": "",
+   "source": "Claude API docs, models overview; voice signal V8 for the 2025 provider",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "checked": "2026-12-18",
+   "voice_signal": "V8"
+  },
+  {
+   "id": "video_in",
+   "capability": "Video input to the model",
+   "status": "no",
+   "detail": "No video input type, endpoint or price in the API docs. Video reaches Claude only as still frames (images) that an app or script samples. A third-party claim of a Claude real-time video API is listed below as unsupported.",
+   "quote": "",
+   "source": "Claude API docs, models overview",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "checked": "2026-12-18",
+   "watch": "'video' as an input modality or content type in the models overview, the SDK api.md files, or a Bedrock / Vertex / Foundry model card."
+  },
+  {
+   "id": "full_duplex",
+   "capability": "Full-duplex live conversation (listens while it talks; can be interrupted or jump in)",
+   "status": "no",
+   "detail": "An Anthropic spokesperson told Engadget that voice mode is turn-based, not full duplex. Nothing first-party has said otherwise since.",
+   "quote": "",
+   "source": "Engadget, 2026-07-23 (voice signal V6)",
+   "url": "https://engadget.com/2221938/claude-voice-mode-just-got-smarter",
+   "checked": "2026-12-18",
+   "voice_signal": "V6",
+   "watch": "'interrupt', 'full duplex', 'real time' or 'listens while' on the voice-mode help page (voice_text_voice_mode diff) or a launch article."
+  },
+  {
+   "id": "voice_product",
+   "capability": "Voice in Claude products (not the model)",
+   "status": "product",
+   "detail": "Voice mode runs on Opus and Sonnet (July 2026), on Apple Watch (Dec 1), in Claude Code (Dec 15, beta), with live translation, quick write and 50 voice languages (Dec 17). None of these names a speech model of Anthropic's own.",
+   "quote": "",
+   "source": "Claude support release notes and claude.com launch article (voice signals V11-V13)",
+   "url": "https://claude.com/resources/articles/talk-instead-of-type",
+   "checked": "2026-12-18",
+   "voice_signal": "V11, V12, V13"
+  }
+ ],
+ "peers": [
+  {
+   "lab": "Thinking Machines Lab",
+   "name": "Interaction models (TML-Interaction-Small), research preview",
+   "date": "2026-05-11",
+   "what": "A model that continuously takes in audio, video and text in 200 ms micro-turns and outputs text and audio, in constant two-way exchange: it can jump in before the user finishes and speak over them (for live translation). Reported 0.40 s turn-taking latency on FD-bench V1, against 1.18 s for GPT-realtime-2.0 (minimal); the lab's own numbers.",
+   "full_duplex": "yes",
+   "video_in": "yes",
+   "access": "Research preview announced; limited preview promised for the following months.",
+   "grade": "A",
+   "url": "https://thinkingmachines.ai/blog/interaction-models/"
+  },
+  {
+   "lab": "Thinking Machines Lab",
+   "name": "Inkling Interaction, public playground",
+   "date": "2026-12-17",
+   "what": "The interaction model opened to the public: listens, watches (camera at 1 frame a second), speaks and calls tools at once, and keeps talking while it works. Free in the US for adults with a Tinker account: 15 sessions a day, up to 6 minutes each. An Interaction API is in preview for design partners, with a waitlist.",
+   "full_duplex": "yes",
+   "video_in": "yes (1 fps)",
+   "access": "Free US playground; API waitlist",
+   "grade": "B",
+   "url": "https://www.testingcatalog.com/thinking-machines-opens-inkling-interaction-playground/",
+   "note": "Relay (TestingCatalog), checked 2026-12-18; the lab's announcement is at https://x.com/thinkymachines/status/2133649998873292857."
+  },
+  {
+   "lab": "OpenAI",
+   "name": "GPT-Live-1 and GPT-Live-1 mini (ChatGPT Voice)",
+   "date": "2026-07-08",
+   "what": "Full-duplex voice models now behind ChatGPT Voice: they listen and speak at the same time, can be interrupted, and wait through pauses. At launch they did not support voice with video or screen sharing.",
+   "full_duplex": "yes",
+   "video_in": "not at launch",
+   "access": "All ChatGPT users; API announced as coming",
+   "grade": "A",
+   "url": "https://openai.com/index/introducing-gpt-live/"
+  },
+  {
+   "lab": "OpenAI",
+   "name": "Skydive (ChatGPT for Mac)",
+   "date": "2026-12-14",
+   "what": "Voice-directed computer use: you talk and ChatGPT operates your Mac live, drawing overlays on the screen as it works; OpenAI says it is many times faster than its earlier computer use. Whether it is full duplex is not stated in the coverage read.",
+   "full_duplex": "not stated",
+   "video_in": "screen (live)",
+   "access": "ChatGPT Pro (outside EEA, UK, Switzerland) and Business Premium, macOS",
+   "grade": "B",
+   "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+  },
+  {
+   "lab": "Google",
+   "name": "Gemini Live Duplex 1 (and Gemini Live 1)",
+   "date": "2026-12-16",
+   "what": "Google's first full-duplex model that can see, listen and talk at the same time, with camera or screen access; audio, video and speech run as three continuous tracks. Gemini Live 1 powers the Gemini app's live mode.",
+   "full_duplex": "yes",
+   "video_in": "yes (camera, screen)",
+   "access": "Google AI Studio and the Live Interactions API (gemini-live-duplex-1); Gemini Live 1 in the Gemini app",
+   "grade": "A",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  }
+ ],
+ "anthropic": [
+  {
+   "id": "IW1",
+   "date": "2026-01-20",
+   "kind": "job posting",
+   "headline": "Audio research team hiring to build \"end-to-end conversational systems\" and speech synthesis. The closest thing on file to interaction-model work. Listed January to July 2026; gone by November.",
+   "grade": "B",
+   "verdict": "real, but not a product",
+   "voice_signal": "V2",
+   "url": "https://www.mediabistro.com/jobs/3541974066-research-engineer-research-scientist-audio"
+  },
+  {
+   "id": "IW2",
+   "date": "2026-09-16",
+   "kind": "job posting",
+   "headline": "Engineering posting gives \"ship a new multimodal data type (audio, video, etc) to production\" as a sample project. The only Anthropic item on file that mentions video.",
+   "grade": "A",
+   "verdict": "real, but generic",
+   "voice_signal": "V5",
+   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5421263008"
+  },
+  {
+   "id": "IW3",
+   "date": "2026-10-04",
+   "kind": "first-party page",
+   "headline": "Opt-in to share voice-mode and dictation recordings \"to evaluate and improve voice mode and dictation\". No page says they train a speech model.",
+   "grade": "A",
+   "verdict": "real; purpose unstated",
+   "voice_signal": "V3",
+   "url": "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
+  },
+  {
+   "id": "IW4",
+   "date": "2026-10-10",
+   "kind": "leak",
+   "headline": "Hidden \"Voice\" item marked \"Preview\" in Claude's web navigation (TestingCatalog screenshot). Nothing ties it to a new model or to live video.",
+   "grade": "C",
+   "verdict": "unconfirmed",
+   "voice_signal": "V4",
+   "url": "https://www.testingcatalog.com/anthropic-might-be-developing-its-own-voice-models/"
+  },
+  {
+   "id": "IW5",
+   "date": "2026-07-23",
+   "kind": "press, on record",
+   "headline": "Against: an Anthropic spokesperson calls voice mode turn-based, not full duplex. In the same piece: \"We're continuing to invest in voice and we'll have more to share later this year.\"",
+   "grade": "B",
+   "verdict": "on record",
+   "voice_signal": "V6, V9",
+   "url": "https://engadget.com/2221938/claude-voice-mode-just-got-smarter"
+  },
+  {
+   "id": "IW6",
+   "date": "2026-02-26",
+   "kind": "unsupported claim",
+   "headline": "AI Daily Shot says Anthropic released a \"Claude API for real-time video\". It cites no Anthropic page, its dates contradict themselves (2024 rollout dates on a 2026 post), and the API docs list no video input.",
+   "grade": "C",
+   "verdict": "unsupported; treat as false",
+   "url": "https://aidailyshot.com/blog/anthropic-claude-video-api-features-2026"
+  }
+ ],
+ "bottom_line": "As of the date checked, nothing first-party or credible says Anthropic is building a full-duplex, see-and-hear model like Thinking Machines' Inkling Interaction, OpenAI's GPT-Live or Google's Gemini Live Duplex. Claude's voice is a pipeline around a text-and-image model, and Anthropic has said it is turn-based. The signals on file point at speech work in general (an audio research team, a recordings opt-in, a hidden Voice preview), not at live video.",
+ "first_signs": [
+  "\"audio\" or \"video\" as an input type for a Claude model ID in the API docs, an SDK, or a cloud model card (the strongest single sign).",
+  "Voice-mode help or launch pages saying Claude can be interrupted, listens while it speaks, or sees the camera or screen during voice.",
+  "A realtime, live or streaming-audio endpoint, or audio or video pricing, in the API docs.",
+  "A first-party post, paper or job posting about full-duplex, real-time or interaction models (a press report or leak alone is a C-grade rumor row)."
+ ]
+}
