@@ -630,7 +630,7 @@ const DATA = {"forecast":{"as_of":"2026-12-19","checkpoints":["2026-12-31","2027
     // Reference dates (owner's request, 2026-12-15). A marker, not a model input: the six weeks in
     // "We Must Pace the Frontier, Part 2" are a delay to pretraining the NEXT model (November -> January),
     // not an end date for the release pause, which has none.
-    CDF_MARKERS.forEach(m => { const i = Math.round((Date.parse(m.date) - Date.parse(F.as_of)) / 864e5); if (i > 0 && i < D) s += `<line x1="${x(i)}" x2="${x(i)}" y1="${fr.pad.t}" y2="${fr.pad.t + fr.ih}" stroke="${css("--ink-muted")}" stroke-width="1.2" stroke-dasharray="2 3"><title>${esc(m.title)}</title></line><text x="${x(i) - 4}" y="${fr.pad.t + 28}" text-anchor="end" font-size="10.5" fill="${css("--ink-muted")}">${esc(m.label)}</text>`; });
+    CDF_MARKERS.forEach(m => { const i = Math.round((Date.parse(m.date) - Date.parse(F.as_of)) / 864e5); if (i > 0 && i < D) { const left = x(i) - 4 - m.label.length * 5.6 >= fr.pad.l; s += `<line x1="${x(i)}" x2="${x(i)}" y1="${fr.pad.t}" y2="${fr.pad.t + fr.ih}" stroke="${css("--ink-muted")}" stroke-width="1.2" stroke-dasharray="2 3"><title>${esc(m.title)}</title></line><text x="${x(i) + (left ? -4 : 4)}" y="${fr.pad.t + 11}" text-anchor="${left ? "end" : "start"}" font-size="10.5" fill="${css("--ink-muted")}" stroke="${css("--card")}" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(m.label)}</text>`; } });
     FAMS.forEach(f => {
       const c = F.targets[f].with_signals.cdf180.slice(0, D);
       s += `<polyline fill="none" stroke="${css("--" + f)}" stroke-width="2.4" points="${c.map((p, i) => x(i).toFixed(1) + "," + y(p).toFixed(1)).join(" ")}" />`;
