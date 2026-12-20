@@ -2,7 +2,7 @@
  "_about": "Interaction watch: a no-probability tracker shown on the release forecast page under the voice card. It follows two things the voice rungs do not: (1) what Claude models themselves can take in and give out in real time (audio, video, full-duplex conversation), and (2) rumors or signals that Anthropic is building something like Thinking Machines' interaction models, set against what peer labs have shipped. It never feeds the family forecast or the voice rungs (voice.py) and carries no probability; a forecast here would be a model change for Jacob. Upkeep is in DAILY_RUNBOOK.md section 13. Rules: open the primary before changing a status; every row keeps its source URL and the date it was checked; rumor rows are append-only (change `verdict` with a dated note, never delete); a voice or audio item that is also a voice signal is logged in data/voice_signals.csv as well, and its id goes in `voice_signal`.",
  "added": "2026-12-18",
  "added_by": "owner's request, 2026-12-18 (\"tracking audio/video processing updates to Claude models and any rumors about things similar to Thinking Machines Lab's interaction model\")",
- "checked": "2026-12-18",
+ "checked": "2026-12-20",
  "claude": [
   {
    "id": "audio_in",
@@ -12,7 +12,7 @@
    "quote": "All current models support text and image input, text output, multilingual capabilities, vision, and tool use.",
    "source": "Claude API docs, models overview",
    "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-   "checked": "2026-12-18",
+   "checked": "2026-12-20",
    "watch": "voice_models_modality_line, voice_bedrock_* and voice_sdk_* in the sweep (section 12) already flag this."
   },
   {
@@ -23,7 +23,7 @@
    "quote": "",
    "source": "Claude API docs, models overview; voice signal V8 for the 2025 provider",
    "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-   "checked": "2026-12-18",
+   "checked": "2026-12-20",
    "voice_signal": "V8"
   },
   {
@@ -34,7 +34,7 @@
    "quote": "",
    "source": "Claude API docs, models overview",
    "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-   "checked": "2026-12-18",
+   "checked": "2026-12-20",
    "watch": "'video' as an input modality or content type in the models overview, the SDK api.md files, or a Bedrock / Vertex / Foundry model card."
   },
   {
@@ -45,7 +45,7 @@
    "quote": "",
    "source": "Engadget, 2026-07-23 (voice signal V6)",
    "url": "https://engadget.com/2221938/claude-voice-mode-just-got-smarter",
-   "checked": "2026-12-18",
+   "checked": "2026-12-20",
    "voice_signal": "V6",
    "watch": "'interrupt', 'full duplex', 'real time' or 'listens while' on the voice-mode help page (voice_text_voice_mode diff) or a launch article."
   },
@@ -57,7 +57,7 @@
    "quote": "",
    "source": "Claude support release notes and claude.com launch article (voice signals V11-V13)",
    "url": "https://claude.com/resources/articles/talk-instead-of-type",
-   "checked": "2026-12-18",
+   "checked": "2026-12-20",
    "voice_signal": "V11, V12, V13"
   }
  ],
@@ -117,6 +117,18 @@
    "access": "Google AI Studio and the Live Interactions API (gemini-live-duplex-1); Gemini Live 1 in the Gemini app",
    "grade": "A",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  },
+  {
+   "lab": "OpenAI",
+   "name": "GPT-Live-1.2 (and GPT-Live-1.2 Quip)",
+   "date": "2026-12-18",
+   "what": "Extends GPT-Live's full-duplex audio to live video: it listens, speaks and sees (camera or shared phone screen) at the same time, and hands harder reasoning to OpenAI's frontier models mid-conversation. Default voice model in ChatGPT, Codex and dots for paid plans (Quip for Free and Go); in the API with live video and a speech_eagerness setting. OpenAI says it beat or tied other models on 4 of 5 video and 4 of 5 voice benchmarks (its own evals).",
+   "full_duplex": "yes",
+   "video_in": "yes (camera, screen)",
+   "access": "ChatGPT paid plans (live video on iOS and Android); OpenAI API",
+   "grade": "A",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2",
+   "note": "Post opened 2026-12-20 ~11:43 UTC."
   }
  ],
  "anthropic": [
