@@ -160,7 +160,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Pass rule.** Rule 4, with rules 2 and 5 as printed (including tuning 90-day no worse than +0.005). Adoption, if any, is provisional.
 - **Known limits, stated before looking.** The selection gain may shrink below 0.004, because 2025 origins also have small n. If so the entry fails and no other k is tried. If it fails tuning no-harm again, the existence idea waits for forward evidence (further releases), not another shrinkage form.
 
-### E15. No tempering for the infra class, ρ_infra = 0 — `needs code` (pre-registered 2026-12-21, before any run)
+### E15. No tempering for the infra class, ρ_infra = 0 — `rejected` (2026-12-21, see log; pre-registered the same day before the run)
 - **Relation to the log.** Not tried before. `split_fp` (rejected 2026-11-01) gave first-party pages their own class with their own lead times and detection rate; E0 changed the cap. This entry keeps the classes as they are and changes only how strongly the infra class's evidence is counted.
 - **Hypothesis.** The tempering ρ = 0.5 corrects for classes relaying the same source. That reason applies to the client, report and soft classes, which share TestingCatalog and X relays (D3: TestingCatalog supplies client, red-team and tipster rows). It applies much less to infra rows read straight from Anthropic's or a cloud provider's own surface (2 of 20 infra rows came via TestingCatalog). Halving infra's log-ratio throws away independent evidence.
 - **Mechanism (stated before the run).** Product-of-experts tempering is a correction for dependence. Applied to an independent class it biases the posterior toward the cadence prior, which is the observed direction of error (D2c: the model is late at short leads).
@@ -239,6 +239,29 @@ Added 2026-11-10 at Jacob's request. None of these can be backtested: the event 
 Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives in `engine/params.py`; it is data and may belong in `data/`). Left for Jacob; it would move a file the page builder does not read, so nothing depends on it.
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
+
+### 2026-12-21 — E15. No tempering for the infra class, ρ_infra = 0 (`rho_infra`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): the infra class's log likelihood ratio counted in full (ρ = 0) because its rows come mostly from Anthropic's and the clouds' own surfaces, not from shared relays; every other class keeps ρ = 0.5. One value; metric: holdout all-family 30-day Brier (rule 4); pass rule: rules 2, 4 and 5 as printed. One run, against the v3e live configuration (not stacked on E16). The default-off proof held: with `rho_infra` = −1 the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config keys; overlay self-test and `build-site-data.py --check` passed.
+Command: `python3 tools/experiment.py --name E15-infra-untempered --set rho_infra=0 --layer signal`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0334 | 0.0330 | -0.0004 | 2 / 2 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1234 | 0.1231 | -0.0003 | 3 / 1 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2634 | 0.2638 | +0.0004 | 2 / 2 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0334 / 0.1234 / 0.2634 | 0.0330 / 0.1231 / 0.2638 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0528 | 0.0522 | -0.0006 | 4 / 1 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1816 | 0.1793 | -0.0023 | 5 / 0 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1884 | 0.1879 | -0.0005 | 4 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0588 | 0.0647 | +0.0059 | 1 / 2 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.2107 | 0.2046 | -0.0061 | 2 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2373 | 0.2333 | -0.0040 | 2 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0540 | 0.0546 | +0.0006 | 5 / 3 |
+| lock | all five | 30 d | 241 | 15 | 0.1868 | 0.1839 | -0.0029 | 7 / 0 |
+| lock | all five | 90 d | 201 | 13 | 0.1950 | 0.1940 | -0.0010 | 6 / 0 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0305 | 0.0227 | -0.0078 | |
+
+Verdict: FAIL, on two checks of eleven. Selection: holdout all-family 30-day better by 0.0029, under the 0.004 needed (7 blocks better, none worse). No-harm: holdout Fable/Mythos 7-day worse by 0.0059 against a limit of 0.005 (1 block better, 2 worse). Learned: counting infra evidence in full helps a little at 30 and 90 days wherever it acts, but for Fable/Mythos it put too much mass in the first week (7-day worse in 2 of 3 blocks that moved); which infra rows did that was not traced today. The tuning period did not show the feared "Claude 3.5 Opus" damage (90-day +0.0004). Not adopted; no other ρ_infra is run. To reopen it needs a different mechanism (for example tempering by source, not by class), stated before a run.
 
 ### 2026-12-21 — E16. Existence term with q shrunk by n/(n + 3) (`sig_exist`, `sig_exist_k`; reopens E2) — `passed`
 Pre-registered (backlog entry, committed 2026-12-21 before the run): E2's existence term unchanged (75-day window, grade A/B infra/client sightings, q = 0.85 × (hits + 0.5)/(n + 1)) with q multiplied by n/(n + k), k = 3, the signal layer's existing shrinkage weight; the mechanism E2's log named as its reopen condition. One value; metric: holdout all-family 30-day Brier (rule 4); pass rule: rules 2, 4 and 5 as printed. One run, against the v3e live configuration. The default-off proof held: with `sig_exist_k` = 0 (and `sig_exist` off) the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config keys; overlay self-test and `build-site-data.py --check` passed.

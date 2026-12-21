@@ -1,0 +1,229 @@
+{
+ "name": "E15-infra-untempered",
+ "overrides": {
+  "rho_infra": 0.0
+ },
+ "every": 1,
+ "run_at": "2026-12-21",
+ "periods": {
+  "tune": {
+   "n_origins": 57,
+   "rows": [
+    {
+     "group": "opus/sonnet/haiku",
+     "h": 7,
+     "n": 171,
+     "n_blocks": 6,
+     "base": 0.03338274928356186,
+     "variant": 0.033001932952015936,
+     "blocks_better": 2,
+     "blocks_worse": 2
+    },
+    {
+     "group": "opus/sonnet/haiku",
+     "h": 30,
+     "n": 171,
+     "n_blocks": 6,
+     "base": 0.12337649354732934,
+     "variant": 0.12305333587114145,
+     "blocks_better": 3,
+     "blocks_worse": 1
+    },
+    {
+     "group": "opus/sonnet/haiku",
+     "h": 90,
+     "n": 171,
+     "n_blocks": 6,
+     "base": 0.26338138436968994,
+     "variant": 0.26380864654079633,
+     "blocks_better": 2,
+     "blocks_worse": 2
+    },
+    {
+     "group": "all five",
+     "h": 7,
+     "n": 171,
+     "n_blocks": 6,
+     "base": 0.03338274928356186,
+     "variant": 0.033001932952015936,
+     "blocks_better": 2,
+     "blocks_worse": 2
+    },
+    {
+     "group": "all five",
+     "h": 30,
+     "n": 171,
+     "n_blocks": 6,
+     "base": 0.12337649354732934,
+     "variant": 0.12305333587114145,
+     "blocks_better": 3,
+     "blocks_worse": 1
+    },
+    {
+     "group": "all five",
+     "h": 90,
+     "n": 171,
+     "n_blocks": 6,
+     "base": 0.26338138436968994,
+     "variant": 0.26380864654079633,
+     "blocks_better": 2,
+     "blocks_worse": 2
+    }
+   ]
+  },
+  "lock": {
+   "n_origins": 69,
+   "rows": [
+    {
+     "group": "opus/sonnet/haiku",
+     "h": 7,
+     "n": 207,
+     "n_blocks": 16,
+     "base": 0.05282645048633171,
+     "variant": 0.0522102951778717,
+     "blocks_better": 4,
+     "blocks_worse": 1
+    },
+    {
+     "group": "opus/sonnet/haiku",
+     "h": 30,
+     "n": 198,
+     "n_blocks": 15,
+     "base": 0.18159966954029227,
+     "variant": 0.17934918047112566,
+     "blocks_better": 5,
+     "blocks_worse": 0
+    },
+    {
+     "group": "opus/sonnet/haiku",
+     "h": 90,
+     "n": 174,
+     "n_blocks": 13,
+     "base": 0.18842344894321536,
+     "variant": 0.1879469131818865,
+     "blocks_better": 4,
+     "blocks_worse": 0
+    },
+    {
+     "group": "fable/mythos",
+     "h": 7,
+     "n": 49,
+     "n_blocks": 9,
+     "base": 0.058798955515878985,
+     "variant": 0.06471973205410413,
+     "blocks_better": 1,
+     "blocks_worse": 2
+    },
+    {
+     "group": "fable/mythos",
+     "h": 30,
+     "n": 43,
+     "n_blocks": 8,
+     "base": 0.2107400253918139,
+     "variant": 0.2046257577826595,
+     "blocks_better": 2,
+     "blocks_worse": 0
+    },
+    {
+     "group": "fable/mythos",
+     "h": 90,
+     "n": 27,
+     "n_blocks": 6,
+     "base": 0.2372833295253562,
+     "variant": 0.23326604937076484,
+     "blocks_better": 2,
+     "blocks_worse": 0
+    },
+    {
+     "group": "all five",
+     "h": 7,
+     "n": 256,
+     "n_blocks": 16,
+     "base": 0.053969625277143496,
+     "variant": 0.054604679579963074,
+     "blocks_better": 5,
+     "blocks_worse": 3
+    },
+    {
+     "group": "all five",
+     "h": 30,
+     "n": 241,
+     "n_blocks": 15,
+     "base": 0.1867989861445057,
+     "variant": 0.1838591092030591,
+     "blocks_better": 7,
+     "blocks_worse": 0
+    },
+    {
+     "group": "all five",
+     "h": 90,
+     "n": 201,
+     "n_blocks": 13,
+     "base": 0.19498671648409993,
+     "variant": 0.19403455834158656,
+     "blocks_better": 6,
+     "blocks_worse": 0
+    }
+   ]
+  }
+ },
+ "forward": {
+  "base": {
+   "brier": 0.030543236087771077,
+   "n_blocks": 5
+  },
+  "variant": {
+   "brier": 0.022724373477648187,
+   "n_blocks": 5
+  },
+  "n_rows": 139
+ },
+ "layer": "signal",
+ "checks": [
+  {
+   "check": "selection (signal layer): holdout all-family 30-day Brier improves by >= 0.004",
+   "passed": false
+  },
+  {
+   "check": "selection (signal layer): more holdout blocks better than worse",
+   "passed": true
+  },
+  {
+   "check": "no-harm: holdout opus/sonnet/haiku 30-day not worse by > 0.002",
+   "passed": true
+  },
+  {
+   "check": "no-harm: holdout fable/mythos 30-day not worse by > 0.002",
+   "passed": true
+  },
+  {
+   "check": "no-harm: tune opus/sonnet/haiku 7-day not worse by > 0.005",
+   "passed": true
+  },
+  {
+   "check": "no-harm: tune opus/sonnet/haiku 90-day not worse by > 0.005",
+   "passed": true
+  },
+  {
+   "check": "no-harm: lock opus/sonnet/haiku 7-day not worse by > 0.005",
+   "passed": true
+  },
+  {
+   "check": "no-harm: lock opus/sonnet/haiku 90-day not worse by > 0.005",
+   "passed": true
+  },
+  {
+   "check": "no-harm: lock fable/mythos 7-day not worse by > 0.005",
+   "passed": false
+  },
+  {
+   "check": "no-harm: lock fable/mythos 90-day not worse by > 0.005",
+   "passed": true
+  },
+  {
+   "check": "no-harm: forward snapshots not worse by > 0.005",
+   "passed": true
+  }
+ ],
+ "verdict": "FAIL"
+}
