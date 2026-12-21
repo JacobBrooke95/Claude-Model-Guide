@@ -1,5 +1,25 @@
 # Capability forecast: changes
 
+## aeci-v3.2, 2026-12-21 (the AECI view only; cap-v2.3 not re-run)
+
+Opus 5.6 and Sonnet 5.6 shipped on 2026-12-21. The release forecast retired its Opus pause overlay, and aeci-v3.1's code could not run without it.
+
+- No overlay, no pause variant. The code still supports one.
+- The live released frontier starts at 183.6: Opus 5.6, early version (Model 6); released model not separately valued. It is a floor only, not in the fits or backtests. Sonnet 5.6 has no value.
+- The November internal model (186.3) no longer counts as a possible release, because Anthropic says it does not plan to deploy it publicly.
+- Seed, candidates, selection and offsets are unchanged; the backtest tables are byte-identical.
+
+| Median (80%) | aeci-v3.1 | aeci-v3.2 |
+|---|---|---|
+| Internal frontier, 2027-03-31 | 196.7 (190.6-201.9) | 196.7 (190.3-202.2) |
+| Internal frontier, 2027-06-30 | 204.6 (195.9-212.0) | 204.7 (196.0-212.7) |
+| Released frontier, 2027-03-31 | 189.7 (184.0-196.0) | 190.2 (183.6-196.5) |
+| Released frontier, 2027-06-30 | 197.3 (187.9-205.1) | 197.5 (187.7-205.6) |
+
+New predictions are frozen in `aeci/history/predictions_2026-12-21_aeci-v3.2.json`. v3.1's file is unedited and stays open: its next Opus and next Sonnet are Opus 5.6 and Sonnet 5.6. Reasons and sensitivities: `aeci/METHODS.md` section 9, items 18-23.
+
+**Why cap-v2.3 was not re-run.** Its trend method starts each family from the last model with a public ECI. Epoch has none for Opus 5.6 or Sonnet 5.6 in this repo, so a re-run would forecast the next Opus from Opus 5.5 as if 5.6 had not shipped. Bridging 183.6 to public ECI as a stand-in would be a new method, and Sonnet 5.6 has nothing to bridge. Its outputs and open predictions are untouched, so `capability/run.py --check` fails until it is re-run.
+
 ## cap-v2.3, 2026-12-06 (approved by the owner the same day)
 
 One capability forecast, two views: public ECI (cap-v2.3, default) and AECI (aeci-v3.1, Dec 4 post fit).

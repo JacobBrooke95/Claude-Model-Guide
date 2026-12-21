@@ -1,9 +1,9 @@
-# AECI forecast model (aeci-v3.1)
+# AECI forecast model (aeci-v3.2)
 
-A forecast of Anthropic's capability index (AECI), as of 2026-12-05, on one scale: the AECI fit in Anthropic's post of 2026-12-04 (Jared Kaplan, "Measuring model capabilities for pacing the frontier", Figure 2). The post embeds its figure data, so this module uses Anthropic's own values: 18 released models, 3 internal models with pretraining loss, and OpenAI's models.
+A forecast of Anthropic's capability index (AECI), as of 2026-12-21, on one scale: the AECI fit in Anthropic's post of 2026-12-04 (Jared Kaplan, "Measuring model capabilities for pacing the frontier", Figure 2). The post embeds its figure data, so this module uses Anthropic's own values: 18 released models, 3 internal models with pretraining loss, and OpenAI's models.
 
 - [METHODS.md](METHODS.md) holds the pre-registration, every backtest table, the deviations from the pre-registration (section 9), the review outcomes and the limitations.
-- Reviews are in `research/`. Rounds 1-2 were scripted self-audits. Round 3 (`03-independent-review.md`) is an independent review, answered finding by finding in `04-response-v3.md`. Round 4 (`05-independent-verification-v3.md`) verified v3 and led to v3.1 (the Sonnet case weight).
+- Reviews are in `research/`. Rounds 1-2 were scripted self-audits. Round 3 (`03-independent-review.md`) is an independent review, answered finding by finding in `04-response-v3.md`. Round 4 (`05-independent-verification-v3.md`) verified v3 and led to v3.1 (the Sonnet case weight). v3.2 (METHODS section 9, items 18-23) updates v3.1 for the releases of 2026-12-21 and has not been independently reviewed.
 - The site should show the five sentences in `display.caveats` next to the charts.
 - Output for the site: `output/aeci_forecast.json`. Its `display` block says how to draw the fans: the main chart runs to 2027-06-30, end-2027 appears only as a labelled scenario, and values are capped at 200 with a marker.
 
@@ -20,18 +20,18 @@ python3 capability/aeci/grade.py               # grade the frozen predictions on
 The daily forecast run never re-runs this model; on a release day it only runs `grade.py` (forecast/DAILY_RUNBOOK.md, section 13). A re-run changes the published fans and next-release numbers, so it is done by hand and reviewed:
 
 1. Update the inputs (`data/`, and the sources listed in `metadata.sources`), then run `python3 capability/aeci/run.py` (about 2 minutes) and `python3 -m pytest capability/aeci/tests -q`.
-2. Read the diff of `output/aeci_forecast.json` and check `python3 capability/aeci/run.py --check`. If the predictions change, freeze a new `history/predictions_<date>_<version>.json`, mark the old file superseded (never re-graded), and bump `model_version`.
+2. Read the diff of `output/aeci_forecast.json` and check `python3 capability/aeci/run.py --check`. If the predictions change, freeze a new `history/predictions_<date>_<version>.json`, and bump `model_version`. Mark the old file superseded (never re-graded) only if it was replaced before its events could resolve; once a predicted model has shipped, leave the old file open and give the new predictions for that family new ids (`next_opus_after_5_6`), because `resolutions.csv` is keyed on the id.
 3. Rebuild the site: `python3 scripts/build-site-data.py`, which copies the fans, headline, next-release cases and `display` rules into the generated `aeci-forecast` blocks of `claude-models.html` and `capability-forecast.html` (the pages never fetch the JSON). `python3 scripts/build-site-data.py --check` must pass before committing; the pre-commit hook runs it.
 4. Look at both pages on desktop and phone before pushing.
 
 ## Headline (on the post's scale)
 
-Today the internal frontier is 186.3 (the internal model of Nov 2026) and the released frontier is 179.4 (Fable 5.2).
+Today the internal frontier is 186.3 (the internal model of Nov 2026) and the released frontier is 183.6: **Opus 5.6, early version (Model 6); released model not separately valued**. It is read off a figure in Anthropic's 2026-12-10 working paper (about ±0.2), on the post's fit. It only sets the floor of the live released paths; it is not in the fitted series or the backtests. Sonnet 5.6 has no value.
 
 | | 2026-12-31 | 2027-03-31 | 2027-06-30 | 2027-12-31 (scenario) |
 |---|---|---|---|---|
-| Internal frontier, median (80%) | 188.9 (186.3-192.6) | 196.7 (190.6-201.9) | 204.6 (195.9-212.0) | 220.1 (206.8-234.5) |
-| Released frontier, median (80%) | 183.3 (179.4-186.7) | 189.7 (184.0-196.0) | 197.3 (187.9-205.1) | 211.6 (197.0-224.8) |
+| Internal frontier, median (80%) | 188.7 (186.3-192.4) | 196.7 (190.3-202.2) | 204.7 (196.0-212.7) | 220.3 (206.8-235.0) |
+| Released frontier, median (80%) | 183.6 (183.6-185.8) | 190.2 (183.6-196.5) | 197.5 (187.7-205.6) | 211.9 (197.0-225.8) |
 
 **The internal band is published uncalibrated, and in backtests it ran low.** The ensemble's median was low by +0.9 / +3.2 / +10.0 points at 3 / 6 / 12 months, and its 80% band covered 0.78 / 0.70 / 0.36. The 12-month errors ranged from 0.6 to 19.9 (mean 10.0). They all come from one episode, the 2025-26 acceleration.
 
@@ -43,22 +43,19 @@ v2 widened the band by a factor of 2.35 at 12 months. v3 drops that: a symmetric
 
 The structural model lost to the statistical one in backtests at 6-12 months, which is why it is not shown alone. The live structural variant (forecaster dates, correlated families) has not been backtested.
 
-Joint P(any release by 2026-12-31) is 0.66 on the model line and 0.52 if the 11-30 pause applies to Opus, Fable and Sonnet together. The forecaster's own aggregate, 0.78, assumes the families are independent.
+Joint P(any release) is 0.06 by 2026-12-31, 0.49 by 2027-01-31 and 0.94 by 2027-03-31. The forecaster's own aggregates, 0.07 / 0.60 / 0.99, assume the families are independent. There is no pause variant: the overlay was retired when Opus 5.6 shipped.
 
-## Next releases: two cases
+## Next releases
 
-| Family | (a) Nov 2026 internal model ships | (b) another checkpoint ships: median (80%) | Weight of (a) in the graded prediction | Median date |
-|---|---|---|---|---|
-| Opus | 186.3 | 185.8 (180.3-192.3) | 0.5 | 2026-12-27 (overlay: 2027-01-10) |
-| Fable / Mythos | 186.3 | 188.2 (182.2-196.7) | 0.5 | 2027-02-01 |
-| Sonnet | (unlikely) | **184.8 (175.8-193.1), low confidence** | 0.10 | 2027-01-11 |
+| Family | After | Median (80%) | Median date |
+|---|---|---|---|
+| Opus | Opus 5.6 (183.6, early version) | 191.2 (184.3-199.1) | 2027-03-11 |
+| Fable / Mythos | Fable 5.2 (179.4) | 188.3 (182.3-196.1) | 2027-02-02 |
+| Sonnet | Sonnet 5.6 (no value) | **190.1 (180.3-199.7), low confidence** | 2027-03-24 |
 
-- Case (a) is Anthropic's own value.
-- Case (b) is thin: it rests on five offsets for Opus/Fable (two of them zeros) and three 2026 offsets for Sonnet.
-- The weights of case (a) are judgements.
-  - For Sonnet the weight is 0.10, the orchestrator's call: Sonnet has never been Anthropic's top internal model in 2026, and testers report Sonnet Next and Opus Next as separate models.
-  - The headline Sonnet number is case (b).
-  - The frozen next_sonnet mixture at weights 0 / 0.10 / 0.5 is 184.7 / 185.5 / 186.3, with 80% intervals 175.8-192.9 / 176.2-192.3 / 179.2-189.6.
+- The values are thin: five offsets for Opus/Fable (two of them zeros) and three 2026 offsets for Sonnet.
+- v3.1's case (a), the Nov internal model shipping as is at 186.3, now has weight 0: Anthropic says it has not deployed that model publicly and does not plan to. At the old weight of 0.5 the next Fable would be 186.3 (184.6-193.2).
+- The next Sonnet may run high. Sonnet 5.6's card calls it "very similar to Claude Opus 5.5" but gives no AECI on this scale, so the offsets do not reflect it.
 - **Haiku is not published as a number.** It appears only as an offset below the internal frontier at its release: median 10.0, 80% 1.6-16.0, from two observations. Its median date is 2027-07-10.
   - The frozen `next_haiku_offset` can resolve only if Anthropic discloses its internal frontier again.
   - It will probably expire unresolved on 2028-06-30.
@@ -77,13 +74,17 @@ Internal frontier, CRPS (n folds; distinct targets):
 - A forced-saturation logistic loses clearly: CRPS 6.53 against 4.55 for the ensemble.
 - **Next releases, release date given:** structural RMSE is 2.9 / 3.2 at leads of 1 / 3 months, against 3.8 / 5.5 for the two-line rule. The two tie at 1 month; the structural model is better at 3 months.
 - **Released frontier:** with release dates given, the structural model is not distinguishable from the released-only ensemble at 3-6 months and is worse at 12 months (+0.94 [0.65, 1.30]). With modelled cadence it is worse overall (+0.85 [0.22, 1.57]).
-- **Measurement break.** Unreleased models appear in the post only from Aug 2026. Dropping them lowers the trailing slope from 32.4 to 28.9 per year, and the end-2027 median from 220.1 to 212.2 (`released_only_sensitivity`).
+- **Measurement break.** Unreleased models appear in the post only from Aug 2026. Dropping them lowers the trailing slope from 32.4 to 28.9 per year, and the end-2027 median from 220.3 to 211.8 (`released_only_sensitivity`).
 - **Scale drift.** Each card refit stretched the recent top by 1.2-1.9×, so backtest skill on this after-the-fact scale is optimistic.
 
 ## Grading
 
-`history/predictions_2026-12-05_aeci-v3.1.json` is frozen. It covers:
-- the next Opus (model line and pause dates), Sonnet and Fable releases, each with a qualifying-release definition;
+Two frozen files are open:
+- `history/predictions_2026-12-05_aeci-v3.1.json`, unedited. Its `next_opus` (model line and pause dates) and `next_sonnet` are about Opus 5.6 and Sonnet 5.6, which shipped on 2026-12-21. They are not graded yet: neither released model has a value.
+- `history/predictions_2026-12-21_aeci-v3.2.json`. Its `next_opus_after_5_6` and `next_sonnet_after_5_6` are about the releases after those.
+
+Other ids are shared because they name the same event, so one resolution grades both files. Each file covers:
+- the next Opus, Sonnet and Fable releases, each with a qualifying-release definition;
 - the Haiku offset;
 - the internal and released frontier at 2026-12-31, 2027-03-31, 2027-06-30 and 2027-12-31.
 
@@ -100,7 +101,7 @@ A problem with one prediction never stops the run. A frontier prediction is grad
 
 cap-v2.2's open own-card AECI predictions put the next Opus at a median of 177.9 (80% 171.6-186.8) and Fable/Mythos at 182.5. The Nov internal model is 186.3 on the post's scale, which is within about a point of the Nov 6 fit. If the next Opus is that model or a later checkpoint, its card value lands near or above cap-v2.2's upper bound. So cap-v2.2's own-card medians look 5-8 points low. Its records are left unchanged.
 
-**Resolved in cap-v2.3 (2026-12-06).** cap-v2.2's own-card layer is superseded by this model: cap-v2.3 issues no AECI forecast, takes its AECI view from `output/aeci_forecast.json`, and carries this model's next-release distributions onto public ECI through a bridge (`../README.md`, `../METHODS.md` section 16). cap-v2.2's own-card predictions stay frozen and are still graded under their original rules (`../history/supersessions.json`). Nothing in this module changed.
+**Resolved in cap-v2.3 (2026-12-06).** cap-v2.2's own-card layer is superseded by this model: cap-v2.3 issues no AECI forecast, takes its AECI view from `output/aeci_forecast.json`, and carries this model's next-release distributions onto public ECI through a bridge (`../README.md`, `../METHODS.md` section 16). cap-v2.2's own-card predictions stay frozen and are still graded under their original rules (`../history/supersessions.json`). Nothing in this module changed. cap-v2.3 still uses v3.1's output (archived at `history/aeci_forecast_v3.1_superseded.json`); it has not been re-run on v3.2 (`../CHANGELOG.md`).
 
 ## Limitations
 
@@ -108,7 +109,8 @@ cap-v2.2's open own-card AECI predictions put the next Opus at a median of 177.9
 - The 12-month behaviour comes from one episode, and that bias is stated rather than corrected.
 - Internal models are disclosed only for Aug-Nov 2026.
 - Sonnet and Haiku rest on mapped values; Haiku 5.5 now matches the site's 168.6.
-- ρ, the 50/50 case mix and the regime weights are judgements, each with a sensitivity table. The end-2027 median runs from 211 (revert only) to 241 (compound only).
+- The released starting point is an early version of Opus 5.6, read off a figure.
+- ρ, dropping case (a) and the regime weights are judgements, each with a sensitivity table. The end-2027 median runs from 211 (revert only) to 241 (compound only).
 - Above about 200 the index itself is an extrapolation.
 
 ## Files

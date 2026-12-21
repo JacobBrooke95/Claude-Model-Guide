@@ -3,7 +3,8 @@
 Days 0-179 come from the published daily cdf (with_signals). Later days are interpolated
 through the published quantiles and 'by' dates beyond day 179 and continued with the last
 segment's constant hazard. The Opus judgement overlay ('opus-pause-2026-12') is read from the
-same file. Releases after the next one in a family are drawn from the forecaster's own cadence
+same file when it is there (forecast.json has had none since Opus 5.6 shipped on 2026-12-21; then
+there is no pause variant). Releases after the next one in a family are drawn from the forecaster's own cadence
 model: lognormal gaps with the family's current median gap and the shared sigma.
 """
 from __future__ import annotations
@@ -73,7 +74,8 @@ class ReleaseModel:
     def summary(self, key):
         t = self.overlay["curve"] if key == "opus_overlay" else self.fc["targets"][TARGET[key]]["with_signals"]
         out = {k: t[k] for k in ("q10", "q25", "median", "q75", "q90") if k in t}
-        out["p_by_2026_12_31"] = round(float(t["by"]["2026-12-31"]), 3) if "by" in t and "2026-12-31" in t["by"] else None
+        for d in ("2026-12-31", "2027-01-31"):
+            out["p_by_" + d.replace("-", "_")] = round(float(t["by"][d]), 3) if d in t.get("by", {}) else None
         return out
 
 

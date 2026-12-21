@@ -164,7 +164,8 @@ def test_released_not_above_internal_in_median():
 
 
 def test_next_release_all_families():
-    assert set(OUT["next_release"]) == {"opus", "opus_overlay", "sonnet", "fable", "haiku"}
+    want = {"opus", "sonnet", "fable", "haiku"} | ({"opus_overlay"} if OUT["release_dates_joint"]["pause_variant"] else set())
+    assert set(OUT["next_release"]) == want
     for k, v in OUT["next_release"].items():
         assert v["expected_date"]["q10"] <= v["expected_date"]["median"] <= v["expected_date"]["q90"]
         if k == "haiku":
@@ -182,9 +183,26 @@ def test_haiku_not_in_headline():
 
 def test_predecessors_are_latest_releases():
     nr = OUT["next_release"]
-    assert nr["sonnet"]["predecessor"]["model"] == "Sonnet 5.5"
+    assert nr["sonnet"]["predecessor"]["model"] == "Sonnet 5.6"
+    assert nr["sonnet"]["predecessor"]["aeci"] is None                 # no value exists; none may be invented
+    assert nr["sonnet"]["predecessor"]["last_valued"]["model"] == "Sonnet 5.5"
     assert nr["haiku"]["predecessor"]["model"] == "Haiku 5.5"
-    assert nr["opus"]["predecessor"]["model"] == "Opus 5.5" and nr["fable"]["predecessor"]["model"] == "Fable 5.2"
+    assert nr["opus"]["predecessor"]["model"] == "Opus 5.6" and nr["fable"]["predecessor"]["model"] == "Fable 5.2"
+    assert nr["opus"]["predecessor"]["aeci"] == 183.6 and "Model 6" in nr["opus"]["predecessor"]["basis"]
+
+
+def test_live_released_value_is_only_a_floor(D):
+    # v3.2: an early Opus 5.6 (Model 6) floors the live released paths; it is never a data point of the model
+    live = dl.live_released()
+    b = json.loads((HERE.parents[1] / "data" / "benchmarks.json").read_text())["charts"]["aeci"]["internal_models"]
+    m6 = [p for p in b["paper_points"] if p["paper_name"] == "Model 6"][0]
+    assert live["aeci"] == m6["score"] == 183.6 and "released model not separately valued" in live["label"]
+    assert not (D["models"].aeci == live["aeci"]).any() and "opus56" not in set(D["models"].release_id)
+    assert "opus56" not in {p.get("release_id") for p in OUT["mapping"]["family_points"]}
+    assert OUT["headline"]["released_frontier_now"]["value"] == live["aeci"]
+    for k in ("released", "released_structural", "released_statistical"):
+        assert all(r["lo95"] >= live["aeci"] - 1e-9 for r in OUT["fan"][k])
+    assert live["aeci"] not in [p["aeci"] for p in OUT["history"]["points"]]
 
 
 def test_haiku_sonnet_mapping_matches_site(D):
@@ -204,13 +222,51 @@ def test_offset_pools_v3(D):
     assert len(s_offs) == 3                                            # Sonnet 4.6, 5, 5.5 only
 
 
+# the last release forecast that carried the 11-30 pause overlay (it was retired when Opus 5.6 shipped)
+OVERLAY_SNAPSHOT = HERE.parents[1] / "forecast" / "history" / "forecast_2026-12-20.json"
+
+
 def test_pause_curve_reproduces_published_overlay():
     from aecimodel.releases import ReleaseModel, build_pause_cdfs
-    rm = ReleaseModel()
+    rm = ReleaseModel(OVERLAY_SNAPSHOT)
+    assert rm.overlay is not None
     mine = build_pause_cdfs(rm)["opus_pause"]
     pub = rm.cdf["opus_overlay"]
     for d in (10, 26, 56, 120, 179):
         assert np.interp(d, *mine) == pytest.approx(np.interp(d, *pub), abs=1e-3)
+
+
+def _look(D, end="2027-06-30"):
+    m = D["models"]
+    ob = Obs(m.t_internal.values, m.aeci.values, yr(AS_OF), m.loss.values)
+    grid = np.arange(yr(AS_OF) + 0.02, yr(end) + 0.02, 0.02)
+    return structural.PathLookup(ob, grid, structural.internal_paths(ob, grid, 1500, np.random.default_rng(1)))
+
+
+def test_pause_variant_still_works_with_an_overlay(D):
+    from aecimodel.releases import ReleaseModel
+    rm = ReleaseModel(OVERLAY_SNAPSHOT)
+    fp = mapping.family_points(D["models"], D["eci"], D["fits"])
+    s = {v: structural.simulate_releases(_look(D), rm, fp, D["models"], 1500, np.random.default_rng(2), yr("2027-06-30"),
+                                         variant=v, p_freeze=structural.P_FREEZE_V31) for v in ("model", "pause")}
+    for f in ("opus", "fable", "sonnet"):                     # the pause can only delay
+        assert np.median(s["pause"][f][0][0]) >= np.median(s["model"][f][0][0]) - 1e-9
+    assert np.isclose(s["pause"]["opus"][0][1], 186.3).mean() > 0.4      # v3.1's case (a) weights still act
+
+
+def test_no_overlay_means_no_pause_variant(D):
+    from aecimodel.releases import ReleaseModel
+    rm = ReleaseModel()
+    j, f = OUT["release_dates_joint"], OUT["fan"]["released_pause_variant"]
+    if rm.overlay is None:
+        assert f is None and "opus_overlay" not in OUT["next_release"] and j["pause_variant"] is False
+        assert all(v["pause"] is None for v in j["p_any_release_by"].values())
+        fp = mapping.family_points(D["models"], D["eci"], D["fits"])
+        with pytest.raises(ValueError, match="no active pause overlay"):
+            structural.simulate_releases(_look(D), rm, fp, D["models"], 1500, np.random.default_rng(2), yr("2027-06-30"),
+                                         variant="pause")
+    else:
+        assert f and "opus_overlay" in OUT["next_release"] and j["pause_variant"] is True
 
 
 def test_joint_dates_rho_limits():
@@ -220,12 +276,14 @@ def test_joint_dates_rho_limits():
     p = {}
     for rho in (0.0, 1.0):
         s = sample_joint(rm, keys, 40000, np.random.default_rng(0), rho)
-        p[rho] = np.mean(np.min(np.vstack(list(s.values())), axis=0) <= 26)
-    margins = [rm.fc["targets"][f]["with_signals"]["by"]["2026-12-31"] for f in keys]
+        p[rho] = np.mean(np.min(np.vstack(list(s.values())), axis=0) <= (dt.date(2027, 1, 31) - rm.as_of).days)
+    margins = [rm.fc["targets"][f]["with_signals"]["by"]["2027-01-31"] for f in keys]
     assert p[0.0] == pytest.approx(1 - np.prod([1 - m for m in margins]), abs=0.01)   # independence
     assert p[1.0] == pytest.approx(max(margins), abs=0.01)                             # comonotone
-    j = OUT["release_dates_joint"]["p_any_release_by_2026_12_31"]
-    assert 0.45 <= j["pause"] <= j["model"] <= 0.75
+    j = OUT["release_dates_joint"]["p_any_release_by"]["2027-01-31"]
+    assert max(margins) - 0.02 <= j["model"] <= 1 - np.prod([1 - m for m in margins]) + 0.02   # between the two limits
+    if j["pause"] is not None:
+        assert j["pause"] <= j["model"]
 
 
 def test_display_and_tested_horizon():
@@ -382,7 +440,7 @@ def test_frozen_predictions_cover_required_quantities():
         pytest.skip("no frozen predictions yet")
     d = json.loads(files[-1].read_text())
     ids = {p["id"] for p in d["predictions"]}
-    for f in ("opus", "sonnet", "fable"):
+    for f in ("opus_after_5_6", "sonnet_after_5_6", "fable"):
         assert f"next_{f}" in ids
     assert "next_haiku_offset" in ids
     assert all(p.get("qualifying_release") for p in d["predictions"] if p["id"].startswith("next_"))
@@ -392,18 +450,63 @@ def test_frozen_predictions_cover_required_quantities():
     assert all(p.get("expires") and p.get("resolution") for p in d["predictions"])
 
 
-def test_sonnet_case_a_weight_v31():
+def test_v31_frozen_file_untouched():
+    import hashlib
+    raw = (HERE / "history" / "predictions_2026-12-05_aeci-v3.1.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == "594b530d2ec8c6233452913ed9a41bedf3a50de27e1e1809c6487125f360642a"
+    assert json.loads(raw)["status"] == "open"
+
+
+def _threshold(p):
+    import re
+    return re.search(r"version number above (\d+\.\d+)", p["qualifying_release"]).group(1)
+
+
+def test_open_files_share_an_id_only_for_the_same_release():
+    # resolutions.csv is keyed on prediction_id alone, so a shared id means one row grades both files
+    seen = {}
+    for pf in sorted((HERE / "history").glob("predictions_*_aeci-v*.json")):
+        d = json.loads(pf.read_text())
+        if d["status"] == "open":
+            for p in d["predictions"]:
+                if p["id"].startswith("next_"):
+                    seen.setdefault(p["id"], set()).add((p["family"], _threshold(p)))
+    assert {"next_opus", "next_opus_after_5_6", "next_sonnet", "next_sonnet_after_5_6"} <= set(seen)
+    assert all(len(v) == 1 for v in seen.values()), seen
+
+
+def test_grading_two_open_files_does_not_collide(tmp_path):
+    import shutil
+    h, d = tmp_path / "hist", tmp_path / "data"
+    h.mkdir(), d.mkdir()
+    for v in ("2026-12-05_aeci-v3.1", "2026-12-21_aeci-v3.2"):
+        shutil.copy(HERE / "history" / f"predictions_{v}.json", h)
+    (d / "new_fits.csv").write_text("fit_id,model,value\n")
+    head = "prediction_id,fit_id,model,value,source,published\n"
+    r1 = "next_opus,post,test,184.0,t,2027-01-01\nnext_sonnet,post,test,180.0,t,2027-01-01\n"
+    (d / "resolutions.csv").write_text(head + r1)
+    run = lambda day: {(r["prediction_id"], r["model_version"]) for r in
+                       grade.grade(day, hist=h, data=d, scorecard=tmp_path / "sc.csv", log=lambda *a: None)}
+    assert run(dt.date(2027, 1, 2)) == {("next_opus", "aeci-v3.1"), ("next_sonnet", "aeci-v3.1")}
+    (d / "resolutions.csv").write_text(head + r1 + "next_opus_after_5_6,post,test,188.0,t,2027-03-01\n"
+                                       "next_fable,post,test,188.0,t,2027-03-01\n")
+    assert run(dt.date(2027, 3, 2)) == {("next_opus_after_5_6", "aeci-v3.2"), ("next_fable", "aeci-v3.1"),
+                                        ("next_fable", "aeci-v3.2")}       # the same Fable release grades both
+
+
+def test_case_a_weight_zero_v32():
     nr = OUT["next_release"]
-    assert nr["sonnet"]["mixture"]["case_a_weight"] == 0.10
-    assert nr["opus"]["mixture"]["case_a_weight"] == 0.5 and nr["fable"]["mixture"]["case_a_weight"] == 0.5
-    m = nr["sonnet"]["mixture"]["aeci"]
-    assert not (m["median"] == m["hi50"] == 186.3)        # the v3 artefact
-    ws = [r["case_a_weight"] for r in OUT["scenarios"]["sensitivity_sonnet_case_a_weight"]]
-    assert ws == [0.0, 0.1, 0.5]
-    assert OUT["headline"]["next_release"]["sonnet"]["headline_number"].startswith("case b")
+    for f in ("opus", "sonnet", "fable"):
+        assert nr[f]["mixture"]["case_a_weight"] == 0 and nr[f]["case_a"]["ruled_out"] is True
+        assert nr[f]["mixture"]["aeci"] == nr[f]["case_b"]["aeci"]
+        assert OUT["headline"]["next_release"][f]["headline_number"].startswith("case b")
+    s = OUT["scenarios"]["sensitivity_fable_case_a_weight"]
+    assert [r["case_a_weight"] for r in s] == [0.0, 0.5]
+    assert s[0]["median"] == nr["fable"]["mixture"]["aeci"]["median"]          # the published run, same draws
 
 
 def test_display_caveats_verbatim():
     c = OUT["display"]["caveats"]
     assert len(c) == 5 and c[0].startswith("All values are on the single AECI fit")
+    assert "Model 6" in c[0] and "two cases" not in " ".join(c)
     assert c[4].endswith("is a scenario, not a tested forecast.")

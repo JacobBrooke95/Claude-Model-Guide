@@ -3,7 +3,9 @@
 **Current version: cap-v2.3** (as of 2026-12-06). One capability forecast with two views:
 
 - **Public ECI (default): cap-v2.3.** Epoch's public Capabilities Index for the next Opus, Sonnet, Haiku and Fable/Mythos, Anthropic's released frontier through 2030 (scenarios), and the benchmarks the site charts. Since v2.3 it also uses Anthropic's internal models (the three in the 2026-12-04 post), through a bridge (leave-one-out-checked in range, extrapolated above 179.4) from the post's AECI fit to public ECI. The page has an 'Internal models: in / out' control; 'in' is published and graded, 'out' (the trend method alone) is a display-only what-if (`v23.internal_models_out`).
-- **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.1.** cap-v2.3 forecasts no AECI of its own. It reads `aeci/output/aeci_forecast.json` as an input and shows it; aeci-v3.1 stays its own module with its own grading (`aeci/README.md`).
+- **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.2, as of 2026-12-21.** It is its own module with its own grading (`aeci/README.md`). cap-v2.3 forecasts no AECI of its own; it was built on aeci-v3.1 (`aeci/history/aeci_forecast_v3.1_superseded.json`).
+
+**The two views are out of step since 2026-12-21.** cap-v2.3 predates Opus 5.6 and Sonnet 5.6, so its next Opus and next Sonnet are those two models. It has not been re-run, because neither has a public ECI ([CHANGELOG.md](CHANGELOG.md)). Until it is, `python3 capability/run.py --check` fails: stale input hash, and its AECI view is not the current one. Everything below describes cap-v2.3 as issued.
 
 What changed in v2.3 is in [CHANGELOG.md](CHANGELOG.md); methods, tables and limitations in [METHODS.md](METHODS.md) (section 16 is v2.3); the research is in `research/`. cap-v1.0 was withdrawn after an independent review (`research/04-adversarial-review-v1.md`); cap-v2.0 was superseded after a second (`research/05-adversarial-review-v2.md`); cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json`.
 
@@ -56,7 +58,7 @@ The internal models were published on 2026-12-04, after every backtest origin, s
 | `history/supersessions.json` | append-only record of superseded predictions (still graded under their own rules) |
 | `history/first_values.csv` | first published value seen for each graded quantity (grades never move with later refits) |
 | `scorecard.csv` | graded predictions (appended by `grade.py`), with `graded_as` and `superseded_by` |
-| `aeci/` | aeci-v3.1, the AECI view: its own README, METHODS, run, grade, tests |
+| `aeci/` | aeci-v3.2, the AECI view: its own README, METHODS, run, grade, tests |
 
 `data/raw/downloads/` (raw pages, 236 MB) is not committed. The one file the model needs from downloads, Epoch's posterior draws, is committed as `data/raw/eci_posterior_draws.csv.gz`.
 
@@ -64,13 +66,13 @@ The internal models were published on 2026-12-04, after every backtest origin, s
 
 - `history/predictions_2026-12-06_cap-v2.3.json`: cap-v2.3's frozen predictions (public ECI of each family's next model, Humanity's Last Exam, and Anthropic's released frontier at 2026-12-31 and 2027-12-31). Frontier predictions resolve no earlier than 30 days after their date, once every Claude release Epoch can score in the window has a first value.
 - `history/predictions_2026-11-16_cap-v2.1.json`: cap-v2.2's predictions (issued under the id prefix cap-v2.1). Still open and graded as cap-v2.2. Its four own-card AECI rows are superseded by aeci-v3.1 (`history/supersessions.json`) and are graded under their original rule all the same; the scorecard marks them.
-- aeci-v3.1's predictions are graded by `python3 capability/aeci/grade.py`.
+- aeci-v3.1's and aeci-v3.2's predictions are graded by `python3 capability/aeci/grade.py`.
 
 ## When a new model ships
 
 1. Add the release to `data/models.json` (the site's normal process) and its chart rows to `data/benchmarks.json`.
 2. Refresh `capability/data/raw/eci_public.csv`, `eci_benchmarks.csv`, `eci_posterior_draws.csv.gz` from Epoch, and append the card's AECI rows to `aeci_all.csv`.
-3. `python3 capability/grade.py` grades every open prediction that can now be resolved and appends to `scorecard.csv` (and `python3 capability/aeci/grade.py` for aeci-v3.1). The first value seen for a quantity is stored in `history/first_values.csv` and is what gets graded. Predictions whose value is not published yet stay open; after their `expires` date they are recorded as expired.
+3. `python3 capability/grade.py` grades every open prediction that can now be resolved and appends to `scorecard.csv` (and `python3 capability/aeci/grade.py` for the AECI model). The first value seen for a quantity is stored in `history/first_values.csv` and is what gets graded. Predictions whose value is not published yet stay open; after their `expires` date they are recorded as expired.
 4. A re-run is a reviewed step for the owner: set `AS_OF` (and the version, since a frozen snapshot is never rewritten) in `capmodel/common.py`, run `python3 capability/run.py`, and commit. If aeci-v3.1 is re-run, cap-v2.3's inputs change too (its hash covers aeci-v3.1's output), so re-run cap after it.
 
 Grade first, then re-run: the scorecard must be filled from predictions issued before the release.

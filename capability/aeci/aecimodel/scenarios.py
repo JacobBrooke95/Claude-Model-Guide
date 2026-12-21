@@ -30,8 +30,9 @@ GROUNDS = [
     "takeoff sources put 30-50% on compounding; but those sources lean bullish (the orchestrator's note), so compound gets "
     "the smallest weight.",
     "The 11-30 essay (release pause; next pretraining run delayed from November to January) is evidence about release "
-    "timing and pretraining, not a capability brake: it enters the release dates (Opus overlay), a freeze share for the "
-    "first post-pause frontier release, and the pretraining-delay sensitivity below, not the regime weights.",
+    "timing and pretraining, not a capability brake. Since Opus 5.6 and Sonnet 5.6 shipped (2026-12-21) the release "
+    "forecast has no pause overlay and no freeze share applies; the essay enters only the pretraining-delay sensitivity "
+    "below, not the regime weights.",
 ]
 
 

@@ -11,7 +11,7 @@ Sources (see data/README.md):
     data/benchmarks.json    every benchmark chart's rows, with provenance
     data/board-checks.json  third-party boards and per-(model, board) checks
     capability/aeci/output/aeci_forecast.json
-                            the AECI forecast model's output (aeci-v3.1); only the
+                            the AECI forecast model's output (aeci-v3.2); only the
                             fan, headline, next-release cases and display rules the
                             charts need are copied, never the whole 200 KB file
 
@@ -19,7 +19,7 @@ Outputs:
     claude-models.html                    the regions between
                                           "// >>> generated:NAME" and
                                           "// <<< generated:NAME"
-    capability-forecast.html              the same, for the aeci-v3.1 forecast (the only
+    capability-forecast.html              the same, for the aeci-v3.2 forecast (the only
                                           page that draws it)
     forecast/data/anthropic_releases.csv  the whole file
 
@@ -448,7 +448,7 @@ def aeci_converted_page(aeci) -> dict:
     }
 
 
-# ------------------------------------------------------- AECI forecast (aeci-v3.1)
+# ------------------------------------------------------- AECI forecast (aeci-v3.2)
 
 QUANTS = ("lo95", "lo80", "lo50", "median", "hi50", "hi80", "hi95")
 
@@ -498,15 +498,18 @@ def aeci_forecast_page() -> dict:
         return {k: q[k] for k in ("median", "lo80", "hi80")}
 
     nowi, nowr = head["internal_frontier_now"], head["released_frontier_now"]
+    live = doc["history"].get("live_released")   # an early version standing in for the released model
     next_rows = []
     for fam, label in (("opus", "Opus"), ("fable", "Fable / Mythos"), ("sonnet", "Sonnet")):
         r = nr[fam]
         row = {"family": fam, "label": label, "date": check_date(r["expected_date"]["median"], f"{where} {fam}"),
                "dateQ10": r["expected_date"]["q10"], "dateQ90": r["expected_date"]["q90"],
                "caseA": r["case_a"]["aeci"], "caseAWeight": r["mixture"]["case_a_weight"],
+               "prev": r["predecessor"]["model"]
+               + (", early version" if live and r["predecessor"]["model"] == live["name"] else ""), "prevAeci": r["predecessor"]["aeci"],
                "caseB": q3(ordered(r["case_b"]["aeci"], f"{where} {fam} case_b")),
                "headline": r["headline_number"], "lowConfidence": "low confidence" in r["headline_number"]}
-        if fam == "opus":
+        if fam == "opus" and "opus_overlay" in nr:   # only while the release forecast carries a pause overlay
             row["overlayDate"] = check_date(nr["opus_overlay"]["expected_date"]["median"], f"{where} opus_overlay")
         next_rows.append(row)
     hk = nr["haiku"]
@@ -546,6 +549,14 @@ def aeci_history_page() -> list:
             raise DataError(f"{where} history.points {p['name']}: no value")
         out.append({"name": p["name"], "family": p["family"], "kind": p["kind"], "series": p["series"], "date": d,
                     "internalDate": p["internal_date"], "aeci": p["aeci"]})
+    # the live released frontier when the post does not plot it (aeci-v3.2: an early version of Opus 5.6)
+    live = doc["history"].get("live_released")
+    if live:
+        for d in (live["public_date"], live["internal_date"]):
+            check_date(d, f"{where} history.live_released")
+        out.append({"name": live["name"], "family": live["family"], "kind": "released", "series": "live",
+                    "date": live["public_date"], "internalDate": live["internal_date"], "aeci": live["aeci"],
+                    "note": f"{live['label']}. Read off a figure in Anthropic's December 10, 2026 working paper ({live['accuracy']})"})
     return out
 
 

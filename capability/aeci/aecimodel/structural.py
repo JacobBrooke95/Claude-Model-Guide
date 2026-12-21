@@ -10,8 +10,8 @@ each with its mapping sd), and e ~ N(0, VALUE_SD) the value noise (rounding, ref
 A released model is an internal model, so V never exceeds I(D - L) (v2: v1 let the noise
 push it above, giving negative gaps).
 
-For the first post-pause release of Opus, Fable and Sonnet a share P_FREEZE of paths
-evaluate I at min(D - L, PAUSE_DATE): the release is a checkpoint frozen when the general
+For the first post-pause release of Opus, Fable and Sonnet a share P_FREEZE_BY_FAMILY of paths
+(0 for every family since v3.2) evaluate I at min(D - L, PAUSE_DATE): the release is a checkpoint frozen when the general
 release of frontier models was paused (the 11-30 essay), not a later one. (v2 adds Sonnet: a
 Sonnet above the released frontier would itself be a new frontier model.)
 """
@@ -26,14 +26,17 @@ from .common import DATA_CUTOFF, HORIZONS_M, add_months, to_date, yr
 
 VALUE_SD = 1.0
 P_FREEZE = 0.5
-# v3.1 (orchestrator judgement after the v3 verification): case-(a) weight per family. Sonnet has never
-# been Anthropic's top internal model in 2026 and testers report Sonnet Next and Opus Next as separate
-# models, so 'the Nov internal model ships as Sonnet' gets 0.10, not 0.5. Sensitivity: 0 / 0.10 / 0.5.
-P_FREEZE_BY_FAMILY = {"opus": 0.5, "fable": 0.5, "sonnet": 0.10}
+# v3.2 (judgement, METHODS section 9 item 20): case (a), 'the Nov 2026 internal model ships', has weight 0 for
+# every family. That model is Model 7, and Anthropic's Dec 10 risk update says "we have not publicly deployed this
+# model and do not plan to"; for Opus and Sonnet the first post-pause release has also already happened. The v3.1
+# weights are kept for the overlay test and the Fable sensitivity.
+P_FREEZE_V31 = {"opus": 0.5, "fable": 0.5, "sonnet": 0.10}
+P_FREEZE_BY_FAMILY = {"opus": 0.0, "fable": 0.0, "sonnet": 0.0}
 PAUSE_DATE = "2026-11-30"
 FRONTIER_FAMS = ("opus", "fable")
 FREEZE_FAMS = ("opus", "fable", "sonnet")
-CADENCE_SIGMA = 0.418   # the release forecaster's shared lognormal gap sigma (cadence_params._shared.sigma)
+CADENCE_SIGMA = 0.418   # the release forecaster's shared lognormal gap sigma on 2026-12-05; backtests only, kept
+                        # so their numbers do not move (the live simulation reads the current value)
 
 
 def release_value(I_at, O, rng):
@@ -171,6 +174,8 @@ def simulate_releases(look: PathLookup, rel_model, fam_points, models, n, rng, h
     lags = lag_pool(models)
     pause = yr(PAUSE_DATE)
     if variant == "pause" and "opus_pause" not in rel_model.cdf:
+        if rel_model.overlay is None:
+            raise ValueError("no active pause overlay in the release forecast: there is no pause variant to simulate")
         rel_model.cdf.update(build_pause_cdfs(rel_model))
     keys = {f: (f + "_pause" if variant == "pause" and f != "haiku" else f) for f in ("opus", "sonnet", "fable", "haiku")}
     first = sample_joint(rel_model, keys, n, rng, rho)

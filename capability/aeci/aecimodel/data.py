@@ -12,6 +12,9 @@ Writes:
   data/openai.csv      OpenAI's rows in Figure 2 / 3 (public settings; diagnostics only)
   data/card_fits.csv   every (fit, model, value) on any AECI fit, including the post as a fit
   data/public_eci.csv  Epoch public ECI for every Claude model (for the Sonnet/Haiku mapping)
+
+live_released() (v3.2) reads one more value, never written to the tables above and never used in a
+fit or a backtest: the current released frontier, an early version of Opus 5.6 ("Model 6").
 """
 from __future__ import annotations
 
@@ -62,6 +65,28 @@ def family_of(rid: str) -> str:
         if rid.startswith(f):
             return f
     return "legacy"
+
+
+# v3.2: the released frontier since 2026-12-21. The post does not plot Opus 5.6. Its system card (footnote 1)
+# says an early version of it is "Model 6", whose value on the post's fit the site read off Figure 1 of
+# Anthropic Working Paper 2026-04 (data/benchmarks.json, aeci.internal_models.paper_points).
+LIVE_RELEASED = dict(paper_name="Model 6", release_id="opus56", name="Opus 5.6")
+LIVE_LABEL = "Opus 5.6, early version (Model 6); released model not separately valued"
+SAME_FIT_NOTE = "the data behind Kaplan (2026)"      # the figure's own statement that it uses the post's scores
+
+
+def live_released() -> dict:
+    """The live released frontier's value and provenance, read from the committed site data."""
+    import json
+    im = json.loads((REPO / "data" / "benchmarks.json").read_text())["charts"]["aeci"]["internal_models"]
+    p = next(x for x in im["paper_points"] if x["paper_name"] == LIVE_RELEASED["paper_name"])
+    if SAME_FIT_NOTE not in p["derivation"]:
+        raise ValueError("Model 6's value is not documented as being on the post's fit")
+    pub = releases().set_index("release_id").loc[LIVE_RELEASED["release_id"], "date"]
+    return dict(name=LIVE_RELEASED["name"], label=LIVE_LABEL, release_id=LIVE_RELEASED["release_id"],
+                family=family_of(LIVE_RELEASED["release_id"]), aeci=float(p["score"]), public_date=pub,
+                internal_date=p["date"], value_type=p["value_type"], accuracy=p["accuracy"], source=p["source"],
+                source_url=p["source_url"])
 
 
 def load_post() -> pd.DataFrame:

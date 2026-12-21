@@ -133,30 +133,39 @@ def generate(out) -> str:
     L.append(table(pick("released"), fcols, fh, nd=1))
     L.append("\nIts parts, structural model alone:\n\n" + table(pick("released_structural"), fcols, fh, nd=1))
     L.append("\nReleased-only statistical ensemble alone:\n\n" + table(pick("released_statistical"), fcols, fh, nd=1))
-    L.append("\nMixture with pause-variant dates:\n\n" + table(pick("released_pause_variant"), fcols, fh, nd=1))
+    if out["fan"]["released_pause_variant"]:
+        L.append("\nMixture with pause-variant dates:\n\n" + table(pick("released_pause_variant"), fcols, fh, nd=1))
+    else:
+        L.append(f"\n{out['release_dates_joint']['pause_variant_note']}\n")
+    fl = out["fan"]["released_floor"]
+    L.append(f"\nEvery released fan is floored at {fl['value']} ({fl['basis']}).\n")
     L.append("\nGap I - R (structural paths):\n\n" + table(pick("gap"), fcols, fh, nd=1))
     j = out["release_dates_joint"]
-    L.append(f"\n#### Release-date dependence\n\nrho = {j['rho']}. P(any release by 2026-12-31): model line "
-             f"{j['p_any_release_by_2026_12_31']['model']}, pause variant {j['p_any_release_by_2026_12_31']['pause']} "
-             f"(forecaster's independence-based aggregate {j['forecaster_any_by_2026_12_31']}). P(Opus or Fable by "
-             f"2026-12-31): {j['p_frontier_release_by_2026_12_31']['model']} / "
-             f"{j['p_frontier_release_by_2026_12_31']['pause']} (forecaster {j['forecaster_frontier_by_2026_12_31']}). "
-             f"{j['note']}\n\n")
-    L.append(table(j["rho_sensitivity"], ["rho", "p_any_by_2026_12_31", "released_frontier_2026_12_31_median_structural",
-                                          "p_new_released_record_by_2026_12_31"],
-                   ["rho", "P(any by Dec 31)", "Released frontier Dec 31, structural median",
-                    "P(new released record by Dec 31)"], nd=3))
+    L.append(f"\n#### Release-date dependence\n\nrho = {j['rho']}. {j['note']}\n\n")
+    prow = [dict(what=nm, date=d, **v) for nm, key in (("Any release", "p_any_release_by"), ("Opus or Fable", "p_frontier_release_by"))
+            for d, v in j[key].items()]
+    L.append(table(prow, ["what", "date", "model"] + (["pause"] if j["pause_variant"] else []) + ["forecaster"],
+                   ["P(released by date)", "Date", "This model"] + (["Pause variant"] if j["pause_variant"] else [])
+                   + ["Forecaster (independent families)"], nd=3))
+    L.append(f"\nBy rho, at {j['rho_sensitivity_date']}:\n\n")
+    L.append(table(j["rho_sensitivity"], ["rho", "p_any", "released_frontier_median_structural", "p_new_released_record"],
+                   ["rho", "P(any release)", "Released frontier, structural median", "P(new released record)"], nd=3))
+    head = [v for v in out["next_release"].values() if v.get("in_headline")]
+    r_now, dts = out["headline"]["released_frontier_now"]["value"], list(head[0]["p_release_by"])
     L.append("\n#### Next release per family\n\nCase a: the Nov 2026 internal model (186.3) ships. Case b: another "
-             "checkpoint ships (modelled). The graded prediction is the 50/50 mixture.\n\n")
-    rows = [dict(family=k, a=v["case_a"]["aeci"], **{f"b_{q}": v["case_b"]["aeci"][q] for q in
+             "checkpoint ships (modelled). The graded prediction is the mixture at the case-a weight shown"
+             + (" (0 everywhere: case b alone).\n\n" if not any(v["mixture"]["case_a_weight"] for v in head) else ".\n\n"))
+    prev = lambda p: (f"{p['model']} {p['aeci']}" if p["aeci"] is not None else
+                      f"{p['model']} (no value; last valued: {p['last_valued']['model']} {p['last_valued']['aeci']})")
+    rows = [dict(family=k, w=v["mixture"]["case_a_weight"], **{f"b_{q}": v["case_b"]["aeci"][q] for q in
                                                      ("median", "lo80", "hi80", "lo95", "hi95")},
-                 date=v["expected_date"]["median"], p_dec=v["p_release_by_2026_12_31"],
-                 p_above=v["case_b"]["p_above_released_frontier"], prev=f"{v['predecessor']['model']} {v['predecessor']['aeci']}")
+                 date=v["expected_date"]["median"], **{"p_" + d: v["p_release_by"][d] for d in dts},
+                 p_above=v["case_b"]["p_above_released_frontier"], prev=prev(v["predecessor"]))
             for k, v in out["next_release"].items() if v.get("in_headline")]
-    L.append(table(rows, ["family", "a", "b_median", "b_lo80", "b_hi80", "b_lo95", "b_hi95", "date", "p_dec", "p_above",
-                          "prev"],
-                   ["Family", "Case a", "Case b median", "b 80% lo", "b 80% hi", "b 95% lo", "b 95% hi", "Median date",
-                    "P(by 2026-12-31)", "Case b P(> 179.4)", "Predecessor"], nd=2))
+    L.append(table(rows, ["family", "w", "b_median", "b_lo80", "b_hi80", "b_lo95", "b_hi95", "date"] + ["p_" + d for d in dts]
+                   + ["p_above", "prev"],
+                   ["Family", "Case-a weight", "Case b median", "b 80% lo", "b 80% hi", "b 95% lo", "b 95% hi", "Median date"]
+                   + [f"P(by {d})" for d in dts] + [f"Case b P(> {r_now})", "Predecessor"], nd=2))
     hk = out["next_release"]["haiku"]
     L.append(f"\nHaiku (not a headline number): offset below the internal frontier at its release, median "
              f"{hk['offset_below_internal_frontier']['median']} (80% {hk['offset_below_internal_frontier']['lo80']}-"
@@ -181,12 +190,17 @@ def generate(out) -> str:
     L.append("\nPretraining delay (loss-leading model):\n\n")
     L.append(table(s["sensitivity_pretraining_delay"], ["variant", "end_2026_median", "mid_2027_median",
                                                         "end_2027_median", "end_2027_lo80", "end_2027_hi80"], nd=1))
-    L.append("\nShare of first post-pause Opus/Fable/Sonnet releases that are the frozen Nov model (case a):\n\n")
-    L.append(table(s["sensitivity_freeze_share"], ["p_freeze", "opus_median", "fable_median", "sonnet_median"],
-                   ["Case-a share", "Next Opus median", "Next Fable median", "Next Sonnet median"]))
-    L.append("\nNext Sonnet (graded mixture) by case-(a) weight; v3.1 uses 0.10 (orchestrator judgement):\n\n")
-    L.append(table(s["sensitivity_sonnet_case_a_weight"], ["case_a_weight", "median", "lo50", "hi50", "lo80", "hi80"],
-                   ["Case-a weight", "Median", "50% lo", "50% hi", "80% lo", "80% hi"]))
+    ck = ["2027-03-31", "2027-06-30", "2027-12-31"]
+    iv = lambda q: f"{q['median']:.1f} ({q['lo80']:.1f}-{q['hi80']:.1f})"
+    L.append(f"\nNext Fable by case-(a) weight, same draws. {s['fable_case_a_weight_note']}\n\n")
+    L.append(table([dict(w=r["case_a_weight"], m=iv(r), **{c: iv(r["released_frontier"][c]) for c in ck})
+                    for r in s["sensitivity_fable_case_a_weight"]], ["w", "m"] + ck,
+                   ["Case-a weight", "Next Fable (80%)"] + [f"Released frontier {c}" for c in ck]))
+    L.append("\nReleased frontier by floor, same draws (the lower floor is the post's highest released model, as if Opus 5.6 had "
+             "no value):\n\n")
+    L.append(table([dict(f=r["floor"], b=r["basis"], **{c: iv(r["released_frontier"][c]) for c in ["2026-12-31"] + ck})
+                    for r in s["sensitivity_released_floor"]], ["f", "b", "2026-12-31"] + ck,
+                   ["Floor", "Basis", "2026-12-31"] + ck, nd=1))
     return "".join(L)
 
 

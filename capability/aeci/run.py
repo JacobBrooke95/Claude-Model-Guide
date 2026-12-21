@@ -59,9 +59,11 @@ def check(rerun=False):
         problems.append("model_version in output differs from code")
     if out["metadata"]["input_hash"] != pipeline.input_hash():
         problems.append("input hash differs: sources or code changed since the last run (re-run run.py)")
+    if (out["fan"]["released_pause_variant"] is None) == ("opus_overlay" in out["next_release"]):
+        problems.append("the pause variant's fan and its next-release entry must be both present or both absent")
     for key in ("internal", "released", "gap", "internal_widened_v2_reference", "released_pause_variant",
                 "released_structural", "released_statistical"):
-        for r in out["fan"][key]:
+        for r in out["fan"][key] or []:      # the pause variant is null when the release forecast has no overlay
             if not _ordered(r):
                 problems.append(f"fan.{key} {r['date']}: quantiles out of order")
     for k, v in out["next_release"].items():
@@ -70,6 +72,9 @@ def check(rerun=False):
     for r in out["fan"]["internal"]:
         if r["lo95"] < out["headline"]["internal_frontier_now"]["value"] - 1e-9:
             problems.append(f"fan.internal {r['date']}: below the current internal frontier")
+    for r in out["fan"]["released"]:
+        if r["lo95"] < out["headline"]["released_frontier_now"]["value"] - 1e-9:
+            problems.append(f"fan.released {r['date']}: below the current released frontier")
     pf = HIST / f"predictions_{AS_OF}_{MODEL_VERSION}.json"
     if pf.exists():
         frozen = json.loads(pf.read_text())

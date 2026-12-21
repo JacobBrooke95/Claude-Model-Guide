@@ -155,18 +155,18 @@ A release at public date D in family F has V = I(D - L) - O_F + e (`aecimodel/st
 - L: resampled from the 17 observed internal-to-public lags (3 to 48 days).
 - O_F >= 0: resampled offsets below I at the release's internal date, each with its mapping sd. Opus and Fable share one pool (released Opus/Fable/Mythos from 2025); Sonnet and Haiku have their own (published, card-mapped or ECI-mapped values; section 7).
 - e ~ N(0, 1).
-- Two cases (v3): for the first post-pause Opus, Fable and Sonnet release, case (a) is the internal model frozen at the pause (2026-11-30), i.e. the Nov 2026 model at 186.3, shipping as is; case (b) is another checkpoint, V = I(D - L) - O + e. The graded prediction and the released fan mix them 50/50 (P_FREEZE, a judgement); the site shows the two cases separately.
-- Dates (v3): the first release dates of the four families are drawn jointly, a Gaussian copula with one common factor (rho = 0.5, a judgement) over the forecaster's own margins. The 'pause' variant applies the Opus overlay's hazard form to Opus, Fable and Sonnet together; for Opus it reproduces the published overlay curve. The forecaster's 'any'/'frontier' aggregates assume independence, so they are an upper reference, not a calibration target.
+- Two cases (v3; case (a) has weight 0 since v3.2, section 9 item 20): for the first post-pause Opus, Fable and Sonnet release, case (a) is the internal model frozen at the pause (2026-11-30), i.e. the Nov 2026 model at 186.3, shipping as is; case (b) is another checkpoint, V = I(D - L) - O + e. v3.1 mixed them (weight of (a) 0.5 for Opus and Fable, 0.10 for Sonnet, judgements). In v3.2 the graded prediction and the released fan are case (b) alone.
+- Dates (v3): the first release dates of the four families are drawn jointly, a Gaussian copula with one common factor (rho = 0.5, a judgement) over the forecaster's own margins. When the release forecast carries a pause overlay, the 'pause' variant applies the Opus overlay's hazard form to Opus, Fable and Sonnet together; for Opus it reproduces the published overlay curve. The forecaster's 'any'/'frontier' aggregates assume independence, so they are an upper reference, not a calibration target.
 - Offset pools (v3): Opus/Fable keep only offsets measured while internal models are disclosed (from Aug 2026) or deliberately sub-frontier releases (offset > 0): [6.9, 3.6, 1.2, 0, 0]; the pre-Aug zeros were zero by construction. Sonnet: 2026 releases only. Haiku: both observations. Models without a post internal date have their offset averaged over the observed lags.
 - Released frontier headline (v3): an equal-weight mixture of this structural model and the released-only statistical ensemble.
-- Dates: the next release from the release forecaster's daily cdf (`with_signals`), Opus also with the judgement overlay `opus-pause-2026-12`; later releases from the forecaster's cadence (lognormal gaps, family median gap, sigma 0.418).
-- R(t) = max(179.4, values of releases dated on or before t).
+- Dates: the next release from the release forecaster's daily cdf (`with_signals`), Opus also with the judgement overlay `opus-pause-2026-12` while it was active (retired on 2026-12-21); later releases from the forecaster's cadence (lognormal gaps; family median gap and sigma as in the forecaster's output).
+- R(t) = max(floor, values of releases dated on or before t). The live floor is 183.6 since v3.2 (section 9, item 19); it was 179.4 (Fable 5.2). Backtests use the post's released series only.
 
 ## 6. Acceleration prior and the 11-30 essay
 
 Weights hold 0.40 / revert 0.35 / compound 0.25, fixed in the pre-registration. Grounds are listed in `output/aeci_forecast.json` (`scenarios.grounds`). In short: the post's own series and the Fable 5.2 card's refits support a persistent break; the all-lab public frontier, link-function sensitivity, saturation and scale stretch argue for partial reversion; compounding rests on Anthropic's S-1/A statement and on takeoff models that research note 3 flagged as bullish, so it has the smallest weight. The research-note worker's own weights are one row of the sensitivity table, not the prior.
 
-The 11-30 essay is used three ways, none of them a capability brake: the Opus release dates (overlay variant), the freeze share for the first post-pause frontier releases, and a pretraining-delay sensitivity (the loss-leading model with no new base model until 2027-04-01).
+The 11-30 essay was used three ways up to v3.1, none of them a capability brake: the Opus release dates (overlay variant), the freeze share for the first post-pause frontier releases, and a pretraining-delay sensitivity (the loss-leading model with no new base model until 2027-04-01). Only the third is still live in v3.2.
 
 ## 7. Scale drift and mappings
 
@@ -197,6 +197,12 @@ The 11-30 essay is used three ways, none of them a capability brake: the Opus re
 15. (v3, review M5) grade.py: every shared model in the map; shift fallback with 1-3 shared models; no crash; qualifying-release definitions; frontier predictions graded as the maximum over one row per model.
 16. (v3, minors) Tested horizon counted from the last observation (2026-11-10), as pre-registered; Sonnet 5.5 and Haiku 5.5 mapped with the site's chain (card -> Nov 6 fit by shift -> post by the piecewise map, n = 14, RMSE 0.54), sd floored at the anchor-stretch LOO sd and the methods' disagreement; `run.py --check --rerun` writes nothing; display limits for the site (main chart to 2027-06-30, cap 200).
 17. (v3.1, independent verification) **Sonnet's case-(a) weight 0.10** (orchestrator judgement; Opus and Fable keep 0.5): Sonnet has never been Anthropic's top internal model in 2026 and testers report Sonnet Next and Opus Next as separate models. The headline Sonnet number is case (b), labelled low confidence. Sensitivity of the frozen next_sonnet mixture (median, 80%): weight 0: 184.7 (175.8-192.9); 0.10: 185.5 (176.2-192.3); 0.5: 186.3 (179.2-189.6). The grade.py low-overlap map now divides distances from the shared models by a stretch prior of 1.15 (refits have stretched the recent top; a plain shift erred one way). `display.caveats` carries five caveat sentences for the site.
+18. (v3.2) **No pause overlay means no pause variant.** Opus 5.6 and Sonnet 5.6 shipped on 2026-12-21, the release forecast retired `opus-pause-2026-12`, and v3.1's code stopped with a KeyError. The variant is now built only when the overlay is present; without it `released_pause_variant` is null and there is no `opus_overlay` entry. The code path is kept and tested on a release forecast from 2026-12-20, when the overlay was active. The probability table now uses 2026-12-31, 2027-01-31 and 2027-03-31.
+19. (v3.2) **The live released frontier starts at 183.6**, "Opus 5.6, early version (Model 6); released model not separately valued". The Opus 5.6 system card says Model 6 is an early version of Opus 5.6; Anthropic's working paper of 2026-12-10 plots Model 6 on the post's fit (its figure note: "AECI scores as of 4 December 2026, the data behind Kaplan (2026)"), and this site read it off the vector figure (about ±0.2). It is used as a floor on every live released path and as the next Opus's predecessor. It is not in the internal or released series, the offsets, the fits or any backtest. The released model could score lower or higher. Sensitivity: with the old floor of 179.4 the medians from 2027-03-31 on do not move; the 80% low at 2027-03-31 is 182.2 instead of 183.6.
+20. (v3.2, judgement) **Case (a) has weight 0 in every family.** Anthropic's AI R&D risk update of 2026-12-10 says of Model 7, the Nov 2026 internal model at 186.3: "we have not publicly deployed this model and do not plan to". Opus's and Sonnet's first post-pause releases have also happened, so only Fable is affected. Sensitivity: at v3.1's weight of 0.5 the next Fable would be 186.3 (184.6-193.2) instead of 188.3 (182.3-196.1), and the released frontier at 2027-03-31 189.8 instead of 190.2.
+21. (v3.2) **Sonnet 5.6 has no AECI value.** The card only says it is "very similar to Claude Opus 5.5", so none is entered; Sonnet's last valued model stays Sonnet 5.5. The Sonnet offsets are unchanged and do not see Sonnet 5.6. The next Sonnet at 190.1, with 81% of its mass above 183.6, may therefore run high; it stays labelled low confidence.
+22. (v3.2) **Prediction ids.** `resolutions.csv` is keyed on the id alone, and v3.1's file stays open, so a shared id would resolve two different releases with one row. v3.2's Opus and Sonnet predictions are `next_opus_after_5_6` and `next_sonnet_after_5_6`. Ids whose event is the same in both files (next Fable, next Haiku offset, the frontier dates) are shared on purpose. grade.py is unchanged.
+23. (v3.2) Unchanged: the seed, candidates, selection, weights of the scenarios, offset pools, mappings and rho. The backtests keep v3.1's cadence sigma (0.418), and both backtest tables are byte-identical to v3.1's. The freeze-share and Sonnet-weight sensitivity tables are replaced by the Fable case-(a) weight and the floor. v3.2 has not been independently reviewed.
 
 ## 10. Review outcomes
 
@@ -216,7 +222,8 @@ The brief asked for an independent reviewer spawned with the Agent tool; that to
 - Sonnet and Haiku rest on mapped values; Haiku's next release is beyond any tested lead and is not published as a number.
 - Case (b) of the next releases rests on five (Opus/Fable), three (Sonnet) and two (Haiku) offsets.
 - The internal band is biased low in backtests (+10 at 12 months, one episode); it is not corrected, only stated.
-- The live released-frontier variant (forecaster dates, correlated families) is untested; rho = 0.5 and the 50/50 case mix are judgements.
+- The live released-frontier variant (forecaster dates, correlated families) is untested; rho = 0.5 and dropping case (a) are judgements.
+- The released frontier's starting point is an early version of Opus 5.6, read off a figure; neither Opus 5.6 as released nor Sonnet 5.6 has a value on this scale.
 - Full-sample mapping fits leak slightly into the Sonnet next-release backtest offsets.
 - The measurement break (internal models only from Aug 2026) adds about 8 points to the end-2027 median (released_only_sensitivity).
 - AECI above about 200 is an extrapolation of the index itself (the post: many key benchmarks are saturating).
@@ -224,7 +231,7 @@ The brief asked for an independent reviewer spawned with the Agent tool; that to
 ## Results (generated by run.py)
 
 <!-- BEGIN GENERATED -->
-Model version `aeci-v3.1`, as of 2026-12-05 (data cut-off 2026-12-04). Input hash `a27c6d29929649ec`.
+Model version `aeci-v3.2`, as of 2026-12-21 (data cut-off 2026-12-21). Input hash `d7bdd70c6b8e9780`.
 
 #### Backtest: Internal frontier I(t), internal dates
 
@@ -654,13 +661,13 @@ Internal frontier fan (uncalibrated ensemble; v3), selected months:
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 188.9 | 186.9 | 190.8 | 186.3 | 192.6 | 186.3 | 195.0 | no |
-| 2027-03-31 | 196.7 | 193.8 | 199.4 | 190.6 | 201.9 | 186.8 | 205.8 | no |
-| 2027-06-30 | 204.6 | 200.6 | 208.3 | 195.9 | 211.9 | 190.8 | 217.6 | no |
-| 2027-09-30 | 212.4 | 207.1 | 217.2 | 201.5 | 222.8 | 195.3 | 230.5 | no |
-| 2027-12-31 | 220.1 | 213.2 | 225.8 | 206.8 | 234.5 | 199.1 | 244.0 | yes |
-| 2028-06-30 | 235.2 | 224.7 | 242.8 | 216.4 | 258.7 | 205.7 | 273.3 | yes |
-| 2028-12-31 | 249.8 | 235.8 | 260.1 | 224.9 | 284.2 | 211.4 | 305.6 | yes |
+| 2026-12-31 | 188.7 | 186.4 | 190.7 | 186.3 | 192.4 | 186.3 | 194.7 | no |
+| 2027-03-31 | 196.7 | 193.7 | 199.4 | 190.3 | 202.2 | 186.3 | 205.9 | no |
+| 2027-06-30 | 204.7 | 200.6 | 208.4 | 196.0 | 212.7 | 190.8 | 217.6 | no |
+| 2027-09-30 | 212.6 | 207.1 | 217.4 | 201.5 | 223.7 | 195.3 | 230.4 | no |
+| 2027-12-31 | 220.3 | 213.4 | 226.2 | 206.8 | 235.0 | 199.5 | 244.5 | yes |
+| 2028-06-30 | 235.4 | 224.9 | 243.6 | 216.1 | 259.1 | 206.6 | 274.9 | yes |
+| 2028-12-31 | 250.5 | 236.1 | 260.7 | 224.3 | 285.1 | 211.9 | 308.4 | yes |
 
 Uncalibrated equal-weight ensemble. In backtests it was biased low (actual minus median): 0.93 at 3 months, 3.25 at 6, 9.96 at 12; its 80% band covered 0.78 / 0.70 / 0.36. The 12-month misses all came from one episode (2025-26).
 
@@ -668,100 +675,102 @@ v2's widened band (reference only, not published):
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 188.9 | 186.9 | 190.8 | 186.3 | 192.6 | 186.3 | 195.0 | no |
-| 2027-03-31 | 196.7 | 193.8 | 199.4 | 190.6 | 201.9 | 186.8 | 205.8 | no |
-| 2027-06-30 | 204.6 | 199.9 | 209.0 | 194.9 | 213.3 | 190.1 | 219.9 | no |
-| 2027-09-30 | 212.6 | 203.2 | 221.3 | 195.6 | 231.8 | 190.5 | 246.1 | no |
-| 2027-12-31 | 220.5 | 205.9 | 233.8 | 195.9 | 254.0 | 190.7 | 276.5 | yes |
-| 2028-06-30 | 235.7 | 213.1 | 253.8 | 199.0 | 291.1 | 191.0 | 325.0 | yes |
-| 2028-12-31 | 250.8 | 220.0 | 274.7 | 201.9 | 331.6 | 192.4 | 381.0 | yes |
+| 2026-12-31 | 188.7 | 186.4 | 190.7 | 186.3 | 192.4 | 186.3 | 194.7 | no |
+| 2027-03-31 | 196.7 | 193.7 | 199.4 | 190.3 | 202.2 | 186.3 | 205.9 | no |
+| 2027-06-30 | 204.7 | 200.3 | 208.6 | 195.7 | 213.2 | 190.8 | 218.4 | no |
+| 2027-09-30 | 212.7 | 203.6 | 221.0 | 196.3 | 232.1 | 191.3 | 243.7 | no |
+| 2027-12-31 | 220.6 | 206.0 | 234.6 | 196.6 | 255.1 | 191.4 | 277.2 | yes |
+| 2028-06-30 | 235.9 | 213.4 | 255.3 | 199.1 | 291.4 | 192.0 | 328.7 | yes |
+| 2028-12-31 | 251.3 | 220.2 | 275.3 | 202.0 | 332.2 | 193.3 | 386.6 | yes |
 
 Released frontier fan (headline: Equal-weight mixture of the structural model (internal path, forecaster dates with correlated families, lags, offsets) and the released-only statistical ensemble. The structural model lost to the statistical one in backtests at 6-12 months.):
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 183.3 | 179.4 | 186.3 | 179.4 | 186.7 | 179.4 | 189.2 | no |
-| 2027-03-31 | 189.7 | 186.3 | 193.0 | 184.0 | 195.9 | 179.4 | 199.7 | no |
-| 2027-06-30 | 197.3 | 192.4 | 201.5 | 187.8 | 205.1 | 183.8 | 210.3 | no |
-| 2027-09-30 | 204.6 | 198.4 | 210.1 | 192.5 | 214.9 | 186.4 | 221.8 | no |
-| 2027-12-31 | 211.6 | 203.9 | 218.4 | 197.0 | 224.8 | 189.8 | 233.6 | yes |
-| 2028-06-30 | 225.2 | 214.6 | 234.4 | 206.0 | 246.3 | 196.5 | 261.2 | yes |
-| 2028-12-31 | 238.7 | 224.8 | 250.7 | 214.7 | 269.6 | 203.7 | 290.5 | yes |
+| 2026-12-31 | 183.6 | 183.6 | 183.6 | 183.6 | 185.8 | 183.6 | 188.4 | no |
+| 2027-03-31 | 190.2 | 186.3 | 193.6 | 183.6 | 196.5 | 183.6 | 200.1 | no |
+| 2027-06-30 | 197.5 | 192.5 | 201.9 | 187.7 | 205.6 | 183.6 | 210.7 | no |
+| 2027-09-30 | 204.7 | 198.3 | 210.3 | 192.3 | 215.6 | 185.8 | 222.7 | no |
+| 2027-12-31 | 211.9 | 204.0 | 218.7 | 197.0 | 225.8 | 188.7 | 235.0 | yes |
+| 2028-06-30 | 225.7 | 214.5 | 235.5 | 205.9 | 247.4 | 195.5 | 261.2 | yes |
+| 2028-12-31 | 239.2 | 224.6 | 252.0 | 214.3 | 269.9 | 203.1 | 291.7 | yes |
 
 Its parts, structural model alone:
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 184.6 | 179.4 | 186.3 | 179.4 | 186.3 | 179.4 | 188.7 | no |
-| 2027-03-31 | 190.1 | 186.3 | 193.6 | 186.3 | 196.7 | 184.2 | 200.3 | no |
-| 2027-06-30 | 198.8 | 194.5 | 202.8 | 190.4 | 206.5 | 186.3 | 211.9 | no |
-| 2027-09-30 | 206.9 | 201.7 | 211.8 | 196.7 | 216.8 | 191.3 | 224.0 | no |
-| 2027-12-31 | 214.4 | 208.2 | 220.5 | 202.2 | 227.7 | 195.9 | 236.4 | yes |
-| 2028-06-30 | 229.5 | 220.2 | 237.6 | 212.2 | 250.9 | 203.3 | 264.6 | yes |
-| 2028-12-31 | 244.5 | 231.7 | 255.0 | 221.2 | 276.1 | 209.1 | 296.6 | yes |
+| 2026-12-31 | 183.6 | 183.6 | 183.6 | 183.6 | 183.6 | 183.6 | 185.0 | no |
+| 2027-03-31 | 191.2 | 187.4 | 194.5 | 184.0 | 197.4 | 183.6 | 201.0 | no |
+| 2027-06-30 | 199.2 | 195.1 | 203.2 | 191.1 | 206.9 | 186.8 | 212.0 | no |
+| 2027-09-30 | 207.2 | 202.1 | 212.3 | 197.1 | 217.7 | 191.5 | 224.6 | no |
+| 2027-12-31 | 215.0 | 208.7 | 221.0 | 202.8 | 228.8 | 196.1 | 237.8 | yes |
+| 2028-06-30 | 230.2 | 220.3 | 238.7 | 212.6 | 252.4 | 204.1 | 266.9 | yes |
+| 2028-12-31 | 245.3 | 232.0 | 255.8 | 221.1 | 276.7 | 209.5 | 299.6 | yes |
 
 Released-only statistical ensemble alone:
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 183.1 | 180.4 | 185.2 | 179.4 | 187.2 | 179.4 | 189.8 | no |
-| 2027-03-31 | 189.4 | 185.4 | 192.5 | 182.2 | 195.2 | 179.4 | 198.8 | no |
-| 2027-06-30 | 195.5 | 190.3 | 200.0 | 185.8 | 203.5 | 181.4 | 208.2 | no |
-| 2027-09-30 | 201.7 | 195.2 | 207.5 | 189.7 | 212.4 | 184.0 | 218.6 | no |
-| 2027-12-31 | 207.9 | 200.0 | 215.0 | 193.7 | 221.9 | 186.7 | 229.7 | yes |
-| 2028-06-30 | 219.9 | 210.1 | 229.8 | 201.8 | 241.8 | 192.6 | 253.8 | yes |
-| 2028-12-31 | 232.4 | 219.6 | 244.5 | 210.0 | 263.6 | 199.6 | 280.8 | yes |
+| 2026-12-31 | 183.6 | 183.6 | 185.1 | 183.6 | 187.1 | 183.6 | 189.5 | no |
+| 2027-03-31 | 189.2 | 185.2 | 192.4 | 183.6 | 195.1 | 183.6 | 198.3 | no |
+| 2027-06-30 | 195.5 | 190.0 | 200.0 | 185.3 | 203.6 | 183.6 | 207.7 | no |
+| 2027-09-30 | 201.6 | 195.0 | 207.6 | 189.2 | 212.7 | 183.6 | 218.2 | no |
+| 2027-12-31 | 207.9 | 199.8 | 215.0 | 193.1 | 222.2 | 186.1 | 229.4 | yes |
+| 2028-06-30 | 220.1 | 209.7 | 229.9 | 201.0 | 242.3 | 192.2 | 253.0 | yes |
+| 2028-12-31 | 232.3 | 219.5 | 244.8 | 209.9 | 263.9 | 198.8 | 279.9 | yes |
 
-Mixture with pause-variant dates:
+The release forecast carries no pause overlay (retired when Opus 5.6 shipped on 2026-12-21), so there is no pause variant.
 
-| Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
-|---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 182.3 | 179.4 | 186.0 | 179.4 | 186.4 | 179.4 | 189.1 | no |
-| 2027-03-31 | 189.7 | 186.3 | 193.0 | 183.9 | 196.0 | 179.4 | 199.7 | no |
-| 2027-06-30 | 197.2 | 192.4 | 201.4 | 187.8 | 205.1 | 183.7 | 210.2 | no |
-| 2027-09-30 | 204.6 | 198.4 | 210.0 | 192.5 | 214.9 | 186.3 | 221.6 | no |
-| 2027-12-31 | 211.7 | 203.9 | 218.4 | 197.0 | 224.8 | 189.8 | 233.6 | yes |
-| 2028-06-30 | 225.1 | 214.6 | 234.3 | 206.0 | 246.3 | 196.5 | 261.2 | yes |
-| 2028-12-31 | 238.8 | 224.9 | 250.8 | 214.7 | 269.8 | 203.6 | 290.6 | yes |
+Every released fan is floored at 183.6 (Opus 5.6, early version (Model 6); released model not separately valued).
 
 Gap I - R (structural paths):
 
 | Date | Median | 50% lo | 50% hi | 80% lo | 80% hi | 95% lo | 95% hi | Beyond tested |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 | 6.1 | 2.4 | 8.9 | 0.5 | 11.3 | 0.0 | 14.0 | no |
-| 2027-03-31 | 5.3 | 2.9 | 8.3 | 1.4 | 11.3 | 0.0 | 15.5 | no |
-| 2027-06-30 | 5.0 | 2.8 | 7.6 | 1.5 | 10.4 | 0.1 | 14.8 | no |
-| 2027-09-30 | 4.9 | 2.7 | 7.4 | 1.4 | 10.1 | 0.3 | 13.9 | no |
-| 2027-12-31 | 4.8 | 2.7 | 7.4 | 1.3 | 10.2 | 0.2 | 14.1 | yes |
-| 2028-06-30 | 4.6 | 2.5 | 7.3 | 1.2 | 10.2 | 0.0 | 14.4 | yes |
-| 2028-12-31 | 4.5 | 2.4 | 7.1 | 1.1 | 10.1 | 0.0 | 14.6 | yes |
+| 2026-12-31 | 5.1 | 2.7 | 7.1 | 2.7 | 8.7 | 2.7 | 11.1 | no |
+| 2027-03-31 | 4.6 | 2.6 | 7.1 | 1.3 | 10.4 | 0.2 | 15.2 | no |
+| 2027-06-30 | 4.8 | 2.7 | 7.1 | 1.4 | 9.8 | 0.0 | 13.2 | no |
+| 2027-09-30 | 4.7 | 2.7 | 7.1 | 1.3 | 9.7 | 0.1 | 13.1 | no |
+| 2027-12-31 | 4.5 | 2.6 | 7.0 | 1.3 | 9.6 | 0.1 | 13.5 | yes |
+| 2028-06-30 | 4.4 | 2.4 | 6.8 | 1.1 | 9.6 | 0.0 | 13.5 | yes |
+| 2028-12-31 | 4.4 | 2.3 | 6.9 | 1.0 | 9.8 | 0.0 | 14.0 | yes |
 
 #### Release-date dependence
 
-rho = 0.5. P(any release by 2026-12-31): model line 0.662, pause variant 0.515 (forecaster's independence-based aggregate 0.778). P(Opus or Fable by 2026-12-31): 0.564 / 0.424 (forecaster 0.619). The forecaster's own 'any' and 'frontier' aggregates combine the families as if independent (its engine's agg2), so they are an upper reference, not evidence about dependence. rho = 0.5 is a judgement: a pause shared across families should make release dates move together.
+rho = 0.5. The forecaster's own 'any' and 'frontier' aggregates combine the families as if independent (its engine's agg2), so they are an upper reference, not evidence about dependence. rho = 0.5 is a judgement: whatever holds up one family's release tends to hold up the others'.
 
-| rho | P(any by Dec 31) | Released frontier Dec 31, structural median | P(new released record by Dec 31) |
+| P(released by date) | Date | This model | Forecaster (independent families) |
 |---|---|---|---|
-| 0.000 | 0.780 | 185.450 | 0.712 |
-| 0.500 | 0.655 | 184.310 | 0.613 |
-| 1.000 | 0.531 | 181.750 | 0.520 |
+| Any release | 2026-12-31 | 0.057 | 0.067 |
+| Any release | 2027-01-31 | 0.489 | 0.599 |
+| Any release | 2027-03-31 | 0.935 | 0.989 |
+| Opus or Fable | 2026-12-31 | 0.052 | 0.057 |
+| Opus or Fable | 2027-01-31 | 0.470 | 0.533 |
+| Opus or Fable | 2027-03-31 | 0.921 | 0.969 |
+
+By rho, at 2027-01-31:
+
+| rho | P(any release) | Released frontier, structural median | P(new released record) |
+|---|---|---|---|
+| 0.000 | 0.580 | 183.600 | 0.438 |
+| 0.500 | 0.485 | 183.600 | 0.393 |
+| 1.000 | 0.440 | 183.600 | 0.371 |
 
 #### Next release per family
 
-Case a: the Nov 2026 internal model (186.3) ships. Case b: another checkpoint ships (modelled). The graded prediction is the 50/50 mixture.
+Case a: the Nov 2026 internal model (186.3) ships. Case b: another checkpoint ships (modelled). The graded prediction is the mixture at the case-a weight shown (0 everywhere: case b alone).
 
-| Family | Case a | Case b median | b 80% lo | b 80% hi | b 95% lo | b 95% hi | Median date | P(by 2026-12-31) | Case b P(> 179.4) | Predecessor |
-|---|---|---|---|---|---|---|---|---|---|---|
-| opus | 186.30 | 185.83 | 180.25 | 192.26 | 177.59 | 198.28 | 2026-12-27 | 0.54 | 0.93 | Opus 5.5 177.4 |
-| opus_overlay | 186.30 | 186.30 | 180.72 | 193.82 | 177.90 | 200.35 | 2027-01-10 | 0.40 | 0.94 | Opus 5.5 177.4 |
-| sonnet | 186.30 | 184.79 | 175.75 | 193.14 | 171.20 | 199.98 | 2027-01-11 | 0.40 | 0.79 | Sonnet 5.5 175.75 |
-| fable | 186.30 | 188.21 | 182.17 | 196.68 | 179.03 | 203.59 | 2027-02-01 | 0.15 | 0.97 | Fable 5.2 179.4 |
+| Family | Case-a weight | Case b median | b 80% lo | b 80% hi | b 95% lo | b 95% hi | Median date | P(by 2026-12-31) | P(by 2027-01-31) | P(by 2027-03-31) | Case b P(> 183.6) | Predecessor |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| opus | 0.00 | 191.22 | 184.25 | 199.12 | 180.81 | 204.16 | 2027-03-11 | 0.00 | 0.11 | 0.71 | 0.92 | Opus 5.6 183.6 |
+| sonnet | 0.00 | 190.13 | 180.33 | 199.66 | 174.67 | 205.63 | 2027-03-24 | 0.00 | 0.08 | 0.56 | 0.81 | Sonnet 5.6 (no value; last valued: Sonnet 5.5 175.75) |
+| fable | 0.00 | 188.26 | 182.32 | 196.09 | 179.00 | 202.95 | 2027-02-02 | 0.05 | 0.45 | 0.88 | 0.85 | Fable 5.2 179.4 |
 
 Haiku (not a headline number): offset below the internal frontier at its release, median 10.01 (80% 1.64-16.0); observed offsets [6.35, 12.46]; median date 2027-07-10.
 
 #### Released-only sensitivity (internal series without the three internal models)
 
-The post shows unreleased models only from Aug 2026, a measurement break. The internal series is re-run here with the three internal models dropped (released models at internal dates only). Trailing-12-month record slope: 32.4 with, 28.9 without. Live medians with / without: 2026-12-31 188.9 / 185.3, 2027-03-31 196.7 / 192.1, 2027-06-30 204.6 / 198.9, 2027-12-31 220.1 / 212.2.
+The post shows unreleased models only from Aug 2026, a measurement break. The internal series is re-run here with the three internal models dropped (released models at internal dates only). Trailing-12-month record slope: 32.4 with, 28.9 without. Live medians with / without: 2026-12-31 188.7 / 185.2, 2027-03-31 196.7 / 191.9, 2027-06-30 204.7 / 198.6, 2027-12-31 220.3 / 211.8.
 
 12-month folds:
 
@@ -786,14 +795,14 @@ Live medians of every candidate at the checkpoints (uncalibrated):
 
 | model | 2026-12-31 | 2027-03-31 | 2027-06-30 | 2027-12-31 |
 |---|---|---|---|---|
-| naive | 186.8 | 187.6 | 188.5 | 190.0 |
+| naive | 186.5 | 187.4 | 188.3 | 190.0 |
 | twoline | 190.9 | 198.9 | 206.9 | 223.3 |
 | lin12 | 188.7 | 196.7 | 204.8 | 221.2 |
 | pw | 189.0 | 197.1 | 205.3 | 221.9 |
 | llt | 190.4 | 198.9 | 207.5 | 225.0 |
 | gp | 189.0 | 196.9 | 204.2 | 216.2 |
 | logistic | 189.5 | 198.9 | 209.1 | 231.7 |
-| record | 186.3 | 194.1 | 201.7 | 216.4 |
+| record | 186.3 | 192.7 | 200.4 | 215.1 |
 | loss | 188.1 | 192.5 | 198.4 | 211.1 |
 | regime | 189.0 | 197.0 | 204.9 | 220.9 |
 | logistic_cap | 186.3 | 190.1 | 194.4 | 200.7 |
@@ -815,21 +824,19 @@ Pretraining delay (loss-leading model):
 | variant | end_2026_median | mid_2027_median | end_2027_median | end_2027_lo80 | end_2027_hi80 |
 |---|---|---|---|---|---|
 | loss model, loss trend continues | 188.1 | 198.4 | 211.0 | 203.8 | 219.1 |
-| loss model, no new base model until 2027-04-01 | 187.9 | 194.8 | 206.9 | 200.5 | 213.6 |
+| loss model, no new base model until 2027-04-01 | 187.9 | 195.2 | 207.5 | 200.9 | 214.3 |
 
-Share of first post-pause Opus/Fable/Sonnet releases that are the frozen Nov model (case a):
+Next Fable by case-(a) weight, same draws. v3.2 uses 0 (a judgement: Anthropic says it does not plan to deploy the Nov 2026 model publicly); v3.1 used 0.5. Opus and Sonnet have no such row: their first post-pause releases shipped on 2026-12-21.
 
-| Case-a share | Next Opus median | Next Fable median | Next Sonnet median |
-|---|---|---|---|
-| 0.00 | 185.69 | 188.18 | 184.65 |
-| 0.50 | 186.30 | 186.30 | 186.30 |
-| 1.00 | 186.30 | 186.30 | 186.30 |
+| Case-a weight | Next Fable (80%) | Released frontier 2027-03-31 | Released frontier 2027-06-30 | Released frontier 2027-12-31 |
+|---|---|---|---|---|
+| 0.00 | 188.3 (182.3-196.1) | 190.2 (183.6-196.5) | 197.5 (187.7-205.6) | 211.9 (197.0-225.8) |
+| 0.50 | 186.3 (184.6-193.2) | 189.8 (183.6-196.4) | 197.5 (187.7-205.6) | 211.9 (197.0-225.8) |
 
-Next Sonnet (graded mixture) by case-(a) weight; v3.1 uses 0.10 (orchestrator judgement):
+Released frontier by floor, same draws (the lower floor is the post's highest released model, as if Opus 5.6 had no value):
 
-| Case-a weight | Median | 50% lo | 50% hi | 80% lo | 80% hi |
+| Floor | Basis | 2026-12-31 | 2027-03-31 | 2027-06-30 | 2027-12-31 |
 |---|---|---|---|---|---|
-| 0.00 | 184.71 | 180.23 | 188.27 | 175.84 | 192.92 |
-| 0.10 | 185.45 | 180.81 | 187.66 | 176.33 | 192.43 |
-| 0.50 | 186.30 | 184.35 | 186.30 | 179.16 | 189.63 |
+| 183.6 | Opus 5.6, early version (Model 6); released model not separately valued | 183.6 (183.6-185.8) | 190.2 (183.6-196.5) | 197.5 (187.7-205.6) | 211.9 (197.0-225.8) |
+| 179.4 | Fable 5.2, the highest released model in the post | 179.4 (179.4-185.8) | 190.2 (182.2-196.5) | 197.5 (187.7-205.6) | 211.9 (197.0-225.8) |
 <!-- END GENERATED -->

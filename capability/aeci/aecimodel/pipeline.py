@@ -23,11 +23,13 @@ MAIN_CHART_END = "2027-06-30"
 DISPLAY_CAP = 200.0
 SCENARIO_END = "2028-12-31"      # labelled scenario paths to here
 N_LIVE = 8000
+RELEASE_CHECK_DATES = ["2026-12-31", "2027-01-31", "2027-03-31"]   # P(release by ...); 12-31 is days away in v3.2
+DEP_DATE = "2027-01-31"          # date of the release-date dependence table (2026-12-31 until v3.1)
 DISPLAY_CAVEATS = [
-    "All values are on the single AECI fit in Anthropic's 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable.",
+    "All values are on the single AECI fit in Anthropic's 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable. Today's released value, 183.6, is an early version of Opus 5.6 (Model 6), read off an Anthropic figure (about \u00b10.2); the released model has no separate value, and Sonnet 5.6 has none.",
     "In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025\u201326).",
     "Released-frontier band: an equal mix of a structural model and a simple trend model; the structural part lost its backtest at 6\u201312 months and its live form is untested.",
-    "Next-release values are two cases: the November internal model ships (186.3), or another checkpoint does (modelled from 3\u20135 past offsets).",
+    "Next-release values are modelled from only 3\u20135 past offsets. The November internal model (186.3) is no longer counted as a possible release: Anthropic says it has not deployed it publicly and does not plan to.",
     "Above about 200 the index itself is not well defined; the fan is cut at 200, and anything beyond mid-2027 is a scenario, not a tested forecast.",
 ]
 
@@ -182,81 +184,118 @@ def run(verbose=True, write_data=True):
     bias = {int(r["h"]): round(float(r["bias"]), 2) for _, r in isum[isum.model == chosen].iterrows()}
 
     relm = ReleaseModel()
-    r0 = float(models[models.kind == "released"].aeci.max())
+    # v3.2: the released frontier is an early version of Opus 5.6 (not in the post): a floor for the live released
+    # paths only, never a point in the fitted series or the backtests
+    live = dl.live_released()
+    r_post = float(models[models.kind == "released"].aeci.max())
+    r0 = max(r_post, live["aeci"])
     end = yr(SCENARIO_END)
+    # v3.2: the pause variant exists only while the release forecast carries the overlay
+    variants = ("model", "pause") if relm.overlay is not None else ("model",)
+    has_pause = "pause" in variants
     sims = {v: structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(600), end, variant=v,
-                                            eci_extra_sd=eci_extra) for v in ("model", "pause")}
-    sims_b = {v: structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(601), end, variant=v,
-                                              eci_extra_sd=eci_extra, p_freeze=0.0) for v in ("model", "pause")}
+                                            eci_extra_sd=eci_extra) for v in variants}
+    # with every case-(a) weight at 0 the graded prediction IS case b, so the two share their draws
+    sims_b = sims if not any(structural.P_FREEZE_BY_FAMILY.values()) else {
+        v: structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(601), end, variant=v,
+                                        eci_extra_sd=eci_extra, p_freeze=0.0) for v in variants}
     R_struct = structural.released_frontier_paths(sims["model"], r0, grid[mi])
-    R_struct_pause = structural.released_frontier_paths(sims["pause"], r0, grid[mi])
     rm_ = models[models.kind == "released"]
     ob_rel = Obs(rm_.t_public.values.astype(float), rm_.aeci.values, t0, rm_.loss.values)
     R_stat = structural.internal_paths(ob_rel, grid[mi], N_LIVE, rng(510), kmap=None, model=sel["released"]["chosen"])
+    R_stat = np.maximum(R_stat, r0)                                # v3.2: floored at the live released frontier
     half = N_LIVE // 2
     R_mix = np.vstack([R_struct[:half], R_stat[:half]])            # v3 headline: equal-weight mixture
-    R_mix_pause = np.vstack([R_struct_pause[:half], R_stat[:half]])
+    R_mix_pause = np.vstack([structural.released_frontier_paths(sims["pause"], r0, grid[mi])[:half],
+                             R_stat[:half]]) if has_pause else None
     Pm = P[:, mi]
     gap = Pm - R_struct
-    dec31 = yr("2026-12-31")
 
-    def p_any(sm, fams=("opus", "sonnet", "fable", "haiku")):
+    def p_any(sm, by, fams=("opus", "sonnet", "fable", "haiku")):
         first = np.min(np.vstack([sm[f][0][0] for f in fams]), axis=0)
-        return float((first <= dec31).mean())
+        return float((first <= yr(by)).mean())
+
+    def p_table(target, fams):
+        return {d: dict(model=r2(p_any(sims["model"], d, fams), 3),
+                        pause=r2(p_any(sims["pause"], d, fams), 3) if has_pause else None,
+                        forecaster=r2(relm.fc["targets"][target]["with_signals"]["by"][d], 3)) for d in RELEASE_CHECK_DATES}
 
     joint = dict(
         rho=structural.RHO,
-        p_any_release_by_2026_12_31=dict(model=r2(p_any(sims["model"]), 3), pause=r2(p_any(sims["pause"]), 3)),
-        p_frontier_release_by_2026_12_31=dict(model=r2(p_any(sims["model"], ("opus", "fable")), 3),
-                                              pause=r2(p_any(sims["pause"], ("opus", "fable")), 3)),
-        forecaster_any_by_2026_12_31=r2(relm.fc["targets"]["any"]["with_signals"]["by"]["2026-12-31"], 3),
-        forecaster_frontier_by_2026_12_31=r2(relm.fc["targets"]["frontier"]["with_signals"]["by"]["2026-12-31"], 3),
+        pause_variant=has_pause,
+        pause_variant_note=None if has_pause else ("The release forecast carries no pause overlay (retired when Opus 5.6 "
+                                                   "shipped on 2026-12-21), so there is no pause variant."),
+        p_any_release_by=p_table("any", ("opus", "sonnet", "fable", "haiku")),
+        p_frontier_release_by=p_table("frontier", ("opus", "fable")),
         note=("The forecaster's own 'any' and 'frontier' aggregates combine the families as if independent "
               "(its engine's agg2), so they are an upper reference, not evidence about dependence. rho = 0.5 is "
-              "a judgement: a pause shared across families should make release dates move together."),
-        rho_sensitivity=[],
+              "a judgement: whatever holds up one family's release tends to hold up the others'."),
+        rho_sensitivity_date=DEP_DATE, rho_sensitivity=[],
     )
     for rho in (0.0, 0.5, 1.0):
-        sm = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(602), yr("2027-01-31"),
+        sm = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(602), yr(DEP_DATE),
                                           variant="model", rho=rho, eci_extra_sd=eci_extra)
-        Rr = structural.released_frontier_paths(sm, r0, np.array([dec31]))
-        joint["rho_sensitivity"].append(dict(rho=rho, p_any_by_2026_12_31=r2(p_any(sm), 3),
-                                             released_frontier_2026_12_31_median_structural=r2(np.median(Rr), 2),
-                                             p_new_released_record_by_2026_12_31=r2((Rr[:, 0] > r0).mean(), 3)))
+        Rr = structural.released_frontier_paths(sm, r0, np.array([yr(DEP_DATE)]))
+        joint["rho_sensitivity"].append(dict(rho=rho, p_any=r2(p_any(sm, DEP_DATE), 3),
+                                             released_frontier_median_structural=r2(np.median(Rr), 2),
+                                             p_new_released_record=r2((Rr[:, 0] > r0).mean(), 3)))
 
     # next release per family (v3): two labelled cases and the forecaster's dates
     nxt = {}
     nov = float(models[models.name == "Internal model Nov 2026"].aeci.iloc[0])
 
+    rel_tab = dl.releases()
+    rel_tab = rel_tab[rel_tab.date <= to_date(DATA_CUTOFF)]
+
     def predecessor(f):
+        """The family's latest release. v3.2: Opus 5.6 carries Model 6's value; Sonnet 5.6 has none, so its last valued
+        sibling is given beside it."""
+        last = rel_tab[[dl.family_of(x) == f for x in rel_tab.release_id]].sort_values("date").iloc[-1]
+        if last.release_id == live["release_id"]:
+            return dict(model=live["name"], aeci=r2(live["aeci"]), basis=f"{live['label']}; read off a figure ({live['accuracy']})",
+                        sd=None)
+        valued = _last_valued(f)
+        ids = set(fam_pts[fam_pts.family == f].release_id)
+        if last.release_id in ids or f == "fable":       # a Mythos twin shares its Fable's value
+            return valued
+        return dict(model=str(last.model).replace("Claude ", ""), aeci=None, sd=None,
+                    basis="no AECI value: its system card plots it without a number and prints none", last_valued=valued)
+
+    def _last_valued(f):
         fp = fam_pts[(fam_pts.family == f) & ~fam_pts.name.str.contains("no thinking")].copy()
         fp["pub"] = [yr(d) for d in fp.public_date]
         r = fp.sort_values("pub").iloc[-1]
         return dict(model=str(r["name"]), aeci=r2(r.value), basis=str(r.source), sd=r2(r.sd))
 
-    for fam, var in (("opus", "model"), ("opus_overlay", "pause"), ("sonnet", "model"), ("fable", "model")):
+    a_note = ("Weight 0 since v3.2: this is Anthropic's Model 7, of which its 2026-12-10 AI R&D risk update says 'we have not "
+              "publicly deployed this model and do not plan to'. The value is Anthropic's own, on the post's scale.")
+    fam_vars = [("opus", "model")] + ([("opus_overlay", "pause")] if has_pause else []) + [("sonnet", "model"), ("fable", "model")]
+    for fam, var in fam_vars:
         f = "opus" if fam.startswith("opus") else fam
         Dd, Vmix, _ = sims[var][f][0]
         _, Vb, _ = sims_b[var][f][0]
+        w_a = structural.P_FREEZE_BY_FAMILY[f]
         dates = [dec_to_date(x) for x in np.quantile(Dd, [0.1, 0.25, 0.5, 0.75, 0.9])]
         nxt[fam] = dict(
             family=f, in_headline=True,
             headline_number=("case b (low confidence: rests on three 2026 offsets)" if f == "sonnet" else
-                             "both cases"),
+                             "both cases" if w_a > 0 else "case b (modelled; case a ruled out)"),
             variant=("dates: Opus judgement overlay, the pause applied to Opus, Fable and Sonnet together"
                      if var == "pause" else "dates: release forecaster model line"),
-            case_a=dict(label="if the Nov 2026 internal model ships under this name", aeci=nov,
-                        note="Anthropic's own value on the post's scale; a later system card will refit it"),
+            case_a=dict(label="if the Nov 2026 internal model ships under this name", aeci=nov, weight=w_a,
+                        ruled_out=w_a == 0, note=a_note if w_a == 0 else
+                        "Anthropic's own value on the post's scale; a later system card will refit it"),
             case_b=dict(label="if a different checkpoint ships (modelled)", aeci=qsummary(Vb), mean=r2(Vb.mean()),
                         p_at_least_nov_internal=r2((Vb >= nov - 1e-9).mean(), 3),
                         p_above_released_frontier=r2((Vb > r0).mean(), 3)),
-            mixture=dict(label=f"case a with probability {structural.P_FREEZE_BY_FAMILY[f]}, else case b (the graded prediction)",
-                         case_a_weight=structural.P_FREEZE_BY_FAMILY[f],
+            mixture=dict(label=(f"case a with probability {w_a}, else case b (the graded prediction)" if w_a > 0 else
+                                "case b alone (the graded prediction; case a has weight 0)"),
+                         case_a_weight=w_a,
                          aeci=qsummary(Vmix)),
             aeci=qsummary(Vmix),
             expected_date=dict(q10=str(dates[0]), q25=str(dates[1]), median=str(dates[2]), q75=str(dates[3]),
                                q90=str(dates[4])),
-            p_release_by_2026_12_31=r2((Dd <= dec31).mean(), 3),
+            p_release_by={d: r2((Dd <= yr(d)).mean(), 3) for d in RELEASE_CHECK_DATES},
             predecessor=predecessor(f), release_forecaster=relm.summary("opus_overlay" if var == "pause" else f))
     # Haiku: not a headline number; its offset below the internal frontier at its release
     offs_h, sds_h = structural.offset_pool(fam_pts, "haiku", eci_extra_sd=eci_extra)
@@ -277,23 +316,24 @@ def run(verbose=True, write_data=True):
               "whatever the internal frontier is when it ships."),
         predecessor=predecessor("haiku"), release_forecaster=relm.summary("haiku"))
 
-    freeze_sens = []
-    for pf in (0.0, 0.5, 1.0):
-        s_ = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(700), yr("2027-06-30"),
-                                          eci_extra_sd=eci_extra, p_freeze=pf)
-        freeze_sens.append(dict(p_freeze=pf, opus_median=r2(np.median(s_["opus"][0][1])),
-                                fable_median=r2(np.median(s_["fable"][0][1])),
-                                sonnet_median=r2(np.median(s_["sonnet"][0][1]))))
+    # v3.2: what the case-(a) decision does to Fable (v3.1 used 0.5), and what the released floor does. Common random
+    # numbers (the live run's seed), so each pair of rows differs only in the assumption.
+    def released_mix(sm, floor):
+        Rs = structural.released_frontier_paths(sm, floor, grid[mi])
+        Rt = structural.internal_paths(ob_rel, grid[mi], N_LIVE, rng(510), kmap=None, model=sel["released"]["chosen"])
+        M = np.vstack([Rs[:half], np.maximum(Rt, floor)[:half]])
+        return {c: {k: v for k, v in qsummary(M[:, mdates.index(to_date(c))]).items() if k in ("median", "lo80", "hi80")}
+                for c in CHECKPOINTS}
 
-    # v3.1: next-Sonnet mixture at case-(a) weights 0 / 0.10 / 0.5 (orchestrator judgement: 0.10)
-    sonnet_weight_sens = []
-    for w in (0.0, 0.10, 0.5):
-        s_ = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(600), yr("2027-06-30"),
-                                          variant="model", eci_extra_sd=eci_extra,
-                                          p_freeze={"opus": 0.5, "fable": 0.5, "sonnet": w})
-        q = qsummary(s_["sonnet"][0][1])
-        sonnet_weight_sens.append(dict(case_a_weight=w, median=q["median"], lo80=q["lo80"], hi80=q["hi80"],
-                                       hi50=q["hi50"], lo50=q["lo50"]))
+    fable_sens = []
+    for w in (0.0, 0.5):
+        s_ = structural.simulate_releases(look, relm, fam_pts, models, N_LIVE, rng(600), end, variant="model",
+                                          eci_extra_sd=eci_extra, p_freeze=dict(structural.P_FREEZE_BY_FAMILY, fable=w))
+        q = qsummary(s_["fable"][0][1])
+        fable_sens.append(dict(case_a_weight=w, **{k: q[k] for k in ("median", "lo50", "hi50", "lo80", "hi80")},
+                               released_frontier=released_mix(s_, r0)))
+    floor_sens = [dict(floor=fl, basis=b, released_frontier=released_mix(sims["model"], fl)) for fl, b in
+                  ((r0, live["label"]), (r_post, "Fable 5.2, the highest released model in the post"))]
 
     # v3 (review major 4): released-only sensitivity of the internal series (drop the three internal models)
     mr = models[models.kind == "released"]
@@ -347,6 +387,8 @@ def run(verbose=True, write_data=True):
                                models.internal_date.values)
     hist_rel = records_history(rel_models.t_public.values, rel_models.aeci.values, rel_models.name.values,
                                rel_models.public_date.values)
+    if live["aeci"] > r_post:
+        hist_rel.append(dict(date=str(live["public_date"]), value=live["aeci"], model=live["label"]))
     fan_dates = [d for d in mdates if d <= to_date(SCENARIO_END)]
     out = dict(
         metadata=dict(
@@ -362,6 +404,11 @@ def run(verbose=True, write_data=True):
         ),
         headline={},
         history=dict(internal_frontier=hist_int, released_frontier=hist_rel,
+                     live_released=dict(live, public_date=str(live["public_date"]),
+                                        note=("The live released frontier. Not in the post, so not among `points`, the fitted "
+                                              "series or the backtests; it only floors the live released paths and is the next "
+                                              "Opus's predecessor. The Opus 5.6 system card's own AECI chart (Figure 8.2.A, a "
+                                              "later fit, no printed numbers) also shows Opus 5.6 by its first snapshot's score.")),
                      points=df_records(models[["name", "family", "kind", "series", "internal_date", "public_date",
                                                "aeci", "loss", "lag_days"]]),
                      openai=df_records(oai)),
@@ -387,7 +434,8 @@ def run(verbose=True, write_data=True):
             released_note=("Equal-weight mixture of the structural model (internal path, forecaster dates with "
                            "correlated families, lags, offsets) and the released-only statistical ensemble. The "
                            "structural model lost to the statistical one in backtests at 6-12 months."),
-            released_pause_variant=fan_rows(fan_dates, R_mix_pause, tested_until),
+            released_floor=dict(value=r0, basis=live["label"]),
+            released_pause_variant=fan_rows(fan_dates, R_mix_pause, tested_until) if has_pause else None,
             released_structural=fan_rows(fan_dates, R_struct, tested_until),
             released_statistical=fan_rows(fan_dates, R_stat, tested_until),
             gap=fan_rows(fan_dates, gap, tested_until),
@@ -402,11 +450,11 @@ def run(verbose=True, write_data=True):
                 compound="the slope doubles every 12 months"),
             grounds=scenarios.GROUNDS,
             sensitivity_regime_weights=reg_tab, sensitivity_pretraining_delay=pre_tab,
-            sensitivity_freeze_share=freeze_sens,
-            sensitivity_sonnet_case_a_weight=sonnet_weight_sens,
-            sonnet_case_a_weight_note=("Orchestrator judgement (v3.1): 0.10. Sonnet has never been Anthropic's top "
-                                       "internal model in 2026; testers report Sonnet Next and Opus Next as separate "
-                                       "models."),
+            sensitivity_fable_case_a_weight=fable_sens,
+            fable_case_a_weight_note=("v3.2 uses 0 (a judgement: Anthropic says it does not plan to deploy the Nov 2026 model "
+                                      "publicly); v3.1 used 0.5. Opus and Sonnet have no such row: their first post-pause "
+                                      "releases shipped on 2026-12-21."),
+            sensitivity_released_floor=floor_sens,
             paths=dict(dates=[str(d) for d in q_dates],
                        **{k: {kk: [r2(x, 1) for x in vv] for kk, vv in v.items()} for k, v in reg_paths.items()},
                        note=("Scenario paths from the regime model (piecewise trend + one regime per path). Beyond "
@@ -441,7 +489,7 @@ def run(verbose=True, write_data=True):
                      eci_coef=eci_info, eci_extra_sd_from_card_disagreement=r2(eci_extra, 2),
                      family_points=df_records(fam_pts)),
     )
-    out["headline"] = _headline(out, nov, None, r0, kmap, chosen, sel, rel_sum)
+    out["headline"] = _headline(out, nov, live, r0, kmap, chosen, sel, rel_sum)
     out["metadata"]["runtime_seconds"] = round(time.time() - t_start, 1)
     folds = pd.concat([res[s]["df"].assign(series=s) for s in res] + [rel_bt.assign(series="released")],
                       ignore_index=True)
@@ -461,7 +509,7 @@ def _nr_summary(nr):
     return df_records(pd.DataFrame(rows))
 
 
-def _headline(out, nov, sep, r0, kmap, chosen, sel, rel_sum):
+def _headline(out, nov, live, r0, kmap, chosen, sel, rel_sum):
     fi = {r["date"]: r for r in out["fan"]["internal"]}
     fr = {r["date"]: r for r in out["fan"]["released"]}
     pm = {r["model"]: r["crps"] for r in out["backtest"]["primary_metric"]["released"]}
@@ -472,7 +520,8 @@ def _headline(out, nov, sep, r0, kmap, chosen, sel, rel_sum):
     h = dict(
         scale="AECI, the fit in Anthropic's post of 2026-12-04 (Figure 2)",
         internal_frontier_now=dict(value=nov, model="Internal model Nov 2026", internal_date="2026-11-10"),
-        released_frontier_now=dict(value=r0, model="Fable 5.2", public_date="2026-11-09"),
+        released_frontier_now=dict(value=r0, model=live["label"], public_date=str(live["public_date"]),
+                                   value_type=live["value_type"], accuracy=live["accuracy"]),
         internal_frontier={c: {k: fi[c][k] for k in keys} for c in main},
         released_frontier={c: {k: fr[c][k] for k in keys} for c in main},
         scenario_end_2027=dict(label="labelled scenario, beyond the main chart",
@@ -499,9 +548,12 @@ def _headline(out, nov, sep, r0, kmap, chosen, sel, rel_sum):
             f"ensemble. In backtests the structural model's cadence variant scored {pm.get('structural_cadence', float('nan')):.2f} "
             f"against {pm.get('ens', float('nan')):.2f} for the statistical ensemble, and was worse at 12 months even "
             "with release dates given; the live variant (forecaster dates, correlated families) is untested.",
-            "Next releases are shown as two cases: (a) the Nov 2026 internal model (186.3) ships; (b) another "
-            "checkpoint ships, modelled. Case (b) for Opus and Fable rests on five offsets; Sonnet on three "
-            "(2026 onward); intervals are wide because the evidence is thin.",
+            "Next releases are modelled (case b: a checkpoint other than the Nov 2026 internal model). That model, case a, has "
+            "weight 0: Anthropic says it has not deployed it publicly and does not plan to. Opus and Fable rest on five "
+            "offsets; Sonnet on three (2026 onward); intervals are wide because the evidence is thin.",
+            f"Released frontier today: {r0}, the value of an early version of Opus 5.6 (Model 6), read off Anthropic's working-paper "
+            "figure on the post's fit (about \u00b10.2). The released Opus 5.6 is not separately valued; Sonnet 5.6 has no AECI value "
+            "(its card says only that it is 'very similar to Claude Opus 5.5').",
             "Haiku is not a headline number: two observed offsets and a release about seven months out.",
             "Above about 200 the index itself is an extrapolation; the end-2027 fan is a labelled scenario.",
         ],
@@ -513,15 +565,20 @@ def _headline(out, nov, sep, r0, kmap, chosen, sel, rel_sum):
 
 QUALIFYING = {
     "opus": ("the first model publicly released (general or restricted availability, publicly announced) after "
-             "2026-12-05 under the Opus name with a version number above 5.5 (e.g. Opus 5.6, Opus 6). Dated "
-             "snapshots, renames, price changes and re-releases of Opus 5.5 or earlier do not count."),
-    "sonnet": ("the first model publicly released after 2026-12-05 under the Sonnet name with a version number above "
-               "5.5. Snapshots, renames and re-releases do not count."),
-    "fable": ("the first model publicly released after 2026-12-05 under the Fable or Mythos name with a version "
+             "2026-12-21 under the Opus name with a version number above 5.6 (e.g. Opus 5.7, Opus 6). Dated "
+             "snapshots, renames, price changes and re-releases of Opus 5.6 or earlier do not count."),
+    "sonnet": ("the first model publicly released after 2026-12-21 under the Sonnet name with a version number above "
+               "5.6. Snapshots, renames and re-releases do not count."),
+    "fable": ("the first model publicly released after 2026-12-21 under the Fable or Mythos name with a version "
               "number above 5.2; a Fable value is used when published, a Mythos value only if no Fable value is."),
-    "haiku": ("the first model publicly released after 2026-12-05 under the Haiku name with a version number above "
+    "haiku": ("the first model publicly released after 2026-12-21 under the Haiku name with a version number above "
               "5.5."),
 }
+# v3.2: resolutions.csv is keyed on prediction_id alone. aeci-v3.1's next_opus / next_sonnet (Opus 5.6, Sonnet 5.6) are
+# still open, so the predictions about the releases after those need ids of their own: one resolution row must never
+# grade both. next_fable and next_haiku_offset keep their ids, because both versions predict the same release.
+PRED_ID = {"opus": "next_opus_after_5_6", "opus_overlay": "next_opus_after_5_6_overlay", "sonnet": "next_sonnet_after_5_6",
+           "fable": "next_fable"}
 
 
 def predictions_from(out):
@@ -537,10 +594,10 @@ def predictions_from(out):
         if k == "haiku":
             continue
         f = v["family"]
-        preds.append(dict(id=f"next_{k}", quantity=f"AECI of the next {f.capitalize()} release"
+        preds.append(dict(id=PRED_ID[k], quantity=f"AECI of the next {f.capitalize()} release"
                           + (" (pause-variant dates)" if k == "opus_overlay" else ""),
                           family=f, variant=v["variant"], **v["mixture"]["aeci"],
-                          case_a=v["case_a"]["aeci"], case_b=v["case_b"]["aeci"],
+                          case_a=v["case_a"]["aeci"], case_a_weight=v["mixture"]["case_a_weight"], case_b=v["case_b"]["aeci"],
                           expected_date=v["expected_date"]["median"], qualifying_release=QUALIFYING[f],
                           resolution=rule_post + (" If the model's card prints no AECI, the prediction expires "
                                                   "unresolved." if f == "sonnet" else ""),
@@ -571,11 +628,15 @@ def predictions_from(out):
                         "availability) on or before this date, using each model's first published value mapped onto "
                         "the post's scale from its own fit (grade.py takes the maximum over one resolution row per "
                         "model). Gradeable once every frontier-family model released by the date has a published "
-                        "value, or at expiry with the values then available (stated).")
+                        "value, or at expiry with the values then available (stated). The forecast is floored at "
+                        f"{out['fan']['released_floor']['value']}, an early version of Opus 5.6; the released Opus 5.6 is not "
+                        "separately valued, so its own first value, if lower, could resolve this below the floor.")
             preds.append(dict(id=f"{series}_frontier_{c}", quantity=f"{series.capitalize()} frontier AECI on {c}",
                               **{k: r[k] for k in ("lo95", "lo80", "lo50", "median", "hi50", "hi80", "hi95")},
                               beyond_main_chart=c > MAIN_CHART_END, resolution=rule, expires=expires))
     return dict(model_version=MODEL_VERSION, issued=AS_OF, scale=SCALE, status="open",
+                earlier_open_files=("history/predictions_2026-12-05_aeci-v3.1.json stays open and is graded on its own terms: its "
+                                    "next_opus and next_sonnet are about Opus 5.6 and Sonnet 5.6."),
                 display_cap_note="Quantiles above about 200 lie where the index itself is an extrapolation.",
                 predictions=preds)
 
