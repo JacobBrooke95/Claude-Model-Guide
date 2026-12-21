@@ -6,6 +6,15 @@ Written 2026-12-21 by the orchestrating session, from four research folders in t
 - **EVIDENCE**: a sourced fact from the research folders, spot-checked where marked.
 - **JUDGEMENT**: my synthesis. It is not fitted, not backtested and not scored yet. It is written down now so that it can be scored later.
 
+## 0. Scored the same day: Opus 5.6 and Sonnet 5.6 shipped on 2026-12-21
+
+This document was written on the morning of 2026-12-21. That afternoon Anthropic released Opus 5.6 and Sonnet 5.6 together (https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). Everything below §0 is left exactly as written so the judgement can be scored.
+
+- **Resolved against the judgement.** "Any Anthropic release, Dec 21 2026 – Jan 5 2027": JUDGEMENT 5%, MODEL ~50%, market (Opus by Dec 31) ~65%. "Opus 5.6+ by 2027-01-31": JUDGEMENT 55%, MODEL 76%, market ~91%. Both resolved YES. Brier for the two: judgement 0.90 + 0.20; model 0.25 + 0.06. The judgement was the worst of the three forecasters on both.
+- **What I got wrong.** I read the 12-18 "Expanding our safeguards" post as the start of a long hold. It was the last step before launch: the release post says "we held back the general release of Opus 5.6 to strengthen some of these protections" and launches Opus 5.6 "with a new classifier that blocks research on pretraining large language models". In §4 I had listed "a first-party post saying the classifiers or safeguards are ready" as the signal that would move scenario A to ~85%, with a lead of 1–3 weeks. The 12-18 post was that signal, with a 3-day lead, and I did not recognise it as one. The model's existence term (v3f) did fire on it.
+- **What held.** The gate framing was right in kind: release was held for safeguards (EVIDENCE, release post and system card). "Model 6" in the risk update was an early Opus 5.6 (system-card footnote 1); Models 5 and 7 remain unreleased, and "Opus 5.6 is less capable than Model 7." The pretraining run is still "delayed … by at least six weeks", with no new date. Sonnet 5.6 ships without the pretraining classifier.
+- **Consequence for the rest of this document.** Scenario A happened early, so scenarios B and C as written are moot for Opus/Sonnet. The open 2027 questions are now Fable/Mythos (model median Feb 2), Haiku, the next Opus (model median Mar 10), and the new-base timeline, which this release does not change. The count and release-day judgements (13 models, 10 days) predate the release and are kept for scoring; I would now move them toward the model. I am not re-issuing new judgement numbers the same day as a miss.
+
 ## 1. The short version
 
 - **The thing that holds the next releases is a gate, not training.** Anthropic has trained models it has not released. Its 12-10 risk update names Models 5, 6 and 7 as "subsequent internal models that have not been publicly released." The general-release pause lasts "until we can improve our misuse classifiers." Post-training of existing bases was not paused. (EVIDENCE; quotes checked against the PDF.)
