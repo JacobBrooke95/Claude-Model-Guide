@@ -237,7 +237,12 @@ def selftest():
         print(("ok   " if cond else "FAIL ") + what)
         ok &= bool(cond)
 
-    defs = load()
+    # The math checks run on the overlay as it stood while active (it was retired 2026-12-21,
+    # after Opus 5.6 shipped); a separate check confirms a retired overlay is no longer applied.
+    live_defs = load()
+    t(not apply_all(_snapshot("2026-12-01"), [o for o in live_defs if o.get("status") != "active"]),
+      "retired overlays are not applied")
+    defs = [dict(o, status="active") if o["id"] == "opus-pause-2026-12" else o for o in live_defs]
     ov = next(o for o in defs if o["id"] == "opus-pause-2026-12")
     F = _snapshot("2026-12-01")
     before = json.dumps(F, indent=1)
