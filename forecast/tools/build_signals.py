@@ -39,8 +39,9 @@ FALSE_FAM = {
 # "UNRELEASED Fable 5.5 (aka 5.2)" resolved on 2026-11-09 as Claude Fable 5.2 + Mythos 5.2 (see MAP);
 # two of its rows were judged not to point at that release and carry DUPLICATE: / UNMAPPED:
 # ids, which no table here lists, so they are dropped.
-# "UNRELEASED Opus 5.6", "UNRELEASED Sonnet 5.6" and "OPEN: 'Claude Next' routed under Opus 5.5" resolved on
-# 2026-12-21 as Claude Opus 5.6 / Claude Sonnet 5.6 (see MAP; the inferred mappings say so in their notes). The
+# "UNRELEASED Opus 5.6" and "UNRELEASED Sonnet 5.6" resolved on 2026-12-21 as Claude Opus 5.6 / Claude Sonnet 5.6
+# (see MAP; the inferred mappings say so in their notes). The 10-11 'Claude Next' row was never identified and is
+# UNMAPPED: (Jacob, 2026-12-21), so it is dropped. The
 # one row still carrying "UNRELEASED Opus 5.6" (Cursor nougat-eap, 12-10) was withdrawn by Jacob on 12-11 and
 # stays in RETRACTED, so it never reaches the lookup below.
 LIVE = {"UNRELEASED Fable next": ["fable"], "UNRELEASED Haiku next": ["haiku"], "UNRELEASED Haiku 5.6": ["haiku"]}
