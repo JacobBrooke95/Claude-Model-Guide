@@ -170,7 +170,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Pass rule.** Rule 4, with rules 2 and 5 as printed. Adoption, if any, is provisional.
 - **Known limits, stated before looking.** The never-shipped "Claude 3.5 Opus" first-party line (2024-06-20, grade A, infra) gets full weight at tuning origins; that is the row that sank E2, so a tuning no-harm failure is plausible. With the λ floor still binding (D8), the gain per sighting is at most a factor √(raw ratio), about ×1.2–1.9. If it fails, no other ρ_infra is run.
 
-### E20. Haiku follows Sonnet — `needs code` (pre-registered 2026-12-21, before any run)
+### E20. Haiku follows Sonnet — `rejected` (2026-12-21, see log; pre-registered the same day before the run)
 - **Relation to the log.** Not a retry of E9. E9 (`needs code`) keys on a lineup-wide refresh (Opus and Sonnet both moved) and waits for a second such event. This entry keys on a single Sonnet release, a narrower mechanism with four cases on file (diagnostics D5b), which is new data and a new mechanism. E9 stays as it is.
 - **Hypothesis.** A Haiku release is much more likely in the 21 days after a Sonnet release than in an arbitrary 21-day window. All four Haiku releases since Claude 3 came 9, 13, 16 and 9 days after a Sonnet release; four of nine Sonnet releases were followed by a Haiku within 21 days, against about 0.07 for any 21-day window.
 - **Mechanism (stated before the run).** Haiku is distilled from, or trained alongside, the same generation as its Sonnet and ships when that work finishes, shortly after the Sonnet, not on a renewal clock of its own. Haiku's long gaps (236–357 days) are the time between those Sonnet events, so the cadence model spreads its mass thinly where the record says it should be concentrated.
@@ -239,6 +239,27 @@ Added 2026-11-10 at Jacob's request. None of these can be backtested: the event 
 Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives in `engine/params.py`; it is data and may belong in `data/`). Left for Jacob; it would move a file the page builder does not read, so nothing depends on it.
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
+
+### 2026-12-21 — E20. Haiku follows Sonnet: Haiku hazard × M for 21 days after each Sonnet release (`haiku_follow`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): M = min(p_follow / p_base, 5) from releases before each origin (p_follow = (k + 0.5)/(n + 1) over closed Sonnet windows, p_base = share of days since 2024-03-04 with a Haiku in the next 21), applied to Haiku's day-hazard on days 1–21 after each Sonnet release, before the signal update; window 21 days, not fitted. Metric: tuning Opus/Sonnet/Haiku 30-day Brier (rule 1); rules 2 and 5 as printed. One run, against the v3e live configuration. The default-off proof held: with the flag off the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config keys; overlay self-test and `build-site-data.py --check` passed. Parameter check before the run (not a score): the cap binds at every origin looked at (M = 5 at 2024-06-03, 2024-06-24, 2024-10-28, 2025-10-06, 2026-10-05 and 2026-12-21; the uncapped ratio was 5.8–12).
+Command: `python3 tools/experiment.py --name E20-haiku-follows-sonnet --set haiku_follow=True`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0334 | 0.0350 | +0.0016 | 1 / 4 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1234 | 0.1289 | +0.0055 | 2 / 3 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2634 | 0.2696 | +0.0062 | 2 / 3 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0334 / 0.1234 / 0.2634 | 0.0350 / 0.1289 / 0.2696 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0528 | 0.0517 | -0.0012 | 2 / 4 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1816 | 0.1820 | +0.0004 | 2 / 3 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1884 | 0.1897 | +0.0013 | 1 / 3 |
+| lock | fable/mythos | 7 / 30 / 90 d | 9 / 8 / 6 | 0.0588 / 0.2107 / 0.2373 | same | +0.0000 | 0 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0540 | 0.0530 | -0.0009 | 2 / 4 |
+| lock | all five | 30 d | 241 | 15 | 0.1868 | 0.1871 | +0.0004 | 2 / 3 |
+| lock | all five | 90 d | 201 | 13 | 0.1950 | 0.1961 | +0.0011 | 1 / 3 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0305 | 0.0305 | +0.0000 | |
+
+Verdict: FAIL, on two checks of ten. Rule 1: tuning 30-day worse by 0.0055 where an improvement of 0.002 was needed (2 blocks better, 3 worse). Rule 2: tuning 90-day worse by 0.0062 against a limit of 0.005. The holdout moved little either way (30-day +0.0004) and the forward log not at all (no Sonnet release within 21 days of any frozen origin). Learned: the four Haiku-after-Sonnet cases are real, but a Sonnet release is not enough to predict one: five of nine Sonnet releases had no Haiku within 21 days, including Sonnet 3.5 in the tuning period (2024-06-20; Haiku 3.5 came 137 days later), and a multiplier of 5 on every Sonnet window spends more on those misses than it earns on the hits. Which Sonnet window caused the tuning loss was not isolated. Not adopted, and no other window or cap is run. To reopen it needs a mechanism that says which Sonnet releases bring a Haiku (for example a new generation or half-step, or a Haiku sighting), stated before a run; E9 stays as it was.
 
 ### 2026-12-21 — E15. No tempering for the infra class, ρ_infra = 0 (`rho_infra`) — `rejected`
 Pre-registered (backlog entry, committed 2026-12-21 before the run): the infra class's log likelihood ratio counted in full (ρ = 0) because its rows come mostly from Anthropic's and the clouds' own surfaces, not from shared relays; every other class keeps ρ = 0.5. One value; metric: holdout all-family 30-day Brier (rule 4); pass rule: rules 2, 4 and 5 as printed. One run, against the v3e live configuration (not stacked on E16). The default-off proof held: with `rho_infra` = −1 the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config keys; overlay self-test and `build-site-data.py --check` passed.
