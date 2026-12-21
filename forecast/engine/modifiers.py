@@ -31,6 +31,8 @@ from .data import d, weekday_profile, holiday_mask, FAMILIES
 COMPETITOR_RULES = {
     "major21": dict(col="is_major", window=21),       # primary
     "sota30": dict(col="took_sota", window=30),        # secondary
+    # E23 (2026-12-21): restricted/preview releases from data/signal_kinds.csv, window borrowed from major21
+    "preview21": dict(col="is_preview", window=21),
 }
 
 

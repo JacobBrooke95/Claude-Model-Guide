@@ -53,6 +53,12 @@ class Config:
     sig_exist_k: float = 0.0      # E16: shrink the existence term's q by n/(n + k) (0 = E2 as rejected; needs sig_exist)
     rho_infra: float = -1.0       # E15: tempering for the infra class (negative = use rho, as for every class)
     haiku_follow: bool = False    # E20: Haiku hazard x M for 21 days after each Sonnet release (M from releases before the origin)
+    fm_one_clock: bool = False    # E18: Fable and Mythos share one family in the cadence fit (union of their release days)
+    ewma_fm: bool = False         # E19: the EWMA pool (weight w_ewma) also covers Fable and Mythos
+    # trend="changepoint2" is E17 (a second slope after the 2025-06-01 change point; see engine/cadence.py)
+    sk_gate: bool = False         # E21: GATE_CLEARED rows (data/signal_kinds.csv) raise the family's hazard x5 for 21 days
+    sk_hold: bool = False         # E22: HOLD rows lower the family's hazard x0.66 until the gate clears, then fade over 30 days
+    sk_preview: bool = False      # E23: hazard x exp(gamma) for 21 days after a COMPETITOR_PREVIEW row, gamma estimated per origin
     seed: int = 0
 
     def key(self):
@@ -127,10 +133,10 @@ class FitCache:
         self.cad, self.wave = {}, {}
 
     def cadence(self, rel, asof, cfg):
-        k = (str(d(asof).date()), cfg.err, cfg.trend, cfg.seed, cfg.half_life, cfg.fam_sigma)
+        k = (str(d(asof).date()), cfg.err, cfg.trend, cfg.seed, cfg.half_life, cfg.fam_sigma, cfg.fm_one_clock)
         if k not in self.cad:
             self.cad[k] = fit_posterior(rel, asof, err=cfg.err, trend=cfg.trend, seed=cfg.seed, half_life=cfg.half_life,
-                                        fam_sigma=cfg.fam_sigma)
+                                        fam_sigma=cfg.fam_sigma, fm_one_clock=cfg.fm_one_clock)
         return self.cad[k]
 
     def wavef(self, rel, asof, cfg):
@@ -155,7 +161,7 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
         if not family_history(rel, f, asof):
             continue
         parts = []
-        if cad is not None and f in cad.cd.families:
+        if cad is not None and cad.cd.has(f):
             ps = [c.pmf(f, H) for c in cads]
             parts.append((1 - cfg.w_wave, (sum(p for p, _ in ps) / len(ps), sum(t for _, t in ps) / len(ps))))
         if wav is not None:
@@ -243,6 +249,43 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
             _carry_ratio(mod, old_mod)
         info["haiku_follow"] = dict(hf, days_boosted=int(after.sum()))
 
+    # ---- E21-E23: new signal kinds from data/signal_kinds.csv (all off by default) ----
+    if cfg.sk_gate or cfg.sk_hold or cfg.sk_preview:
+        from . import signal_kinds as SK
+        cut = asof + pd.Timedelta(days=1) if cfg.same_day else asof
+        rows = SK.load()
+        old_mod, moved = dict(mod), False
+        for f in FAMILIES:
+            if f not in mod:
+                continue
+            last = family_history(rel, f, asof)[-1]
+            m = np.ones(H)
+            if cfg.sk_gate:
+                g, used = SK.gate_mult(rows, f, last, asof, cut, H)
+                m *= g
+                if used:
+                    info.setdefault("sk_gate", {})[f] = used
+            if cfg.sk_hold:
+                hm, used = SK.hold_mult(rows, f, last, asof, cut, H)
+                m *= hm
+                if used:
+                    info.setdefault("sk_hold", {})[f] = used
+            if (m != 1.0).any():
+                mod[f] = apply_hazard(mod[f][0], mod[f][1], m)
+                moved = True
+        if moved:
+            _carry_ratio(mod, old_mod)
+        if cfg.sk_preview and cad is not None:
+            prev = SK.preview_events(rows)
+            g, gsd, ev, ex = estimate_gamma(cad, rel, prev, asof, rule="preview21")
+            known = prev[prev.date < cut]
+            days = pd.date_range(asof, periods=H, freq="D")
+            from .modifiers import competitor_exposure
+            pm = np.exp(g * competitor_exposure(known, days, "preview21"))
+            if (pm != 1.0).any():
+                mod = {k: apply_hazard(p, t, pm) for k, (p, t) in mod.items()}
+            info["sk_preview"] = dict(gamma=g, sd=gsd, exposed_events=ev, exposed_days=ex, days_exposed_ahead=int((pm != 1.0).sum()))
+
     # ---- signals ----------------------------------------------------------------
     if cfg.signals and sig is not None and len(sig):
         sm = SignalModel(sig, rel, asof, rho=cfg.rho, cap=cfg.cap, recent=cfg.sig_recent, same_day=cfg.same_day,
@@ -297,19 +340,22 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
         ew = _EWMA_CACHE.get(asof) or ewma_baseline(asof)
         _EWMA_CACHE[asof] = ew
         old = dict(mod)
-        for f in ("opus", "sonnet", "haiku"):
+        pooled = ("opus", "sonnet", "haiku") + (("fable", "mythos") if cfg.ewma_fm else ())
+        for f in pooled:
             e = ewma_pmf(ew.get(f), asof, H)
             if e is None or f not in mod:
                 continue
             mod[f] = ((1 - cfg.w_ewma) * mod[f][0] + cfg.w_ewma * e[0], (1 - cfg.w_ewma) * mod[f][1] + cfg.w_ewma * e[1])
-        for key, members in (("frontier", ["opus"]), ("any", ["opus", "sonnet", "haiku"])):
+        # E19: Fable stands for the shared Fable/Mythos clock in the aggregates, as in the signal step
+        fm_key = ["fable" if "fable" in old else "mythos"] if cfg.ewma_fm else []
+        for key, members in (("frontier", ["opus"] + fm_key), ("any", ["opus", "sonnet", "haiku"] + fm_key)):
             S = _surv(mod[key][0])
             for f in members:
                 if f in old:
                     S = S * (_surv(mod[f][0]) / np.maximum(_surv(old[f][0]), 1e-12))
             S = np.minimum.accumulate(np.clip(S, 0, 1))
             mod[key] = (S[:-1] - S[1:], float(S[-1]))
-        info["ewma"] = {f: ew.get(f) for f in ("opus", "sonnet", "haiku")}
+        info["ewma"] = {f: ew.get(f) for f in pooled}
 
     for k in TARGETS:
         if k in mod:

@@ -19,6 +19,10 @@ Protocol (EXPERIMENTS.md has the full rules)
               selection metric is the holdout's all-family 30-day Brier with a
               doubled margin, because the tuning period has almost no sightings;
               such an adoption is provisional (EXPERIMENTS.md, rule 4).
+              With `--layer fm` (rule 10, Jacob 2026-12-21: changes acting only on Fable/
+              Mythos, and E17-E19 by his ruling) selection is the holdout's Fable/Mythos
+              30-day Brier, margin 0.004, more blocks better than worse, and Opus/Sonnet/
+              Haiku must also pass rule 2's 30-day limit (0.002) on the tuning period.
   no-harm     holdout origins, weekly 2025-07-07 → 2026-10-26, incl. Fable/Mythos.
               Never used to choose a value: the holdout was already seen many
               times (README, "How the configuration was chosen").
@@ -162,6 +166,17 @@ def main(argv):
             checks.append(("selection (signal layer): holdout all-family 30-day Brier improves by >= %.3f" % (2 * MIN_GAIN),
                            t["base"] - t["variant"] >= 2 * MIN_GAIN))
             checks.append(("selection (signal layer): more holdout blocks better than worse", t["blocks_better"] > t["blocks_worse"]))
+    elif layer == "fm":
+        # rule 10: Fable/Mythos holdout selection; Opus/Sonnet/Haiku held to rule 2 on both periods
+        t = pick("lock", "fable/mythos", 30)
+        if t:
+            checks.append(("selection (rule 10): holdout Fable/Mythos 30-day Brier improves by >= %.3f" % (2 * MIN_GAIN),
+                           t["base"] - t["variant"] >= 2 * MIN_GAIN))
+            checks.append(("selection (rule 10): more holdout Fable/Mythos blocks better than worse",
+                           t["blocks_better"] > t["blocks_worse"]))
+        r = pick("tune", "opus/sonnet/haiku", 30)
+        if r:
+            checks.append((f"no-harm (rule 10): tune opus/sonnet/haiku 30-day not worse by > {MAX_HARM}", r["variant"] - r["base"] <= MAX_HARM))
     else:
         t = pick("tune", "opus/sonnet/haiku", 30)
         if t:
