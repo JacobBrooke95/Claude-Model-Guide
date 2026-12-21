@@ -52,6 +52,7 @@ class Config:
     sig_lambda_floor: float = 0.01  # E14: floor on each signal class's false-alarm rate, per family-day
     sig_exist_k: float = 0.0      # E16: shrink the existence term's q by n/(n + k) (0 = E2 as rejected; needs sig_exist)
     rho_infra: float = -1.0       # E15: tempering for the infra class (negative = use rho, as for every class)
+    haiku_follow: bool = False    # E20: Haiku hazard x M for 21 days after each Sonnet release (M from releases before the origin)
     seed: int = 0
 
     def key(self):
@@ -79,6 +80,23 @@ def refractory_days(rel, asof, frac: float) -> int:
         gaps += [(b - a).days for a, b in zip(h[:-1], h[1:])]
     gaps = [g for g in gaps if g > 0]
     return int(np.floor(frac * min(gaps))) if gaps else 0
+
+
+def haiku_follow_mult(rel, asof, window=21, cap=5.0):
+    """E20: M = min(p_follow / p_base, cap) from releases dated before the origin.
+    p_follow = (k + 0.5)/(n + 1) over Sonnet releases whose window has closed (s + window < origin),
+    k of them followed by a Haiku within (s, s + window]; p_base = share of days t, 2024-03-04 <= t,
+    t + window < origin, with a Haiku release in (t, t + window]. M = 1 when n = 0 or p_base = 0."""
+    asof = d(asof)
+    W = pd.Timedelta(days=window)
+    son, hai = family_history(rel, "sonnet", asof), family_history(rel, "haiku", asof)
+    cases = [s for s in son if s + W < asof]
+    n, k = len(cases), sum(any(s < h <= s + W for h in hai) for s in cases)
+    days = pd.date_range("2024-03-04", asof - W - pd.Timedelta(days=1))
+    p_base = float(np.mean([any(t < h <= t + W for h in hai) for t in days])) if len(days) else 0.0
+    p_follow = (k + 0.5) / (n + 1)
+    M = 1.0 if (n == 0 or p_base == 0) else float(min(p_follow / p_base, cap))
+    return M, dict(n=n, k=k, p_follow=p_follow, p_base=p_base, M=M)
 
 
 def _carry_ratio(mod, old):
@@ -210,6 +228,20 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
             if last_of:
                 _carry_ratio(mod, old_mod)
             info["refractory"] = dict(days=m, families=last_of)
+
+    # ---- E20: Haiku follows Sonnet (off unless cfg.haiku_follow) -----------------
+    if cfg.haiku_follow and "haiku" in mod:
+        M, hf = haiku_follow_mult(rel, asof)
+        days = asof + pd.to_timedelta(np.arange(H), unit="D")
+        after = np.zeros(H, dtype=bool)
+        for s in family_history(rel, "sonnet", asof):
+            k = np.asarray((days - s).days)
+            after |= (k >= 1) & (k <= 21)
+        if M != 1.0 and after.any():
+            old_mod = dict(mod)
+            mod["haiku"] = apply_hazard(mod["haiku"][0], mod["haiku"][1], np.where(after, M, 1.0))
+            _carry_ratio(mod, old_mod)
+        info["haiku_follow"] = dict(hf, days_boosted=int(after.sum()))
 
     # ---- signals ----------------------------------------------------------------
     if cfg.signals and sig is not None and len(sig):
