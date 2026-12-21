@@ -49,8 +49,9 @@ FAMILIES = ["opus", "sonnet", "haiku", "mythos", "fable"]
 # Release lines: each card is compared with the one before it in its line.
 LINES = [
     ("Fable", ["fable5-mythos5", "fable5.1-mythos5.1", "fable5.2-mythos5.2"]),
-    ("Opus", ["opus4-sonnet4", "opus4.1", "opus4.5", "opus4.6", "opus4.7", "opus4.8", "opus5", "opus5.5"]),
-    ("Sonnet", ["opus4-sonnet4", "sonnet4.5", "sonnet4.6", "sonnet5", "sonnet5.5"]),
+    ("Opus", ["opus4-sonnet4", "opus4.1", "opus4.5", "opus4.6", "opus4.7", "opus4.8", "opus5", "opus5.5",
+              "opus5.6-sonnet5.6"]),
+    ("Sonnet", ["opus4-sonnet4", "sonnet4.5", "sonnet4.6", "sonnet5", "sonnet5.5", "opus5.6-sonnet5.6"]),
     ("Haiku", ["haiku4.5", "haiku5.5"]),
     ("Mythos", ["mythos-preview", "fable5-mythos5"]),
 ]

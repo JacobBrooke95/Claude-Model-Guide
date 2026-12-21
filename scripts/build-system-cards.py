@@ -41,6 +41,7 @@ CARD_URLS = {
     "sonnet5.5": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
     "haiku5.5": "https://www.anthropic.com/claude-haiku-5-5-system-card",
     "fable5.2-mythos5.2": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+    "opus5.6-sonnet5.6": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
 }
 
 CATEGORIES = [
