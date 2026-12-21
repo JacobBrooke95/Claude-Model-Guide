@@ -1,0 +1,19 @@
+api_model,state,deprecated_on,retirement_or_floor,floor_minus_launch_days,launch_date,source_url,fetched_utc,note
+claude-fable-5-2,Active,N/A,"Not sooner than November 9, 2027",365,2026-11-09,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-mythos-5-2,Active,N/A,"Not sooner than November 9, 2027",365,2026-11-09,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-fable-5-1,Active,N/A,"Not sooner than September 1, 2027",365,2026-09-01,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-mythos-5-1,Active,N/A,"Not sooner than September 1, 2027",365,2026-09-01,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-fable-5,Active,N/A,"Not sooner than June 9, 2027",365,2026-06-09,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-mythos-5,Active,N/A,"Not sooner than June 9, 2027",365,2026-06-09,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-mythos-preview,Deprecated,"June 9, 2026",To be announced,,2026-04-07,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-opus-5-5,Active,N/A,"Not sooner than September 22, 2027",365,2026-09-22,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-opus-5,Active,N/A,"Not sooner than July 24, 2027",365,2026-07-24,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-opus-4-8,Active,N/A,"Not sooner than May 28, 2027",365,2026-05-28,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-opus-4-7,Active,N/A,"Not sooner than April 16, 2027",365,2026-04-16,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-opus-4-6,Active,N/A,"Not sooner than February 5, 2027",365,2026-02-05,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-opus-4-5-20251101,Deprecated,"November 23, 2026","January 22, 2027",424,2025-11-24,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,"deprecation announced 2026-11-23, one day before its 1-year anniversary"
+claude-sonnet-5-5,Active,N/A,"Not sooner than September 28, 2027",365,2026-09-28,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-sonnet-5,Active,N/A,"Not sooner than June 30, 2027",365,2026-06-30,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-sonnet-4-6,Active,N/A,"Not sooner than February 17, 2027",365,2026-02-17,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-haiku-5-5,Active,N/A,"Not sooner than October 7, 2027",365,2026-10-07,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,
+claude-haiku-4-5-20251001,Active,N/A,"Not sooner than October 15, 2026",365,2025-10-15,https://platform.claude.com/docs/en/about-claude/model-deprecations,2026-12-21T13:21Z,floor already passed (2026-10-15) with no API deprecation as of 2026-12-21; removed from consumer selector 2026-10-29
