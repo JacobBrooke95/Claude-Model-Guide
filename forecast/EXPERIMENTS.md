@@ -140,7 +140,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 
 **Order of preference, 2026-12-21** (declared by the orchestrating session on 2026-12-21 and written here before any of the four was run). Jacob asked on 2026-12-21 for stronger predictions built from more data. The data-crunch pass (`research/2027/data_crunch/proposed_experiments.md`, evidence in `diagnostics.md`) proposed seven entries. Four are pre-registered below and run in this order: **E14, E16, E15, E20**. Each is run once, at its one value, against the v3e live configuration (`tools/experiment.py: live_config`). They are not stacked on one another. Rule 8: the last adoption was v3e on 2026-11-02, and 2026-12-21 is not a release day or the day after one (last release 2026-11-09). Only the first entry in that order that passes every applicable rule is adopted. A later entry that also passes is recorded as `passed, not adopted (rule 8)`; it would need a fresh run against the new live configuration before it could be proposed, because the four act on the same sightings. E17, E18 and E19 are not run: under rule 1 as written they cannot pass (the tuning period has no Fable or Mythos release and no gap after the 2025-06-01 change point), and how to judge such changes is Jacob's decision (rule 9). No other experiment is added.
 
-### E14. False-alarm floor from the 2026 record, 0.01 → 0.006 — `needs code` (pre-registered 2026-12-21, before any run)
+### E14. False-alarm floor from the 2026 record, 0.01 → 0.006 — `rejected` (2026-12-21, see log; pre-registered the same day before the run)
 - **Relation to the log.** Not tried before. E0 changed the cap (rejected: "do not retry a lower cap without new false-alarm data") and E4 the lead-time sd floor (no effect). This entry changes the false-alarm floor λ, the knob that diagnostics D8 found binding for every class at every origin. The data behind the value is the 2026 false-alarm record, which did not exist when the 0.01 floor was set a priori in the adversarial review.
 - **Hypothesis.** The floor λ ≥ 0.01 per family-day is several times the false-alarm rate in the 2026 record. For any sighting older than about a week, q × lead density (0.004–0.026) is no larger than λ, so the raw likelihood ratio is held to about 1.4–3.6 (1.2–1.9 after tempering). That is why seven A/B rows never moved Fable 5.2 past 49%.
 - **Mechanism (stated before the run).** In L = q·d(τ − s) + λ, λ is the background rate of misleading sightings. An inflated λ treats each real sighting as mostly noise, so its ratio against the far future cannot grow however specific it is. A floor set nearer the observed rate lets a real, well-mapped sighting concentrate mass near its expected lead.
@@ -239,6 +239,29 @@ Added 2026-11-10 at Jacob's request. None of these can be backtested: the event 
 Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives in `engine/params.py`; it is data and may belong in `data/`). Left for Jacob; it would move a file the page builder does not read, so nothing depends on it.
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
+
+### 2026-12-21 — E14. False-alarm floor 0.01 → 0.006 per family-day (`sig_lambda_floor`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): one value, 0.006, the 2026 all-class false-alarm rate (8 `FALSE:` rows first seen in 2026, (8 + 0.5)/1420 family-days); metric: holdout all-family 30-day Brier (rule 4); pass rule: rules 2, 4 and 5 as printed. One run, against the v3e live configuration. The default-off proof held: with the flag at 0.01 the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config key; the overlay self-test and `build-site-data.py --check` passed.
+Command: `python3 tools/experiment.py --name E14-lambda-floor --set sig_lambda_floor=0.006 --layer signal`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0334 | 0.0332 | -0.0002 | 2 / 2 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1234 | 0.1230 | -0.0003 | 3 / 1 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2634 | 0.2636 | +0.0002 | 3 / 1 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0334 / 0.1234 / 0.2634 | 0.0332 / 0.1230 / 0.2636 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0528 | 0.0518 | -0.0010 | 8 / 5 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1816 | 0.1790 | -0.0026 | 12 / 0 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1884 | 0.1874 | -0.0010 | 10 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0588 | 0.0612 | +0.0024 | 2 / 5 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.2107 | 0.2033 | -0.0074 | 3 / 3 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2373 | 0.2335 | -0.0038 | 4 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0540 | 0.0536 | -0.0004 | 9 / 4 |
+| lock | all five | 30 d | 241 | 15 | 0.1868 | 0.1833 | -0.0035 | 11 / 1 |
+| lock | all five | 90 d | 201 | 13 | 0.1950 | 0.1936 | -0.0014 | 10 / 0 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0305 | 0.0242 | -0.0063 | |
+
+Verdict: FAIL, on one check of eleven. Selection needed the holdout all-family 30-day Brier to improve by 0.004; it improved by 0.0035 (11 blocks better, 1 worse). Every no-harm check passed, and the forward figure (0.0305 → 0.0242) can only veto. Learned: lowering the floor moves the model in the right direction almost everywhere a sighting exists (holdout Opus/Sonnet/Haiku 30-day 12 blocks better and none worse, 90-day 10 / 0), but the effect is small: a 40% cut in λ bought 0.0035. Why it is small was not measured today; the likely reasons are the ρ = 0.5 tempering and the short class lead times, which still limit any sighting older than a week. The floor is one of the brakes, not the whole of the "seven A/B rows, never above 49%" failure. The only place it hurt was Fable/Mythos at 7 days (+0.0024, 5 blocks worse), the first sign of the false client rows being amplified. Not adopted, and no other floor is run (the entry said so before the run): a different value needs a prospective false-alarm count from `sweep_log.csv`. The flag `sig_lambda_floor` stays in `engine/forecast.py`, default 0.01, so the live model is unchanged.
 
 ### 2026-12-02 — E13. Family refractory period, floor(0.5 × shortest same-family gap) days of zero hazard (`refractory`) — `rejected`
 Pre-registered (backlog entry, written 2026-12-02 before the run, after the diagnosis that the reported post-release lift was a simulation artifact): after each family's last release, day-hazard multiplier 0 for m = floor(0.5 × the shortest same-family gap before the origin) days (21 today), applied as a proportional-hazard step before the signal update, aggregates carried by survival ratio; one value; metric: tuning-period Opus/Sonnet/Haiku 30-day Brier (rule 1); rules 2 and 5 as printed. One run.
