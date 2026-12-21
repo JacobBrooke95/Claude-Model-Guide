@@ -15,6 +15,40 @@ A lesson is not a model change. A lesson that implies one becomes a backlog entr
 7. **A release-day run takes the next day as its origin.** `daily.py` does this; do not override it.
 8. **An unmapped target is invisible to the model.** A new `UNRELEASED …` row must be added to `LIVE` in `tools/build_signals.py`.
 
+## 2026-12-21 — Post-mortem: Claude Opus 5.6 and Claude Sonnet 5.6 (shipped 2026-12-21, together)
+
+**What the forecast said.** 41 frozen snapshots per model since 2026-10-30 (12 shown; all in `output/grades.json`). "judgement" is overlay `opus-pause-2026-12`; "market" is the nearest Polymarket rung on that day (the Dec 21 rung from late November on).
+
+| Origin | Opus P(by 12-21) | judgement | median (err) | in 80% | market | Sonnet P(by 12-21) | median (err) | in 80% | market |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-30 | 61% | — | 2026-12-09 (-12) | yes | 88% (12-31) | 31% | 2027-01-19 (+29) | yes | 40% (12-31) |
+| 2026-11-08 | 57% | — | 2026-12-14 (-7) | yes | 88% (12-31) | 27% | 2027-01-22 (+32) | yes | 34% (12-31) |
+| 2026-11-16 | 58% | — | 2026-12-14 (-7) | yes | 79% (12-31) | 26% | 2027-01-21 (+31) | yes | 39% (12-31) |
+| 2026-11-23 | 51% | — | 2026-12-20 (-1) | yes | 84% (12-31) | 23% | 2027-01-25 (+35) | yes | 30% (12-31) |
+| 2026-11-30 | 51% | — | 2026-12-20 (-1) | yes | 88% (12-31) | 19% | 2027-01-26 (+36) | yes | 64% (12-21) |
+| 2026-12-01 | 46% | — | 2026-12-26 (+5) | yes | 72% (12-31) | 18% | 2027-01-26 (+36) | yes | 56% (12-21) |
+| 2026-12-07 | 43% | 31% | 2026-12-28 (+7) | yes | 69% (12-31) | 34% | 2027-01-12 (+22) | yes | 50% (12-21) |
+| 2026-12-11 | 37% | 26% | 2026-12-31 (+10) | yes | 24% (12-21) | 19% | 2027-01-24 (+34) | yes | 39% (12-21) |
+| 2026-12-12 | 25% | 17% | 2027-01-10 (+20) | yes | 28% (12-21) | 17% | 2027-01-26 (+36) | yes | 26% (12-21) |
+| 2026-12-14 | 23% | 16% | 2027-01-11 (+21) | yes | 35% (12-21) | 17% | 2027-01-25 (+35) | yes | 22% (12-21) |
+| 2026-12-17 | 10% | 7% | 2027-01-15 (+25) | no | 12% (12-21) | 6% | 2027-02-01 (+42) | no | 14% (12-21) |
+| 2026-12-20 | 4% | 2% | 2027-01-14 (+24) | no | 27% (12-21) | 2% | 2027-02-02 (+43) | no | 30% (12-21) |
+
+**Score.** Opus block (after 2026-09-22): model 0.087, market 0.060. Sonnet block (after 2026-09-28): model 0.350, market 0.200. Running: model 0.066 over 5 blocks; vs market 0.197 / 0.089 on 3 blocks, market better on all 3; vs base rate 0.066 / 0.101 (5 blocks). Overlay: 1 block, 0.212 vs model 0.142 on the same rows (market 0.074 on its 2 priced questions). Five blocks: every comparison is an anecdote.
+
+**Other calls.** Name: hit for both (mean P 91% Opus 5.6, 81% Sonnet 5.6; name calls now 2 of 4). Price: "same" was the top call (64% Opus, 67% Sonnet) and both held their price: hit. Co-launch: missed; the model gave a shared launch 25% for each family. SWE-bench Pro: projected 95.3 [88.7, 98.2] Opus and 91.6 [79.0, 97.0] Sonnet; unresolvable, the card prints none ("We have retired SWE-bench and DeepSWE due to benchmark contamination and memorization issues").
+
+**Which signals led, and by how long.** Grade A: the 12-04 Claude Code fallback branch for a Sonnet newer than 5.5, 17 days (inference: it named no version); the 12-18 "Expanding our safeguards on AI research" post, 3 days (confirmed by the release post). Grade C: the 11-09 TokenGremlin post naming both Opus 5.6 and Sonnet 5.6, 42 days; the 11-23 Opus A/B wave, 28 days; 'Sonnet Next' routing 11-27, 24 days (inference); the 10-11 'Claude Next' routing under Opus 5.5, 71 days (inference). No public model id pre-staged anywhere before the SDK commits of 12-20 (one day).
+
+**Which were noise or wrong.** The dated call "in the next few days" (12-05) missed late by 16 days (standing rule 4 held). The two AB_REMOVED claims (withdrawn by the 12-04 rule) were noise. The Cursor `claude-nougat-eap` row (withdrawn 12-11) is unresolved; nothing ties it to this release.
+
+**Lessons.**
+1. The model fell away from the release in the last ten days while the market did not: P(by 12-21) went 37% (12-11) to 4% (12-20) and the 80% window lost the date from 12-17; Polymarket's Dec 21 rung stayed 12–35% and its Dec 31 rung near 60–70%. Standing rules 1 and 2 held again. No new experiment: E4 (heavier lead-time tail) was tried and did nothing; the 12-12 drop coincides with the withdrawal of the Cursor row, cause not isolated.
+2. Sonnet shipped with Opus, and the model had no way to link them: Sonnet sat 22–43 days late all cycle while every Sonnet signal came with an Opus one (the same accounts reporting both tests, one tipster post naming both). Backlog: `EXPERIMENTS.md` E25 (Opus–Sonnet coupling), `needs data`.
+3. The pause was real but short. The release post says Anthropic "held back the general release of Opus 5.6" and the card that it "delayed the model's release until the safeguards met this bar"; the overlay's ×0.66 through Dec 31 still scored worse than the model on its one block. One block: no rule follows. A first-party post that a safeguard will start "with our next Opus model" came 3 days before release: one forward case for the gate-cleared kind (E21 rejected today on the backtest; the owner decides whether to log it as data).
+
+**What the model could not have known.** How long the safeguards delay would last (never stated), and that Sonnet would ship the same day. What it should have known: that the Opus and Sonnet tests ran together from 11-09, and that the market kept the release inside December throughout.
+
 ## 2026-12-02 (afternoon) — Two "healthy" catalog sources were blind for three weeks; most unreadable sources were access problems, not network ones
 
 - **What happened.** An audit of every source (`SOURCES.md`) found that `bedrock` and `azure_foundry` had logged "nothing" every day since 11-10 while reading **zero** model names: one page is script-rendered, the other is the wrong page. A "nothing" row from a blind source is not a null. Other recurring failures had causes no one had written down: investors.anthropic.com does not exist on public DNS; DeepSeek's "404" was one URL among several that work; the subprocessor list loads fine in plain headless Chromium; LiteLLM's history is readable with anonymous git even though `gh api` is not.

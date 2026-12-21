@@ -19,11 +19,11 @@
  },
  "anthropic_system_cards": {
   "final_url": "https://www.anthropic.com/system-cards",
-  "last_changed": "2026-11-30",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "12ed7f7ce927b618",
+  "sha": "b662e166a3b121cb",
   "tokens": [
    "claude-fable-5-1-mythos-5-1",
    "claude-fable-5-2-mythos-5-2",
@@ -34,6 +34,7 @@
    "claude-opus-4-7-system-card",
    "claude-opus-4-8-system-card",
    "claude-opus-5-5-system-card",
+   "claude-opus-5-6-sonnet-5-6",
    "claude-opus-5-system-card",
    "claude-sonnet-4-6-system-card",
    "claude-sonnet-5-5-system-card",
@@ -55,13 +56,15 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 3.5",
    "sonnet 3.7",
    "sonnet 4",
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://www.anthropic.com/system-cards"
  },
@@ -116,11 +119,11 @@
  },
  "azure_foundry_partners": {
   "final_url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners",
-  "last_changed": "2026-12-02",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "d31d7641a5a93649",
+  "sha": "29313297e3a1d5e8",
   "tokens": [
    "claude-fable-5",
    "claude-fable-5-1",
@@ -143,10 +146,12 @@
    "claude-opus-5",
    "claude-opus-5-5",
    "claude-opus-5-5-fast",
+   "claude-opus-5-6",
    "claude-sonnet-4-5",
    "claude-sonnet-4-6",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
+   "claude-sonnet-5-6",
    "fable 5.1",
    "mythos 5",
    "mythos 5.1"
@@ -303,11 +308,11 @@
  },
  "claude_code_changelog": {
   "final_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-  "last_changed": "2026-12-16",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "4345e8b4264df905",
+  "sha": "5ba8b70177c3fcbe",
   "tokens": [
    "claude-fable-5-1",
    "claude-fable-5-2",
@@ -323,11 +328,13 @@
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet",
    "claude-sonnet-4",
    "claude-sonnet-4-5-20250929",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
+   "claude-sonnet-5-6",
    "fable 5",
    "fable 5.1",
    "fable 5.2",
@@ -343,6 +350,7 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 3.5",
    "sonnet 3.7",
    "sonnet 4",
@@ -350,17 +358,18 @@
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
  },
  "claude_com_articles": {
   "final_url": "https://claude.com/resources/articles",
-  "last_changed": "2026-12-19",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "e02080b17a56f87b",
+  "sha": "c7239fc031e8a29f",
   "tokens": [
    "2026-10-06 | how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases | How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebases Secur",
    "2026-10-08 | how-block-orchestrates-claude-fable-across-thousands-of-pull-requests | How Block orchestrates Claude Fable across thousands of pull requests Bradley Axen, Head of AI Capab",
@@ -384,7 +393,8 @@
    "2026-12-17 | the-path-to-an-ai-native-sdlc-where-and-how-to-start | The path to an AI-native SDLC: where and how to start The prerequisites and three steps for getting ",
    "2026-12-18 | morgan-stanley-works-with-claude | Morgan Stanley works with Claude to investigate financial differences and help fund administration M",
    "2026-12-18 | salesforce-meir-amiel-on-why-safeguards-belong-in-architecture | Salesforce\u2019s Meir Amiel on why safeguards belong in architecture Salesforce's Chief Trust and Infras",
-   "2026-12-18 | seven-security-projects-defenders-start-now | Seven security projects for defenders to start now Anthropic Cybersecurity Lead Michael Moore shares"
+   "2026-12-18 | seven-security-projects-defenders-start-now | Seven security projects for defenders to start now Anthropic Cybersecurity Lead Michael Moore shares",
+   "2026-12-21 | claude-3d-builds | Turn ideas into physical objects with Claude 3D Builds Go from idea to 3D model with Claude 3D Build"
   ],
   "url": "https://claude.com/resources/articles"
  },
@@ -680,11 +690,11 @@
  },
  "comp_openai_news": {
   "final_url": "https://openai.com/news/rss.xml",
-  "last_changed": "2026-12-19",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "95376c3f33dafa3f",
+  "sha": "43691f6b4784a1db",
   "tokens": [
    "2026-11-11 | ChatGPT Plus for veterans and servicemembers | https://openai.com/index/chatgpt-plus-for-veterans",
    "2026-11-11 | JioStar\u2019s chief architect on AI discovery at 500M-user scale | https://openai.com/index/jiostar-vijay-seshadri",
@@ -787,7 +797,10 @@
    "2026-12-18 | Introducing GPT-Live-1.2 with full-duplex video | https://openai.com/index/introducing-gpt-live-1-2",
    "2026-12-18 | Market beyond your means | https://openai.com/index/market-beyond-your-means",
    "2026-12-18 | Qodo reviews code 1.5x as fast with 50% fewer tokens | https://openai.com/business/customer-stories/qodo",
-   "2026-12-18 | Staying in the loop: Measuring human oversight of agent-mediated AI research | https://openai.com/index/human-oversight-of-ai-research"
+   "2026-12-18 | Staying in the loop: Measuring human oversight of agent-mediated AI research | https://openai.com/index/human-oversight-of-ai-research",
+   "2026-12-21 | GPT-Ada helps physicists make progress on decades-old problems | https://openai.com/index/gpt-ada-physics",
+   "2026-12-21 | Introducing OpenAI Voyager | https://openai.com/index/voyager",
+   "2026-12-21 | The next generation of game development | https://openai.com/index/next-generation-game-development"
   ],
   "url": "https://openai.com/news/rss.xml"
  },
@@ -1034,11 +1047,11 @@
  },
  "docs_deprecations": {
   "final_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-  "last_changed": "2026-12-19",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "f4449cf7e333e7a3",
+  "sha": "424f17f5e61e71f4",
   "tokens": [
    "claude-1",
    "claude-1-and-instant-models",
@@ -1077,6 +1090,7 @@
    "claude-opus-45",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet-3-5",
    "claude-sonnet-3-5-models",
    "claude-sonnet-3-7",
@@ -1085,9 +1099,11 @@
    "claude-sonnet-4-5",
    "claude-sonnet-4-5-model",
    "claude-sonnet-4-6",
+   "claude-sonnet-4-and-clau4a",
    "claude-sonnet-4-and-claude-opus-4",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
+   "claude-sonnet-5-6",
    "fable 5",
    "fable 5.1",
    "fable 5.2",
@@ -1107,6 +1123,7 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 3",
    "sonnet 3.5",
    "sonnet 3.7",
@@ -1114,17 +1131,18 @@
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
  },
  "docs_models_overview": {
   "final_url": "https://platform.claude.com/docs/en/models/overview",
-  "last_changed": "2026-12-02",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "a5b2894054bafeb8",
+  "sha": "d5e29abb7e000a3e",
   "tokens": [
    "claude-fable-5",
    "claude-fable-5-1",
@@ -1148,7 +1166,9 @@
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
-   "claude-opus-5-5-system-card",
+   "claude-opus-5-6",
+   "claude-opus-5-6-and-sonnet-5",
+   "claude-opus-5-6-sonnet-5-6",
    "claude-sonnet-3-5",
    "claude-sonnet-3-7",
    "claude-sonnet-4",
@@ -1156,7 +1176,7 @@
    "claude-sonnet-4-6",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
-   "claude-sonnet-5-5-system-card",
+   "claude-sonnet-5-6",
    "fable 5",
    "fable 5.1",
    "fable 5.2",
@@ -1176,23 +1196,25 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 3.5",
    "sonnet 3.7",
    "sonnet 4",
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
  },
  "docs_pricing": {
   "final_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-  "last_changed": "2026-12-02",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "4958fb8beefc36b2",
+  "sha": "b6d997bdd6416270",
   "tokens": [
    "claude-fable-5",
    "claude-fable-5-1",
@@ -1214,6 +1236,7 @@
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet-3-5",
    "claude-sonnet-3-7",
    "claude-sonnet-4",
@@ -1221,6 +1244,7 @@
    "claude-sonnet-4-6",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
+   "claude-sonnet-5-6",
    "claude-sonnet-5-introductory-pricing",
    "fable 5",
    "fable 5.1",
@@ -1241,13 +1265,15 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 3.5",
    "sonnet 3.7",
    "sonnet 4",
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://platform.claude.com/docs/en/about-claude/pricing"
  },
@@ -1257,7 +1283,7 @@
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "24051b7eb5bea193",
+  "sha": "cacb3482616d26f9",
   "tokens": [
    "claude-3-5-haiku",
    "claude-3-5-sonnet",
@@ -1288,6 +1314,7 @@
    "claude-opus-45",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet-3-5",
    "claude-sonnet-3-7",
    "claude-sonnet-4",
@@ -1296,6 +1323,7 @@
    "claude-sonnet-4-6",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
+   "claude-sonnet-5-6",
    "fable 5",
    "fable 5.1",
    "fable 5.2",
@@ -1315,6 +1343,7 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 3",
    "sonnet 3.5",
    "sonnet 3.7",
@@ -1322,7 +1351,8 @@
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://platform.claude.com/docs/en/release-notes/overview"
  },
@@ -1359,11 +1389,11 @@
  },
  "git_sdk_python": {
   "final_url": "https://github.com/anthropics/anthropic-sdk-python",
-  "last_changed": "2026-12-19",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "9e913a6363d54d16",
+  "sha": "230e9ef246754fb0",
   "tokens": [
    "2026-11-30 | 1f893af | chore(api): remove retired Claude Sonnet 4.5 models",
    "2026-12-01 | 38cf69c | feat(api): add support for Claude Managed Agents on Amazon Bedrock",
@@ -1374,7 +1404,8 @@
    "2026-12-11 | 842f206 | feat(api): add read-only repositories to Claude Tag Bundles",
    "2026-12-14 | d2609d2 | feat(api): add Claude Meetings to the product filter of the usage and cost reports",
    "2026-12-17 | 48b9c56 | feat(api): add resource-named ID fields to Claude Tag delete responses and deprecate `id`",
-   "2026-12-17 | b2735e5 | feat(api): add Claude Science to the product filter of the usage and cost reports"
+   "2026-12-17 | b2735e5 | feat(api): add Claude Science to the product filter of the usage and cost reports",
+   "2026-12-20 | 12efc9f | feat(api): add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)"
   ],
   "url": "https://github.com/anthropics/anthropic-sdk-python"
  },
@@ -1430,11 +1461,11 @@
  },
  "git_sdk_typescript": {
   "final_url": "https://github.com/anthropics/anthropic-sdk-typescript",
-  "last_changed": "2026-12-19",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "e9c60f16c6c00c21",
+  "sha": "76520ea416f08644",
   "tokens": [
    "2026-11-30 | bd5623d | chore(api): remove retired Claude Sonnet 4.5 models",
    "2026-12-01 | 299225d | feat(api): add support for Claude Managed Agents on Amazon Bedrock",
@@ -1446,7 +1477,8 @@
    "2026-12-11 | e8dcbbe | feat(api): add read-only repositories to Claude Tag Bundles",
    "2026-12-14 | 2d66fc9 | feat(api): add Claude Meetings to the product filter of the usage and cost reports",
    "2026-12-17 | 24abcdc | feat(api): add resource-named ID fields to Claude Tag delete responses and deprecate `id`",
-   "2026-12-17 | a7b013d | feat(api): add Claude Science to the product filter of the usage and cost reports"
+   "2026-12-17 | a7b013d | feat(api): add Claude Science to the product filter of the usage and cost reports",
+   "2026-12-20 | 9366623 | feat(api): add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)"
   ],
   "url": "https://github.com/anthropics/anthropic-sdk-typescript"
  },
@@ -1492,12 +1524,12 @@
   "url": "https://github.blog/changelog/feed/"
  },
  "hn_stories": {
-  "final_url": "https://hn.algolia.com/api/v1/search_by_date?query=anthropic+claude+opus+sonnet+haiku+fable+mythos&optionalWords=anthropic+claude+opus+sonnet+haiku+fable+mythos&tags=story&hitsPerPage=200&numericFilters=created_at_i%3E1797680473",
+  "final_url": "https://hn.algolia.com/api/v1/search_by_date?query=anthropic+claude+opus+sonnet+haiku+fable+mythos&optionalWords=anthropic+claude+opus+sonnet+haiku+fable+mythos&tags=story&hitsPerPage=200&numericFilters=created_at_i%3E1797709383",
   "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "51a25eb4d41057c5",
+  "sha": "11476055303445a0",
   "tokens": [
    "2026-11-30 | Anthropic announces six-week delay for latest frontier model to address security | https://news.ycombinator.com/item?id=50706246",
    "2026-11-30 | Anthropic delays AI model training to address safety,\"self improvement\" concerns | https://news.ycombinator.com/item?id=50706980",
@@ -1584,7 +1616,15 @@
    "2026-12-19 | Oggrok, an In-Browser Analyser for Ogg Files: Opus, Vorbis, FLAC, Theora, Speex | https://news.ycombinator.com/item?id=50971459",
    "2026-12-19 | Tell HN: Opus 5.5 refuses to work on any \u201cbiology-adjacent\u201d code | https://news.ycombinator.com/item?id=50968353",
    "2026-12-20 | Anthropic employee: I'd need to see the exact methods for your [ ] model work | https://news.ycombinator.com/item?id=50978326",
-   "2026-12-20 | Claude Sabotaged Latest Strata Release | https://news.ycombinator.com/item?id=50973966"
+   "2026-12-20 | Claude Sabotaged Latest Strata Release | https://news.ycombinator.com/item?id=50973966",
+   "2026-12-21 | Claude Fable 5.2 vs. GPT-6.3 Astra: which is better for code review? | https://news.ycombinator.com/item?id=50994373",
+   "2026-12-21 | Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf] | https://news.ycombinator.com/item?id=50995436",
+   "2026-12-21 | Claude sabotaged latest Strata 0.2.35 release | https://news.ycombinator.com/item?id=50994725",
+   "2026-12-21 | OpenAI, Anthropic float multi-million dollar deals for unreleased frontier AI | https://news.ycombinator.com/item?id=50990578",
+   "2026-12-21 | OpenAI, Anthropic float multi-million dollar deals for unreleased frontier AI | https://news.ycombinator.com/item?id=50992664",
+   "2026-12-21 | Opus 5.6 and Sonnet 5.6 | https://news.ycombinator.com/item?id=50995718",
+   "2026-12-21 | The Verge seemingly leaks Opus and Sonnet 5.6 | https://news.ycombinator.com/item?id=50995188",
+   "2026-12-21 | There's currently no reason to use Fable 5.2 or Opus 5.5 | https://news.ycombinator.com/item?id=50994244"
   ],
   "url": "https://hn.algolia.com/api/v1/search_by_date"
  },
@@ -1743,11 +1783,11 @@
  },
  "page_fable": {
   "final_url": "https://www.anthropic.com/claude/fable",
-  "last_changed": "2026-11-10",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "f0ed27d678e3325b",
+  "sha": "4356e103656943d9",
   "tokens": [
    "claude-fable-5-2",
    "claude-fable-5-2-mythos-5-2",
@@ -1762,17 +1802,18 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
-   "sonnet 5.5"
+   "opus 5.6",
+   "sonnet 5.6"
   ],
   "url": "https://www.anthropic.com/claude/fable"
  },
  "page_haiku": {
   "final_url": "https://www.anthropic.com/claude/haiku",
-  "last_changed": "2026-11-30",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "36acf7c46c8724e9",
+  "sha": "ee75ffcff1026a2b",
   "tokens": [
    "claude-haiku-4-5",
    "claude-haiku-5-5",
@@ -1783,18 +1824,20 @@
    "haiku 5.5",
    "opus 3",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 4",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://www.anthropic.com/claude/haiku"
  },
  "page_mythos": {
   "final_url": "https://www.anthropic.com/claude/mythos",
-  "last_changed": "2026-11-10",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "9fac2c3460e4b1f4",
+  "sha": "8e10fe128cf1a6ee",
   "tokens": [
    "claude-fable-5-2-mythos-5-2",
    "claude-fable-5-mythos-5",
@@ -1806,56 +1849,65 @@
    "mythos 5.1",
    "mythos 5.2",
    "opus 5.5",
-   "sonnet 5.5"
+   "opus 5.6",
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://www.anthropic.com/claude/mythos"
  },
  "page_opus": {
   "final_url": "https://www.anthropic.com/claude/opus",
-  "last_changed": "2026-11-30",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "fb99471b6af7f2a6",
+  "sha": "14e6bd7f24fd7f75",
   "tokens": [
    "claude-opus-4-6",
    "claude-opus-4-7",
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
-   "claude-opus-5-5-system-card",
+   "claude-opus-5-6",
+   "claude-opus-5-6-and-sonnet-5",
+   "claude-opus-5-6-sonnet-5-6",
    "fable 5.1",
+   "fable 5.2",
+   "mythos 5.2",
    "opus 4.5",
    "opus 4.6",
    "opus 4.7",
    "opus 4.8",
    "opus 5",
-   "opus 5.5"
+   "opus 5.5",
+   "opus 5.6",
+   "sonnet 5.6"
   ],
   "url": "https://www.anthropic.com/claude/opus"
  },
  "page_sonnet": {
   "final_url": "https://www.anthropic.com/claude/sonnet",
-  "last_changed": "2026-11-30",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "d41cb3ab9f7532b4",
+  "sha": "c651c08831c78556",
   "tokens": [
-   "claude-4",
+   "claude-opus-5-6-and-sonnet-5",
+   "claude-opus-5-6-sonnet-5-6",
    "claude-sonnet-4-5",
    "claude-sonnet-4-6",
    "claude-sonnet-5",
    "claude-sonnet-5-5",
-   "claude-sonnet-5-5-system-card",
-   "opus 5",
+   "claude-sonnet-5-6",
+   "fable 5.2",
    "opus 5.5",
-   "sonnet 3.7",
-   "sonnet 4",
+   "opus 5.6",
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://www.anthropic.com/claude/sonnet"
  },
@@ -2014,17 +2066,17 @@
   "url": "https://www.anthropic.com/news/claude-mythos-6"
  },
  "probe_opus_5-6_card": {
-  "last_changed": null,
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
-  "last_status": 404,
-  "live": false,
+  "last_status": 200,
+  "live": true,
   "url": "https://www.anthropic.com/claude-opus-5-6-system-card"
  },
  "probe_opus_5-6_news": {
-  "last_changed": null,
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
-  "last_status": 404,
-  "live": false,
+  "last_status": 200,
+  "live": true,
   "url": "https://www.anthropic.com/news/claude-opus-5-6"
  },
  "probe_opus_6_card": {
@@ -2042,17 +2094,17 @@
   "url": "https://www.anthropic.com/news/claude-opus-6"
  },
  "probe_sonnet_5-6_card": {
-  "last_changed": null,
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
-  "last_status": 404,
-  "live": false,
+  "last_status": 200,
+  "live": true,
   "url": "https://www.anthropic.com/claude-sonnet-5-6-system-card"
  },
  "probe_sonnet_5-6_news": {
-  "last_changed": null,
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
-  "last_status": 404,
-  "live": false,
+  "last_status": 200,
+  "live": true,
   "url": "https://www.anthropic.com/news/claude-sonnet-5-6"
  },
  "probe_sonnet_6_card": {
@@ -2085,11 +2137,11 @@
  },
  "sdk_python_models": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/model_param.py",
-  "last_changed": "2026-12-10",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "af5630a92da4fcc0",
+  "sha": "daf399e5d8f0f7f2",
   "tokens": [
    "claude-fable-5",
    "claude-fable-5-1",
@@ -2105,19 +2157,21 @@
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet-4-6",
    "claude-sonnet-5",
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-5",
+   "claude-sonnet-5-6"
   ],
   "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/model_param.py"
  },
  "sdk_typescript_models": {
   "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/src/resources/messages/messages.ts",
-  "last_changed": "2026-12-10",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "af5630a92da4fcc0",
+  "sha": "daf399e5d8f0f7f2",
   "tokens": [
    "claude-fable-5",
    "claude-fable-5-1",
@@ -2133,19 +2187,21 @@
    "claude-opus-4-8",
    "claude-opus-5",
    "claude-opus-5-5",
+   "claude-opus-5-6",
    "claude-sonnet-4-6",
    "claude-sonnet-5",
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-5",
+   "claude-sonnet-5-6"
   ],
   "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/src/resources/messages/messages.ts"
  },
  "status_claude": {
   "final_url": "https://status.claude.com/history.rss",
-  "last_changed": "2026-12-20",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "f5b808e8ca3274ec",
+  "sha": "360e6907af95ec04",
   "tokens": [
    "2026-11-13 | Elevated errors affecting the Microsoft 365 connector | https://status.claude.com/incidents/sqn3fg1l96dl",
    "2026-11-13 | Elevated errors on claude.ai, Claude Code, and platform.claude.com | https://status.claude.com/incidents/nn11wk485zfn",
@@ -2167,7 +2223,8 @@
    "2026-12-09 | Some users unable to make purchases in the Claude iOS app | https://status.claude.com/incidents/9hy5kp9hjyd2",
    "2026-12-11 | Elevated errors for Claude Fable 5.2, Claude Mythos 5.2 and Claude Opus 5.5 fast mode | https://status.claude.com/incidents/ny2cxjf1b0hr",
    "2026-12-18 | Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2 | https://status.claude.com/incidents/2bh29nlrjdcv",
-   "2026-12-20 | Some users unable to sign in with Apple on the Claude iOS app | https://status.claude.com/incidents/km1ylh66ddcx"
+   "2026-12-20 | Some users unable to sign in with Apple on the Claude iOS app | https://status.claude.com/incidents/km1ylh66ddcx",
+   "2026-12-21 | Some users unable to sign in with Apple on the Claude iOS app | https://status.claude.com/incidents/km1ylh66ddcx"
   ],
   "url": "https://status.claude.com/history.rss"
  },
@@ -2177,7 +2234,7 @@
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "38419b566366a9a0",
+  "sha": "37d432feadb731d2",
   "tokens": [
    "claude-duet-out-of-research-preview",
    "claude-duet-research-preview",
@@ -2196,6 +2253,7 @@
    "claude-opus-5",
    "claude-opus-5-5",
    "claude-opus-5-5-fast",
+   "claude-opus-5-6-and-sonnet-5",
    "claude-sonnet-4-5-deprecated",
    "claude-sonnet-4-5-retired",
    "claude-sonnet-4-6-leaves-the-model",
@@ -2218,11 +2276,13 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 4",
    "sonnet 4.5",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://support.claude.com/en/articles/12138966-release-notes"
  },
@@ -2258,7 +2318,7 @@
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "c3bfe2b1bb2c1c00",
+  "sha": "c1b3e13339d11b61",
   "tokens": [
    "2026-11-13 | Inside Anthropic\u2019s Lavish Roadshow Event at J.P. Morgan\u2019s Headquarters | https://www.theinformation.com/briefings/inside-anthropics-lavish-roadshow-event-j-p-morgans-headquarters",
    "2026-11-13 | White House AI Task Force Discussed Cyber Threats, Critical Infrastructure at Second Meeting | https://www.theinformation.com/briefings/white-house-ai-task-force-discussed-cyber-threats-critical-infrastructure-second-meeting",
@@ -2338,17 +2398,18 @@
    "2026-12-17 | How Anthropic is Eating IT Services and Niche AI Apps | https://www.theinformation.com/articles/anthropic-eating-services-niche-ai-apps",
    "2026-12-17 | How Software Giants Are Squeezing Glean | https://www.theinformation.com/articles/software-giants-squeezing-glean",
    "2026-12-19 | Anthropic Hobbles Claude\u2019s Research Skills, Frustrating Researchers | https://www.theinformation.com/briefings/anthropic-hobbles-claudes-research-skills-frustrating-researchers",
-   "2026-12-20 | SpaceX Struggles to Keep Users Locked Into Grok in AI Coding Tool | https://www.theinformation.com/articles/spacex-struggles-keep-users-locked-grok-ai-coding-tool"
+   "2026-12-20 | SpaceX Struggles to Keep Users Locked Into Grok in AI Coding Tool | https://www.theinformation.com/articles/spacex-struggles-keep-users-locked-grok-ai-coding-tool",
+   "2026-12-21 | OpenAI\u2019s Device Bet Risks Becoming a Costly Distraction | https://www.theinformation.com/articles/openais-device-bet-risks-becoming-costly-distraction"
   ],
   "url": "https://www.theinformation.com/feed"
  },
  "vertex": {
   "final_url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/claude",
-  "last_changed": "2026-12-09",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "b4ced49c20784562",
+  "sha": "752fb312513f8578",
   "tokens": [
    "claude-fable-models",
    "claude-haiku-models",
@@ -2365,9 +2426,11 @@
    "opus 4.8",
    "opus 5",
    "opus 5.5",
+   "opus 5.6",
    "sonnet 4.6",
    "sonnet 5",
-   "sonnet 5.5"
+   "sonnet 5.5",
+   "sonnet 5.6"
   ],
   "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude"
  },
@@ -2761,15 +2824,12 @@
  },
  "voice_support_release_entries": {
   "final_url": "https://claude.com/changelog",
-  "last_changed": "2026-12-20",
+  "last_changed": "2026-12-21",
   "last_checked": "2026-12-21",
   "last_ok": "2026-12-21",
   "last_status": 200,
-  "sha": "af88d76e16be3392",
-  "tokens": [
-   "Dec 17, 2026 | Claude can now translate conversations out loud With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude ",
-   "Dec 17, 2026 | Dictate with quick write Quick write, now rolling out in beta, lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11), and what you say i"
-  ],
+  "sha": "e3b0c44298fc1c14",
+  "tokens": [],
   "url": "https://support.claude.com/en/articles/12138966-release-notes"
  },
  "voice_support_release_notes": {
