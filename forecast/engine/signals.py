@@ -61,7 +61,7 @@ RESOLVE_DAYS = 120
 class SignalModel:
     def __init__(self, sig: pd.DataFrame, rel: pd.DataFrame, asof, era_days=365,
                  rho=0.5, cap=5.0, lambda_floor=0.01, q_discount=0.85, recent=False, same_day=False,
-                 split_first_party=False, sd_floor=0.6):
+                 split_first_party=False, sd_floor=0.6, rho_infra=-1.0):
         self.asof = d(asof)
         # split_first_party: Anthropic's own surfaces (docs, model pages, pricing,
         # system-card URLs) get their own class instead of sharing "infra" with
@@ -76,6 +76,7 @@ class SignalModel:
         self.recent = recent
         self.cut = self.asof + pd.Timedelta(days=1) if same_day else self.asof
         self.rho, self.cap = rho, cap
+        self.rho_infra = rho_infra  # E15: negative = use rho for the infra class too
         s = sig.copy()
         s["cls"] = s.signal_code.map(CLASS_OF).fillna("soft")
         if split_first_party:
@@ -187,7 +188,8 @@ class SignalModel:
             else:
                 continue
             ratio = np.clip(L / L_far, 1 / self.cap, self.cap)
-            logL += (1 - self.rho) * np.log(ratio)
+            rho_c = self.rho_infra if (c == "infra" and self.rho_infra >= 0) else self.rho
+            logL += (1 - rho_c) * np.log(ratio)
             detail.append(dict(cls=c, kind=kind, peak_ratio=float(ratio.max()), min_ratio=float(ratio.min()),
                                first_seen=str(row.first_seen.iloc[0].date()) if len(row) else None))
         return np.exp(logL), 1.0, detail

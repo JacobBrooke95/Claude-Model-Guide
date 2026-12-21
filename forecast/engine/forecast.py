@@ -51,6 +51,7 @@ class Config:
     refractory: float = 0.0       # E13: zero hazard for floor(frac x shortest same-family gap) days after each family's last release (0 = off)
     sig_lambda_floor: float = 0.01  # E14: floor on each signal class's false-alarm rate, per family-day
     sig_exist_k: float = 0.0      # E16: shrink the existence term's q by n/(n + k) (0 = E2 as rejected; needs sig_exist)
+    rho_infra: float = -1.0       # E15: tempering for the infra class (negative = use rho, as for every class)
     seed: int = 0
 
     def key(self):
@@ -214,7 +215,7 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
     if cfg.signals and sig is not None and len(sig):
         sm = SignalModel(sig, rel, asof, rho=cfg.rho, cap=cfg.cap, recent=cfg.sig_recent, same_day=cfg.same_day,
                          split_first_party=cfg.split_fp, sd_floor=cfg.sig_sd_floor,
-                         lambda_floor=cfg.sig_lambda_floor)
+                         lambda_floor=cfg.sig_lambda_floor, rho_infra=cfg.rho_infra)
         info["signal_params"] = sm.par
         upd = {}
         for f in FAMILIES:
