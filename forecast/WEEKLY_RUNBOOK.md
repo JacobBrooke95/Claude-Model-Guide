@@ -99,6 +99,8 @@ python3 weekly.py              # weekly-only route, if the daily tooling is not 
 
 Either writes `output/forecast.json`, `history/forecast_<date>.json`, new rows in `forecast_log.csv`, `output/grades.json` and `weekly/<date>.md`, and rebuilds `../release-forecast.html`. If today's snapshot already exists, the forecast and the log are left as they are.
 
+The "2027 outlook" card reads `output/outlook_2027.json`, a static research output written by hand from `research/2027/OUTLOOK.md`: no run writes or refreshes it, so leave it alone unless Jacob asks for a refresh (a missing file just hides the card).
+
 When quoting the track record in the narrative, use `SCORECARD.md`: it counts release cycles ("blocks"), not rows. The "N questions resolved" line in the generated summary is a row count; say so if you repeat it.
 
 ## 5. Narrative

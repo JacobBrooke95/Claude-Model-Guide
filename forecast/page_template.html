@@ -128,6 +128,22 @@ table.fit { min-width: 0; } table.fit td { white-space: nowrap; }
   #iw-claude td, #iw-peers td { display: block; border: 0; padding: 2px 0; text-align: left; }
   #iw-peers td[data-l]::before { content: attr(data-l) ": "; color: var(--ink-muted); font-size: .86em; }
 }
+/* 2027 outlook (output/outlook_2027.json): model, evidence and judgement kept apart by a tag on every number */
+.src { display: inline-block; font-size: .7em; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 0 6px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-muted); white-space: nowrap; vertical-align: middle; font-family: var(--f-body); }
+.src.judgement { border-style: dashed; border-color: var(--coral); color: var(--coral-dark); } .src.model { border-color: var(--ink-soft); color: var(--ink-soft); }
+.ol-scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+.ol-scen .fam { --c: var(--coral); border-top-style: dashed; } .ol-scen .fam p { margin: 2px 0 0; font-size: .88em; color: var(--ink-soft); }
+.ol-year { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+.ol-year .fam { --c: var(--any); } .ol-year .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ol-year .row .num { font-size: 1.5em; font-weight: 300; color: var(--ink-strong); } .ol-year .row .num small { font-size: .55em; color: var(--ink-muted); }
+.ol-year .row.m .num { font-size: 1.15em; color: var(--ink-soft); }
+#ol-compare td { white-space: normal; } #ol-compare td.num { white-space: nowrap; } #ol-compare td.jv { font-weight: 600; color: var(--ink-strong); }
+@media (max-width: 600px) {
+  #ol-compare, #ol-fams { min-width: 0; width: 100%; } #ol-compare thead, #ol-fams thead { display: none; }
+  #ol-compare tr, #ol-fams tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); }
+  #ol-compare td, #ol-fams td { display: block; border: 0; padding: 2px 0; text-align: left; white-space: normal; }
+  #ol-compare td[data-l]::before, #ol-fams td[data-l]::before { content: attr(data-l) ": "; color: var(--ink-muted); font-size: .86em; font-family: var(--f-body); }
+}
 .info-panel .tbl table { min-width: 460px; } .info-panel .tbl td.num { white-space: nowrap; }
 .reg-cat { margin-top: 14px; }
 .reg-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 14px; font-size: .88em; padding: 6px 0; border-bottom: 1px solid var(--rule-soft); }
@@ -172,6 +188,33 @@ footer.rf-foot { text-align: center; color: var(--ink-muted); font-size: .85em; 
       </div>
     </div>
     <div class="callout warn" style="margin-top:14px" id="fable-slip"></div>
+  </section>
+
+  <section class="rf-card" aria-labelledby="h-ol" id="ol-card" hidden>
+    <h2 id="h-ol">2027 <span class="info-tail">outlook&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-ol" aria-label="About the 2027 outlook: what is model, evidence and judgement"><span aria-hidden="true">i</span></button></span></h2>
+    <div class="info-panel" id="info-ol" hidden="until-found"></div>
+    <p class="note" id="ol-lede"></p>
+    <div class="callout" id="ol-bottom"></div>
+    <h3>Three gate scenarios</h3>
+    <div class="ol-scen" id="ol-scen"></div>
+    <h3>How many in 2027</h3>
+    <div class="ol-year" id="ol-year"></div>
+    <p class="tiny" id="ol-year-note"></p>
+    <h3>Judgement next to the model</h3>
+    <div class="tbl"><table id="ol-compare"></table></div>
+    <h3>What to watch</h3>
+    <ul class="tight" id="ol-ind"></ul>
+    <p class="tiny" id="ol-notuseful"></p>
+    <div class="folds">
+      <div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="ol-fams-panel">What the model says by family</button>
+      <div class="more-panel" id="ol-fams-panel" hidden="until-found">
+        <div class="tbl"><table id="ol-fams"></table></div>
+        <p class="tiny" id="ol-fams-note"></p>
+      </div></div>
+      <div class="fold"><button type="button" class="more-btn" aria-expanded="false" aria-controls="ol-why">Why the judgement sits below the model</button>
+      <div class="more-panel" id="ol-why" hidden="until-found"></div></div>
+    </div>
+    <p class="tiny" id="ol-foot"></p>
   </section>
 
   <section class="rf-card" aria-labelledby="h-voice" id="voice-card" hidden>
@@ -535,6 +578,43 @@ const DATA = /*__DATA__*/null;
       `<div class="tbl"><table><thead><tr><th>Lab</th><th>First own speech model of the assistant era</th><th>Date</th><th>Days from first assistant</th></tr></thead><tbody>` +
       V.reference_class.map(r => `<tr><td class="l">${esc(r.lab)}</td><td class="l">${r.status === "shipped" ? `<a href="${esc(r.url)}">${esc(r.model)}</a> <span class="tiny">${esc(r.kind)}</span>` : "none yet"}</td><td class="num">${r.first_speech_date ? fmtD(r.first_speech_date) : "—"}</td><td class="num">${r.days}${r.status === "shipped" ? "" : "+"}</td></tr>`).join("") + `</tbody></table></div>` +
       `<p class="tiny">Model ${esc(V.model_version)}, as of ${fmtD(V.as_of)}. Every daily forecast is frozen and will be graded against these criteria.</p>`;
+  })();
+
+  // ---------- 2027 outlook (output/outlook_2027.json; static research output, never an input to any forecast) ----------
+  (function () {
+    const O = DATA.outlook;
+    if (!O || !O.scenarios) return;
+    $("ol-card").hidden = false;
+    const LBL = { model: "Model", evidence: "Evidence", judgement: "Judgement" };
+    const tag = s => `<span class="src ${esc(s)}">${LBL[s] || esc(s)}</span>`;
+    const yrD = s => fmtD(s) + (s && s.slice(0, 4) === "2026" ? ", 2026" : "");
+    $("ol-lede").innerHTML = `The year view, as of ${yrD(O.as_of)}. Every number is tagged. ${tag("model")} is the forecaster with no human input. ${tag("judgement")} is the orchestrator's judgement, not the model: unfitted and unscored, written down now so it can be scored later. ${tag("evidence")} is a sourced fact. Nothing here feeds the forecast above.`;
+    $("ol-bottom").innerHTML = `<b>Short version.</b> ${esc(O.bottom_line)}`;
+    $("ol-scen").innerHTML = O.scenarios.map(x => `<div class="fam"><div class="fname"><span>${esc(x.id)}. ${esc(x.name)}</span>${tag(x.source)}</div>` +
+      `<div class="big">${pct(x.p)}</div><p>${esc(x.text)}</p></div>`).join("");
+    const Y = O.year, rng = v => `${v.value} <small>(${v.lo}–${v.hi})</small>`;
+    const yc = (title, k) => `<div class="fam"><div class="fname"><span>${title}</span></div>` +
+      `<div class="row"><span>${tag("judgement")}</span><span class="num">${rng(Y[k].judgement)}</span></div>` +
+      `<div class="row m"><span>${tag("model")} <span class="tiny">${esc(Y[k].model.version)}</span></span><span class="num">${rng(Y[k].model)}</span></div></div>`;
+    $("ol-year").innerHTML = yc("Models released in 2027", "models") + yc("Release days in 2027", "release_days");
+    $("ol-year-note").innerHTML = `${esc(Y.range_note)} ${tag(Y.last_year.source)} ${esc(Y.last_year.text)}`;
+    $("ol-compare").innerHTML = `<thead><tr><th>Question</th><th>Judgement</th><th style="text-align:left">Model</th><th style="text-align:left">Market</th></tr></thead><tbody>` +
+      O.compare.map(r => `<tr><td class="l">${esc(r.q)}</td><td class="num jv" data-l="Judgement">${esc(r.judgement.text)}</td>` +
+        `<td class="l" data-l="Model"><span class="num">${esc(r.model.text)}</span>${r.model.version ? ` <span class="tiny">${esc(r.model.version)}</span>` : ""}</td>` +
+        `<td class="l" data-l="Market">${r.market ? esc(r.market.text) : "n/a"}</td></tr>`).join("") + `</tbody>`;
+    $("ol-ind").innerHTML = O.indicators.map(x => `<li>${tag(x.source)} <b>${esc(x.what)}.</b> ${esc(x.why)}</li>`).join("");
+    $("ol-notuseful").textContent = O.not_useful;
+    const Fm = O.families;
+    $("ol-fams").innerHTML = `<thead><tr><th>Family</th><th>Next, median</th><th>Expected in 2027</th><th>P(at least 2)</th></tr></thead><tbody>` +
+      Fm.rows.map(r => `<tr><td class="l"><b>${NAME[r.family] || esc(r.family)}</b></td><td class="num" data-l="Next, median">${fmtD(r.next_median)}${r.next_median_overlay ? ` <span class="tiny">(${fmtD(r.next_median_overlay)} with overlay)</span>` : ""}</td>` +
+        `<td class="num" data-l="Expected in 2027">${r.expected_2027.toFixed(1)}</td><td class="num" data-l="P(at least 2)">${pct(r.p_ge2)}</td></tr>`).join("") + `</tbody>`;
+    $("ol-fams-note").innerHTML = `${tag(Fm.source)} ${esc(Fm.version)}. ${esc(Fm.note)} Independent clocks put "a release in every quarter" near 99%; Anthropic has had empty quarters.`;
+    const W = O.why_lower;
+    $("ol-why").innerHTML = `<p>${tag(W.source)} Pulling the judgement down:</p><ul class="tight">${W.down.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` +
+      `<p>Why it is not lower:</p><ul class="tight">${W.up.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    $("info-ol").innerHTML = Object.keys(LBL).map(k => `<p>${tag(k)} ${esc(O.tags[k])}</p>`).join("") +
+      `<p>The gate scenarios and their weights are judgement. The model cannot express a company-wide gate: a hazard multiplier can delay a release but not stop the clock.</p>`;
+    $("ol-foot").innerHTML = `Static research output, as of ${yrD(O.as_of)}; refreshed only by hand. Full write-up: <a href="${esc(O.outlook_url)}">OUTLOOK.md</a>. Data: <code>forecast/output/outlook_2027.json</code>.`;
   })();
 
   // ---------- interaction watch (data/interaction_watch.json; no probability, never an input to any forecast) ----------

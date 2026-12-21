@@ -1,0 +1,67 @@
+{
+ "_about": "Static research output for the '2027 outlook' card on release-forecast.html. Written by hand from forecast/research/2027/OUTLOOK.md and research/2027/data_crunch/outlook_results.json; no script writes or refreshes it. Every number carries a source tag: model, evidence or judgement.",
+ "as_of": "2026-12-21",
+ "outlook_url": "https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/forecast/research/2027/OUTLOOK.md",
+ "source_files": ["forecast/research/2027/OUTLOOK.md", "forecast/research/2027/data_crunch/outlook.md", "forecast/research/2027/data_crunch/outlook_results.json"],
+ "tags": {
+  "model": "The forecaster with no human input. The 2027 simulation was run on v3e (run 2026-12-21, data through 2026-12-20, 20,000 paths; Fable and Mythos on a shared clock). The live model is now v3f. Where a number comes from v3f, it says so.",
+  "evidence": "A sourced fact from the research folders, spot-checked where OUTLOOK.md marks it.",
+  "judgement": "The orchestrating session's synthesis, written 2026-12-21. Not the model: not fitted, not backtested, not scored yet. Written down now so it can be scored later."
+ },
+ "bottom_line": "What holds the next releases is a gate, not training. Anthropic has trained models it has not released, and general release is paused until its misuse classifiers improve. The model expects 2027 to look like 2026; it cannot express a company-wide gate, so the judgement expects fewer releases, bunched together, with a quieter first half.",
+ "scenarios": [
+  {"id": "A", "name": "Gate clears in January", "p": 0.45, "source": "judgement",
+   "text": "A safeguards-ready post in early-to-mid January; the next Opus ships 1–3 weeks later and Fable/Mythos follow within weeks. 2027 looks like 2026 from February on."},
+  {"id": "B", "name": "Gate clears in late Q1", "p": 0.40, "source": "judgement",
+   "text": "The classifier work takes until March. Sonnet/Haiku may ship meanwhile if they don't count as frontier (the sources don't say). A cluster follows in April."},
+  {"id": "C", "name": "Longer hold", "p": 0.15, "source": "judgement",
+   "text": "Nothing frontier before Q2: the classifier standard slips, or releases are tied to the new-base timeline or to the policy framework due 2027-01-15."}
+ ],
+ "year": {
+  "models": {
+   "judgement": {"value": 13, "lo": 9, "hi": 18, "source": "judgement"},
+   "model": {"value": 17, "lo": 12, "hi": 22, "source": "model", "version": "v3e"}
+  },
+  "release_days": {
+   "judgement": {"value": 10, "lo": 7, "hi": 14, "source": "judgement"},
+   "model": {"value": 13, "lo": 10, "hi": 16, "source": "model", "version": "v3e"}
+  },
+  "range_note": "Median with 80% range.",
+  "last_year": {"models": 16, "release_days": 13, "source": "evidence", "text": "Calendar 2026 had 16 models on 13 distinct release days (data/anthropic_releases.csv)."}
+ },
+ "compare": [
+  {"q": "Opus 5.6+ by 2027-01-31", "judgement": {"text": "55%", "value": 0.55, "source": "judgement"}, "model": {"text": "76%", "value": 0.76, "source": "model", "version": "v3f, 12-20 origin"}, "market": {"text": "~91%", "source": "evidence"}},
+  {"q": "Any frontier release (Opus/Fable/Mythos) by 2027-03-31", "judgement": {"text": "85%", "value": 0.85, "source": "judgement"}, "model": {"text": "99%", "value": 0.99, "source": "model", "version": "v3e, 12-20 origin"}, "market": null},
+  {"q": "Number of models released in 2027", "judgement": {"text": "13 (80%: 9–18)", "value": 13, "source": "judgement"}, "model": {"text": "17 (12–22)", "value": 17, "source": "model", "version": "v3e"}, "market": null},
+  {"q": "Number of release days in 2027", "judgement": {"text": "10 (80%: 7–14)", "value": 10, "source": "judgement"}, "model": {"text": "13 (10–16)", "value": 13, "source": "model", "version": "v3e"}, "market": null},
+  {"q": "A model on the January-2027 base public by 2027-06-30", "judgement": {"text": "12%", "value": 0.12, "source": "judgement"}, "model": {"text": "not modelled", "value": null, "source": "model"}, "market": null},
+  {"q": "Generation 6.x name used in 2027", "judgement": {"text": "60%", "value": 0.60, "source": "judgement"}, "model": {"text": "71%", "value": 0.71, "source": "model", "version": "v3e generation clock"}, "market": null},
+  {"q": "At least one calendar quarter of 2027 with no release", "judgement": {"text": "25%", "value": 0.25, "source": "judgement"}, "model": {"text": "~1%", "value": 0.01, "source": "model", "version": "v3e"}, "market": null},
+  {"q": "Any Anthropic release, Dec 21 2026 – Jan 5 2027", "judgement": {"text": "5%", "value": 0.05, "source": "judgement"}, "model": {"text": "50%", "value": 0.50, "source": "model", "version": "v3e, 12-20 origin, any family"}, "market": {"text": "Opus by Dec 31 alone ~65%", "source": "evidence"}}
+ ],
+ "families": {
+  "source": "model",
+  "version": "v3e",
+  "note": "Next release from the model itself; later releases simulated from the model's own cadence draws.",
+  "rows": [
+   {"family": "opus", "next_median": "2027-01-14", "next_median_overlay": "2027-01-20", "expected_2027": 4.1, "p_ge2": 0.98},
+   {"family": "sonnet", "next_median": "2027-02-02", "expected_2027": 3.3, "p_ge2": 0.96},
+   {"family": "haiku", "next_median": "2027-07-09", "expected_2027": 1.5, "p_ge2": 0.38},
+   {"family": "fable", "next_median": "2027-02-09", "expected_2027": 4.1, "p_ge2": 0.96},
+   {"family": "mythos", "next_median": "2027-02-08", "expected_2027": 4.5, "p_ge2": 0.97}
+  ]
+ },
+ "why_lower": {
+  "source": "judgement",
+  "down": ["The hold is real and voluntary: Anthropic says no competitor scenario in its RSP requires it.", "The strongest model (Model 7) is withheld.", "A gate shifts releases together, which removes release days more than releases."],
+  "up": ["The industry is still speeding up: the median gap between a competitor's major releases fell from 210 days in 2023 to 84 in 2026.", "Revenue pull: model versions under six months old made over 80% of revenue in Q3 2026."]
+ },
+ "indicators": [
+  {"what": "A first-party post saying the classifiers or safeguards are ready, or that the pause is lifted", "why": "By precedent, release follows in about 1–3 weeks; scenario A would go to about 85%.", "source": "judgement"},
+  {"what": "A named pre-announcement (\"in the coming weeks\")", "why": "Has come a median of 18 days before launch.", "source": "evidence"},
+  {"what": "The policy framework on the pace of AI development, due 2027-01-15", "why": "May state release conditions.", "source": "evidence"},
+  {"what": "The next full Risk Report (\"in the coming months\")", "why": "May state release conditions.", "source": "evidence"},
+  {"what": "The market–model gap on Opus", "why": "It reached +0.50 on 12-19, the largest on record. Whichever way it resolves, it gets a post-mortem.", "source": "evidence"}
+ ],
+ "not_useful": "Not useful as tells: deprecation notices (they follow launches), compute coming online (no detectable link to release bursts) and competitor launches (no reliable effect). No first-party artifact has ever appeared before launch day."
+}

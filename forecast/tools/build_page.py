@@ -79,7 +79,15 @@ try:
 except Exception as e:                     # informational: never stop the page
     print(f"interaction watch not shown: {type(e).__name__}: {e}")
     IW = None
-data = dict(forecast=F, backtest=B, registry=R, meta=meta, grades=G, voice=V, voice_tracking=VT, interaction=IW,
+# 2027 outlook (output/outlook_2027.json): static research output, written by hand from research/2027/OUTLOOK.md and
+# refreshed only by hand (WEEKLY_RUNBOOK.md). No run writes it. Optional: the card is hidden when the file is missing.
+olp = os.path.join(ROOT, "output/outlook_2027.json")
+try:
+    OL = json.load(open(olp)) if os.path.exists(olp) else None
+except Exception as e:                     # informational: never stop the page
+    print(f"2027 outlook not shown: {type(e).__name__}: {e}")
+    OL = None
+data = dict(forecast=F, backtest=B, registry=R, meta=meta, grades=G, voice=V, voice_tracking=VT, interaction=IW, outlook=OL,
             overlays=OVS or {}, overlays_source=OV_SRC, overlay_scores=OV_SCORES)
 blob = json.dumps(data, default=str, separators=(",", ":")).replace("</", "<\\/")
 tpl = open(os.path.join(ROOT, "page_template.html")).read()
