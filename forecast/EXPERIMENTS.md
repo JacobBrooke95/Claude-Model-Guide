@@ -150,7 +150,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Pass rule.** Rule 4 (holdout all-family 30-day Brier better by ≥ 0.004, more blocks better than worse), with rules 2 and 5 as printed by the tool. Adoption, if any, is provisional (rule 4).
 - **Known limits, stated before looking.** The false rows exclude missed dated calls (E10), so the true rate for the soft class is higher than 0.006. A lower floor also amplifies the false A-grade client rows of 2026 (`sonnet-4-8`, Numbat), so the holdout can get worse; that is what the test is for. The tuning period is blind to it (rule 4's reason). If it fails, no other floor is tried without a prospective false-alarm count from `sweep_log.csv`.
 
-### E16. Existence term with case-count shrinkage, k = 3 (reopens E2) — `needs code` (pre-registered 2026-12-21, before any run)
+### E16. Existence term with case-count shrinkage, k = 3 (reopens E2) — `passed` 2026-12-21 (see log; adoption recorded there; pre-registered the same day before the run)
 - **Relation to the log.** A retry of E2 (`sig_exist`, rejected 2026-11-13). E2 passed selection (holdout all-family 30-day −0.0079, 6 blocks better / 4 worse) and every holdout and forward check, and failed tuning 90-day no-harm (+0.0207). At a 2024-07-15 origin the term fired on the never-shipped "Claude 3.5 Opus" first-party line with q = 0.64 from one resolved case. E2's log states the reopen condition: "a q that is shrunk toward zero until a stated number of cases has resolved, the number fixed for a reason other than this result". This entry is that mechanism and changes nothing else in E2. What is new is the mechanism (q × n/(n + k)), not data. Stated honestly: k was chosen after E2's table was seen; its value is borrowed from the engine, not fitted, and no score was computed for it.
 - **Hypothesis.** E2's existence component helps where many mapped sightings have resolved (2026). Shrinking q by n/(n + k) keeps that gain and removes the harm where q rests on one or two cases.
 - **Mechanism (stated before the run).** q is an estimated hit rate. With n resolved cases, (hits + 0.5)/(n + 1) cannot tell "this rule works" from "one lucky case" at n = 1. Shrinking toward zero (no existence effect) by n/(n + k) gives the term weight in proportion to the evidence behind it. D3b supports the premise: 91% of 22 releases had their first A/B signal within 75 days.
@@ -239,6 +239,29 @@ Added 2026-11-10 at Jacob's request. None of these can be backtested: the event 
 Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives in `engine/params.py`; it is data and may belong in `data/`). Left for Jacob; it would move a file the page builder does not read, so nothing depends on it.
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
+
+### 2026-12-21 — E16. Existence term with q shrunk by n/(n + 3) (`sig_exist`, `sig_exist_k`; reopens E2) — `passed`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): E2's existence term unchanged (75-day window, grade A/B infra/client sightings, q = 0.85 × (hits + 0.5)/(n + 1)) with q multiplied by n/(n + k), k = 3, the signal layer's existing shrinkage weight; the mechanism E2's log named as its reopen condition. One value; metric: holdout all-family 30-day Brier (rule 4); pass rule: rules 2, 4 and 5 as printed. One run, against the v3e live configuration. The default-off proof held: with `sig_exist_k` = 0 (and `sig_exist` off) the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config keys; overlay self-test and `build-site-data.py --check` passed.
+Command: `python3 tools/experiment.py --name E16-exist-shrunk --set sig_exist=True --set sig_exist_k=3 --layer signal`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0334 | 0.0336 | +0.0002 | 2 / 2 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1234 | 0.1250 | +0.0016 | 3 / 1 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2634 | 0.2673 | +0.0040 | 3 / 1 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0334 / 0.1234 / 0.2634 | 0.0336 / 0.1250 / 0.2673 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0528 | 0.0530 | +0.0002 | 4 / 5 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1816 | 0.1780 | -0.0036 | 6 / 3 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1884 | 0.1812 | -0.0073 | 8 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0588 | 0.0560 | -0.0028 | 2 / 2 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.2107 | 0.1852 | -0.0255 | 3 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2373 | 0.2187 | -0.0186 | 2 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0540 | 0.0536 | -0.0004 | 5 / 6 |
+| lock | all five | 30 d | 241 | 15 | 0.1868 | 0.1793 | -0.0075 | 7 / 3 |
+| lock | all five | 90 d | 201 | 13 | 0.1950 | 0.1862 | -0.0088 | 8 / 0 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0305 | 0.0156 | -0.0149 | |
+
+Verdict: PASS, on all eleven checks. Selection: holdout all-family 30-day better by 0.0075 (7 blocks better, 3 worse). The check that sank E2 now passes with little room: tuning 90-day worse by 0.0040 against a limit of 0.005 (E2: +0.0207), tuning 30-day worse by 0.0016 (not a checked rule for a signal-layer change; E2: +0.0127). Learned: the shrinkage removed about four fifths of E2's tuning-period harm and kept nearly all of its holdout gain (all-family 30-day −0.0075 against E2's −0.0079), which is what the mechanism predicted: the harm came from q resting on one or two cases, the gain from 2025–26 origins where many cases had resolved. The tuning period is still slightly worse, so the term is not free where sightings are sparse and badly mapped. The forward figure (0.0305 → 0.0156) can only veto (rule 5). First in the 2026-12-21 order to pass every rule, so it is adopted as v3f, provisionally (rule 4); see the adoption note below the E20 and E15 entries.
 
 ### 2026-12-21 — E14. False-alarm floor 0.01 → 0.006 per family-day (`sig_lambda_floor`) — `rejected`
 Pre-registered (backlog entry, committed 2026-12-21 before the run): one value, 0.006, the 2026 all-class false-alarm rate (8 `FALSE:` rows first seen in 2026, (8 + 0.5)/1420 family-days); metric: holdout all-family 30-day Brier (rule 4); pass rule: rules 2, 4 and 5 as printed. One run, against the v3e live configuration. The default-off proof held: with the flag at 0.01 the live forecast for origin 2026-12-20 was identical to `output/forecast.json` apart from the new config key; the overlay self-test and `build-site-data.py --check` passed.
