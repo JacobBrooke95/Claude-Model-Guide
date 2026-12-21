@@ -61,7 +61,8 @@ def live_config():
     best = pd.read_csv("output/tuning_v2_ranking.csv").config.iloc[0]
     err, trend, w, hl = best.split("|")
     base = Config(err=err, trend=trend, w_wave=float(w[1:]), half_life=None if hl == "hlNone" else float(hl[2:]))
-    return replace(base, signals=True, absence=False, w_ewma=0.3, n_seeds=1, sig_recent=True, same_day=False)
+    return replace(base, signals=True, absence=False, w_ewma=0.3, n_seeds=1, sig_recent=True, same_day=False,
+                   sig_exist=True, sig_exist_k=3.0)   # v3f (E16, 2026-12-21)
 
 
 def parse_sets(sets):

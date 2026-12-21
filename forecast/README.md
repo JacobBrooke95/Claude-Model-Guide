@@ -101,6 +101,16 @@ Each change was checked on the full backtest (one chain per origin) before adopt
 
 Approved by Jacob. US federal election day (the Tuesday after the first Monday of November, even years) joins Thanksgiving and the year-end freeze as a low-hazard calendar day (×0.25). It's a prior, not a fitted effect. The one relevant case on record is 2024: Claude 3.5 Haiku shipped on Nov 4, the day before the election, and nothing shipped on the day. Before this change the model rated Tue Nov 3, 2026 as Fable's single likeliest day, because Tuesday is Anthropic's most common launch day. Polymarket's daily ladder had already priced Nov 3 well below Nov 4.
 
+## v3f (2026-12-21) — provisional
+
+Adopted through the experiment protocol (`EXPERIMENTS.md`, E16; signal-layer rule 4), not by a ruling from Jacob, so it is **provisional**: it is reverted if the forward scorecard for v3f is worse than v3e's after two further resolved blocks. Jacob can veto it at any time (set `sig_exist` back to False in `live.py` and `tools/experiment.py`, bump the version, log why).
+
+**What changed.** An existence term in the signal layer (`sig_exist=True, sig_exist_k=3`). When a family has a grade A/B infrastructure or client sighting (catalog row, first-party page, client string) less than 75 days old whose target has not shipped, part of its probability, weight q, is placed on the rest of that 75-day window in proportion to the signal-updated forecast. q = 0.85 × (hits + 0.5)/(n + 1) × n/(n + 3), where n counts the sighted targets resolved at the origin and hits those that shipped within 75 days of their first such sighting. Cadence, pooling and the other signal parameters are unchanged.
+
+**Mechanism.** A model that already has catalog rows or partner strings has finished training; it usually ships within weeks, whatever the cadence clock says. The signal layer could only reshape timing against a far-future reference, so seven A/B rows never took Fable 5.2 past 49%. The same term without the n/(n + 3) factor (E2) was rejected on 2026-11-13: at a 2024 origin it fired on the never-shipped "Claude 3.5 Opus" line with q resting on one resolved case. The shrinkage weight 3 is the one the signal layer already uses for class lead times; at n = 1 it cuts q to a quarter, and with the 23 cases resolved by late 2026 it keeps 0.88 of it.
+
+**Numbers** (one chain per origin, against v3e): holdout all-family 30-day Brier 0.1868 → 0.1793 (7 blocks better, 3 worse); Fable/Mythos 30-day 0.2107 → 0.1852; Opus/Sonnet/Haiku 30-day 0.1816 → 0.1780 and 90-day 0.1884 → 0.1812. The tuning period got slightly worse: 30-day 0.1234 → 0.1250 and 90-day 0.2634 → 0.2673, inside the 0.005 no-harm limit (E2 had +0.0207). Forward snapshots 0.0305 → 0.0156, a check that can only veto. At origin 2026-12-20 the term applies to Opus (first-party post of 12-18) and Sonnet (client string of 12-04), q = 0.67 for both; recomputed with the v3f configuration without writing a snapshot, Opus by Dec 31 goes 0.219 → 0.234 and by Jan 31 0.698 → 0.762, Sonnet 0.098 → 0.120 and 0.478 → 0.613; the other families do not move. The first forecast under v3f is the next daily run's; earlier snapshots stay as they were made and are graded as v3e.
+
 ## Results (post-review, Opus/Sonnet/Haiku questions)
 
 | | 30-day Brier, full | 30-day, holdout | 90-day, full | 90-day, holdout |
