@@ -32,11 +32,11 @@ BASE = Config(err=err, trend=trend, w_wave=float(w[1:]), half_life=None if hl ==
 # final = v2 cadence + signals (no absence term) pooled 70/30 with the repo's EWMA; no competitor term
 # v3d (2026-11-01, Jacob-approved): the signal clock runs from the most recent A/B
 # sighting per class, and live runs count sightings first seen on the run date
-# v3f (2026-12-21, E16, provisional under EXPERIMENTS.md rule 4): existence term for a family with a
+# v3f (2026-12-21, E16; made permanent by Jacob 2026-12-21, rule-4 revert waived): existence term for a family with a
 # grade A/B infra/client sighting under 75 days old, its weight q shrunk by n/(n + 3)
 FULL = replace(BASE, signals=True, absence=False, w_ewma=0.3, n_seeds=4, sig_recent=True, same_day=True,
                sig_exist=True, sig_exist_k=3.0)
-MODEL_VERSION = "v3f"  # v3e + existence term with case-count shrinkage (E16, 2026-12-21, provisional)
+MODEL_VERSION = "v3f"  # v3e + existence term with case-count shrinkage (E16, 2026-12-21, permanent by owner ruling)
 
 variants = {"cadence": replace(BASE, n_seeds=4), "with_signals": FULL}
 res = {}

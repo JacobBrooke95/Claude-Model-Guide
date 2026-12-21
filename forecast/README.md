@@ -101,9 +101,9 @@ Each change was checked on the full backtest (one chain per origin) before adopt
 
 Approved by Jacob. US federal election day (the Tuesday after the first Monday of November, even years) joins Thanksgiving and the year-end freeze as a low-hazard calendar day (×0.25). It's a prior, not a fitted effect. The one relevant case on record is 2024: Claude 3.5 Haiku shipped on Nov 4, the day before the election, and nothing shipped on the day. Before this change the model rated Tue Nov 3, 2026 as Fable's single likeliest day, because Tuesday is Anthropic's most common launch day. Polymarket's daily ladder had already priced Nov 3 well below Nov 4.
 
-## v3f (2026-12-21) — provisional
+## v3f (2026-12-21) — made permanent by Jacob, 2026-12-21
 
-Adopted through the experiment protocol (`EXPERIMENTS.md`, E16; signal-layer rule 4), not by a ruling from Jacob, so it is **provisional**: it is reverted if the forward scorecard for v3f is worse than v3e's after two further resolved blocks. Jacob can veto it at any time (set `sig_exist` back to False in `live.py` and `tools/experiment.py`, bump the version, log why).
+Adopted through the experiment protocol (`EXPERIMENTS.md`, E16; signal-layer rule 4), not by a ruling from Jacob, so it was first marked **provisional** (rule 4). On 2026-12-21 Jacob ruled it permanent: the automatic revert after two resolved blocks no longer applies. The forward scorecard is still kept and reported as usual, and Jacob can still veto it at any time (set `sig_exist` back to False in `live.py` and `tools/experiment.py`, bump the version, log why).
 
 **What changed.** An existence term in the signal layer (`sig_exist=True, sig_exist_k=3`). When a family has a grade A/B infrastructure or client sighting (catalog row, first-party page, client string) less than 75 days old whose target has not shipped, part of its probability, weight q, is placed on the rest of that 75-day window in proportion to the signal-updated forecast. q = 0.85 × (hits + 0.5)/(n + 1) × n/(n + 3), where n counts the sighted targets resolved at the origin and hits those that shipped within 75 days of their first such sighting. Cadence, pooling and the other signal parameters are unchanged.
 

@@ -10,7 +10,7 @@ Before starting, read `LEARNINGS.md` and the last few `daily/*.md` notes as well
 
 ## Ground rules
 
-- **Current model: v3f** (v3d adopted 2026-11-01, plus US election day as a low-hazard day on 2026-11-02, both with Jacob's approval; plus the E16 existence term adopted 2026-12-21 through the experiment protocol, **provisional** under rule 4; see README).
+- **Current model: v3f** (v3d adopted 2026-11-01, plus US election day as a low-hazard day on 2026-11-02, both with Jacob's approval; plus the E16 existence term adopted 2026-12-21 through the experiment protocol, made permanent by Jacob on 2026-12-21, so the rule-4 revert does not apply; see README).
 - **The model does not change during a run.** Don't change `engine/`, `live.py`, the config, or the pool weight while producing a forecast. The only route to a model change is the experiment protocol in `DAILY_RUNBOOK.md` §10 and `EXPERIMENTS.md`: one pre-declared variant, tested on the backtest, logged whatever the result, committed separately with a version bump. If something looks wrong with the model, add a backlog entry there and mention it under "Proposed changes" in the summary. Changes to what the headline number means, or to the page, are Jacob's to decide.
 - **Never edit or delete** `history/*.json`, existing rows of `forecast_log.csv`, or past `weekly/*.md` files. Add new ones only.
 - **No fabrication.** Every new release, signal, market price or competitor row needs a URL you actually opened, or a vault path. If a source won't load, say so in the summary and leave the data out.
