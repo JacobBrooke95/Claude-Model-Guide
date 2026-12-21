@@ -884,7 +884,7 @@
         </div>
 
         <div class="footer">
-            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Tue 12•15•26</p>
+            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Mon 12•21•26</p>
             <p>Data sourced from <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic News</a></p>
         </div>
     </div>
@@ -929,7 +929,8 @@
                     { version: 'Claude Opus 4.7', date: '2026-04-16', url: 'https://www.anthropic.com/news/claude-opus-4-7' },
                     { version: 'Claude Opus 4.8', date: '2026-05-28', url: 'https://www.anthropic.com/news/claude-opus-4-8' },
                     { version: 'Claude Opus 5', date: '2026-07-24', url: 'https://www.anthropic.com/news/claude-opus-5' },
-                    { version: 'Claude Opus 5.5', date: '2026-09-22', url: 'https://www.anthropic.com/claude-opus-5-5' }
+                    { version: 'Claude Opus 5.5', date: '2026-09-22', url: 'https://www.anthropic.com/claude-opus-5-5' },
+                    { version: 'Claude Opus 5.6', date: '2026-12-21', url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' }
                 ]
             },
             sonnet: {
@@ -945,7 +946,8 @@
                     { version: 'Claude Sonnet 4.5', date: '2025-09-29', url: 'https://www.anthropic.com/news/claude-sonnet-4-5' },
                     { version: 'Claude Sonnet 4.6', date: '2026-02-17', url: 'https://www.anthropic.com/news/claude-sonnet-4-6' },
                     { version: 'Claude Sonnet 5', date: '2026-06-30', url: 'https://www.anthropic.com/news/claude-sonnet-5' },
-                    { version: 'Claude Sonnet 5.5', date: '2026-09-28', url: 'https://www.anthropic.com/claude-sonnet-5-5' }
+                    { version: 'Claude Sonnet 5.5', date: '2026-09-28', url: 'https://www.anthropic.com/claude-sonnet-5-5' },
+                    { version: 'Claude Sonnet 5.6', date: '2026-12-21', url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' }
                 ]
             },
             haiku: {
@@ -1600,7 +1602,7 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'December 15, 2026';
+            lastUpdated.textContent = 'December 21, 2026';
             // The date only. What changed goes in changelog.html, newest entry first
             // (moved off this page on 2026-12-15 at the owner's request).
 
@@ -4851,8 +4853,8 @@
             // >>> generated:pricing from data/models.json by scripts/build-site-data.py. Do not edit here.
             const pricing = [
                 { name: 'Haiku 5.5', family: 'haiku', input: 0.1, output: 0.5, long: { input: 0.5, output: 2.5, over: '100k' }, prev: { model: 'Haiku 4.5', input: 1, output: 5, until: '2026-10-07' } },
-                { name: 'Sonnet 5.5', family: 'sonnet', input: 2, output: 10, prev: { model: 'Sonnet 4.6', input: 3, output: 15, until: '2026-06-30' } },
-                { name: 'Opus 5.5', family: 'opus', input: 4, output: 20, prev: { model: 'Opus 5', input: 5, output: 25, until: '2026-09-22' } },
+                { name: 'Sonnet 5.6', family: 'sonnet', input: 2, output: 10, prev: { model: 'Sonnet 4.6', input: 3, output: 15, until: '2026-06-30' } },
+                { name: 'Opus 5.6', family: 'opus', input: 4, output: 20, prev: { model: 'Opus 5', input: 5, output: 25, until: '2026-09-22' } },
                 { name: 'Fable 5.2', family: 'fable', input: 8, output: 40, prev: { model: 'Fable 5.1', input: 10, output: 50, until: '2026-11-09' } }
             ];
             // <<< generated:pricing
@@ -5055,7 +5057,9 @@
                 { id: 'sonnet55', label: 'Sonnet 5.5', family: 'sonnet', released: '2026-09-28', restricted: false },
                 { id: 'haiku55', label: 'Haiku 5.5', family: 'haiku', released: '2026-10-07', restricted: false },
                 { id: 'fable52', label: 'Fable 5.2', family: 'fable', released: '2026-11-09', restricted: false },
-                { id: 'mythos52', label: 'Mythos 5.2', family: 'mythos', released: '2026-11-09', restricted: true }
+                { id: 'mythos52', label: 'Mythos 5.2', family: 'mythos', released: '2026-11-09', restricted: true },
+                { id: 'opus56', label: 'Opus 5.6', family: 'opus', released: '2026-12-21', restricted: false },
+                { id: 'sonnet56', label: 'Sonnet 5.6', family: 'sonnet', released: '2026-12-21', restricted: false }
             ],
             rows: [
                 { model: 'fable5', board: 'vals-tb21', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-09', value: 80.5, note: 'On the chart\'s first pull of the board, 2026-07-25.' },
@@ -5156,7 +5160,33 @@
                 { model: 'mythos52', board: 'andon-arena', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
                 { model: 'mythos52', board: 'osworld-verified', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
                 { model: 'mythos52', board: 'swebench-com', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
-                { model: 'mythos52', board: 'lmarena', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' }
+                { model: 'mythos52', board: 'lmarena', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
+                { model: 'opus56', board: 'vals-tb21', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'aa-gdpval', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'aa-suite', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'arc-agi-2', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'arc-agi-3', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'scale-rli', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'scale-hle', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'andon-vb2', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'andon-arena', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'forecastbench', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'osworld-verified', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'swebench-com', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'opus56', board: 'lmarena', status: 'uncheckable', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'vals-tb21', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'aa-gdpval', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'aa-suite', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'arc-agi-2', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'arc-agi-3', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'scale-rli', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'scale-hle', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'andon-vb2', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'andon-arena', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'forecastbench', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'osworld-verified', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'swebench-com', status: 'pending', lastChecked: null, note: 'No check recorded yet.' },
+                { model: 'sonnet56', board: 'lmarena', status: 'uncheckable', lastChecked: null, note: 'No check recorded yet.' }
             ]
         };
         // <<< generated:board-coverage

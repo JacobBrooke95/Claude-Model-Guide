@@ -24,6 +24,7 @@ MAP = {
     "Claude Fable 5.1 + Mythos 5.1": ["fable51", "mythos51"], "Claude Opus 5.5": ["opus55"],
     "Claude Sonnet 5.5": ["sonnet55"], "Claude Haiku 5.5": ["haiku55"],
     "Claude Fable 5.2 + Mythos 5.2": ["fable52", "mythos52"],
+    "Claude Opus 5.6": ["opus56"], "Claude Sonnet 5.6": ["sonnet56"],
 }
 # false / open rows → family (None = drop). Timing-only misses whose model
 # shipped soon after (Opus 5 7/16, McAteer) are already in the true rows.
@@ -38,7 +39,11 @@ FALSE_FAM = {
 # "UNRELEASED Fable 5.5 (aka 5.2)" resolved on 2026-11-09 as Claude Fable 5.2 + Mythos 5.2 (see MAP);
 # two of its rows were judged not to point at that release and carry DUPLICATE: / UNMAPPED:
 # ids, which no table here lists, so they are dropped.
-LIVE = {"OPEN: 'Claude Next' routed under Opus 5.5": ["opus"], "UNRELEASED Opus 5.6": ["opus"], "UNRELEASED Sonnet 5.6": ["sonnet"], "UNRELEASED Fable next": ["fable"], "UNRELEASED Haiku next": ["haiku"], "UNRELEASED Haiku 5.6": ["haiku"]}
+# "UNRELEASED Opus 5.6", "UNRELEASED Sonnet 5.6" and "OPEN: 'Claude Next' routed under Opus 5.5" resolved on
+# 2026-12-21 as Claude Opus 5.6 / Claude Sonnet 5.6 (see MAP; the inferred mappings say so in their notes). The
+# one row still carrying "UNRELEASED Opus 5.6" (Cursor nougat-eap, 12-10) was withdrawn by Jacob on 12-11 and
+# stays in RETRACTED, so it never reaches the lookup below.
+LIVE = {"UNRELEASED Fable next": ["fable"], "UNRELEASED Haiku next": ["haiku"], "UNRELEASED Haiku 5.6": ["haiku"]}
 
 
 def code(r):
@@ -57,9 +62,10 @@ dropped = {}
 # AB_REMOVED rule (Jacob, 2026-12-04): a claimed end of an A/B test counts only if it holds
 # for 3+ days or a second, independent account confirms it. These three reversed within a day.
 RETRACTED = {
-    ("UNRELEASED Opus 5.6", "https://x.com/legit_api/status/2126260111437930877", "2026-11-27"),
-    ("UNRELEASED Opus 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
-    ("UNRELEASED Sonnet 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
+    # Keys moved to the shipped release_id on 2026-12-21, when these rows were resolved; still withdrawn.
+    ("Claude Opus 5.6", "https://x.com/legit_api/status/2126260111437930877", "2026-11-27"),
+    ("Claude Opus 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
+    ("Claude Sonnet 5.6", "https://x.com/legit_api/status/2128079930550362297", "2026-12-02"),
     # 2026-12-11, Jacob: withdrawn. claude-nougat-eap was the April Opus 4.7 partner id (LiveBench 4/17, lyra 12-10,
     # chetaslua 12-10) and appeared beside the old fruitcake (Fable 5) id, so it is a stale codename, not an Opus 5.6 artifact.
     ("UNRELEASED Opus 5.6", "https://downloads.cursor.com/production/c46d33c724e6701d300a14fedf90b9b3af416377/linux/x64/deb/amd64/deb/cursor_3.34.8_amd64.deb", "2026-12-10"),
