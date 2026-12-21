@@ -23,6 +23,10 @@ Protocol (EXPERIMENTS.md has the full rules)
               Mythos, and E17-E19 by his ruling) selection is the holdout's Fable/Mythos
               30-day Brier, margin 0.004, more blocks better than worse, and Opus/Sonnet/
               Haiku must also pass rule 2's 30-day limit (0.002) on the tuning period.
+              With `--layer post` (rule 11, Jacob 2026-12-21: cadence changes acting only
+              after the 2025-06-01 change point) selection is the holdout's Opus/Sonnet/
+              Haiku 30-day Brier, margin 0.004, more blocks better than worse; tuning
+              O/S/H 30-day held to 0.002. Provisional, as rule 4.
   no-harm     holdout origins, weekly 2025-07-07 → 2026-10-26, incl. Fable/Mythos.
               Never used to choose a value: the holdout was already seen many
               times (README, "How the configuration was chosen").
@@ -177,6 +181,20 @@ def main(argv):
         r = pick("tune", "opus/sonnet/haiku", 30)
         if r:
             checks.append((f"no-harm (rule 10): tune opus/sonnet/haiku 30-day not worse by > {MAX_HARM}", r["variant"] - r["base"] <= MAX_HARM))
+    elif layer == "post":
+        # rule 11 (Jacob 2026-12-21): cadence changes whose mechanism acts only after the
+        # 2025-06-01 change point, which the tuning period cannot see. Selection on the
+        # holdout's Opus/Sonnet/Haiku 30-day Brier, doubled margin, more blocks better;
+        # tuning O/S/H 30-day held to rule 2; Fable/Mythos held to rule 2 below.
+        t = pick("lock", "opus/sonnet/haiku", 30)
+        if t:
+            checks.append(("selection (rule 11): holdout O/S/H 30-day Brier improves by >= %.3f" % (2 * MIN_GAIN),
+                           t["base"] - t["variant"] >= 2 * MIN_GAIN))
+            checks.append(("selection (rule 11): more holdout O/S/H blocks better than worse",
+                           t["blocks_better"] > t["blocks_worse"]))
+        r = pick("tune", "opus/sonnet/haiku", 30)
+        if r:
+            checks.append((f"no-harm (rule 11): tune opus/sonnet/haiku 30-day not worse by > {MAX_HARM}", r["variant"] - r["base"] <= MAX_HARM))
     else:
         t = pick("tune", "opus/sonnet/haiku", 30)
         if t:
