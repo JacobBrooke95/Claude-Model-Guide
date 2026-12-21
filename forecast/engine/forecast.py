@@ -50,6 +50,7 @@ class Config:
     sig_sd_floor: float = 0.6     # E4: floor on the pooled log-lead standard deviation (and the class shrinkage target)
     refractory: float = 0.0       # E13: zero hazard for floor(frac x shortest same-family gap) days after each family's last release (0 = off)
     sig_lambda_floor: float = 0.01  # E14: floor on each signal class's false-alarm rate, per family-day
+    sig_exist_k: float = 0.0      # E16: shrink the existence term's q by n/(n + k) (0 = E2 as rejected; needs sig_exist)
     seed: int = 0
 
     def key(self):
@@ -224,7 +225,7 @@ def forecast(rel, comp, sig, asof, cfg: Config, cache: FitCache | None = None, e
             upd[f] = SignalModel.update(mod[f][0], mod[f][1], L, Lt)
             info.setdefault("signals", {})[f] = det
             if cfg.sig_exist:
-                ex = sm.existence(f, last)
+                ex = sm.existence(f, last, shrink_k=cfg.sig_exist_k)
                 if ex is not None:
                     keep = np.arange(H) + ex["age"] <= ex["window"]
                     comp_pmf = np.where(keep, upd[f][0], 0.0)

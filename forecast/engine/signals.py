@@ -135,7 +135,7 @@ class SignalModel:
         v = v.assign(_weak=(v.grade.astype(str) == "C").astype(int))
         return v.sort_values(["_weak", "first_seen"], ascending=[True, not self.recent]).drop_duplicates("cls").drop(columns="_weak")
 
-    def existence(self, family, last_release, window=75, discount=0.85):
+    def existence(self, family, last_release, window=75, discount=0.85, shrink_k=0.0):
         """E2 (EXPERIMENTS.md): a family with a grade A/B infra/client sighting has a model that
         exists. Returns the age of its earliest such live sighting and the share q of resolved
         cases that shipped within `window` days, or None when the term does not apply."""
@@ -159,7 +159,10 @@ class SignalModel:
                 hits += int((g.release_date.iloc[0] - first).days <= window)
             elif first < self.asof - pd.Timedelta(days=window):
                 n += 1
-        return dict(age=age, window=window, q=float(discount * (hits + 0.5) / (n + 1.0)), hits=int(hits), n=int(n),
+        q = discount * (hits + 0.5) / (n + 1.0)
+        if shrink_k > 0:   # E16: shrink toward no effect until cases have resolved
+            q *= n / (n + shrink_k)
+        return dict(age=age, window=window, q=float(q), hits=int(hits), n=int(n),
                     first_seen=str(live.first_seen.min().date()))
 
     def likelihood(self, family, last_release, H, use_absence=True):
