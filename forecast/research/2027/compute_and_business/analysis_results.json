@@ -1,0 +1,736 @@
+{
+ "lag": {
+  "n_models": 22,
+  "n_distinct_cutoffs": 10,
+  "all_median": 123.0,
+  "all_p10": 64.2,
+  "all_p90": 239.8,
+  "first_on_cutoff": [
+   [
+    "Claude 3 Opus/Sonnet",
+    "2023-08",
+    "2024-03-04",
+    186
+   ],
+   [
+    "Claude 3.5 Sonnet",
+    "2024-04",
+    "2024-06-20",
+    51
+   ],
+   [
+    "Claude 3.5 Haiku",
+    "2024-07",
+    "2024-11-04",
+    96
+   ],
+   [
+    "Claude 3.7 Sonnet",
+    "2024-10",
+    "2025-02-24",
+    116
+   ],
+   [
+    "Claude Opus 4 / Sonnet 4",
+    "2025-01",
+    "2025-05-22",
+    111
+   ],
+   [
+    "Claude Haiku 4.5",
+    "2025-02",
+    "2025-10-15",
+    229
+   ],
+   [
+    "Claude Opus 4.5",
+    "2025-05",
+    "2025-11-24",
+    177
+   ],
+   [
+    "Claude Opus 4.7",
+    "2026-01",
+    "2026-04-16",
+    75
+   ],
+   [
+    "Claude Opus 5",
+    "2026-05",
+    "2026-07-24",
+    54
+   ],
+   [
+    "Claude Fable 5.1 / Mythos 5.1",
+    "2026-06",
+    "2026-09-01",
+    63
+   ]
+  ],
+  "first_median": 103.5,
+  "first_min": 51,
+  "first_max": 229,
+  "trend_days_per_year_all": -16.273499080936446,
+  "trend_days_per_year_first": -17.109420799494323,
+  "since_2026_median": 108.0,
+  "since_2026_min": 54,
+  "since_2026_max": 262,
+  "table": [
+   {
+    "model": "Claude 3 Opus/Sonnet",
+    "release": "2024-03-04",
+    "cutoff": "2023-08",
+    "lag_days": 186,
+    "lag_days_training_data": 186
+   },
+   {
+    "model": "Claude 3 Haiku",
+    "release": "2024-03-13",
+    "cutoff": "2023-08",
+    "lag_days": 195,
+    "lag_days_training_data": 195
+   },
+   {
+    "model": "Claude 3.5 Sonnet",
+    "release": "2024-06-20",
+    "cutoff": "2024-04",
+    "lag_days": 51,
+    "lag_days_training_data": 51
+   },
+   {
+    "model": "Claude 3.5 Sonnet (new)",
+    "release": "2024-10-22",
+    "cutoff": "2024-04",
+    "lag_days": 175,
+    "lag_days_training_data": 175
+   },
+   {
+    "model": "Claude 3.5 Haiku",
+    "release": "2024-11-04",
+    "cutoff": "2024-07",
+    "lag_days": 96,
+    "lag_days_training_data": 96
+   },
+   {
+    "model": "Claude 3.7 Sonnet",
+    "release": "2025-02-24",
+    "cutoff": "2024-10",
+    "lag_days": 116,
+    "lag_days_training_data": 86
+   },
+   {
+    "model": "Claude Opus 4 / Sonnet 4",
+    "release": "2025-05-22",
+    "cutoff": "2025-01",
+    "lag_days": 111,
+    "lag_days_training_data": 52
+   },
+   {
+    "model": "Claude Sonnet 4.5",
+    "release": "2025-09-29",
+    "cutoff": "2025-01",
+    "lag_days": 241,
+    "lag_days_training_data": 60
+   },
+   {
+    "model": "Claude Haiku 4.5",
+    "release": "2025-10-15",
+    "cutoff": "2025-02",
+    "lag_days": 229,
+    "lag_days_training_data": 229
+   },
+   {
+    "model": "Claude Opus 4.5",
+    "release": "2025-11-24",
+    "cutoff": "2025-05",
+    "lag_days": 177,
+    "lag_days_training_data": 177
+   },
+   {
+    "model": "Claude Opus 4.6",
+    "release": "2026-02-05",
+    "cutoff": "2025-05",
+    "lag_days": 250,
+    "lag_days_training_data": 250
+   },
+   {
+    "model": "Claude Sonnet 4.6",
+    "release": "2026-02-17",
+    "cutoff": "2025-05",
+    "lag_days": 262,
+    "lag_days_training_data": 262
+   },
+   {
+    "model": "Claude Opus 4.7",
+    "release": "2026-04-16",
+    "cutoff": "2026-01",
+    "lag_days": 75,
+    "lag_days_training_data": 75
+   },
+   {
+    "model": "Claude Opus 4.8",
+    "release": "2026-05-28",
+    "cutoff": "2026-01",
+    "lag_days": 117,
+    "lag_days_training_data": 117
+   },
+   {
+    "model": "Claude Fable 5 / Mythos 5",
+    "release": "2026-06-09",
+    "cutoff": "2026-01",
+    "lag_days": 129,
+    "lag_days_training_data": 129
+   },
+   {
+    "model": "Claude Sonnet 5",
+    "release": "2026-06-30",
+    "cutoff": "2026-01",
+    "lag_days": 150,
+    "lag_days_training_data": 150
+   },
+   {
+    "model": "Claude Opus 5",
+    "release": "2026-07-24",
+    "cutoff": "2026-05",
+    "lag_days": 54,
+    "lag_days_training_data": 54
+   },
+   {
+    "model": "Claude Fable 5.1 / Mythos 5.1",
+    "release": "2026-09-01",
+    "cutoff": "2026-06",
+    "lag_days": 63,
+    "lag_days_training_data": 63
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "release": "2026-09-22",
+    "cutoff": "2026-06",
+    "lag_days": 84,
+    "lag_days_training_data": 84
+   },
+   {
+    "model": "Claude Sonnet 5.5",
+    "release": "2026-09-28",
+    "cutoff": "2026-06",
+    "lag_days": 90,
+    "lag_days_training_data": 90
+   },
+   {
+    "model": "Claude Haiku 5.5",
+    "release": "2026-10-07",
+    "cutoff": "2026-06",
+    "lag_days": 99,
+    "lag_days_training_data": 99
+   },
+   {
+    "model": "Claude Fable 5.2 / Mythos 5.2",
+    "release": "2026-11-09",
+    "cutoff": "2026-06",
+    "lag_days": 132,
+    "lag_days_training_data": 132
+   }
+  ]
+ },
+ "projection_jan2027_pretrain": {
+  "naive_cutoff_plus_firstlag": {
+   "10": "2027-02-22",
+   "50": "2027-04-13",
+   "90": "2027-07-09"
+  },
+  "structural_p10": "2027-07-04",
+  "structural_p50": "2027-08-15",
+  "structural_p90": "2027-10-05",
+  "p_by_2027_06_30": 0.08054,
+  "p_by_2027_09_30": 0.87841,
+  "p_by_2027_12_31": 0.99996
+ },
+ "compute_vs_releases_epoch": {
+  "Anthropic": {
+   "first_capacity_month": "2025-06",
+   "cap_nov2026_h100e": 1387054.0677109652,
+   "releases_in_window": 17,
+   "lagged": {
+    "0": {
+     "rho": -0.054695562435500514,
+     "p_circular": 0.8418,
+     "n_months": 18
+    },
+    "1": {
+     "rho": 0.017543859649122806,
+     "p_circular": 0.9612,
+     "n_months": 18
+    },
+    "2": {
+     "rho": 0.4489164086687306,
+     "p_circular": 0.0372,
+     "n_months": 18
+    },
+    "3": {
+     "rho": 0.43859649122807015,
+     "p_circular": 0.039,
+     "n_months": 18
+    },
+    "4": {
+     "rho": 0.2053663570691434,
+     "p_circular": 0.4114,
+     "n_months": 18
+    },
+    "5": {
+     "rho": -0.1393188854489164,
+     "p_circular": 0.559,
+     "n_months": 18
+    },
+    "6": {
+     "rho": 0.23632610939112486,
+     "p_circular": 0.3052,
+     "n_months": 18
+    }
+   },
+   "lagged_detrended": {
+    "0": {
+     "rho": -0.29205366357069146,
+     "p_circular": 0.165,
+     "n_months": 18
+    },
+    "1": {
+     "rho": 0.13725490196078433,
+     "p_circular": 0.4728,
+     "n_months": 18
+    },
+    "2": {
+     "rho": 0.40144478844169246,
+     "p_circular": 0.0646,
+     "n_months": 18
+    },
+    "3": {
+     "rho": 0.1455108359133127,
+     "p_circular": 0.4702,
+     "n_months": 18
+    },
+    "4": {
+     "rho": 0.04850361197110423,
+     "p_circular": 0.9452,
+     "n_months": 18
+    },
+    "5": {
+     "rho": -0.44685242518059853,
+     "p_circular": 0.0,
+     "n_months": 18
+    },
+    "6": {
+     "rho": -0.12280701754385966,
+     "p_circular": 0.6396,
+     "n_months": 18
+    }
+   },
+   "step": {
+    "n_steps": 4,
+    "step_months": [
+     "2025-12",
+     "2026-03",
+     "2026-06",
+     "2026-10"
+    ],
+    "releases_per_month_after_step": 1.2,
+    "releases_per_month_otherwise": 0.625,
+    "months_in_window": 10,
+    "months_otherwise": 8
+   },
+   "sensitivity_with_speculative_sites": {
+    "cap_nov2026_h100e": 3329547.7393009374,
+    "lagged": {
+     "0": {
+      "rho": -0.04850361197110423,
+      "p_circular": 0.8444,
+      "n_months": 18
+     },
+     "1": {
+      "rho": 0.1867905056759546,
+      "p_circular": 0.5128,
+      "n_months": 18
+     },
+     "2": {
+      "rho": 0.44272445820433437,
+      "p_circular": 0.0496,
+      "n_months": 18
+     },
+     "3": {
+      "rho": 0.5933952528379773,
+      "p_circular": 0.0008,
+      "n_months": 18
+     },
+     "4": {
+      "rho": 0.15376676986584106,
+      "p_circular": 0.5468,
+      "n_months": 18
+     },
+     "5": {
+      "rho": 0.040247678018575844,
+      "p_circular": 0.8752,
+      "n_months": 18
+     },
+     "6": {
+      "rho": -0.15170278637770898,
+      "p_circular": 0.5138,
+      "n_months": 18
+     }
+    },
+    "step": {
+     "n_steps": 3,
+     "step_months": [
+      "2025-12",
+      "2026-03",
+      "2026-06"
+     ],
+     "releases_per_month_after_step": 1.2222222222222223,
+     "releases_per_month_otherwise": 0.6666666666666666,
+     "months_in_window": 9,
+     "months_otherwise": 9
+    }
+   }
+  },
+  "OpenAI": {
+   "first_capacity_month": "2024-01",
+   "cap_nov2026_h100e": 2690951.642748863,
+   "releases_in_window": 32,
+   "lagged": {
+    "0": {
+     "rho": 0.11988795518207283,
+     "p_circular": 0.5132,
+     "n_months": 35
+    },
+    "1": {
+     "rho": 0.1792207792207792,
+     "p_circular": 0.2822,
+     "n_months": 34
+    },
+    "2": {
+     "rho": 0.2647058823529412,
+     "p_circular": 0.0676,
+     "n_months": 33
+    },
+    "3": {
+     "rho": 0.1539589442815249,
+     "p_circular": 0.3016,
+     "n_months": 32
+    },
+    "4": {
+     "rho": 0.17580645161290323,
+     "p_circular": 0.2562,
+     "n_months": 31
+    },
+    "5": {
+     "rho": 0.44293659621801995,
+     "p_circular": 0.0012,
+     "n_months": 30
+    },
+    "6": {
+     "rho": 0.1635467980295566,
+     "p_circular": 0.3324,
+     "n_months": 29
+    }
+   },
+   "lagged_detrended": {
+    "0": {
+     "rho": -0.21484593837535013,
+     "p_circular": 0.121,
+     "n_months": 35
+    },
+    "1": {
+     "rho": -0.13919022154316268,
+     "p_circular": 0.4206,
+     "n_months": 34
+    },
+    "2": {
+     "rho": 0.034090909090909095,
+     "p_circular": 0.9334,
+     "n_months": 33
+    },
+    "3": {
+     "rho": 0.22360703812316712,
+     "p_circular": 0.0616,
+     "n_months": 32
+    },
+    "4": {
+     "rho": 0.2080645161290323,
+     "p_circular": 0.0676,
+     "n_months": 31
+    },
+    "5": {
+     "rho": 0.24849833147942155,
+     "p_circular": 0.0,
+     "n_months": 30
+    },
+    "6": {
+     "rho": -0.12709359605911327,
+     "p_circular": 0.3932,
+     "n_months": 29
+    }
+   },
+   "step": {
+    "n_steps": 5,
+    "step_months": [
+     "2025-01",
+     "2025-09",
+     "2025-10",
+     "2025-12",
+     "2026-04"
+    ],
+    "releases_per_month_after_step": 1.0833333333333333,
+    "releases_per_month_otherwise": 0.8260869565217391,
+    "months_in_window": 12,
+    "months_otherwise": 23
+   }
+  },
+  "xAI": {
+   "first_capacity_month": "2024-08",
+   "cap_nov2026_h100e": 1486963.1126831733,
+   "releases_in_window": 12,
+   "lagged": {
+    "0": {
+     "rho": 0.08045977011494251,
+     "p_circular": 0.6902,
+     "n_months": 28
+    },
+    "1": {
+     "rho": -0.034482758620689655,
+     "p_circular": 0.8734,
+     "n_months": 28
+    },
+    "2": {
+     "rho": -0.20580186097427478,
+     "p_circular": 0.3082,
+     "n_months": 28
+    },
+    "3": {
+     "rho": -0.059660645867542425,
+     "p_circular": 0.7684,
+     "n_months": 28
+    },
+    "4": {
+     "rho": 0.12534209085933223,
+     "p_circular": 0.4942,
+     "n_months": 28
+    },
+    "5": {
+     "rho": 0.37164750957854403,
+     "p_circular": 0.0566,
+     "n_months": 28
+    },
+    "6": {
+     "rho": 0.3360700602079913,
+     "p_circular": 0.0918,
+     "n_months": 28
+    }
+   },
+   "lagged_detrended": {
+    "0": {
+     "rho": -0.15161466885604818,
+     "p_circular": 0.397,
+     "n_months": 28
+    },
+    "1": {
+     "rho": -0.19430760810071154,
+     "p_circular": 0.2646,
+     "n_months": 28
+    },
+    "2": {
+     "rho": -0.2523262178434592,
+     "p_circular": 0.075,
+     "n_months": 28
+    },
+    "3": {
+     "rho": -0.03284072249589491,
+     "p_circular": 0.8976,
+     "n_months": 28
+    },
+    "4": {
+     "rho": 0.10782703886152162,
+     "p_circular": 0.5138,
+     "n_months": 28
+    },
+    "5": {
+     "rho": 0.09031198686371099,
+     "p_circular": 0.6388,
+     "n_months": 28
+    },
+    "6": {
+     "rho": -0.1598248494800219,
+     "p_circular": 0.47,
+     "n_months": 28
+    }
+   },
+   "step": {
+    "n_steps": 6,
+    "step_months": [
+     "2024-09",
+     "2025-02",
+     "2025-07",
+     "2025-10",
+     "2026-04",
+     "2026-06"
+    ],
+    "releases_per_month_after_step": 0.4117647058823529,
+    "releases_per_month_otherwise": 0.45454545454545453,
+    "months_in_window": 17,
+    "months_otherwise": 11
+   }
+  }
+ },
+ "compute_expense_vs_releases_quarterly": {
+  "quarters": [
+   "2025-03-31",
+   "2025-06-30",
+   "2025-09-30",
+   "2025-12-31",
+   "2026-03-31",
+   "2026-06-30",
+   "2026-09-30"
+  ],
+  "compute_usd_m": [
+   944.0,
+   1390.0,
+   2047.0,
+   2945.0,
+   3387.0,
+   5558.0,
+   9863.0
+  ],
+  "release_days": [
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   2.0,
+   5.0,
+   4.0
+  ],
+  "qoq_growth": [
+   0.472,
+   0.473,
+   0.439,
+   0.15,
+   0.641,
+   0.775
+  ],
+  "corr_growth_vs_same_q_releases": 0.6506553745513336,
+  "corr_growth_vs_next_q_releases": -0.4401330958176359,
+  "n": 6
+ },
+ "run_rate_segments": [
+  {
+   "frm": "2025-01-01",
+   "to": "2025-08-31",
+   "multiple": 5.0,
+   "doubling_days": 104.2
+  },
+  {
+   "frm": "2025-08-31",
+   "to": "2025-12-31",
+   "multiple": 1.8,
+   "doubling_days": 143.9
+  },
+  {
+   "frm": "2025-12-31",
+   "to": "2026-02-12",
+   "multiple": 1.56,
+   "doubling_days": 67.5
+  },
+  {
+   "frm": "2026-02-12",
+   "to": "2026-04-06",
+   "multiple": 2.14,
+   "doubling_days": 48.2
+  },
+  {
+   "frm": "2026-04-06",
+   "to": "2026-05-15",
+   "multiple": 1.57,
+   "doubling_days": 60.2
+  },
+  {
+   "frm": "2026-05-15",
+   "to": "2026-09-30",
+   "multiple": 1.51,
+   "doubling_days": 231.9
+  },
+  {
+   "frm": "2026-09-30",
+   "to": "2026-10-31",
+   "multiple": 1.14,
+   "doubling_days": 163.1
+  }
+ ],
+ "gaap_qoq_growth": [
+  1.093,
+  0.756,
+  0.476,
+  1.319,
+  1.442,
+  0.467
+ ],
+ "releases_per_half_year": {
+  "2024H1": {
+   "Google DeepMind": 3,
+   "Mistral AI": 1,
+   "xAI": 1,
+   "OpenAI": 2,
+   "Meta": 1,
+   "DeepSeek": 1,
+   "Anthropic (rows)": 4
+  },
+  "2024H2": {
+   "OpenAI": 6,
+   "Meta": 3,
+   "Mistral AI": 1,
+   "Google DeepMind": 4,
+   "xAI": 1,
+   "DeepSeek": 1,
+   "Anthropic (rows)": 2
+  },
+  "2025H1": {
+   "DeepSeek": 3,
+   "Alibaba": 2,
+   "OpenAI": 5,
+   "Google DeepMind": 4,
+   "xAI": 1,
+   "Meta": 1,
+   "Anthropic (rows)": 3
+  },
+  "2025H2": {
+   "xAI": 4,
+   "Moonshot AI": 2,
+   "Google DeepMind": 4,
+   "OpenAI": 7,
+   "DeepSeek": 3,
+   "Alibaba": 1,
+   "Mistral AI": 1,
+   "Anthropic (rows)": 4
+  },
+  "2026H1": {
+   "Alibaba": 4,
+   "Moonshot AI": 3,
+   "OpenAI": 6,
+   "xAI": 3,
+   "Google DeepMind": 3,
+   "Meta": 1,
+   "DeepSeek": 1,
+   "Anthropic (rows)": 8
+  },
+  "2026H2": {
+   "xAI": 3,
+   "Meta": 8,
+   "OpenAI": 8,
+   "Moonshot AI": 2,
+   "Alibaba": 2,
+   "Google DeepMind": 8,
+   "DeepSeek": 5,
+   "Mistral AI": 1,
+   "Z.ai": 1,
+   "Google": 1,
+   "Mistral": 1,
+   "Anthropic (rows)": 8
+  }
+ }
+}

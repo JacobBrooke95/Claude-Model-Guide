@@ -1,0 +1,82 @@
+{
+ "holiday_any_tier_2023": [],
+ "holiday_any_tier_2024": [
+  [
+   "2024-12-19",
+   "Google DeepMind",
+   "Gemini 2.0 Flash Thinking (experimental)",
+   "reasoning-variant"
+  ],
+  [
+   "2024-12-20",
+   "OpenAI",
+   "o3 (announcement only)",
+   "reasoning-variant"
+  ],
+  [
+   "2024-12-26",
+   "DeepSeek",
+   "DeepSeek-V3",
+   "flagship"
+  ]
+ ],
+ "holiday_any_tier_2025": [
+  [
+   "2025-12-18",
+   "OpenAI",
+   "GPT-5.2-Codex",
+   "coding-variant"
+  ],
+  [
+   "2025-12-22",
+   "Z.ai",
+   "GLM-4.7",
+   "flagship"
+  ]
+ ],
+ "holiday_any_tier_2026": [
+  [
+   "2026-12-18",
+   "Google DeepMind",
+   "Gemini Helium",
+   "mid"
+  ],
+  [
+   "2026-12-18",
+   "Meta",
+   "Muse Glimmer 1.5",
+   "small"
+  ]
+ ],
+ "R1_local_7": [
+  15,
+  11.19,
+  1.34
+ ],
+ "E1_local_7": [
+  1,
+  2.53,
+  0.4
+ ],
+ "R1_local_30": [
+  53,
+  47.8,
+  1.11
+ ],
+ "E1_local_30": [
+  4,
+  10.47,
+  0.38
+ ],
+ "R1_local_60": [
+  104,
+  93.39,
+  1.11
+ ],
+ "E1_local_60": [
+  20,
+  19.48,
+  1.03
+ ],
+ "E1_days31_60_observed": 16
+}

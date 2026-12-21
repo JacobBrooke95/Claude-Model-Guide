@@ -1,0 +1,741 @@
+{
+ "n_corrections": 13,
+ "n_additions": 30,
+ "n_merged": 161,
+ "leaders": 24,
+ "lead_days": {
+  "Meta": 18,
+  "OpenAI": 1097,
+  "Anthropic": 242,
+  "Google DeepMind": 39
+ },
+ "leader_changes_by_year": {
+  "2023": 2,
+  "2024": 7,
+  "2025": 7,
+  "2026": 8
+ },
+ "eci_yearend": {
+  "2023": 121.57,
+  "2024": 141.27,
+  "2025": 157.36,
+  "2026": 174.7
+ },
+ "event_studies": [
+  {
+   "label": "E1 competitor takes Epoch ECI #1 -> Anthropic release (all dates)",
+   "n_events": 17,
+   "n_outcomes": 27,
+   "base_rate_per_30d": 0.588,
+   "windows": {
+    "7": {
+     "observed": 1,
+     "expected": 2.33,
+     "rr": 0.43,
+     "ci95": [
+      0.0,
+      1.29
+     ],
+     "p_perm": 0.348
+    },
+    "30": {
+     "observed": 4,
+     "expected": 9.6,
+     "rr": 0.42,
+     "ci95": [
+      0.0,
+      0.91
+     ],
+     "p_perm": 0.04
+    },
+    "60": {
+     "observed": 20,
+     "expected": 19.01,
+     "rr": 1.05,
+     "ci95": [
+      0.72,
+      1.4
+     ],
+     "p_perm": 0.776
+    }
+   }
+  },
+  {
+   "label": "E2 competitor took_sota=1 -> Anthropic release (all dates)",
+   "n_events": 27,
+   "n_outcomes": 27,
+   "base_rate_per_30d": 0.588,
+   "windows": {
+    "7": {
+     "observed": 5,
+     "expected": 3.7,
+     "rr": 1.35,
+     "ci95": [
+      0.27,
+      2.43
+     ],
+     "p_perm": 0.594
+    },
+    "30": {
+     "observed": 11,
+     "expected": 15.87,
+     "rr": 0.69,
+     "ci95": [
+      0.38,
+      1.07
+     ],
+     "p_perm": 0.216
+    },
+    "60": {
+     "observed": 27,
+     "expected": 31.74,
+     "rr": 0.85,
+     "ci95": [
+      0.6,
+      1.13
+     ],
+     "p_perm": 0.51
+    }
+   }
+  },
+  {
+   "label": "E1ga -> Anthropic GA release dates (secondary)",
+   "n_events": 17,
+   "n_outcomes": 26,
+   "base_rate_per_30d": 0.566,
+   "windows": {
+    "7": {
+     "observed": 1,
+     "expected": 2.25,
+     "rr": 0.45,
+     "ci95": [
+      0.0,
+      1.34
+     ],
+     "p_perm": 0.361
+    },
+    "30": {
+     "observed": 4,
+     "expected": 9.25,
+     "rr": 0.43,
+     "ci95": [
+      0.0,
+      0.97
+     ],
+     "p_perm": 0.054
+    },
+    "60": {
+     "observed": 19,
+     "expected": 18.3,
+     "rr": 1.04,
+     "ci95": [
+      0.69,
+      1.38
+     ],
+     "p_perm": 0.869
+    }
+   }
+  },
+  {
+   "label": "R1 Anthropic release -> competitor flagship (is_major=1)",
+   "n_events": 27,
+   "n_outcomes": 67,
+   "base_rate_per_30d": 1.459,
+   "windows": {
+    "7": {
+     "observed": 15,
+     "expected": 9.19,
+     "rr": 1.63,
+     "ci95": [
+      0.98,
+      2.39
+     ],
+     "p_perm": 0.156
+    },
+    "30": {
+     "observed": 53,
+     "expected": 39.38,
+     "rr": 1.35,
+     "ci95": [
+      0.94,
+      1.75
+     ],
+     "p_perm": 0.139
+    },
+    "60": {
+     "observed": 104,
+     "expected": 77.89,
+     "rr": 1.34,
+     "ci95": [
+      1.12,
+      1.55
+     ],
+     "p_perm": 0.041
+    }
+   }
+  },
+  {
+   "label": "R2 Anthropic takes ECI #1 -> competitor flagship",
+   "n_events": 6,
+   "n_outcomes": 67,
+   "base_rate_per_30d": 1.459,
+   "windows": {
+    "7": {
+     "observed": 2,
+     "expected": 2.04,
+     "rr": 0.98,
+     "ci95": [
+      0.0,
+      1.96
+     ],
+     "p_perm": 0.999
+    },
+    "30": {
+     "observed": 10,
+     "expected": 8.75,
+     "rr": 1.14,
+     "ci95": [
+      0.57,
+      1.6
+     ],
+     "p_perm": 0.769
+    },
+    "60": {
+     "observed": 22,
+     "expected": 16.63,
+     "rr": 1.32,
+     "ci95": [
+      0.94,
+      1.83
+     ],
+     "p_perm": 0.344
+    }
+   }
+  }
+ ],
+ "leadfollow": {
+  "n_competitor_flagships": 67,
+  "competitor_within_1_7d_after_anthropic": 14,
+  "competitor_within_1_7d_before_anthropic": 9,
+  "sign_test_p": 0.405,
+  "same_day": 2,
+  "same_day_perm_mean": 1.32,
+  "same_day_perm_p_ge": 0.374,
+  "same_day_pairs": [
+   "2023-03-14",
+   "2026-02-17"
+  ]
+ },
+ "gaps": {
+  "OpenAI": {
+   "2023": {
+    "n": 1,
+    "median": 237,
+    "min": 237,
+    "max": 237
+   },
+   "2024": {
+    "n": 3,
+    "median": 122,
+    "min": 99,
+    "max": 189
+   },
+   "2025": {
+    "n": 5,
+    "median": 69,
+    "min": 29,
+    "max": 113
+   },
+   "2026": {
+    "n": 4,
+    "median": 77,
+    "min": 49,
+    "max": 84
+   },
+   "n_releases": 14
+  },
+  "Google DeepMind": {
+   "2023": {
+    "n": 1,
+    "median": 210,
+    "min": 210,
+    "max": 210
+   },
+   "2024": {
+    "n": 2,
+    "median": 300,
+    "min": 71,
+    "max": 300
+   },
+   "2025": {
+    "n": 2,
+    "median": 238,
+    "min": 104,
+    "max": 238
+   },
+   "2026": {
+    "n": 3,
+    "median": 93,
+    "min": 28,
+    "max": 223
+   },
+   "n_releases": 9
+  },
+  "xAI": {
+   "2024": {
+    "n": 2,
+    "median": 145,
+    "min": 138,
+    "max": 145
+   },
+   "2025": {
+    "n": 3,
+    "median": 142,
+    "min": 131,
+    "max": 188
+   },
+   "2026": {
+    "n": 5,
+    "median": 59,
+    "min": 35,
+    "max": 92
+   },
+   "n_releases": 11
+  },
+  "Meta": {
+   "2023": {
+    "n": 1,
+    "median": 144,
+    "min": 144,
+    "max": 144
+   },
+   "2024": {
+    "n": 2,
+    "median": 275,
+    "min": 96,
+    "max": 275
+   },
+   "2025": {
+    "n": 1,
+    "median": 256,
+    "min": 256,
+    "max": 256
+   },
+   "2026": {
+    "n": 2,
+    "median": 368,
+    "min": 187,
+    "max": 368
+   },
+   "n_releases": 7
+  },
+  "DeepSeek": {
+   "2024": {
+    "n": 1,
+    "median": 233,
+    "min": 233,
+    "max": 233
+   },
+   "2025": {
+    "n": 3,
+    "median": 102,
+    "min": 25,
+    "max": 213
+   },
+   "2026": {
+    "n": 1,
+    "median": 144,
+    "min": 144,
+    "max": 144
+   },
+   "n_releases": 6
+  },
+  "Alibaba": {
+   "2025": {
+    "n": 2,
+    "median": 129,
+    "min": 91,
+    "max": 129
+   },
+   "2026": {
+    "n": 5,
+    "median": 75,
+    "min": 45,
+    "max": 163
+   },
+   "n_releases": 8
+  },
+  "Moonshot AI": {
+   "2026": {
+    "n": 4,
+    "median": 99,
+    "min": 83,
+    "max": 200
+   },
+   "n_releases": 5
+  },
+  "Mistral AI": {
+   "2024": {
+    "n": 1,
+    "median": 149,
+    "min": 149,
+    "max": 149
+   },
+   "2025": {
+    "n": 1,
+    "median": 496,
+    "min": 496,
+    "max": 496
+   },
+   "2026": {
+    "n": 1,
+    "median": 308,
+    "min": 308,
+    "max": 308
+   },
+   "n_releases": 4
+  },
+  "Z.ai": {
+   "2025": {
+    "n": 1,
+    "median": 83,
+    "min": 83,
+    "max": 83
+   },
+   "2026": {
+    "n": 1,
+    "median": 52,
+    "min": 52,
+    "max": 52
+   },
+   "n_releases": 3
+  },
+  "Anthropic": {
+   "2023": {
+    "n": 2,
+    "median": 133,
+    "min": 119,
+    "max": 133
+   },
+   "2024": {
+    "n": 5,
+    "median": 99,
+    "min": 9,
+    "max": 124
+   },
+   "2025": {
+    "n": 6,
+    "median": 75,
+    "min": 16,
+    "max": 112
+   },
+   "2026": {
+    "n": 13,
+    "median": 21,
+    "min": 6,
+    "max": 73
+   },
+   "n_releases": 27
+  }
+ },
+ "pooled_gaps": {
+  "2023": {
+   "n": 3,
+   "median": 210,
+   "p25": 144,
+   "p75": 237
+  },
+  "2024": {
+   "n": 11,
+   "median": 145,
+   "p25": 99,
+   "p75": 233
+  },
+  "2025": {
+   "n": 18,
+   "median": 108.5,
+   "p25": 83,
+   "p75": 188
+  },
+  "2026": {
+   "n": 26,
+   "median": 83.5,
+   "p25": 52,
+   "p75": 144
+  }
+ },
+ "major_releases_by_year": {
+  "2023": 7,
+  "2024": 13,
+  "2025": 21,
+  "2026": 27
+ },
+ "major_release_days_by_year": {
+  "2023": 7,
+  "2024": 13,
+  "2025": 21,
+  "2026": 27
+ },
+ "holiday": {
+  "2022/2023": {
+   "frontier_releases": 0,
+   "uniform_expectation": 0.2,
+   "list": [],
+   "anthropic": [],
+   "note": ""
+  },
+  "2023/2024": {
+   "frontier_releases": 0,
+   "uniform_expectation": 0.6,
+   "list": [],
+   "anthropic": [],
+   "note": ""
+  },
+  "2024/2025": {
+   "frontier_releases": 2,
+   "uniform_expectation": 1.2,
+   "list": [
+    [
+     "2024-12-20",
+     "OpenAI",
+     "o3 (announcement only)"
+    ],
+    [
+     "2024-12-26",
+     "DeepSeek",
+     "DeepSeek-V3"
+    ]
+   ],
+   "anthropic": [],
+   "note": ""
+  },
+  "2025/2026": {
+   "frontier_releases": 1,
+   "uniform_expectation": 1.6,
+   "list": [
+    [
+     "2025-12-22",
+     "Z.ai",
+     "GLM-4.7"
+    ]
+   ],
+   "anthropic": [],
+   "note": ""
+  },
+  "2026/2027": {
+   "frontier_releases": 0,
+   "uniform_expectation": 1.3,
+   "list": [],
+   "anthropic": [],
+   "note": "partial: window ends 2026-12-21 (today)"
+  }
+ },
+ "conferences": {
+  "Google I/O": {
+   "frontier_release_days_within_pm3d": 3,
+   "expected_uniform": 1.85
+  },
+  "OpenAI DevDay": {
+   "frontier_release_days_within_pm3d": 3,
+   "expected_uniform": 1.85
+  },
+  "NeurIPS (opening day)": {
+   "frontier_release_days_within_pm3d": 3,
+   "expected_uniform": 1.39
+  }
+ },
+ "weekday_frontier_2025_26": {
+  "0": 10,
+  "1": 20,
+  "2": 13,
+  "3": 13,
+  "5": 1,
+  "4": 7,
+  "6": 2
+ },
+ "weekday_anthropic": {
+  "1": 11,
+  "0": 7,
+  "2": 3,
+  "3": 5,
+  "4": 1
+ },
+ "ref2027": {
+  "OpenAI": {
+   "first": "2023-03-14",
+   "n_full": 14,
+   "n_2025_26": 9,
+   "rate_2025_26": 4.57,
+   "pi80_2025_26": [
+    2,
+    7
+   ],
+   "rate_full": 3.71,
+   "pi80_full": [
+    1,
+    6
+   ],
+   "n_2026": 4
+  },
+  "Google DeepMind": {
+   "first": "2023-05-10",
+   "n_full": 9,
+   "n_2025_26": 5,
+   "rate_2025_26": 2.54,
+   "pi80_2025_26": [
+    1,
+    5
+   ],
+   "rate_full": 2.49,
+   "pi80_full": [
+    1,
+    5
+   ],
+   "n_2026": 3
+  },
+  "xAI": {
+   "first": "2023-11-04",
+   "n_full": 11,
+   "n_2025_26": 8,
+   "rate_2025_26": 4.06,
+   "pi80_2025_26": [
+    2,
+    7
+   ],
+   "rate_full": 3.51,
+   "pi80_full": [
+    1,
+    6
+   ],
+   "n_2026": 5
+  },
+  "Meta": {
+   "first": "2023-02-24",
+   "n_full": 7,
+   "n_2025_26": 3,
+   "rate_2025_26": 1.52,
+   "pi80_2025_26": [
+    0,
+    3
+   ],
+   "rate_full": 1.83,
+   "pi80_full": [
+    0,
+    4
+   ],
+   "n_2026": 2
+  },
+  "DeepSeek": {
+   "first": "2024-05-07",
+   "n_full": 6,
+   "n_2025_26": 4,
+   "rate_2025_26": 2.03,
+   "pi80_2025_26": [
+    0,
+    4
+   ],
+   "rate_full": 2.29,
+   "pi80_full": [
+    0,
+    4
+   ],
+   "n_2026": 1
+  },
+  "Alibaba": {
+   "first": "2025-01-28",
+   "n_full": 8,
+   "n_2025_26": 8,
+   "rate_2025_26": 4.06,
+   "pi80_2025_26": [
+    2,
+    7
+   ],
+   "rate_full": 4.22,
+   "pi80_full": [
+    2,
+    7
+   ],
+   "n_2026": 5
+  },
+  "Moonshot AI": {
+   "first": "2025-07-11",
+   "n_full": 5,
+   "n_2025_26": 5,
+   "rate_2025_26": 2.54,
+   "pi80_2025_26": [
+    1,
+    5
+   ],
+   "rate_full": 3.46,
+   "pi80_full": [
+    1,
+    6
+   ],
+   "n_2026": 4
+  },
+  "Mistral AI": {
+   "first": "2024-02-26",
+   "n_full": 4,
+   "n_2025_26": 2,
+   "rate_2025_26": 1.02,
+   "pi80_2025_26": [
+    0,
+    2
+   ],
+   "rate_full": 1.42,
+   "pi80_full": [
+    0,
+    3
+   ],
+   "n_2026": 1
+  },
+  "Z.ai": {
+   "first": "2025-09-30",
+   "n_full": 3,
+   "n_2025_26": 3,
+   "rate_2025_26": 1.52,
+   "pi80_2025_26": [
+    0,
+    3
+   ],
+   "rate_full": 2.45,
+   "pi80_full": [
+    1,
+    5
+   ],
+   "n_2026": 1
+  },
+  "Anthropic (all release dates)": {
+   "first": "2023-03-14",
+   "n_full": 27,
+   "n_2025_26": 19,
+   "rate_2025_26": 9.65,
+   "pi80_2025_26": [
+    6,
+    14
+   ],
+   "rate_full": 7.15,
+   "pi80_full": [
+    4,
+    11
+   ],
+   "n_2026": 13
+  },
+  "Anthropic (opus/fable/mythos/legacy dates)": {
+   "first": "2023-03-14",
+   "n_full": 16,
+   "n_2025_26": 12,
+   "rate_2025_26": 6.09,
+   "pi80_2025_26": [
+    3,
+    9
+   ],
+   "rate_full": 4.24,
+   "pi80_full": [
+    2,
+    7
+   ],
+   "n_2026": 9
+  }
+ }
+}
