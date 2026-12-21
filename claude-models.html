@@ -2134,7 +2134,9 @@
             };
 
             // Chart dimensions
-            const { W, H, pad } = frame(800, 380, { top: 30, right: 25, bottom: 55, left: 55 });
+            // Desktop keeps room on the right for the newest models' labels (Opus 5.6 and Sonnet 5.6
+            // shipped the same day, 0.8 points apart)
+            const { W, H, pad } = frame(800, UI.compact ? 380 : 410, { top: UI.compact ? 30 : 60, right: UI.compact ? 25 : 80, bottom: 55, left: 55 });
             const cw = W - pad.left - pad.right;
             const ch = H - pad.top - pad.bottom;
 
@@ -2238,12 +2240,14 @@
                         svg += `<line x1="${px - 3}" y1="${py + 3}" x2="${px + 3}" y2="${py - 3}" stroke="white" stroke-width="1.5" stroke-linecap="round" />`;
                     }
 
-                    labelItems.push({ px, py, color, name: p.model, value: p.v21 ? `${p.score}% (2.1${p.subset ? ' ' + p.subset : ''})` : `${p.score}%`,
+                    labelItems.push({ px, py, color, name: p.model, value: `${p.score}%`,
+                                      // Fable runs along the top of the cluster: leave the space under it to the others
+                                      prefer: series === 'fable' && !UI.compact ? 'above' : undefined,
                                       tip: p.v21 ? v21Tip : undefined });
                 });
             });
 
-            svg += placeLabels(labelItems, { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch }, lineObstacles(lineSegPoints), lineObstacles(softSegPoints));
+            svg += placeLabels(labelItems, { x: pad.left - 2, y: 4, w: W - pad.left - 4, h: pad.top + ch }, lineObstacles(lineSegPoints), lineObstacles(softSegPoints));
 
             svg += '</svg>';
 
