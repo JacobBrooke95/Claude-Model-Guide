@@ -190,7 +190,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 
 **Which rule for E17 and E18, stated before running.** Rule 10 is written for changes that "by construction act only on Fable and/or Mythos". E19 does. E17 (a second slope shared by all families) and E18 (the shared hierarchical fit) also move Opus, Sonnet and Haiku. Jacob's ruling names E17–E19 for rule 10, so they are judged under it here, with Opus/Sonnet/Haiku held to rule 2 on both periods as rule 10 says. Rule 1 (tuning Opus/Sonnet/Haiku 30-day better by ≥ 0.002) is reported for E17 and E18 for information and is not a pass condition. Whether rule 10 is the right rule for a change that moves every family is Jacob's question (rule 9); any proposal will say so.
 
-### E19. EWMA pool for Fable and Mythos — `ready` (pre-registered 2026-12-21; rule 10)
+### E19. EWMA pool for Fable and Mythos — `passed, held for rule 8` (2026-12-21, see log; proposed to Jacob for 2026-12-28; pre-registered the same day before the run; rule 10)
 - **Relation to the log.** E5 (pool weight 0.3 → 0.5 for Opus/Sonnet/Haiku) was rejected; this keeps 0.3 and extends the pool to the two families that are not pooled at all. A different change, not another weight.
 - **Hypothesis.** Fable and Mythos forecasts rest on two or three gaps each, shrunk toward the slower families (cadence "median gap now" 96–100 d against observed 63–84 d). The EWMA, which `scripts/predict-releases.js` already computes for both, adapts faster.
 - **Mechanism (stated before the run).** The forecast-combination argument that justified the v3 pool. The miss it targets is diagnostics D2a (the Fable median 22–36 days late in every snapshot).
@@ -201,7 +201,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Backtest visibility.** Tuning: none (no Fable or Mythos release), so the tuning rows are identical by construction. Holdout: Fable/Mythos 30-day questions in 8 blocks (43 rows), all from 2026-04 on.
 - **Known limits, stated before looking.** The EWMA for Fable at origins with one Fable release extrapolates from other families; early Fable/Mythos origins are where it is weakest. Eight blocks are few; a 0.004 gain can be one block.
 
-### E17. A second slope after the change point — `ready` (pre-registered 2026-12-21; rule 10 by Jacob's ruling)
+### E17. A second slope after the change point — `rejected` (2026-12-21, see log; pre-registered the same day before the run; rule 10 by Jacob's ruling)
 - **Relation to the log.** Not a re-tune of the 27 stage-1 configs: those chose among `linear`, `changepoint` and `none`; this adds a term for data the tuning period never had (15 same-family gaps ending after 2025-06-01) and a mechanism for it. The README lists the hard-coded change point as a known weakness.
 - **Hypothesis.** Same-family gaps kept shrinking after 2025-06-01 (D7: −0.31 log-units a year, 80% interval −0.61 to −0.16, Opus carrying most of it). The flat post-break level makes the model slow in the regime it now forecasts (holdout calibration intercept +0.74).
 - **Mechanism (stated before the run).** Cadence is still adjusting as the lineup widens and training runs overlap; a level frozen at the change point lags that, and the 0.75-year recency half-life only partly compensates.
@@ -212,7 +212,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Backtest visibility.** Tuning: identical at the 52 origins up to 2025-05-26; the 5 origins of 2025-06-02 → 06-30 differ slightly (only open intervals reach past the break). Holdout: every origin.
 - **Known limits, stated before looking.** The slope is Opus's; Sonnet is flat and Fable/Mythos flat or slightly longer (D7). Rule 10 selects on Fable/Mythos, where the mechanism has the least support, so a selection FAIL is plausible even if the idea helps Opus; the Opus/Sonnet/Haiku holdout rows are reported and act as no-harm only. Extrapolating acceleration can overshoot when a pause intervenes, as now. If it fails, no other prior or break form is run.
 
-### E18. One cadence clock for Fable and Mythos — `ready` (pre-registered 2026-12-21; rule 10 by Jacob's ruling)
+### E18. One cadence clock for Fable and Mythos — `rejected` (2026-12-21, see log; pre-registered the same day before the run; rule 10 by Jacob's ruling)
 - **Hypothesis.** Fable and Mythos enter the hierarchical fit as two families with the same release days (2026-06-09, 09-01, 11-09; Mythos also has Mythos Preview, 2026-04-07). That counts one release process twice, makes τ and σ look more certain and pulls μ₀ toward the Fable/Mythos level for every family.
 - **Mechanism (stated before the run).** Duplicated observations in a partially pooled model inflate the evidence for the shared parameters. The engine's aggregates already treat the two as one clock.
 - **Pre-declared form; no free value.** In `CadenceData`, Fable and Mythos are replaced by one family `fable_mythos` whose history is the union of their release days before the origin (in practice Mythos's history, since every Fable day is also a Mythos day: gaps 63, 84, 69). Both Fable's and Mythos's cadence pmfs are read from it. Fable still has no forecast before its own first release (the engine's per-family rule is unchanged).
@@ -222,7 +222,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Backtest visibility.** Tuning: identical by construction (no Fable or Mythos release before 2026-04-07). Holdout: Fable/Mythos from 2026-04; Opus/Sonnet/Haiku change from 2026-06 on through μ₀, τ, σ.
 - **Known limits, stated before looking.** Fable's forecast becomes Mythos's exactly (they differ today only through signals). Removing Fable's duplicate gaps widens τ and σ, which can make every family's forecast flatter; rule 2's Opus/Sonnet/Haiku rows are the main readout.
 
-### E21. Gate cleared: a first-party "safeguards ready" post raises the gated family's hazard — `ready` (pre-registered 2026-12-21; new signal kind, ruling 5; rule 4)
+### E21. Gate cleared: a first-party "safeguards ready" post raises the gated family's hazard — `rejected` (2026-12-21, see log; pre-registered the same day before the run; new signal kind, ruling 5; rule 4)
 - **Mechanism (stated before the run).** When a release is held on safety work, the held model is finished; a first-party post that the work is done or nearly done (the "far stronger safeguards" Glasswing update of 2026-05-22, the Opus 4.8 post of 2026-05-28: "Mythos-class models ... in the coming weeks") marks the gate opening, and the release follows within weeks (12 and 18 days; first-party research H2: 7–21 days). The cadence clock and the signal layer have no way to say "the gate is open".
 - **Data source.** `data/signal_kinds.csv` (new file, copied from `research/2027/new_signal_kinds_staging.csv`, every row VERIFIED 2026-12-21; `signals.csv` untouched). Kind `GATE_CLEARED`: k04 (2026-05-22) and k05 (2026-05-28), Fable/Mythos, scope `new_model`; k03 (2026-06-30, the Fable 5 redeploy) is scope `restoration` (access to a model that had shipped) and is not used by this term.
 - **The one value: hazard × 5 on forecast days 0–21 after the post**, for each family the post names, while the family has not released since the post (`engine/signal_kinds.py: gate_mult`, applied after the weekday/holiday step and before the signal update, aggregates by survival ratio). 5 is the signal layer's cap, the largest ratio the engine lets one kind of evidence carry (as E20 used it); 21 days is H2's upper end, not fitted. Overlapping windows are not compounded.
@@ -232,7 +232,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Backtest visibility.** Tuning: 0 rows. Holdout: 3 rows (2 used), acting at three origins (2026-05-25, 06-01, 06-08) on Mythos only (Fable has no forecast before 2026-06-09). Forward snapshots: none. Live today: no gate-cleared row exists for any family, so it would change nothing now.
 - **Hindsight, stated before looking.** Both used rows were picked as "precedents" in December 2026 because a release followed them; any holdout gain is that selection, not evidence. Both posts are already live as `FIRST_PARTY_DOC` sightings (s038, s040), so the term also counts the same evidence twice. With three Mythos rows out of 241 all-family 30-day rows, a gain of 0.004 is probably out of reach even if the idea is right; then it fails as written and no other multiplier or window is run. The real test is forward: the first gate-cleared post for the held Opus.
 
-### E22. Holds as a class: a first-party hold lowers the family's hazard until the gate clears — `ready` (pre-registered 2026-12-21; reopens E12 as data plus experiment, ruling 5; rule 4)
+### E22. Holds as a class: a first-party hold lowers the family's hazard until the gate clears — `rejected` (2026-12-21, see log; pre-registered the same day before the run; reopens E12 as data plus experiment, ruling 5; rule 4)
 - **Relation to the log.** E12 was closed on 2026-12-03 when Jacob chose a judgement overlay per delay statement. Ruling 5 asks for holds to be recorded as data and tested. The `opus-pause-2026-12` overlay stays as it is until its 12-31 review (ruling 3) and is not touched; no row for the November pause exists in the new file, so the class and the overlay cannot double count it.
 - **Mechanism (stated before the run).** A first-party statement that a family's release or access is held means a finished model waits; the cadence clock and the sightings keep counting toward a release the company has said it is holding.
 - **Data source.** `data/signal_kinds.csv`, kind `HOLD`: k02 (2026-06-12, the directive suspending access to Fable 5 and Mythos 5), k01 (2026-12-10, "Models 5, 6, and 7 ... have not been publicly released", no family named: inert until Jacob maps it, as `applied_rows_2026-12-21.md` left it). A `GATE_CLEARED` row of any scope ends a hold (k03 ends k02).
@@ -243,7 +243,7 @@ Status values: `ready` (can be run as written), `needs code` (a Config flag has 
 - **Backtest visibility.** Tuning: 0 rows. Holdout: 1 active row (k02), acting at about seven origins (2026-06-15 → 07-27) on Fable and Mythos, which had shipped on 06-09; their cadence hazard in those weeks is already small. Forward snapshots: none (k01 is inert).
 - **Hindsight, stated before looking.** The row was collected after the fact, and its end (06-30) comes from a post that is used only once it was public. Expected result: no effect, so a FAIL for "no improvement". That is not a reason to try another factor; the class needs Anthropic holds with known outcomes (one on file, plus the open November pause).
 
-### E23. Competitor previews: a restricted preview raises Anthropic's hazard for 21 days — `ready` (pre-registered 2026-12-21; new signal kind, ruling 5; rule 4)
+### E23. Competitor previews: a restricted preview raises Anthropic's hazard for 21 days — `rejected` (2026-12-21, see log; pre-registered the same day before the run; new signal kind, ruling 5; rule 4)
 - **Relation to the log.** The competitor term (major21, sota30) was tested in 2026-10 and excluded (γ slightly negative). This is a different event, the preview before a competitor's general release, on new data; it reuses the same estimation machinery and is not a re-tune of those rules.
 - **Mechanism (stated before the run).** A restricted or preview release means the competitor's general release is close (staged preview → GA lags 12, 19, 13, 13 and 5 days). If Anthropic times launches against competitors (first-party finding 10: commercial pressure could shorten a hold), its hazard should rise in the following weeks.
 - **Data source.** `data/signal_kinds.csv`, kind `COMPETITOR_PREVIEW`, the eight staged rows exactly as verified (k07–k14). `competitor_releases.csv` has earlier preview-type rows that were not staged (o1-preview 2024-09-12, Gemini 2.5 Pro Preview 2025-05-06, Llama 4 Behemoth preview); they are not added now, because choosing rows after the staged list was made is selection.
@@ -315,6 +315,151 @@ Added 2026-11-10 at Jacob's request. None of these can be backtested: the event 
 Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives in `engine/params.py`; it is data and may belong in `data/`). Left for Jacob; it would move a file the page builder does not read, so nothing depends on it.
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
+
+### 2026-12-21 — Second batch (rule 10 and the new signal kinds): E19 `passed, held for rule 8`; E17, E18, E21, E22, E23 `rejected`
+Pre-registered and committed before any run (commit "Experiments: pre-register the second 2026-12-21 batch before any run"), run in the declared order E19, E17, E18, E21, E22, E23, each once against the v3f live configuration, none stacked. The default-off proof held for all six flags: the live forecast for origin 2026-12-20 computed in memory with `live.py`'s FULL configuration (four chains, nothing written) was identical to the same computation before the code change (largest difference 0.0 over every target's pmf and tail); overlay self-test and `build-site-data.py --check` passed. E24 (capacity and calendar) was not run (`needs data`). Nothing was adopted: v3f was adopted today, so rule 8 allows no adoption before **2026-12-28**. No live setting, `live.py`, `live_config` or `MODEL_VERSION` was changed.
+
+**Proposed to Jacob (E19, the first and only entry of the batch to pass):** on or after 2026-12-28, and not on a release day or the day after one, set `ewma_fm=True` in `live.py` (`FULL`) and `tools/experiment.py` (`live_config`), `MODEL_VERSION = "v3g"`, a README section v3g, the README layer table's EWMA-pool row ("for all five families"), the `WEEKLY_RUNBOOK.md` current-model line, and the `page_text.json` model label and method text. Provisional in the rule-4 sense (rule 10): reverted if the forward scorecard for v3g is worse than v3f's after two further resolved blocks. If anything else changes the live configuration before then, E19 is re-run against it first. Live effect, computed in memory at origin 2026-12-20 without writing anything: Fable by 2027-01-31 0.403 → 0.464 and by 03-31 0.815 → 0.869, median 2027-02-09 → 02-02; Mythos 0.395 → 0.458 and 0.828 → 0.877, median 02-09 → 02-02; frontier by 2026-12-31 0.273 → 0.290; Opus, Sonnet and Haiku unchanged. Two points for Jacob with the proposal: (1) the EWMA's constants were set knowing the record (README results table, "Old EWMA (in-sample constants)") and the entry was proposed after diagnostics D2a looked at the same holdout misses, so part of the holdout gain may be in-sample; (2) the forward check moved the wrong way (0.0156 → 0.0182, inside the 0.005 veto).
+
+**For Jacob (rule 9), from E17 and E18.** Both were judged under rule 10 by his ruling, although both also move Opus/Sonnet/Haiku. E17's gain is where its mechanism says it should be (Opus/Sonnet/Haiku holdout 30-day −0.0028, 10 blocks better and 5 worse; 90-day −0.0044) and rule 10 does not select on that; rule 1 cannot see it either (tuning 30-day −0.0004). If Jacob wants changes that act through the post-2025 regime judged on the Opus/Sonnet/Haiku holdout, that is a new rule for him to write; E17 would then need a fresh pre-registration and run, not a re-reading of this table.
+
+### 2026-12-21 — E23. Competitor previews: hazard × exp(γ) for 21 days after a restricted preview (`sk_preview`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): the eight staged `COMPETITOR_PREVIEW` rows (k07–k14) as exposure events, window 21 days (the primary competitor rule's), γ estimated at each origin with the competitor term's machinery (N(0, 0.5) prior); metric: holdout all-family 30-day Brier (rule 4; rule 1 reported); rules 2 and 5 as printed. One run, against the v3f live configuration. Parameter check before the run (not a score): γ was −0.01 (2025-06-09), −0.07 (2025-09-08), −0.20 (2026-04-27), −0.26 (2026-06-29), −0.23 (2026-10-05) and −0.21 (2026-12-20), sd 0.38–0.50, with 0, 0, 0, 0, 1 and 2 Anthropic release days inside an exposure window.
+Command: `python3 tools/experiment.py --name E23-competitor-preview --set sk_preview=True --layer signal`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0336 | 0.0336 | -0.0000 | 1 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1250 | 0.1250 | -0.0000 | 1 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2673 | 0.2673 | -0.0000 | 1 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0531 | +0.0002 | 4 / 2 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1742 | 0.1745 | +0.0003 | 1 / 4 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1781 | 0.1781 | +0.0000 | 3 / 1 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0544 | -0.0009 | 5 / 0 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.1842 | 0.1831 | -0.0012 | 4 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2183 | 0.2203 | +0.0020 | 0 / 3 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0533 | -0.0000 | 4 / 2 |
+| lock | all five | 30 d | 241 | 15 | 0.1760 | 0.1761 | +0.0001 | 3 / 2 |
+| lock | all five | 90 d | 201 | 13 | 0.1835 | 0.1837 | +0.0003 | 0 / 4 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0156 | 0.0152 | -0.0005 | |
+
+Verdict: FAIL, on one check of eleven. Selection: holdout all-family 30-day worse by 0.0001 where an improvement of 0.004 was needed (3 blocks better, 2 worse); rule 1 for information: tuning 30-day −0.0000. Every no-harm check passed. Learned: Anthropic rarely shipped in the three weeks after a staged competitor preview (two release days in eight windows: Sonnet 5 four days after the 2026-06-26 preview, Haiku 5.5 seven days after the 09-30 one; none before 2026-06-30), fewer than its base rate over the exposed family-days, so γ came out negative and near its prior, the same direction as the excluded competitor term; the term moves scores by under 0.001 anywhere. No sign that previews lead Anthropic launches. Not adopted; no other window is run. The rows stay as data (with the caveat that the list is incomplete and was assembled knowing Anthropic's dates).
+
+### 2026-12-21 — E22. Holds as a class: hazard × 0.66 until the gate clears, 30-day fade (`sk_hold`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): `HOLD` rows in `data/signal_kinds.csv` multiply the named family's hazard by 0.66 (the `opus-pause-2026-12` overlay's factor) from the statement to the first gate-cleared row public at the origin, or 30 days, then back to 1 over 30 days; k01 (2026-12-10, no family named) inert; metric: holdout all-family 30-day Brier (rule 4); rules 2 and 5 as printed. One run, against the v3f live configuration. The overlay was not touched. Parameter check before the run: the term acts at seven origins, 2026-06-15 → 07-27, on Fable and Mythos (k02, ended by k03 once 06-30 was public).
+Command: `python3 tools/experiment.py --name E22-hold-class --set sk_hold=True --layer signal`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0336 | 0.0336 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1250 | 0.1250 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2673 | 0.2673 | +0.0000 | 0 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0529 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1742 | 0.1742 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1781 | 0.1781 | +0.0000 | 0 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0552 | -0.0001 | 3 / 0 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.1842 | 0.1820 | -0.0022 | 3 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2183 | 0.2286 | +0.0103 | 0 / 3 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0533 | -0.0000 | 3 / 0 |
+| lock | all five | 30 d | 241 | 15 | 0.1760 | 0.1756 | -0.0004 | 3 / 0 |
+| lock | all five | 90 d | 201 | 13 | 0.1835 | 0.1848 | +0.0014 | 0 / 3 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0156 | 0.0156 | +0.0000 | |
+
+Verdict: FAIL, on two checks of eleven. Selection: holdout all-family 30-day better by 0.0004 against 0.004 (3 blocks better, none worse). No-harm: holdout Fable/Mythos 90-day worse by 0.0103 against a limit of 0.005 (0 / 3 blocks). Learned: the one hold on file was an access suspension three days after Fable 5 and Mythos 5 shipped; holding their hazard down in June and July helped the 30-day questions (no release then) and hurt the 90-day questions that reached Fable 5.1 on 09-01, because the mass it pushed later partly left the 90-day window. One event cannot say anything about a factor. Not adopted; no other factor is run. The overlay stays the way the November pause is handled (rulings 3 and the E12 decision). To reopen: holds with known outcomes (the November pause once it resolves; k01 once Jacob maps it).
+
+### 2026-12-21 — E21. Gate cleared: hazard × 5 for 21 days after a first-party "safeguards ready" post (`sk_gate`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): `GATE_CLEARED` rows of scope `new_model` in `data/signal_kinds.csv` (k04 2026-05-22, k05 2026-05-28) multiply the named family's hazard by 5 (the signal layer's cap) on days 0–21 after the post while the family has not released since; metric: holdout all-family 30-day Brier (rule 4); rules 2 and 5 as printed. One run, against the v3f live configuration. Parameter check before the run: the term acts at exactly the three origins stated (2026-05-25, 06-01, 06-08), on Mythos only.
+Command: `python3 tools/experiment.py --name E21-gate-cleared --set sk_gate=True --layer signal`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0336 | 0.0336 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1250 | 0.1250 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2673 | 0.2673 | +0.0000 | 0 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0529 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1742 | 0.1742 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1781 | 0.1781 | +0.0000 | 0 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0543 | -0.0010 | 1 / 1 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.1842 | 0.1693 | -0.0150 | 2 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2183 | 0.2158 | -0.0025 | 2 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0532 | -0.0002 | 1 / 1 |
+| lock | all five | 30 d | 241 | 15 | 0.1760 | 0.1733 | -0.0027 | 2 / 0 |
+| lock | all five | 90 d | 201 | 13 | 0.1835 | 0.1831 | -0.0003 | 2 / 0 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0156 | 0.0156 | +0.0000 | |
+
+Verdict: FAIL, on one check of eleven. Selection: holdout all-family 30-day better by 0.0027 against the 0.004 needed (2 blocks better, none worse). Every no-harm check passed; the forward figure did not move (no gate-cleared row after the holdout). Learned: where it acts it helps (Fable/Mythos 30-day −0.0150, 2 / 0 blocks), but three Mythos origins cannot carry an all-family margin, as stated before the run. The gain is also the least trustworthy kind: both rows were chosen as precedents because a release followed, and both are already counted as `FIRST_PARTY_DOC` sightings (s038, s040). Not adopted; no other multiplier or window is run. The rows stay as data. What would test it: the first gate-cleared post for the held Opus, read forward (hypothesis H2 of the first-party research: release within 7–21 days of such a post, and not before one).
+
+### 2026-12-21 — E18. One cadence clock for Fable and Mythos (`fm_one_clock`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): Fable and Mythos replaced in the hierarchical fit by one family whose history is the union of their release days, both pmfs read from it; no free value; metric: holdout Fable/Mythos 30-day Brier (rule 10, by Jacob's ruling); rules 2 and 5 as printed. One run, against the v3f live configuration.
+Command: `python3 tools/experiment.py --name E18-fm-one-clock --set fm_one_clock=True --layer fm`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0336 | 0.0336 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1250 | 0.1250 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2673 | 0.2673 | +0.0000 | 0 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0530 | +0.0001 | 4 / 2 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1742 | 0.1736 | -0.0006 | 3 / 2 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1781 | 0.1775 | -0.0006 | 2 / 1 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0567 | +0.0015 | 1 / 5 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.1842 | 0.1763 | -0.0080 | 1 / 4 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2183 | 0.1616 | -0.0566 | 3 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0537 | +0.0003 | 2 / 4 |
+| lock | all five | 30 d | 241 | 15 | 0.1760 | 0.1741 | -0.0019 | 1 / 4 |
+| lock | all five | 90 d | 201 | 13 | 0.1835 | 0.1753 | -0.0081 | 3 / 0 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0156 | 0.0142 | -0.0014 | |
+
+Verdict: FAIL, on one check of twelve. The margin passed (holdout Fable/Mythos 30-day better by 0.0080) but more blocks were worse than better (1 better, 4 worse), so the gain is one block. Every no-harm check passed. Learned: removing Fable's duplicate gaps barely touches the other families (Opus/Sonnet/Haiku holdout within 0.0006 everywhere), so the "duplicates pull μ₀" part of the mechanism is small. For Fable/Mythos it moves mass from the near weeks to later (7-day worse in 5 of 6 blocks that moved, 90-day −0.0566 in 3 of 3), which helps the long questions and hurts most short ones. Not adopted. The duplicate counting is real but not what makes the Fable/Mythos forecast late; E19 addressed that directly. Do not retry another way of merging the two clocks without a new mechanism.
+
+### 2026-12-21 — E17. A second slope after the 2025-06-01 change point (`trend=changepoint2`) — `rejected`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): log-gap = μ_f + β₁·z₁ + β₂·z₂ with the continuous hinge z₂ = (max(start, 2025-06-01) − max(origin, 2025-06-01)) in years, β₂ ~ N(0, 0.4) (the `linear` option's prior), estimated at each origin; metric: holdout Fable/Mythos 30-day Brier (rule 10, by Jacob's ruling; rule 1 reported for information); rules 2 and 5 as printed. One run, against the v3f live configuration. Parameter check before the run (not a score): the posterior median β₂ was −0.01 a year at origin 2026-01-05, −0.25 at 2026-07-06 and −0.37 at 2026-10-26 (D7's pooled post-break slope: −0.31).
+Command: `python3 tools/experiment.py --name E17-changepoint2 --set trend=changepoint2 --layer fm`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0336 | 0.0336 | -0.0000 | 1 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1250 | 0.1246 | -0.0004 | 1 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2673 | 0.2654 | -0.0019 | 1 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1246 / 0.2654 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0528 | -0.0001 | 8 / 8 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1742 | 0.1714 | -0.0028 | 10 / 5 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1781 | 0.1737 | -0.0044 | 7 / 6 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0568 | +0.0015 | 2 / 7 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.1842 | 0.1844 | +0.0002 | 2 / 6 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2183 | 0.1970 | -0.0213 | 4 / 2 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0536 | +0.0002 | 9 / 7 |
+| lock | all five | 30 d | 241 | 15 | 0.1760 | 0.1737 | -0.0023 | 10 / 5 |
+| lock | all five | 90 d | 201 | 13 | 0.1835 | 0.1768 | -0.0067 | 8 / 5 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0156 | 0.0197 | +0.0041 | |
+
+Verdict: FAIL, on both selection checks of twelve. Rule 10: holdout Fable/Mythos 30-day worse by 0.0002 where an improvement of 0.004 was needed (2 blocks better, 6 worse). Every no-harm check passed; the forward figure got worse by 0.0041 (limit 0.005). For information, rule 1 would also have failed (tuning 30-day −0.0004, the five post-break tuning origins only). Learned: the second slope does what D7 said, for the families D7 said: Opus/Sonnet/Haiku holdout 30-day −0.0028 (10 / 5 blocks) and 90-day −0.0044, all-family 30-day −0.0023 (which would also miss rule 4's 0.004). For Fable/Mythos, whose own gaps are flat, it helps only at 90 days (−0.0213) and is slightly worse at 7 and 30 days in most blocks, as stated before the run. Not adopted; no other prior or break form is run. To reopen: a selection rule from Jacob for regime changes that act on every family (see the summary entry), then a fresh pre-registration.
+
+### 2026-12-21 — E19. EWMA pool for Fable and Mythos, weight 0.3 (`ewma_fm`) — `passed, held for rule 8`
+Pre-registered (backlog entry, committed 2026-12-21 before the run): the 30% EWMA pool extended to Fable and Mythos at the live weight, Fable standing for the shared clock in the aggregates; one value (0.3, nothing new chosen); metric: holdout Fable/Mythos 30-day Brier (rule 10); pass rule: rule 10 with rules 2 and 5 as printed. One run, against the v3f live configuration.
+Command: `python3 tools/experiment.py --name E19-ewma-fable-mythos --set ewma_fm=True --layer fm`
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 d | 171 | 6 | 0.0336 | 0.0336 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 30 d | 171 | 6 | 0.1250 | 0.1250 | +0.0000 | 0 / 0 |
+| tune | opus/sonnet/haiku | 90 d | 171 | 6 | 0.2673 | 0.2673 | +0.0000 | 0 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | as above | as above |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0529 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 30 d | 198 | 15 | 0.1742 | 0.1742 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 90 d | 174 | 13 | 0.1781 | 0.1781 | +0.0000 | 0 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0509 | -0.0044 | 5 / 1 |
+| lock | fable/mythos | 30 d | 43 | 8 | 0.1842 | 0.1523 | -0.0320 | 5 / 0 |
+| lock | fable/mythos | 90 d | 27 | 6 | 0.2183 | 0.1726 | -0.0457 | 3 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0525 | -0.0008 | 5 / 1 |
+| lock | all five | 30 d | 241 | 15 | 0.1760 | 0.1703 | -0.0057 | 5 / 0 |
+| lock | all five | 90 d | 201 | 13 | 0.1835 | 0.1773 | -0.0061 | 3 / 0 |
+| forward | primary questions | ≤ 92 d | 139 | 5 | 0.0156 | 0.0182 | +0.0026 | |
+
+Verdict: PASS, on all twelve checks. Selection: holdout Fable/Mythos 30-day better by 0.0320 against the 0.004 needed (5 blocks better, none worse); 7-day −0.0044 (5 / 1) and 90-day −0.0457 (3 / 0) moved the same way. Opus/Sonnet/Haiku are identical on both periods, as they must be by construction. The forward figure got worse by 0.0026 (veto limit 0.005). Learned: the Fable/Mythos cadence is slow because it rests on two or three gaps shrunk toward the slower families, and the EWMA, which reads the same few gaps without that shrinkage, corrects much of the lateness D2a found; the gain is large and in every 30- and 90-day block that moved. Caveats stated with the result: the EWMA's constants are in-sample, the entry was motivated by holdout misses (D2a), and the 8 Fable/Mythos blocks come from four release days. Not adopted today (rule 8); proposed to Jacob for 2026-12-28 (summary entry above).
 
 ### 2026-12-21 — Owner rulings
 Jacob ruled on the items raised by the 2027 research pass. (1) v3f is **permanent**: the rule-4 revert after two resolved blocks is waived for E16; the forward scorecard is still reported and Jacob can still veto. (2) New rule 10: changes acting only on Fable/Mythos (E17–E19) are judged on the holdout Fable/Mythos 30-day Brier, margin 0.004, with Opus/Sonnet/Haiku held to rule 2 on both periods. Rule 8 still holds: v3f was adopted 2026-12-21, so no further adoption before 2026-12-28. (3) The opus-pause-2026-12 overlay stays as it is until its 12-31 review. (4) Proposed data rows in `research/2027/` are to be applied after each source is re-checked. (5) All proposed new signal kinds (gate cleared, holds as a class, competitor previews, capacity/calendar) are to be recorded as data and tested as pre-registered experiments; none carries weight until one passes. (6) A 2027 section is to be added to the forecast page.
