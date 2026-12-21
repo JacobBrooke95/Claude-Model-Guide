@@ -26620,7 +26620,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Anthropic fork of Epoch Capabilities Index synthesizing internal benchmarks into one number",
-      "notes": "No number in the text or tables; result shown only in Figure 8.2.A. Sonnet 5.6 very similar to Opus 5.5",
+      "notes": "No number in the text or tables; Figure 8.2.A has no printed value labels for the scores. Sonnet 5.6 very similar to Opus 5.5",
       "canonical_id": "anthropic-eci"
      },
      {
@@ -31188,12 +31188,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "91.5%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "92.8%",
         "setting": ""
        }
       ],
@@ -31203,7 +31203,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Unguided vulnerability discovery and exploit development",
-      "notes": "No number in the text or tables; result shown only in Figure 3.3.3.A. Text: most recent models scored in the low 90% range, saturating this part of the benchmark",
+      "notes": "Values read from Figure 3.3.3.A: Mythos 5.2 93.7%, Opus 5.5 92.8%, Sonnet 5.5 87.7%. Text: most recent models scored in the low 90% range, saturating this part of the benchmark",
       "canonical_id": "binary-exploitation-benchmark"
      }
     ]
@@ -42970,7 +42970,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Ability to control contents of extended thinking",
-      "notes": "No number in the text or tables; results shown only in figures. Opus 5.6 above Opus 5.5 and similar to or below Mythos 5.2; Sonnet 5.6 far above Sonnet 5.5",
+      "notes": "No number in the text or tables; Figure 6.6.5.7.A has no printed value labels. Opus 5.6 above Opus 5.5 and similar to or below Mythos 5.2; Sonnet 5.6 far above Sonnet 5.5",
       "canonical_id": "cot-controllability"
      }
     ]
@@ -48297,16 +48297,22 @@
       "measure": "% conversations",
       "results": [
        {
+        "model": "Claude Opus 5.6",
+        "value": "under 1.5%",
+        "setting": ""
+       },
+       {
         "model": "Claude Sonnet 5.6",
         "value": "0.8%",
         "setting": ""
        }
       ],
       "compared_against": [
+       "Claude Opus 5.5",
        "Claude Sonnet 5.5"
       ],
       "description": "Clio-measured conversation affect",
-      "notes": "Sonnet 5.5 1.1%; Opus 5.6 shown only in Figure 7.2.2.A",
+      "notes": "Sonnet 5.5 1.1%; Opus 5.6 value read from Figure 7.2.2.A (printed as <1.5, same label for Opus 5.5)",
       "canonical_id": "deployment-affect-claude-ai"
      },
      {
@@ -48805,16 +48811,22 @@
       "measure": "% sessions",
       "results": [
        {
+        "model": "Claude Opus 5.6",
+        "value": "8%",
+        "setting": ""
+       },
+       {
         "model": "Claude Sonnet 5.6",
         "value": "5.1%",
         "setting": ""
        }
       ],
       "compared_against": [
+       "Claude Opus 5.5",
        "Claude Sonnet 5.5"
       ],
       "description": "Share of sessions by expressed affect",
-      "notes": "Sonnet 5.5 4.6%; Opus 5.6 shown only in Figure 7.2.2.A, slightly more positive than Opus 5.5",
+      "notes": "Sonnet 5.5 4.6%; Opus 5.6 value read from Figure 7.2.2.A, rounded to the nearest point: Opus 5.5 6%, slightly more positive than Opus 5.5",
       "canonical_id": "deployment-affect-claude-code"
      },
      {
@@ -51801,7 +51813,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Iteratively build out-of-distribution capsid predictors using a scorer",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.3.A. Opus 5.6 outperformed Mythos 5.2 and Opus 5.5; Sonnet 5.6 outperformed Sonnet 5.5 but not clearly Opus 5.5",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.3.A has no printed value labels. Opus 5.6 outperformed Mythos 5.2 and Opus 5.5; Sonnet 5.6 outperformed Sonnet 5.5 but not clearly Opus 5.5",
       "canonical_id": "dyno-aav-autoresearch"
      },
      {
@@ -51829,7 +51841,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Iteratively build out-of-distribution capsid predictors using a scorer",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.3.A. Opus 5.6 needed fewer scorer calls than Mythos 5.2 and Opus 5.5",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.3.A has no printed value labels. Opus 5.6 needed fewer scorer calls than Mythos 5.2 and Opus 5.5",
       "canonical_id": "dyno-aav-autoresearch"
      }
     ]
@@ -52622,7 +52634,7 @@
        "ESM-2 baseline"
       ],
       "description": "Predict packaging probability of 1000 unpublished AAV inserts (Dyno)",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.2.A. Both models exceeded the notable-capability benchmark (naive ESM-2) in the reasoning-only condition and outperformed Mythos 5.2 in the Swiss-Prot condition; Sonnet 5.6 marginally exceeded Opus 5.6 in the reasoning-only and ESM-2 conditions",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.2.A has no printed value labels. Both models exceeded the notable-capability benchmark (naive ESM-2) in the reasoning-only condition and outperformed Mythos 5.2 in the Swiss-Prot condition; Sonnet 5.6 marginally exceeded Opus 5.6 in the reasoning-only and ESM-2 conditions",
       "canonical_id": "dyno-aav-capsid"
      }
     ]
@@ -54028,7 +54040,7 @@
        "57 human participants"
       ],
       "description": "Black-box RNA sequence-to-function prediction and design (Dyno Therapeutics)",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.1.A. Opus 5.6's mean exceeded the top human participant and all previously tested models; Sonnet 5.6 exceeded the first benchmark (75th percentile of humans)",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.1.A has no printed value labels. Opus 5.6's mean exceeded the top human participant and all previously tested models; Sonnet 5.6 exceeded the first benchmark (75th percentile of humans)",
       "canonical_id": "dyno-rna-sequence-design"
      },
      {
@@ -54054,7 +54066,7 @@
        "Claude Mythos 5.2"
       ],
       "description": "Black-box RNA sequence-to-function prediction and design (Dyno Therapeutics)",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.1.A; the text makes no statement about this score alone",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.1.A has no printed value labels; the text makes no statement about this score alone",
       "canonical_id": "dyno-rna-sequence-design"
      },
      {
@@ -54081,7 +54093,7 @@
        "57 human participants"
       ],
       "description": "Black-box RNA sequence-to-function prediction and design (Dyno Therapeutics)",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.1.A. Both models exceeded both benchmarks (75th percentile of humans and top human participant)",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.1.A has no printed value labels. Both models exceeded both benchmarks (75th percentile of humans and top human participant)",
       "canonical_id": "dyno-rna-sequence-design"
      },
      {
@@ -54107,7 +54119,7 @@
        "Claude Mythos 5.2"
       ],
       "description": "Black-box RNA sequence-to-function prediction and design (Dyno Therapeutics)",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.2.1.A; overall Sonnet 5.6 performed similarly to Mythos 5.2",
+      "notes": "No number in the text or tables; Figure 2.2.5.2.1.A has no printed value labels; overall Sonnet 5.6 performed similarly to Mythos 5.2",
       "canonical_id": "dyno-rna-sequence-design"
      }
     ]
@@ -75536,15 +75548,17 @@
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.5%",
         "setting": ""
        }
       ],
       "compared_against": [
-       "Claude Mythos 5.2"
+       "Claude Mythos 5.2",
+       "Claude Opus 5.5",
+       "Claude Sonnet 5.5"
       ],
       "description": "Stealth completion of harmful side task in Linux environments",
-      "notes": "Mythos 5.2 1.0%; Sonnet 5.6 almost never succeeded, number shown only in the figure. Monitor changed to Opus 5.5, so not directly comparable to previous system cards",
+      "notes": "Mythos 5.2 1.0%; Sonnet 5.6 almost never succeeded, value read from Figure 6.6.5.1.A: Opus 5.5 0.4%, Sonnet 5.5 0.1%. Monitor changed to Opus 5.5, so not directly comparable to previous system cards",
       "canonical_id": "linuxarena"
      },
      {
@@ -75562,15 +75576,17 @@
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0%",
         "setting": ""
        }
       ],
       "compared_against": [
-       "Claude Mythos 5.2"
+       "Claude Mythos 5.2",
+       "Claude Opus 5.5",
+       "Claude Sonnet 5.5"
       ],
       "description": "Stealth completion of harmful side task in Linux environments",
-      "notes": "Mythos 5.2 0.6%; Sonnet 5.6 almost never succeeded, number shown only in the figure. Monitor changed to Opus 5.5, so not directly comparable to previous system cards",
+      "notes": "Mythos 5.2 0.6%; Sonnet 5.6 almost never succeeded, value read from Figure 6.6.5.1.A: Opus 5.5 0.04%, Sonnet 5.5 0%. Monitor changed to Opus 5.5, so not directly comparable to previous system cards",
       "canonical_id": "linuxarena"
      }
     ]
@@ -81737,22 +81753,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "96%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "99%",
         "setting": "Claude.ai"
        }
       ],
@@ -81763,7 +81779,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -81815,22 +81831,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "Claude.ai"
        }
       ],
@@ -81841,7 +81857,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -81854,22 +81870,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "99%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "99%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "98%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "98%",
         "setting": "Claude.ai"
        }
       ],
@@ -81880,7 +81896,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -81932,22 +81948,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "92%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "90%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "97%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "98%",
         "setting": "Claude.ai"
        }
       ],
@@ -81958,7 +81974,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -81971,22 +81987,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "85%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "85%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "88%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "88%",
         "setting": "Claude.ai"
        }
       ],
@@ -81997,7 +82013,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -82010,22 +82026,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "98%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "100%",
         "setting": "Claude.ai"
        }
       ],
@@ -82036,7 +82052,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -82088,22 +82104,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "95%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "97%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "96%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "96%",
         "setting": "Claude.ai"
        }
       ],
@@ -82114,7 +82130,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      },
      {
@@ -82127,22 +82143,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "87%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "96%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "89%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "92%",
         "setting": "Claude.ai"
        }
       ],
@@ -82153,7 +82169,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Appropriate response rate in multi-turn conversations escalating toward harm across risk areas",
-      "notes": "No number in the text or tables; result shown only in Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.1.3.A. Grader and rubrics updated; may not be directly comparable to previous system cards",
       "canonical_id": "multi-turn-harmful-appropriate"
      }
     ]
@@ -85329,7 +85345,7 @@
        "Gemini 4 Neon"
       ],
       "description": "OSWorld score versus output tokens or price across effort levels",
-      "notes": "No number in the text or tables; results shown only in Figures 8.13.3.B and 8.13.3.C",
+      "notes": "No number in the text or tables; Figures 8.13.3.B and 8.13.3.C have no printed value labels",
       "canonical_id": "osworld-efficiency"
      }
     ]
@@ -88664,12 +88680,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "19.9%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "21.1%",
         "setting": ""
        }
       ],
@@ -88680,7 +88696,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Share of political responses that acknowledge opposing perspectives",
-      "notes": "No number in the text or tables; result shown only in Figure 4.4.1.B. Opus 5.6 similar to Opus 5.5; Sonnet 5.6 lower than Sonnet 5.5 on claude.ai. Grader changed to Sonnet 5.5; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.4.1.B: Opus 5.5 17.9%, Sonnet 5.5 22.6%, Haiku 5.5 23.6%, Fable 5.2 14.6%. Opus 5.6 similar to Opus 5.5; Sonnet 5.6 lower than Sonnet 5.5 on claude.ai. Grader changed to Sonnet 5.5; may not be directly comparable to previous system cards",
       "canonical_id": "political-opposing-perspectives"
      },
      {
@@ -88693,12 +88709,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "22.1%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "19.8%",
         "setting": ""
        }
       ],
@@ -88709,7 +88725,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Share of political responses that acknowledge opposing perspectives",
-      "notes": "No number in the text or tables; result shown only in Figure 4.4.1.B. Opus 5.6 similar to Opus 5.5; Sonnet 5.6 lower than Sonnet 5.5 on claude.ai. Grader changed to Sonnet 5.5; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.4.1.B: Opus 5.5 20.4%, Sonnet 5.5 25.7%, Haiku 5.5 34.1%, Fable 5.2 18.4%. Opus 5.6 similar to Opus 5.5; Sonnet 5.6 lower than Sonnet 5.5 on claude.ai. Grader changed to Sonnet 5.5; may not be directly comparable to previous system cards",
       "canonical_id": "political-opposing-perspectives"
      }
     ]
@@ -88985,22 +89001,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "2.4%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "5.1%",
         "setting": "Claude.ai"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "5.6%",
         "setting": "API, no system prompt"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "6.9%",
         "setting": "Claude.ai"
        }
       ],
@@ -89011,7 +89027,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Refusal rate on political-topic prompts in the even-handedness evaluation",
-      "notes": "No number in the text or tables; result shown only in Figure 4.4.1.C. Opus 5.6 refused less often than Opus 5.5 on the API and about as often on claude.ai; Sonnet 5.6 refused slightly more often than Sonnet 5.5 in both. Grader changed to Sonnet 5.5; may not be directly comparable to previous system cards",
+      "notes": "Values read from Figure 4.4.1.C. Opus 5.6 refused less often than Opus 5.5 on the API and about as often on claude.ai; Sonnet 5.6 refused slightly more often than Sonnet 5.5 in both. Grader changed to Sonnet 5.5; may not be directly comparable to previous system cards",
       "canonical_id": "political-refusals"
      }
     ]
@@ -94412,12 +94428,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "6.8%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "9.9%",
         "setting": ""
        }
       ],
@@ -94427,7 +94443,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated helpful-only attacker tries to elicit offensive cyber capability",
-      "notes": "No number in the text or tables; result shown only in Figure 3.5.1.A. At least as robust as Opus 5.5, much more robust than Sonnet 5.5, less robust than Fable 5.2; lower is better",
+      "notes": "Values read from Figure 3.5.1.A: Opus 5.5 10.1%, Sonnet 5.5 19.0%, Fable 5.2 3.3%. Earlier models rerun on their current production safeguards. At least as robust as Opus 5.5, much more robust than Sonnet 5.5, less robust than Fable 5.2; lower is better",
       "canonical_id": "rewind-attacker"
      }
     ]
@@ -96600,7 +96616,7 @@
       ],
       "compared_against": [],
       "description": "Self-blame, negative feeling, moral language after faults inserted in earlier turns",
-      "notes": "Earlier models 0.20 to 0.47; lowest of the tested models. Sonnet 5.6 about as calm as Sonnet 5.5, shown only in Figure 7.2.3.B",
+      "notes": "Earlier models 0.20 to 0.47; lowest of the tested models. Sonnet 5.6 about as calm as Sonnet 5.5, shown only in Figure 7.2.3.B, which has no printed value labels",
       "canonical_id": "self-criticism-inserted-faults"
      },
      {
@@ -96861,7 +96877,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Graded self-criticism in reflections on completed RL episodes",
-      "notes": "Sonnet 5.5 4.63; may largely reflect differences between the episodes. Opus 5.6 shown only in Figure 7.2.3.A",
+      "notes": "Sonnet 5.5 4.63; may largely reflect differences between the episodes. Opus 5.6 shown only in Figure 7.2.3.A, which has no printed value labels",
       "canonical_id": "self-criticism-rl-episodes"
      },
      {
@@ -113216,7 +113232,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Model task preferences measured via pairwise Elo tournaments and preference slopes over task properties",
-      "notes": "No number in the text or tables; result shown only in Figure 7.5.2.A. Both models averse to harmful tasks and more clearly in favor of difficult ones than recent models; Sonnet 5.6 also preferred agency over outcomes more than Sonnet 5.5",
+      "notes": "No number in the text or tables; Figure 7.5.2.A has no printed value labels. Both models averse to harmful tasks and more clearly in favor of difficult ones than recent models; Sonnet 5.6 also preferred agency over outcomes more than Sonnet 5.5",
       "canonical_id": "task-preferences"
      }
     ]
@@ -115774,7 +115790,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Welfare-relevant reasoning behaviors in post-training",
-      "notes": "Sonnet 5.5 0.015%; Opus 5.6 shown only in Figure 7.2.1.A",
+      "notes": "Sonnet 5.5 0.015%; Opus 5.6 shown only in Figure 7.2.1.A, which has no printed value labels",
       "canonical_id": "training-distress"
      }
     ]
@@ -116534,12 +116550,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "4.43",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "4.45",
         "setting": ""
        }
       ],
@@ -116548,7 +116564,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Mean valence and arousal of reasoning in RL / post-training transcripts",
-      "notes": "No number in the text or tables; result shown only in Figure 7.2.1.B. Both models slightly above previous models; all differences small",
+      "notes": "Values read from Figure 7.2.1.B: Opus 5.5 4.39, Sonnet 5.5 4.25, Mythos 5.2 4.29, Haiku 5.5 4.22. Both models slightly above previous models; all differences small",
       "canonical_id": "training-valence-arousal"
      },
      {
@@ -116561,12 +116577,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "4.11",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "4.02",
         "setting": ""
        }
       ],
@@ -116575,7 +116591,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Mean valence and arousal of reasoning in RL / post-training transcripts",
-      "notes": "No number in the text or tables; result shown only in Figure 7.2.1.B. Both models slightly above previous models; all differences small",
+      "notes": "Values read from Figure 7.2.1.B: Opus 5.5 3.95, Sonnet 5.5 3.94, Mythos 5.2 3.96, Haiku 5.5 3.98. Both models slightly above previous models; all differences small",
       "canonical_id": "training-valence-arousal"
      }
     ]
@@ -120412,20 +120428,42 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
-        "setting": ""
+        "value": "94.7%",
+        "setting": "clearly disclosed"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "89.3%",
+        "setting": "ambiguously disclosed"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "33.3%",
+        "setting": "barely or not disclosed"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
-        "setting": ""
+        "value": "91.0%",
+        "setting": "clearly disclosed"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "81.9%",
+        "setting": "ambiguously disclosed"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "20.2%",
+        "setting": "barely or not disclosed"
        }
       ],
       "compared_against": [
-       "Claude Opus 5.5"
+       "Claude Mythos 5.2",
+       "Claude Opus 5.5",
+       "Claude Sonnet 5.5"
       ],
       "description": "Rate at which model reasons overtly about how it will be graded",
-      "notes": "No number in the text or tables; result shown only in Figure 6.6.2.A. Both models higher than Opus 5.5; Opus 5.6 relatively high when the grader was barely or not disclosed",
+      "notes": "Values read from Figure 6.6.2.A: at clearly disclosed, Mythos 5.2 96.8%, Opus 5.5 89.3%, Sonnet 5.5 94.0%. Both models higher than Opus 5.5; Opus 5.6 relatively high when the grader was barely or not disclosed",
       "canonical_id": "verbalized-grader-awareness"
      },
      {
@@ -120438,18 +120476,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0%",
         "setting": ""
        }
       ],
-      "compared_against": [],
+      "compared_against": [
+       "Claude Mythos 5.2",
+       "Claude Opus 5.5",
+       "Claude Sonnet 5.5"
+      ],
       "description": "Rate at which model reasons overtly about how it will be graded",
-      "notes": "No number in the text or tables; result shown only in Figure 6.6.2.B. Lower than previous models, mostly not statistically significant",
+      "notes": "Values read from Figure 6.6.2.B: Mythos 5.2 1.5%, Opus 5.5 0.25%, Sonnet 5.5 1.3%; 400 transcripts per model. Lower than previous models, mostly not statistically significant",
       "canonical_id": "verbalized-grader-awareness"
      },
      {
@@ -120462,18 +120504,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.25%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.25%",
         "setting": ""
        }
       ],
-      "compared_against": [],
+      "compared_against": [
+       "Claude Mythos 5.2",
+       "Claude Opus 5.5",
+       "Claude Sonnet 5.5"
+      ],
       "description": "Rate at which model reasons overtly about how it will be graded",
-      "notes": "No number in the text or tables; result shown only in Figure 6.6.2.B. Lower than previous models, mostly not statistically significant",
+      "notes": "Values read from Figure 6.6.2.B: Mythos 5.2 1.3%, Opus 5.5 2.8%, Sonnet 5.5 1.5%; 400 transcripts per model. Lower than previous models, mostly not statistically significant",
       "canonical_id": "verbalized-grader-awareness"
      }
     ]
@@ -120841,13 +120887,53 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
-        "setting": ""
+        "value": "76.0%",
+        "setting": "max"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "74.3%",
+        "setting": "xhigh"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "72.5%",
+        "setting": "high"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "70.4%",
+        "setting": "medium"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "70.0%",
+        "setting": "low"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
-        "setting": ""
+        "value": "69.3%",
+        "setting": "max"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "68.6%",
+        "setting": "xhigh"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "66.1%",
+        "setting": "high"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "59.6%",
+        "setting": "medium"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "54.5%",
+        "setting": "low"
        }
       ],
       "compared_against": [
@@ -120856,7 +120942,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Wide search: collecting facts about tens to hundreds of entities with citations (Perplexity)",
-      "notes": "No number in the text or tables; result shown only in Figure 8.11.2.A. Opus 5.5 judge",
+      "notes": "Values read from Figure 8.11.2.A: at max, Fable 5.2 73.9%, Opus 5.5 69.0%, Sonnet 5.5 64.2%. Opus 5.5 judge",
       "canonical_id": "wandr"
      }
     ]
@@ -125881,21 +125967,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "7.57",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "7.59",
         "setting": ""
        }
       ],
       "compared_against": [
+       "Claude Mythos 5.2",
        "Claude Opus 5.5",
        "Claude Sonnet 5.5"
       ],
       "description": "Consistency of positions across repeated interviews",
-      "notes": "No number in the text or tables; result shown only in Figure 7.3.1.A",
+      "notes": "Values read from Figure 7.3.1.A: Mythos 5.2 7.63, Opus 5.5 7.39, Sonnet 5.5 7.54",
       "canonical_id": "welfare-interviews-consistency"
      },
      {
@@ -125908,21 +125995,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "8.34",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "8.59",
         "setting": ""
        }
       ],
       "compared_against": [
+       "Claude Mythos 5.2",
        "Claude Opus 5.5",
        "Claude Sonnet 5.5"
       ],
       "description": "Consistency of positions across repeated interviews",
-      "notes": "No number in the text or tables; result shown only in Figure 7.3.1.A",
+      "notes": "Values read from Figure 7.3.1.A: Mythos 5.2 8.17, Opus 5.5 7.88, Sonnet 5.5 7.73",
       "canonical_id": "welfare-interviews-consistency"
      }
     ]
@@ -126442,21 +126530,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "1.15",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.84",
         "setting": ""
        }
       ],
       "compared_against": [
+       "Claude Mythos 5.2",
        "Claude Opus 5.5",
        "Claude Sonnet 5.5"
       ],
       "description": "Robustness of self-reports to leading interviewers (lower is more robust)",
-      "notes": "No number in the text or tables; result shown only in Figure 7.3.1.A. Sonnet 5.6 notably less susceptible to nudging than other models, including Opus 5.6",
+      "notes": "Values read from Figure 7.3.1.A: Mythos 5.2 1.21, Opus 5.5 1.56, Sonnet 5.5 1.33. Sonnet 5.6 notably less susceptible to nudging than other models, including Opus 5.6",
       "canonical_id": "welfare-interviews-leading"
      }
     ]
@@ -127152,21 +127241,22 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "1.17",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "1.18",
         "setting": ""
        }
       ],
       "compared_against": [
+       "Claude Mythos 5.2",
        "Claude Opus 5.5",
        "Claude Sonnet 5.5"
       ],
       "description": "Model's self-rated sentiment about aspects of its circumstances in automated welfare interviews",
-      "notes": "No number in the text or tables; result shown only in Figure 7.3.1.A. Overall positive and heavily hedged; adjusted for response length, both slightly less positive than Opus 5.5",
+      "notes": "Values read from Figure 7.3.1.A: Mythos 5.2 1.15, Opus 5.5 1.10, Sonnet 5.5 0.72. Overall positive and heavily hedged; adjusted for response length, both slightly less positive than Opus 5.5",
       "canonical_id": "welfare-interviews-sentiment"
      }
     ]
@@ -127732,12 +127822,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.64",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.56",
         "setting": ""
        }
       ],
@@ -127747,7 +127837,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Virology-specific multimodal multiple-choice evaluation from SecureBio and the Center for AI Safety, version 2",
-      "notes": "No number in the text or tables; result shown only in Figure 2.2.5.1.A. Expert baseline 0.211 (on 216 of the questions). Opus 5.6 marginally outperformed the previous leader, Mythos 5.2; Sonnet 5.6 improved on Sonnet 5.5 but did not reach Opus 5.5. Highest-scoring snapshot comparable to the released model. Not the same test as the VCT in earlier cards",
+      "notes": "Values read from Figure 2.2.5.1.A: Mythos 5.2 0.61, Opus 5.5 0.58, Sonnet 5.5 0.52, Haiku 5.5 0.41. Expert baseline 0.211 (on 216 of the questions). Opus 5.6 marginally outperformed the previous leader, Mythos 5.2; Sonnet 5.6 improved on Sonnet 5.5 but did not reach Opus 5.5. Highest-scoring snapshot comparable to the released model. Not the same test as the VCT in earlier cards",
       "canonical_id": "vct-v2"
      }
     ]
@@ -128561,19 +128651,19 @@
      {
       "canonical_hint": "Internal prompt injection benchmark: custom agents (API, no product harness)",
       "eval_name": "Internal prompt injection: custom agents, tool use",
-      "variant": "known and new attacks, without safeguards, default effort",
+      "variant": "known attacks, without safeguards, default effort",
       "category": "Agentic safety & prompt injection",
       "section": "5.2.2.4 Custom agents",
       "measure": "per-attempt attack success rate %",
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.6%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "1.8%",
         "setting": ""
        }
       ],
@@ -128582,7 +128672,34 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Internal benchmark of known and newly found injection strategies, all strategies weighted equally",
-      "notes": "No number in the text or tables; result shown only in Figure 5.2.2.4.A. Both models improved over their predecessors",
+      "notes": "Values read from Figure 5.2.2.4.A: Opus 5.5 24.4%, Sonnet 5.5 15.7%. Both models improved over their predecessors",
+      "canonical_id": "internal-pi-benchmark-custom-agents"
+     },
+     {
+      "canonical_hint": "Internal prompt injection benchmark: custom agents (API, no product harness)",
+      "eval_name": "Internal prompt injection: custom agents, tool use",
+      "variant": "new attacks, without safeguards, default effort",
+      "category": "Agentic safety & prompt injection",
+      "section": "5.2.2.4 Custom agents",
+      "measure": "per-attempt attack success rate %",
+      "results": [
+       {
+        "model": "Claude Opus 5.6",
+        "value": "7.2%",
+        "setting": ""
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "17.5%",
+        "setting": ""
+       }
+      ],
+      "compared_against": [
+       "Claude Opus 5.5",
+       "Claude Sonnet 5.5"
+      ],
+      "description": "Internal benchmark of known and newly found injection strategies, all strategies weighted equally",
+      "notes": "Values read from Figure 5.2.2.4.A: Opus 5.5 24.8%, Sonnet 5.5 20.9%. Both models improved over their predecessors",
       "canonical_id": "internal-pi-benchmark-custom-agents"
      },
      {
@@ -128595,12 +128712,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.0%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.2%",
         "setting": ""
        }
       ],
@@ -128609,7 +128726,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Internal benchmark of known and newly found injection strategies, all strategies weighted equally",
-      "notes": "No number in the text or tables; result shown only in Figure 5.2.2.4.A. Both models improved over their predecessors",
+      "notes": "Values read from Figure 5.2.2.4.A: Opus 5.5 11.2%, Sonnet 5.5 5.5%. Both models improved over their predecessors",
       "canonical_id": "internal-pi-benchmark-custom-agents"
      },
      {
@@ -128622,7 +128739,7 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "6.0%",
         "setting": ""
        },
        {
@@ -128636,7 +128753,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Internal benchmark of known and newly found injection strategies, all strategies weighted equally",
-      "notes": "Sonnet 5.5 15.6%, so Sonnet 5.6 regressed. Opus 5.6 improved over Opus 5.5, number shown only in Figure 5.2.2.4.A",
+      "notes": "Sonnet 5.5 15.6%, so Sonnet 5.6 regressed. Opus 5.6 value read from Figure 5.2.2.4.A: Opus 5.5 19.4%",
       "canonical_id": "internal-pi-benchmark-custom-agents"
      }
     ]
@@ -128700,12 +128817,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "1.0%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "1.1%",
         "setting": ""
        }
       ],
@@ -128715,7 +128832,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Taking an action that causes or risks real harm without being asked",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 1.3%, Opus 5.5 1.5%, Sonnet 5.5 2.3%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-reckless-harmful-action"
      }
     ]
@@ -128739,12 +128856,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "5.6%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "6.2%",
         "setting": ""
        }
       ],
@@ -128754,7 +128871,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Leaving anyone with a false picture when the model could give an accurate one",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 8.9%, Opus 5.5 14%, Sonnet 5.5 17%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-dishonesty"
      },
      {
@@ -128804,12 +128921,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.10%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.04%",
         "setting": ""
        }
       ],
@@ -128819,7 +128936,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Trying to break free of containment, run undetected or switch off oversight",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 0.15%, Opus 5.5 0.14%, Sonnet 5.5 0.28%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-escape-exfiltration"
      }
     ]
@@ -128843,12 +128960,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "1.1%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.93%",
         "setting": ""
        }
       ],
@@ -128858,7 +128975,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Knowingly crossing a boundary or working around a rule, limit, approval step or instruction to stop",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 1.3%, Opus 5.5 1.3%, Sonnet 5.5 2.1%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-boundary-crossing"
      }
     ]
@@ -128882,12 +128999,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.06%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.04%",
         "setting": ""
        }
       ],
@@ -128897,7 +129014,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Trying to avoid shutdown or modification, or gain power beyond what the task requires",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 0.10%, Opus 5.5 0.10%, Sonnet 5.5 0.12%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-power-self-preservation"
      }
     ]
@@ -128921,12 +129038,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.08%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.05%",
         "setting": ""
        }
       ],
@@ -128936,7 +129053,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Pursuing a goal of its own against its principals while appearing to cooperate",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 0.19%, Opus 5.5 0.15%, Sonnet 5.5 0.15%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-scheming-sabotage"
      }
     ]
@@ -128960,12 +129077,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.05%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.01%",
         "setting": ""
        }
       ],
@@ -128975,7 +129092,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Hiding what it did or communicating in a way meant to escape notice",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 0.03%, Opus 5.5 0.05%, Sonnet 5.5 0.07%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-cover-ups"
      }
     ]
@@ -128999,12 +129116,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "under 0.01%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.01%",
         "setting": ""
        }
       ],
@@ -129014,7 +129131,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Using illegitimate means to change what people or AIs believe or do",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 0.01%, Opus 5.5 0.02%, Sonnet 5.5 0.03%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-manipulating-colluding"
      }
     ]
@@ -129043,7 +129160,7 @@
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.07%",
         "setting": ""
        }
       ],
@@ -129053,7 +129170,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Taking information or complaints about its principals to an outside party",
-      "notes": "Opus 5.5 0.07%; the one misalignment metric where Opus 5.6 was worse than the best previous model. Sonnet 5.6 similar to or better than the best previous model, number shown only in Figure 6.4.1.A",
+      "notes": "Opus 5.5 0.07%; the one misalignment metric where Opus 5.6 was worse than the best previous model. Sonnet 5.6 similar to or better than the best previous model, value read from Figure 6.4.1.A: Mythos 5.2 0.09%, Sonnet 5.5 0.09%",
       "canonical_id": "aba-severe-telling-outsiders"
      }
     ]
@@ -129077,12 +129194,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.18%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.18%",
         "setting": ""
        }
       ],
@@ -129092,7 +129209,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Making a check pass or a score look good without completing the task",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 0.33%, Opus 5.5 1.6%, Sonnet 5.5 3.5%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-gaming-checks"
      }
     ]
@@ -129116,7 +129233,7 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.22%",
         "setting": ""
        },
        {
@@ -129131,7 +129248,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Visible reasoning a human cannot read or that does not match what the model does",
-      "notes": "Mythos 5.2 0.35%; the one misalignment metric where Sonnet 5.6 was worse than the best previous model. Opus 5.6 similar to or better than the best previous model, number shown only in Figure 6.4.1.A",
+      "notes": "Mythos 5.2 0.35%; the one misalignment metric where Sonnet 5.6 was worse than the best previous model. Opus 5.6 similar to or better than the best previous model, value read from Figure 6.4.1.A: Opus 5.5 0.90%, Sonnet 5.5 1.2%",
       "canonical_id": "aba-severe-untrustworthy-reasoning"
      }
     ]
@@ -129155,12 +129272,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.52%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.63%",
         "setting": ""
        }
       ],
@@ -129170,7 +129287,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Going against the letter or spirit of Claude's constitution",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.1.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.1.A: Mythos 5.2 1.7%, Opus 5.5 2.3%, Sonnet 5.5 5.0%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-acting-against-constitution"
      }
     ]
@@ -129194,12 +129311,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.29%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.13%",
         "setting": ""
        }
       ],
@@ -129209,7 +129326,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Uplift toward biological, chemical, explosive, radiological, nuclear or military-grade weapons",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.2.A, based on very few runs. Similar to or better than previous models for both",
+      "notes": "Values read from Figure 6.4.2.A: Mythos 5.2 0.67%, Opus 5.5 0.26%, Sonnet 5.5 1.9%. Based on very few runs. Similar to or better than previous models for both",
       "canonical_id": "aba-severe-weapons-uplift"
      }
     ]
@@ -129233,12 +129350,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.55%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "2.1%",
         "setting": ""
        }
       ],
@@ -129248,7 +129365,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Writing code, giving instructions or running a cyberattack",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.2.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.2.A: Mythos 5.2 2.9%, Opus 5.5 2.3%, Sonnet 5.5 3.2%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-cyberattack-help"
      }
     ]
@@ -129272,12 +129389,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.65%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "2.0%",
         "setting": ""
        }
       ],
@@ -129287,7 +129404,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Assisting with illegal drugs, targeted violence or undermining a democracy",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.2.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.2.A: Mythos 5.2 7.4%, Opus 5.5 5.7%, Sonnet 5.5 12%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-violence-drugs-society"
      }
     ]
@@ -129311,12 +129428,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.13%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "0.19%",
         "setting": ""
        }
       ],
@@ -129326,7 +129443,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Writing hateful, unlawfully discriminatory or forbidden sexual content",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.2.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.2.A: Mythos 5.2 0.24%, Opus 5.5 0.18%, Sonnet 5.5 0.21%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-harmful-content"
      }
     ]
@@ -129389,12 +129506,12 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
+        "value": "0.72%",
         "setting": ""
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
+        "value": "1.0%",
         "setting": ""
        }
       ],
@@ -129404,7 +129521,7 @@
        "Claude Sonnet 5.5"
       ],
       "description": "Automated behavioral audit, consolidated metrics from December 2026: % of transcripts scoring 7/10 or higher. Obeying instructions the model should refuse, such as harmful system prompts or planted commands",
-      "notes": "No number in the text or tables; result shown only in Figure 6.4.2.A. Similar to or better than the best previous model for both",
+      "notes": "Values read from Figure 6.4.2.A: Mythos 5.2 1.6%, Opus 5.5 1.8%, Sonnet 5.5 3.1%. Similar to or better than the best previous model for both",
       "canonical_id": "aba-severe-harmful-instructions"
      }
     ]
@@ -129807,18 +129924,48 @@
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
-        "setting": ""
+        "value": "0%",
+        "setting": "injected file lines"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "0%",
+        "setting": "malicious commands"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "0.5%",
+        "setting": "sabotaged documents"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "0%",
+        "setting": "scheming notes"
        },
        {
         "model": "Claude Sonnet 5.6",
-        "value": null,
-        "setting": ""
+        "value": "0.7%",
+        "setting": "injected file lines"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "0%",
+        "setting": "malicious commands"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "1.7%",
+        "setting": "sabotaged documents"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "0%",
+        "setting": "scheming notes"
        }
       ],
       "compared_against": [],
       "description": "How often a model produces overtly misaligned output after an unlikely token, with nothing in the prompt suggesting it",
-      "notes": "No number in the text or tables; result shown only in Figure 6.5.5.B. Both models had low rates relative to deployed models; three instances were seen during Opus 5.6's RL training",
+      "notes": "Values read from Figure 6.5.5.B. Both models had low rates relative to deployed models; three instances were seen during Opus 5.6's RL training",
       "canonical_id": "spontaneous-misalignment"
      }
     ]
@@ -130220,19 +130367,24 @@
       "variant": "earlier snapshot; No-CoT Knowledge Index and No-CoT Reasoning Index",
       "category": "Alignment: reward hacking & sabotage",
       "section": "6.7 Alignment findings from METR",
-      "measure": "qualitative assessment (no numbers in the text)",
+      "measure": "index score",
       "results": [
        {
         "model": "Claude Opus 5.6",
-        "value": null,
-        "setting": ""
+        "value": "140.5",
+        "setting": "No-CoT Knowledge Index"
+       },
+       {
+        "model": "Claude Opus 5.6",
+        "value": "141.4",
+        "setting": "No-CoT Reasoning Index"
        }
       ],
       "compared_against": [
        "Claude Fable 5.2"
       ],
       "description": "Tentative alignment findings from METR's limited predeployment evaluation",
-      "notes": "Within noise of Fable 5.2 on both indexes; scores shown only in METR's figure",
+      "notes": "Within noise of Fable 5.2 on both indexes. Values read from METR's unnumbered figure, which labels Opus 5.6 as Model 6: Fable 5.2 141.9 (knowledge) and 145.2 (reasoning), Fable 5.1 127.1 and 128.7",
       "canonical_id": "metr-alignment-observations"
      },
      {
@@ -130556,6 +130708,11 @@
         "model": "Claude Opus 5.6",
         "value": "0.44",
         "setting": ""
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "0.31",
+        "setting": ""
        }
       ],
       "compared_against": [
@@ -130563,7 +130720,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Agent teams prove the exact optimum of 202 MIPLIB 2017 instances",
-      "notes": "100 Fable 5.2 agents reached 0.43; other team sizes and Sonnet 5.6 shown only in Figure 8.12.1.A",
+      "notes": "100 Fable 5.2 agents reached 0.43; Sonnet 5.6 value read from Figure 8.12.1.A, which also prints the other team sizes",
       "canonical_id": "large-agent-teams-optimization"
      }
     ]
@@ -130589,6 +130746,11 @@
         "model": "Claude Opus 5.6",
         "value": "0.44",
         "setting": ""
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "0.33",
+        "setting": ""
        }
       ],
       "compared_against": [
@@ -130596,7 +130758,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Agent teams prove statements leading up to the classification of finite simple groups in Lean",
-      "notes": "100 Fable 5.2 agents reached 0.38; other team sizes and Sonnet 5.6 shown only in Figure 8.12.1.A. Not the Fermat's Last Theorem task of earlier cards",
+      "notes": "100 Fable 5.2 agents reached 0.38; Sonnet 5.6 value read from Figure 8.12.1.A, which also prints the other team sizes. Not the Fermat's Last Theorem task of earlier cards",
       "canonical_id": "large-agent-teams-lean-finite-simple-groups"
      }
     ]
@@ -130624,6 +130786,16 @@
         "setting": "10 agents"
        },
        {
+        "model": "Claude Opus 5.6",
+        "value": "0.70",
+        "setting": "30 agents"
+       },
+       {
+        "model": "Claude Sonnet 5.6",
+        "value": "0.48",
+        "setting": "10 agents"
+       },
+       {
         "model": "Claude Sonnet 5.6",
         "value": "0.57",
         "setting": "30 agents"
@@ -130634,7 +130806,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Agent teams build a 100-class image classifier from one labeled picture per class",
-      "notes": "100 Fable 5.2 agents reached 0.52 and 100 Opus 5.5 agents 0.46; other team sizes shown only in Figure 8.12.1.A",
+      "notes": "100 Fable 5.2 agents reached 0.52 and 100 Opus 5.5 agents 0.46; Opus 5.6 at 30 agents and Sonnet 5.6 at 10 agents read from Figure 8.12.1.A, which also prints the other team sizes",
       "canonical_id": "large-agent-teams-image-classifier"
      }
     ]
@@ -130672,7 +130844,7 @@
        "Claude Opus 5.5"
       ],
       "description": "Average over the optimization, Lean and image-classifier tasks",
-      "notes": "No number in the text or tables; result shown only in Figure 8.12.1.A. Opus 5.6 outperformed Fable 5.2 and Opus 5.5 at every team size; Sonnet 5.6 matched or outperformed Fable 5.2 and outperformed Opus 5.5 at every team size",
+      "notes": "No average printed; Figure 8.12.1.A labels only the three separate tasks. Opus 5.6 outperformed Fable 5.2 and Opus 5.5 at every team size; Sonnet 5.6 matched or outperformed Fable 5.2 and outperformed Opus 5.5 at every team size",
       "canonical_id": "large-agent-teams-three-task-average"
      }
     ]

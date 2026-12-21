@@ -26,7 +26,7 @@ Same evaluation, different version (SWE-bench Verified vs Pro, Terminal-Bench 2.
 | [Claude Sonnet 5.5](cards/sonnet5.5.md) ([PDF](https://www.anthropic.com/claude-sonnet-5-5-system-card)) | 2026-09-28 | 257 |
 | [Claude Haiku 5.5](cards/haiku5.5.md) ([PDF](https://www.anthropic.com/claude-haiku-5-5-system-card)) | 2026-10-07 | 263 |
 | [Claude Fable 5.2 & Claude Mythos 5.2](cards/fable5.2-mythos5.2.md) ([PDF](https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card)) | 2026-11-09 | 389 |
-| [Claude Opus 5.6 & Claude Sonnet 5.6](cards/opus5.6-sonnet5.6.md) ([PDF](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)) | 2026-12-21 | 337 |
+| [Claude Opus 5.6 & Claude Sonnet 5.6](cards/opus5.6-sonnet5.6.md) ([PDF](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)) | 2026-12-21 | 338 |
 
 ## Categories
 
