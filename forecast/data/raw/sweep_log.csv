@@ -4718,3 +4718,133 @@ date,source_id,kind,url,status,result,detail
 2026-12-21,probe_opus_5-6_card,probe,https://www.anthropic.com/claude-opus-5-6-system-card,200,changed,"extra sweep: TechCrunch 12-21 report of Opus/Sonnet 5.6; URL now resolves (HTTP 200, https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf): open it"
 2026-12-21,probe_sonnet_5-6_news,probe,https://www.anthropic.com/news/claude-sonnet-5-6,200,changed,"extra sweep: TechCrunch 12-21 report of Opus/Sonnet 5.6; URL now resolves (HTTP 200, https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6): open it"
 2026-12-21,probe_sonnet_5-6_card,probe,https://www.anthropic.com/claude-sonnet-5-6-system-card,200,changed,"extra sweep: TechCrunch 12-21 report of Opus/Sonnet 5.6; URL now resolves (HTTP 200, https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf): open it"
+2026-12-22,anthropic_news,tokens,https://www.anthropic.com/news,200,changed,"added: claude-4, claude-4-cyber, claude-opus-5-6-and-sonnet-5, opus 5.6, sonnet 5.6"
+2026-12-22,docs_release_notes,tokens,https://platform.claude.com/docs/en/release-notes/overview,200,changed,"added: claude-fable-4b, claude-opus-5-6-google-cloud-anthropic, claude-opus-5-6-google-cloud-google; removed: claude-opus-45"
+2026-12-22,docs_models_overview,tokens,https://platform.claude.com/docs/en/about-claude/models/overview,200,nothing,
+2026-12-22,docs_deprecations,tokens,https://platform.claude.com/docs/en/about-claude/model-deprecations,200,changed,removed: claude-sonnet-4-and-clau4a
+2026-12-22,docs_pricing,tokens,https://platform.claude.com/docs/en/about-claude/pricing,200,nothing,
+2026-12-22,support_release_notes,tokens,https://support.claude.com/en/articles/12138966-release-notes,200,changed,"added: claude-opus-5-6, claude-opus-5-6-data-retention, claude-sonnet-5-6, claude-sonnet-5-6-thinking-always-on"
+2026-12-22,page_opus,tokens,https://www.anthropic.com/claude/opus,200,nothing,
+2026-12-22,page_sonnet,tokens,https://www.anthropic.com/claude/sonnet,200,nothing,
+2026-12-22,page_haiku,tokens,https://www.anthropic.com/claude/haiku,200,changed,added: claude-opus-5-6-and-sonnet-5
+2026-12-22,page_fable,tokens,https://www.anthropic.com/claude/fable,200,changed,added: claude-opus-5-6-and-sonnet-5
+2026-12-22,page_mythos,tokens,https://www.anthropic.com/claude/mythos,200,changed,added: claude-opus-5-6-and-sonnet-5
+2026-12-22,anthropic_system_cards,tokens,https://www.anthropic.com/system-cards,200,changed,added: claude-opus-5-6-and-sonnet-5
+2026-12-22,litellm_prices,tokens,https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json,200,changed,"added: claude-opus-5-6, claude-sonnet-5-6, opus 5.6, sonnet 5.6"
+2026-12-22,openrouter_models,tokens,https://openrouter.ai/api/v1/models,200,changed,"added: opus 5.6, sonnet 5.6"
+2026-12-22,npm_claude_code,tokens,https://registry.npmjs.org/@anthropic-ai/claude-code/latest,200,nothing,
+2026-12-22,npm_anthropic_sdk,tokens,https://registry.npmjs.org/@anthropic-ai/sdk/latest,200,nothing,
+2026-12-22,vertex,tokens,https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/claude,200,nothing,
+2026-12-22,bench_artificial_analysis,tokens,https://artificialanalysis.ai/models,200,changed,"added: claude-opus-5-6, claude-sonnet-5-6, opus 5.6, sonnet 5.6; removed: claude-opus-5-5, claude-sonnet-5-5, opus 5.5, sonnet 5.5"
+2026-12-22,testingcatalog_anthropic,tokens,https://www.testingcatalog.com/tag/anthropic/,200,changed,"added: claude-opus-5-6-and-sonnet-5, sonnet 5.6; removed: claude-mythos-5-5-model, mythos 5.5"
+2026-12-22,the_information,headlines,https://www.theinformation.com/feed,200,changed,added: 2026-12-21 | Anthropic Releases Claude Models Whose Safeguards Sparked Backlash | https://www.theinformation.com/briefings/anthropic-releases-claude-models-whose-safeguards-sparked-backlash
+2026-12-22,bedrock_model_cards,tokens,https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md,200,changed,"added: claude-opus-5-6, claude-sonnet-5-6, opus 5.6, sonnet 5.6"
+2026-12-22,azure_foundry_partners,tokens,https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners,200,nothing,
+2026-12-22,sdk_python_models,tokens,https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/model_param.py,200,nothing,
+2026-12-22,sdk_typescript_models,tokens,https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/src/resources/messages/messages.ts,200,nothing,
+2026-12-22,claude_code_changelog,tokens,https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md,200,nothing,
+2026-12-22,git_litellm_prices,git_log,https://github.com/BerriAI/litellm#model_prices_and_context_window.json,200,changed,"added: 2026-12-21 | 014bb32 | feat(cost-map): add Claude Platform on AWS rows for Claude Opus 5.6 and Claude Sonnet 5.6 (#60241), 2026-12-21 | 109cb69 | feat(anthropic): add claude-opus-5-6 and claude-sonnet-5-6 to the cost map (#60229), 2026-12-21 | 14d115f | fix(cost-map)!: point Claude latest aliases at 5.6 and stop sending between_tools to Sonnet 5.6 (#60235), 2026-12-21 | 182a761 | feat(cost-map): add Bedrock GovCloud and India rows for Claude Opus 5.6 and Claude Sonnet 5.6 (#60243), 2026-12-21 | 53646e3 | feat(cost-map): add Bedrock Claude Opus 5.6 and Claude Sonnet 5.6 rows (#60228), 2026-12-21 | ddd5014 | feat(cost-map): add azure_ai Claude Opus 5.6 and Claude Sonnet 5.6 rows (#60242 … (cut; the full sets are in data/raw/sweep/state.json)"
+2026-12-22,git_sdk_python,git_log,https://github.com/anthropics/anthropic-sdk-python,200,nothing,
+2026-12-22,git_sdk_typescript,git_log,https://github.com/anthropics/anthropic-sdk-typescript,200,nothing,
+2026-12-22,git_livebench,git_log,https://github.com/LiveBench/LiveBench,200,nothing,
+2026-12-22,git_sdk_python_branches,git_heads,https://github.com/anthropics/anthropic-sdk-python,200,nothing,
+2026-12-22,git_sdk_typescript_branches,git_heads,https://github.com/anthropics/anthropic-sdk-typescript,200,nothing,
+2026-12-22,copilot_models,tokens,https://docs.github.com/en/copilot/reference/ai-models/supported-models,200,changed,"added: opus 5.6, sonnet 5.6"
+2026-12-22,github_changelog,feed,https://github.blog/changelog/feed/,200,changed,added: 2026-12-21 | Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot | https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/
+2026-12-22,cursor_models,tokens,https://cursor.com/docs/models,200,changed,"added: claude-opus-5-6, claude-opus-5-6-fast, claude-sonnet-5-6, opus 5.6, sonnet 5.6"
+2026-12-22,cursor_changelog,feed,https://cursor.com/changelog/rss.xml,200,nothing,
+2026-12-22,devin_cli_changelog,tokens,https://docs.devin.ai/cli/changelog/stable.md,200,nothing,
+2026-12-22,devin_desktop_models,tokens,https://docs.devin.ai/desktop/models,200,nothing,
+2026-12-22,aws_whats_new,feed,https://aws.amazon.com/about-aws/whats-new/recent/feed/,200,changed,"added: 2026-12-21 | Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS | https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/, 2026-12-21 | Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US) | https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+2026-12-22,azure_updates,feed,https://www.microsoft.com/releasecommunications/api/v2/azure/rss,200,nothing,
+2026-12-22,status_claude,feed,https://status.claude.com/history.rss,200,nothing,
+2026-12-22,claude_com_articles,article_links,https://claude.com/resources/articles,200,nothing,
+2026-12-22,app_store_ios,app_store,https://itunes.apple.com/lookup?id=6473753684,200,nothing,
+2026-12-22,hn_stories,hn,https://hn.algolia.com/api/v1/search_by_date,200,changed,"added: 2026-12-21 | All Opus 5.6 Effort Levels Are on the Pareto Frontier on Artifical Analysis | https://news.ycombinator.com/item?id=50999170, 2026-12-21 | Anthropic filters don't allow Opus 5.6 to talk about GPT-2 | https://news.ycombinator.com/item?id=50996814, 2026-12-21 | Claude 3D Builds | https://news.ycombinator.com/item?id=50995968, 2026-12-21 | Claude Opus 5.6 Becomes the Highest-Scoring Model on Artificial Analysis | https://news.ycombinator.com/item?id=50996185, 2026-12-21 | Claude sabotaged latest Strata release? | https://news.ycombinator.com/item?id=50994725, 2026-12-21 | Fable and Astra 6.3 made an infinite painted world simulator [video] | https://news.ycombinator.com/item? … (cut; the full sets are in data/raw/sweep/state.json)"
+2026-12-22,bsky_testingcatalog,bsky,https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=testingcatalog.com&limit=40&filter=posts_no_replies,200,nothing,
+2026-12-22,bsky_btibor91,bsky,https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=btibor91.blaho.me&limit=40&filter=posts_no_replies,200,nothing,
+2026-12-22,comp_openai_news,feed_all,https://openai.com/news/rss.xml,200,changed,"added: 2026-12-10 | Firmware Vulnerability Research With Codex | https://openai.com/business/learn/firmware-vulnerability-research-with-codex, 2026-12-21 | Hebbia gets the right answer in 40% fewer steps with GPT-6.3 | https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra, 2026-12-21 | Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak | https://openai.com/index/introducing-gpt-6-2-cyber"
+2026-12-22,comp_deepmind_blog,feed_all,https://deepmind.google/blog/rss.xml,200,nothing,
+2026-12-22,comp_google_ai_blog,feed_all,https://blog.google/technology/ai/rss/,200,changed,added: 2026-12-21 | 70 of our most helpful tips and prompts of 2026 | https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/
+2026-12-22,comp_mistral_news,feed_all,https://mistral.ai/rss.xml,200,nothing,
+2026-12-22,comp_gemini_changelog,headings,https://ai.google.dev/gemini-api/docs/changelog,200,nothing,
+2026-12-22,comp_xai_release_notes,headings,https://docs.x.ai/docs/release-notes.md,200,nothing,
+2026-12-22,comp_deepseek_updates,headings,https://api-docs.deepseek.com/updates,200,nothing,
+2026-12-22,comp_meta_research,headings,https://research.meta.ai/blog,200,nothing,
+2026-12-22,voice_docs_index,voice_terms,https://platform.claude.com/llms.txt,200,nothing,
+2026-12-22,voice_docs_models,voice_terms,https://platform.claude.com/docs/en/about-claude/models/overview,200,nothing,
+2026-12-22,voice_docs_release_notes,voice_terms,https://platform.claude.com/docs/en/release-notes/overview,200,nothing,
+2026-12-22,voice_docs_pricing,voice_terms,https://platform.claude.com/docs/en/about-claude/pricing,200,nothing,
+2026-12-22,voice_anthropic_news,voice_terms,https://www.anthropic.com/news,200,nothing,
+2026-12-22,voice_support_release_notes,voice_terms,https://support.claude.com/en/articles/12138966-release-notes,200,nothing,
+2026-12-22,voice_support_voice_mode,voice_page,https://support.claude.com/en/articles/11101966-use-voice-mode,200,nothing,
+2026-12-22,voice_support_recordings,voice_page,https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic,200,nothing,
+2026-12-22,voice_claude_code_dictation,voice_page,https://code.claude.com/docs/en/voice-dictation.md,200,nothing,
+2026-12-22,voice_jobs,voice_jobs,https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true,200,nothing,
+2026-12-22,voice_litellm,voice_catalog,https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json,200,nothing,
+2026-12-22,voice_openrouter,voice_catalog,https://openrouter.ai/api/v1/models,200,nothing,
+2026-12-22,voice_testingcatalog,voice_links,https://www.testingcatalog.com/tag/anthropic/,200,nothing,
+2026-12-22,voice_text_voice_mode,voice_text,https://support.claude.com/en/articles/11101966-use-voice-mode,200,nothing,
+2026-12-22,voice_text_recordings,voice_text,https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic,200,nothing,
+2026-12-22,voice_text_dictation_mobile,voice_text,https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile,200,nothing,
+2026-12-22,voice_text_meetings,voice_text,https://support.claude.com/en/articles/18325154-use-claude-meetings,200,nothing,
+2026-12-22,voice_text_claude_code_dictation,voice_text,https://code.claude.com/docs/en/voice-dictation.md,200,nothing,
+2026-12-22,voice_privacy_training_line,voice_sentence,https://privacy.claude.com/en/articles/10067979-how-does-anthropic-process-my-voice-data,200,nothing,
+2026-12-22,voice_models_modality_line,voice_sentence,https://platform.claude.com/docs/en/about-claude/models/overview.md,200,changed,"added: all current models support text and image input, text output, multilingual capabilities, and tool use.; removed: all current models support text and image input, text output, multilingual capabilities, vision, and tool use."
+2026-12-22,voice_docs_index_lines,voice_lines,https://platform.claude.com/llms.txt,200,nothing,
+2026-12-22,voice_pricing_lines,voice_lines,https://platform.claude.com/docs/en/about-claude/pricing.md,200,nothing,
+2026-12-22,voice_sdk_python_changelog,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md,200,nothing,
+2026-12-22,voice_sdk_python_api,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/api.md,200,nothing,
+2026-12-22,voice_sdk_typescript_changelog,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md,200,nothing,
+2026-12-22,voice_sdk_typescript_api,voice_lines,https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/api.md,200,nothing,
+2026-12-22,voice_job_ids,voice_job_ids,https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true,200,nothing,
+2026-12-22,voice_bedrock_opus_5_5,voice_bedrock,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.md,200,nothing,
+2026-12-22,voice_bedrock_sonnet_5_5,voice_bedrock,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.md,200,nothing,
+2026-12-22,voice_bedrock_fable_5_2,voice_bedrock,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md,200,nothing,
+2026-12-22,voice_support_release_entries,voice_entries,https://support.claude.com/en/articles/12138966-release-notes,200,nothing,
+2026-12-22,voice_docs_release_entries,voice_entries,https://platform.claude.com/docs/en/release-notes/overview,200,nothing,
+2026-12-22,voice_subprocessors,js_lines,https://trust.anthropic.com/subprocessors,200,nothing,
+2026-12-22,probe_opus_5-7_news,probe,https://www.anthropic.com/news/claude-opus-5-7,404,nothing,
+2026-12-22,probe_opus_5-7_card,probe,https://www.anthropic.com/claude-opus-5-7-system-card,404,nothing,
+2026-12-22,probe_opus_6_news,probe,https://www.anthropic.com/news/claude-opus-6,404,nothing,
+2026-12-22,probe_opus_6_card,probe,https://www.anthropic.com/claude-opus-6-system-card,404,nothing,
+2026-12-22,probe_sonnet_5-7_news,probe,https://www.anthropic.com/news/claude-sonnet-5-7,404,nothing,
+2026-12-22,probe_sonnet_5-7_card,probe,https://www.anthropic.com/claude-sonnet-5-7-system-card,404,nothing,
+2026-12-22,probe_sonnet_6_news,probe,https://www.anthropic.com/news/claude-sonnet-6,404,nothing,
+2026-12-22,probe_sonnet_6_card,probe,https://www.anthropic.com/claude-sonnet-6-system-card,404,nothing,
+2026-12-22,probe_haiku_6_news,probe,https://www.anthropic.com/news/claude-haiku-6,404,nothing,
+2026-12-22,probe_haiku_6_card,probe,https://www.anthropic.com/claude-haiku-6-system-card,404,nothing,
+2026-12-22,probe_haiku_5-6_news,probe,https://www.anthropic.com/news/claude-haiku-5-6,404,nothing,
+2026-12-22,probe_haiku_5-6_card,probe,https://www.anthropic.com/claude-haiku-5-6-system-card,404,nothing,
+2026-12-22,probe_fable_5-3_news,probe,https://www.anthropic.com/news/claude-fable-5-3,404,nothing,
+2026-12-22,probe_fable_5-3_card,probe,https://www.anthropic.com/claude-fable-5-3-system-card,404,nothing,
+2026-12-22,probe_fable_5-5_news,probe,https://www.anthropic.com/news/claude-fable-5-5,404,nothing,
+2026-12-22,probe_fable_5-5_card,probe,https://www.anthropic.com/claude-fable-5-5-system-card,404,nothing,
+2026-12-22,probe_fable_6_news,probe,https://www.anthropic.com/news/claude-fable-6,404,nothing,
+2026-12-22,probe_fable_6_card,probe,https://www.anthropic.com/claude-fable-6-system-card,404,nothing,
+2026-12-22,probe_mythos_5-3_news,probe,https://www.anthropic.com/news/claude-mythos-5-3,404,nothing,
+2026-12-22,probe_mythos_5-3_card,probe,https://www.anthropic.com/claude-mythos-5-3-system-card,404,nothing,
+2026-12-22,probe_mythos_5-5_news,probe,https://www.anthropic.com/news/claude-mythos-5-5,404,nothing,
+2026-12-22,probe_mythos_5-5_card,probe,https://www.anthropic.com/claude-mythos-5-5-system-card,404,nothing,
+2026-12-22,probe_mythos_6_news,probe,https://www.anthropic.com/news/claude-mythos-6,404,nothing,
+2026-12-22,probe_mythos_6_card,probe,https://www.anthropic.com/claude-mythos-6-system-card,404,nothing,
+2026-12-22,probe_fable_mythos_5-3_page,probe,https://www.anthropic.com/claude-fable-and-mythos-5-3,404,nothing,
+2026-12-22,probe_fable_mythos_5-3_card,probe,https://www.anthropic.com/claude-fable-5-3-mythos-5-3-system-card,404,nothing,
+2026-12-22,probe_fable_mythos_5-5_page,probe,https://www.anthropic.com/claude-fable-and-mythos-5-5,404,nothing,
+2026-12-22,probe_fable_mythos_5-5_card,probe,https://www.anthropic.com/claude-fable-5-5-mythos-5-5-system-card,404,nothing,
+2026-12-22,probe_fable_mythos_6_page,probe,https://www.anthropic.com/claude-fable-and-mythos-6,404,nothing,
+2026-12-22,probe_fable_mythos_6_card,probe,https://www.anthropic.com/claude-fable-6-mythos-6-system-card,404,nothing,
+2026-12-22,probe_voice_page,probe,https://www.anthropic.com/claude/voice,404,nothing,
+2026-12-22,probe_voice_news,probe,https://www.anthropic.com/news/claude-voice,404,nothing,
+2026-12-22,anthropic_news,manual,https://www.anthropic.com/news/piloting-a-speed-limit,,nothing,"All 12-21 items opened ~11:42 UTC. Not a row, FLAGGED for the owner: 'Piloting a speed limit on AI self-improvement' (Published Dec 21, not logged by the 12-21 run): 'On December 3, we finished training a new model, which we'll call Model 8 ... In most early evaluations, it was no more capable overall than Model 7'; 14-day wait counted from 12-03, internal use only, since lifted. Names no family, no version, no public release plan, so it cannot be mapped; same treatment as the 12-10 Model 7 disclosure (not a row). Linked policy PDF (anthropic.com/document/model-8-waiting-period-policy) also searched: no family name. Constitution v2 and the two alignment reports: no new release name (Models 1, 2, 4, 7 only)"
+2026-12-22,exec_statement,manual,https://www.darioamodei.com/,,nothing,"darioamodei.com (~11:42 UTC) still leads with 'We Must Pace the Frontier, Part 2'; no new post or essay. No active overlay (opus-pause-2026-12 retired 12-21), so no lift condition to check; no new first-party launch-delay statement"
+2026-12-22,x_tipsters,manual,https://x.com/synthwavedd,,error,"x.com logged-out profiles (btibor91, synthwavedd, legit_api, tokengremlin) return the 'JavaScript is not available' wall to a plain request (~11:43 UTC), fourth day; not worked around. Bluesky relays automated (no change)"
+2026-12-22,press,manual,,,nothing,"Web searches (Fable 5.3/5.5/Next, Haiku 5.6, Opus 5.7, Claude 6, Model 7; next model after 5.6): only items from 12-01 to 12-18 already known. HN Algolia: 'claude fable 5.3.build-2' in a 12-20 comment (item 50979311) is sarcasm in an argument, no artifact. TestingCatalog 12-21 article on the 5.6 launch names no next model. The Information 12-21 briefing: headline and summary only, on the 5.6 launch"
+2026-12-22,vault,manual,,,nothing,"Read-only via connector: Claude-Rumors changes since the 12-21 run = hub edit, voice-watch append, new sighting 2026-12-04-Claude-Duet-CarPlay (see voice_press); no new instrument run, no new model sighting. Secrets/ not read"
+2026-12-22,devin_cli,manual,,,skipped,no new desk run in the vault
+2026-12-22,cursor,manual,,,skipped,no new desk run in the vault
+2026-12-22,copilot,manual,,,skipped,no new desk run in the vault
+2026-12-22,voice_press,manual,,,nothing,"Web search (voice model, speech-to-speech, full-duplex, realtime): newest Anthropic item is the 12-17 launch (V13). voice_models_modality_line changed only by dropping the word 'vision'; still 'text and image input, text output', opened ~11:42 UTC. Claude Duet on CarPlay (announced on X 12-04 per relays; found through the vault): an existing voice feature on a new screen, no first-party page found, X post not opened, no speech model named; not a row (the 10-29 CarPlay surface of the main app has none either). Resolves no rung"
+2026-12-22,voice_bedrock_5_6_cards,manual,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.md,,nothing,"Hand read ~11:43 UTC of the Bedrock cards for the two models shipped 12-21 (opus-5-6, sonnet-5-6): audio, speech and video not supported as input or output. The cards are not in sweep.py yet (runbook 12 asks for it on release; code untouched on a quiet day)"
+2026-12-22,competitors,manual,https://openai.com/index/voyager,,signal,"Hand read ~11:43 UTC, both OpenAI 12-21, rows NOT added today (quiet day commits the sweep log only; add at the next full run): GPT-Ada, first model of OpenAI Voyager, restricted partner access (https://openai.com/index/voyager); GPT-6.2 Cyber, select Daybreak Red customers (https://openai.com/index/introducing-gpt-6-2-cyber). Google AI blog: tips article only. x.ai/news not checked (Cloudflare block); Alibaba/Moonshot/Z.ai weekly depth only"
+2026-12-22,markets,manual,,,nothing,"market_trigger.py ~11:41 UTC: NO TRIGGER (Dec 31: Fable +0.1, Haiku +0.0, Mythos +0.1), but near-vacuous: the last snapshot's origin is 12-22, so the base window ends 12:00 UTC today and overlaps the current one. Same tool against 12-21: Fable 10.1->5.6, Haiku 6.3->4.3, Mythos 14.7->12.4, NO TRIGGER. The resolved Opus/Sonnet 5.6+ ladders no longer appear in the tool. No Opus 5.7+ or Sonnet 5.7+ ladder on Polymarket or Manifold searches. Single readings, Jan 31: Fable 55, Mythos 50, Haiku 8.5; no markets file written"
