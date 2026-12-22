@@ -460,3 +460,15 @@ Added 2026-12-18 at Jacob's request: track audio and video processing in Claude 
 **Weekly** (in the weekly run): re-open the source of each `claude` row and set its `checked` date; update `checked` at the top; add any new peer launch (another lab's full-duplex or see-and-hear model, or a material change to one listed) to `peers` with its date, grade and URL; reread `bottom_line` and rewrite it only if the evidence changed. Then run `python3 tools/build_page.py`.
 
 **The day a status turns to yes** (a first-party page says a Claude model takes audio or video, speaks, or is full duplex): lead the daily note with it, change the row, rewrite `bottom_line`, and check the voice rungs (§12) the same hour.
+
+## 14. Internal model watch (Model 8)
+
+Added 2026-12-22 at Jacob's request: keep Model 8 **unassigned**, and track mentions of it. The data is `data/internal_model_watch.json`. No probability, no signal row, no family, and nothing in it feeds a forecast.
+
+**Every day, quiet days included:**
+
+1. Look for "Model 8" in every new or changed Anthropic item the sweep opens: news, research and Alignment Science posts, risk updates, system cards, working papers, darioamodei.com. Add `"Model 8" Anthropic` to the press search.
+2. New mention: append a row to `mentions` (next id, `date` = when it was published, exact quote, URL, grade), update `current` if it changes, and say so in the report. Press that only repeats a logged source is not a new row.
+3. Log one line: `python3 tools/sweep.py note internal_model_watch nothing "no new Model 8 mention"` (or `signal`). On a quiet day, commit the JSON with the sweep log if it changed.
+
+**Flag at the top of the report**, for Jacob to decide: a published AECI or ECI score for Model 8, a system card or launch post saying a released model is Model 8 or a version of it (as the 5.6 card did for Model 6), or any release plan. Do not map it, score it from a chart or re-run the AECI model without him.

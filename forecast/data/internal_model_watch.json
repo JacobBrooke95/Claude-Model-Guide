@@ -1,0 +1,55 @@
+{
+ "_about": "Internal model watch: every mention of Anthropic's 'Model 8'. Kept at the owner's request; Model 8 is unassigned (no family, no version). No probability, not shown on any page, and it never feeds the family forecast, the AECI fit or the signal log. Upkeep: DAILY_RUNBOOK.md section 14. `mentions` is append-only; `current` is rewritten when a new mention changes it.",
+ "added": "2026-12-22",
+ "added_by": "owner's request, 2026-12-22 (\"Leave Model 8 unassigned but keep track of mentions of it\")",
+ "checked": "2026-12-22",
+ "current": {
+  "model": "Model 8",
+  "family": null,
+  "finished_training": "2026-12-03",
+  "aeci": null,
+  "aeci_note": "No AECI, ECI or other numeric capability score in the announcement or the policy PDF, both searched 2026-12-22. The wording 'no more capable overall than Model 7' (186.3 on the Dec 4 post's fit) is not a score; do not enter 186.3 for Model 8.",
+  "release_plan": "none stated"
+ },
+ "mentions": [
+  {
+   "id": "M8-1",
+   "date": "2026-12-21",
+   "logged": "2026-12-22",
+   "source": "Anthropic, 'Piloting a speed limit on AI self-improvement'",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "grade": "A",
+   "quotes": [
+    "On December 3, we finished training a new model, which we'll call Model 8.",
+    "In most early evaluations, it was no more capable overall than Model 7",
+    "slightly better at machine learning research and substantially better at writing kernels",
+    "Later testing provided more evidence that Model 8 advances the frontier in some areas of AI research."
+   ],
+   "adds": "Existence, training end date, relative capability, 14-day internal wait counted from 2026-12-03 and since lifted. Names no family, version or release plan."
+  },
+  {
+   "id": "M8-2",
+   "date": "2026-12-21",
+   "logged": "2026-12-22",
+   "source": "Anthropic, redacted internal policy for the Model 8 waiting period (PDF)",
+   "url": "https://www.anthropic.com/document/model-8-waiting-period-policy",
+   "grade": "A",
+   "quotes": [],
+   "adds": "The rules for internal use. Allows for further Model 8 snapshots, and lets executives give a significantly more capable snapshot its own 14-day window. No score, family or release plan."
+  }
+ ],
+ "checked_no_mention": [
+  {
+   "date": "2026-12-22",
+   "source": "Opus 5.6 and Sonnet 5.6 system card"
+  },
+  {
+   "date": "2026-12-22",
+   "source": "December 2026 AI R&D Risk Update (PDF)"
+  },
+  {
+   "date": "2026-12-22",
+   "source": "Measuring model capabilities for pacing the frontier (Dec 4 post)"
+  }
+ ]
+}
