@@ -147,14 +147,18 @@ Can I use voice mode with Claude Cowork or Claude Code?
 In the new Claude experience, voice mode works in any conversation, including ones where Claude is working on a task.
 In Claude Cowork, dictation is available but voice mode isn't.
 In Claude Code, you can talk to Claude in a voice call.
-Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web and in Claude Desktop.
+Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web, in Claude Desktop, and on Claude Mobile (iOS and Android).
 To start a voice call:
 Open a Claude Code session in Claude Desktop or at claude.ai/code .
+On Claude Mobile, open a cloud session .
 Click "Talk to Claude" in the prompt box.
+On Claude Mobile, tap the voice mode icon (sound wave symbol).
 Start talking.
 Claude answers out loud and passes your requests to the session.
 Permission prompts and plan approvals still appear on screen for you to answer.
-To hang up, click "End call." Learn more about voice calls in Claude Code .
+To hang up, click "End call." On Claude Mobile, tap the X.
+If you don't see the voice mode icon in a cloud session on Claude Mobile, update the app.
+Learn more about voice calls in Claude Code .
 Can I turn off voice mode for my organization?
 On Team and Enterprise plans, an Owner or Primary Owner can turn off voice mode in Organization settings > Capabilities .
 This also turns off voice calls in Claude Code.
