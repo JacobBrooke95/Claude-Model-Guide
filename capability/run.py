@@ -58,7 +58,7 @@ def check():
     for p in J["metadata"]["plots"]:
         if not (OUT / p).exists():
             problems.append(f"missing plot {p}")
-    # cap-v2.3: the AECI view must be the aeci-v3.1 output it was built from; the frozen snapshot must match the open predictions;
+    # the AECI view must be the aeci-v3.2 output it was built from; the frozen snapshot must match the open predictions;
     # the supersession record must name only predictions that exist, unedited, in their frozen file
     A = _strict_load(ROOT / "aeci" / "output" / "aeci_forecast.json")
     if J.get("aeci", {}).get("version") != A["metadata"]["model_version"] or J["aeci"].get("as_of") != A["metadata"]["as_of"]:
@@ -83,7 +83,7 @@ def check():
     else:
         problems.append("history/supersessions.json missing")
     if any(p["quantity"] == "aeci_own_card" for p in J["open_predictions"]):
-        problems.append("cap-v2.3 issues no AECI predictions (the AECI view is aeci-v3.1's)")
+        problems.append("cap-v2.4 issues no AECI predictions (the AECI view is aeci-v3.2's)")
     if not (ROOT / "METHODS.md").exists():
         problems.append("METHODS.md missing")
     if problems:

@@ -1,8 +1,10 @@
 # Capability model: methods
 
-Model version `cap-v2.3`, as of 2026-12-06. Every number here is written by `python3 capability/run.py` from `capability/output/capability_forecast.json`; do not edit by hand.
+Model version `cap-v2.4`, as of 2026-12-23. Every number here is written by `python3 capability/run.py` from `capability/output/capability_forecast.json`; do not edit by hand.
 
-**cap-v2.3 (2026-12-06)** replaces cap-v2.2's AECI layer with aeci-v3.1 (`capability/aeci/`, read as an input) and brings Anthropic's internal-model evidence into the public-ECI forecast through a bridge (leave-one-out-checked in range, extrapolated above 179.4). What changed and why is in section 16; cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json` and its predictions are still graded.
+**cap-v2.4 (2026-12-23)** is cap-v2.3's method, unchanged, on new inputs: Epoch's index refitted with 36 more models (Opus 5.6 and Sonnet 5.6 among them), today's release forecast and aeci-v3.2. Section 16.8 lists what moved; cap-v2.3's output is archived at `history/capability_forecast_v2.3_superseded.json`.
+
+**cap-v2.3 (2026-12-06)** replaced cap-v2.2's AECI layer with aeci-v3.1 (`capability/aeci/`, read as an input) and brought Anthropic's internal-model evidence into the public-ECI forecast through a bridge (leave-one-out-checked in range, extrapolated above 179.4). What changed and why is in section 16; cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json` and its predictions are still graded.
 
 **v1 was withdrawn.** An independent adversarial review of cap-v1.0 (`research/04-adversarial-review-v1.md`) found two blockers and eight major problems: the headline backtest left out its worst fold and compared against weak baselines; several benchmark predictions contradicted scores already observed; and the long-range band was an untested prior. v1's output is kept, unedited, at `history/capability_forecast_v1.0_withdrawn.json`, and its predictions stay on file marked withdrawn. Section 14 lists each finding and what changed.
 
@@ -11,17 +13,17 @@ Model version `cap-v2.3`, as of 2026-12-06. Every number here is written by `pyt
 | Output | Status |
 |---|---|
 | Public ECI of the next Opus, Sonnet, Fable/Mythos (1-3 months out) | Trend component tested on all past releases (about 2.5-3 ECI points RMSE; no better than a two-line baseline, its core); the internal-model component (section 16) has no real-time test |
-| Public ECI of the next Haiku (about 8 months out) | Outside anything tested |
-| Benchmark scores of the next models | Anchored on each family's last score; thinly tested (2-16 folds per benchmark) |
-| AECI (the AECI view) | Not forecast here: aeci-v3.1's numbers, read as an input (its README and METHODS) |
+| Public ECI of the next Haiku (about 7 months out) | Outside anything tested |
+| Benchmark scores of the next models | Anchored on each family's last score; thinly tested (none to 30 folds per benchmark) |
+| AECI (the AECI view) | Not forecast here: aeci-v3.2's numbers, read as an input (its README and METHODS) |
 | Frontier to 2027-09-30 | The uncorrected code was backtested at this horizon and under-predicted; the published, corrected configuration is tested only to six months |
 | Frontier beyond that, to 2030 | Scenario projection driven by stated priors |
 
-**Primary scale.** Public ECI is the modelling scale of cap-v2.3 (256 models, four years, posterior draws, refittable inputs). AECI numbers are aeci-v3.1's, on the single fit in Anthropic's 4 December 2026 post; cap-v2.3 issues none.
+**Primary scale.** Public ECI is the modelling scale of cap-v2.4 (292 models, four years, posterior draws, refittable inputs). AECI numbers are aeci-v3.2's, on the single fit in Anthropic's 4 December 2026 post; cap-v2.4 issues none.
 
 ## 2. Data
 
-`build_data.py` writes the canonical tables under `capability/data/` and logs every rename, date conflict, merge and dropped row in `build_log.csv` (v2: every non-exact name match is logged, and dated variants of a model no longer merge into a sibling). Nothing is interpolated. Models: 256 with a public ECI plus the Claude releases Epoch does not score. Index values: public ECI with 90% credible intervals and Epoch's 500 joint posterior draws; every AECI value Anthropic has printed, by card. Benchmark scores: one row per benchmark and model in one stated configuration. Release dates for the next models come from `forecast/output/forecast.json`.
+`build_data.py` writes the canonical tables under `capability/data/` and logs every rename, date conflict, merge and dropped row in `build_log.csv` (v2: every non-exact name match is logged, and dated variants of a model no longer merge into a sibling). Nothing is interpolated. Models: 292 with a public ECI plus the Claude releases Epoch does not score. Index values: public ECI with 90% credible intervals and Epoch's 500 joint posterior draws; every AECI value Anthropic has printed, by card. Benchmark scores: one row per benchmark and model in one stated configuration. Release dates for the next models come from `forecast/output/forecast.json`.
 
 ## 3. The level process
 
@@ -33,37 +35,37 @@ One process produces the record line for both layers of the model.
 - **Correction.** On the 'hold' and faster scenarios only, beta x g(h) is added to the Anthropic line, with beta pooled across both frontier series and g tapering in from zero and out by 1.5 years (section 7.2).
 - **Frontier.** The running maximum held at T is max(leader's own value drawn from Epoch's posterior, line level lagged by the standing record's age + scatter).
 
-Anthropic today: level 172.8 (169.1 to 176.6), recent slope 20.9 (16.7 to 29.0) ECI/yr, pre-break slope 15.0 (12.2 to 18.3), total slope ratio 1.40 (1.00 to 2.05). The total slope ratio above (recent / pre-break, public ECI, Anthropic) is the quantity comparable to METR's 1.9x and the card's 1.88x, which are total-slope ratios on AECI. The algorithmic multiplier m used inside the scenarios is a different quantity (it excludes the compute term) and is larger. All labs: recent slope 16.2 (13.1 to 19.7). Fitted to the other labs' records; no step-up is found, so 'pre-break' pace is at most the recent pace and 'reversion' nearly coincides with 'hold' for this series. No under-prediction correction is applied to it. A sizeable share of its slope draws hit the clipping bounds (reported above).
+Anthropic today: level 173.2 (169.7 to 177.6), recent slope 20.8 (16.8 to 28.9) ECI/yr, pre-break slope 14.6 (12.1 to 17.7), total slope ratio 1.44 (1.03 to 2.09). The total slope ratio above (recent / pre-break, public ECI, Anthropic) is the quantity comparable to METR's 1.9x and the card's 1.88x, which are total-slope ratios on AECI. The algorithmic multiplier m used inside the scenarios is a different quantity (it excludes the compute term) and is larger. All labs: recent slope 17.5 (14.8 to 23.1). Fitted to the other labs' records; 'pre-break' pace is capped at the recent pace, so 'reversion' never means speeding up for this series. No under-prediction correction is applied to it. A sizeable share of its slope draws hit the clipping bounds (reported above).
 
 ### Was there a break?
 
 | Series | n | BIC wt linear | hinge | jump | quadratic | Slope before | after | Ratio |
 |---|---|---|---|---|---|---|---|---|
-| Anthropic, public ECI | 16 | 0.00 | 0.30 | 0.01 | 0.69 | 14.41 | 23.64 | 1.64 |
-| All labs, public ECI | 24 | 0.44 | 0.19 | 0.22 | 0.14 | 22.89 | 16.47 | 0.72 |
+| Anthropic, public ECI | 17 | 0.00 | 0.26 | 0.00 | 0.74 | 14.04 | 23.62 | 1.68 |
+| All labs, public ECI | 27 | 0.34 | 0.37 | 0.20 | 0.09 | 17.40 | 29.69 | 1.71 |
 
-Anthropic's public-ECI records bend upward; the all-lab frontier does not. (cap-v2.2 also fitted the Nov 6 AECI fit here; that analysis fed only the removed what-if and is dropped in v2.3: aeci-v3.1 models AECI.) The other labs' line is fitted on non-Anthropic records only; 35% of its slope draws hit the clipping bounds.
+Anthropic's public-ECI records bend upward. For all labs together the data no longer say: the late-2026 records of other labs (GPT-6.3 Astra, GPT-Ada) lift the hinge form to about the same weight as a straight line, with a break it cannot date. In cap-v2.3 the straight line led and the hinge pointed down. (cap-v2.2 also fitted the Nov 6 AECI fit here; that analysis fed only the removed what-if and is dropped in v2.3: aeci-v3.2 models AECI.) The other labs' line is fitted on non-Anthropic records only; 26% of its slope draws hit the clipping bounds.
 
 ## 4. Next model in a family
 
-Next = predecessor + max(line gain, 0.3) x exp(c + s z) + measurement noise. The latent step is positive by construction (0 of 21 historical within-family steps were negative); the published score can still fall below the predecessor through measurement noise alone.
+Next = predecessor + max(line gain, 0.3) x exp(c + s z) + measurement noise. The latent step is positive by construction (0 of 23 historical within-family steps were negative); the published score can still fall below the predecessor through measurement noise alone.
 
-The line gain is the recent slope times the time already elapsed since the predecessor, plus the simulated path from today to the release date (drawn from the release forecaster). c and s are the median and robust sd of log(actual step / line gain) over the 21 past within-family steps: c = -0.01, s = 0.487. Measurement sd 1.88 ECI (Epoch's posterior sd for recent Anthropic models). This is the reviewer's two-line baseline with a distribution around it. Fable and Mythos are one underlying model. They are forecast as one entity, 'fable_mythos': one release-date distribution (the forecaster's Fable distribution), one ability draw, one set of benchmark predictions. Public ECI attaches to the Fable label, AECI to the Mythos label.
+The line gain is the recent slope times the time already elapsed since the predecessor, plus the simulated path from today to the release date (drawn from the release forecaster). c and s are the median and robust sd of log(actual step / line gain) over the 23 past within-family steps: c = 0.009, s = 0.512. Measurement sd 2.06 ECI (Epoch's posterior sd for recent Anthropic models). This is the reviewer's two-line baseline with a distribution around it. Fable and Mythos are one underlying model. They are forecast as one entity, 'fable_mythos': one release-date distribution (the forecaster's Fable distribution), one ability draw, one set of benchmark predictions. Public ECI attaches to the Fable label, AECI to the Mythos label.
 
 Offsets from the record line (pooled across families by empirical Bayes) are used only for the family paths after 2027; the next-model forecast uses the gain model. A 'record line + pooled offset' predictor was tested on all folds and is not better (see variants in the release backtest).
 
 ## 5. AECI
 
-cap-v2.3 does not forecast AECI. Its AECI view is aeci-v3.1 (capability/aeci/), read from capability/aeci/output/aeci_forecast.json as an input and graded by capability/aeci/grade.py. Version aeci-v3.1, as of 2026-12-05. Scale: Anthropic's post of 2026-12-04 (Jared Kaplan, 'Measuring model capabilities for pacing the frontier'), Figure 2: one AECI fit for 18 released Claude models and 3 internal models
+cap-v2.4 does not forecast AECI. Its AECI view is aeci-v3.2 (capability/aeci/), read from capability/aeci/output/aeci_forecast.json as an input and graded by capability/aeci/grade.py. Version aeci-v3.2, as of 2026-12-21. Scale: Anthropic's post of 2026-12-04 (Jared Kaplan, 'Measuring model capabilities for pacing the frontier'), Figure 2: one AECI fit for 18 released Claude models and 3 internal models
 
-cap-v2.2 modelled the AECI printed in each model's own card from eight cards (rolling RMSE 3.9; the reviews called it judgement, not a tested forecast) and mapped public ECI onto the November 6 fit. Both are superseded by aeci-v3.1 as of 2026-12-06; the code is kept in `capmodel/aeci.py` and not run. cap-v2.2's open own-card predictions stay frozen in `history/predictions_2026-11-16_cap-v2.1.json` and are graded under their original rules (`history/supersessions.json`; section 16.7).
+cap-v2.2 modelled the AECI printed in each model's own card from eight cards (rolling RMSE 3.9; the reviews called it judgement, not a tested forecast) and mapped public ECI onto the November 6 fit. Both were superseded by aeci-v3.1 on 2026-12-06; the code is kept in `capmodel/aeci.py` and not run. cap-v2.2's open own-card predictions stay frozen in `history/predictions_2026-11-16_cap-v2.1.json` and are graded under their original rules (`history/supersessions.json`; section 16.7).
 
-Internal frontier now: 186.3 (Internal model Nov 2026); released frontier 179.4 (Fable 5.2). aeci-v3.1's caveats, as it states them:
+Internal frontier now: 186.3 (Internal model Nov 2026); released frontier 183.6 (Opus 5.6, early version (Model 6); released model not separately valued). aeci-v3.2's caveats, as it states them:
 
-- All values are on the single AECI fit in Anthropic's 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable.
+- All values are on the single AECI fit in Anthropic's 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable. Today's released value, 183.6, is an early version of Opus 5.6 (Model 6), read off an Anthropic figure (about ±0.2); the released model has no separate value, and Sonnet 5.6 has none.
 - In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025–26).
 - Released-frontier band: an equal mix of a structural model and a simple trend model; the structural part lost its backtest at 6–12 months and its live form is untested.
-- Next-release values are two cases: the November internal model ships (186.3), or another checkpoint does (modelled from 3–5 past offsets).
+- Next-release values are modelled from only 3–5 past offsets. The November internal model (186.3) is no longer counted as a possible release: Anthropic says it has not deployed it publicly and does not plan to.
 - Above about 200 the index itself is not well defined; the fan is cut at 200, and anything beyond mid-2027 is a scenario, not a tested forecast.
 
 ## 6. Benchmarks
@@ -72,59 +74,60 @@ Bounded scores follow p = (score - floor)/(ceiling - floor) = sigmoid(a (ability
 
 | Benchmark | Link | Models | Ceiling | Estimated | Best observed | Backtest folds | MAE anchored | MAE v1 curve level | MAE previous-in-family | Bias | 80% coverage | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SWE-bench Pro | bounded | 13 | 100.00 | yes | 93.00 | 4 | 5.89 | 5.30 | 10.45 | 3.46 | 0.50 | indicative |
-| Terminal-Bench 2.1 | bounded | 10 | 100.00 | yes | 87.60 | 2 | 0.78 | 2.89 | 5.80 | 0.07 | 1.00 | indicative |
-| OSWorld | bounded | 16 | 89.50 | yes | 89.30 | 10 | 5.61 | 4.92 | 10.40 | -4.55 | 0.70 | indicative |
-| GDPval-AA v2.1 | elo | 46 | - | no | 1866.00 | 12 | 74.53 | 115.56 | 378.50 | -37.85 | 1.00 | no |
-| Remote Labor Index | bounded | 17 | 100.00 | no | 41.30 | 2 | 7.48 | 6.75 | 18.15 | 5.14 | 1.00 | indicative |
-| ARC-AGI-2 | bounded | 90 | 95.20 | yes | 95.00 | 16 | 11.66 | 14.38 | 26.40 | -2.70 | 1.00 | indicative |
-| Humanity's Last Exam (no tools) | bounded | 15 | 100.00 | no | 73.20 | 8 | 3.90 | 5.16 | 15.63 | -0.88 | 1.00 | graded |
-| ForecastBench (baseline) | linear | 16 | - | no | 60.30 | 11 | 1.35 | 1.75 | 1.30 | -0.67 | 0.64 | no |
-| Vending-Bench 2 | linear | 61 | - | no | 16484.21 | 14 | 3159.28 | 3070.80 | 2951.29 | -1342.11 | 0.79 | no |
-| METR 50% time horizon (TH1.1) | loghorizon | 20 | - | no | 718.81 | 9 | 74.01 | 73.06 | 131.10 | 61.00 | 1.00 | no |
-| GPQA Diamond | bounded | 176 | 96.67 | yes | 96.53 | 31 | 4.23 | 3.22 | 11.38 | -0.17 | 0.90 | no |
-| FrontierMath Tiers 1-3 | bounded | 90 | 95.09 | yes | 95.09 | 12 | 5.67 | 5.67 | 17.92 | 3.86 | 0.83 | indicative |
-| Terminal-Bench 2.0 | bounded | 32 | 100.00 | yes | 84.72 | 6 | 10.43 | 11.32 | 13.53 | -2.46 | 1.00 | no |
-| WebDev Arena | elo | 80 | - | no | 1820.31 | 12 | 60.21 | 50.79 | 93.20 | 16.78 | 0.67 | indicative |
-| LMArena text | elo | 104 | - | no | 1538.38 | 30 | 41.20 | 41.02 | 47.84 | -14.67 | 0.67 | indicative |
-| AA Intelligence Index v5 | bounded | 31 | 100.00 | no | 64.56 | 3 | 3.49 | 3.54 | 19.51 | 3.08 | 1.00 | indicative |
-| Vals Index v2.2 | bounded | 23 | 100.00 | no | 71.31 | - | - | - | - | - | - | indicative |
+| SWE-bench Pro | bounded | 13 | 100.00 | yes | 93.00 | 4 | 6.14 | 5.46 | 10.45 | 3.86 | 0.50 | indicative |
+| Terminal-Bench 2.1 | bounded | 10 | 100.00 | yes | 87.60 | 2 | 0.64 | 2.97 | 5.80 | 0.28 | 1.00 | indicative |
+| OSWorld | bounded | 18 | 90.10 | yes | 89.90 | 12 | 5.01 | 3.99 | 9.33 | -3.39 | 0.75 | indicative |
+| GDPval-AA v2.1 | elo | 50 | - | no | 1866.00 | 14 | 116.29 | 151.07 | 332.86 | -78.23 | 0.86 | no |
+| Remote Labor Index | bounded | 18 | 100.00 | no | 52.90 | 3 | 8.21 | 8.42 | 22.63 | 7.36 | 1.00 | indicative |
+| ARC-AGI-2 | bounded | 94 | 95.60 | yes | 95.40 | 18 | 10.59 | 13.02 | 24.04 | -1.57 | 0.83 | indicative |
+| ARC-AGI-3 | bounded | 9 | 100.00 | no | 86.56 | - | - | - | - | - | - | indicative |
+| Humanity's Last Exam (no tools) | bounded | 15 | 100.00 | no | 73.20 | 8 | 4.01 | 4.31 | 15.63 | -0.08 | 1.00 | graded |
+| ForecastBench (baseline) | linear | 23 | - | no | 65.90 | 21 | 1.41 | 1.60 | 1.38 | -0.38 | 0.81 | no |
+| Vending-Bench 2 | linear | 63 | - | no | 16484.21 | 15 | 3150.06 | 3027.56 | 3034.93 | -1162.32 | 0.80 | no |
+| METR 50% time horizon (TH1.1) | loghorizon | 20 | - | no | 718.81 | 9 | 65.30 | 68.45 | 131.10 | 52.21 | 1.00 | no |
+| GPQA Diamond | bounded | 186 | 96.67 | yes | 96.53 | 34 | 5.21 | 4.00 | 10.88 | -0.98 | 0.85 | no |
+| FrontierMath Tiers 1-3 | bounded | 91 | 95.09 | yes | 95.09 | 12 | 5.33 | 5.72 | 17.92 | 4.11 | 0.83 | indicative |
+| Terminal-Bench 2.0 | bounded | 33 | 100.00 | yes | 84.72 | 6 | 10.06 | 11.66 | 13.53 | -2.09 | 1.00 | no |
+| WebDev Arena | elo | 81 | - | no | 1820.31 | 12 | 59.47 | 54.41 | 93.20 | 19.27 | 0.75 | indicative |
+| LMArena text | elo | 107 | - | no | 1538.38 | 30 | 41.18 | 40.48 | 47.84 | -14.58 | 0.73 | indicative |
+| AA Intelligence Index v5 | bounded | 36 | 100.00 | no | 64.56 | 3 | 4.00 | 4.52 | 19.51 | 2.78 | 1.00 | indicative |
+| Vals Index v2.2 | bounded | 28 | 100.00 | no | 71.31 | - | - | - | - | - | - | indicative |
 
 **Admission rule.** A benchmark with a fitted link is dropped if it is stale (no model scored in six months), withdrawn, shows no skill against 'previous in family' on 4 or more folds, or every family is saturated. Otherwise it is GRADED only if it has at least 4 backtest folds, 80% coverage of at least 0.7, |bias| no more than half its RMSE, a resolvable source (a site chart still reporting the family), and an estimated ceiling that does not merely hug the record; every other benchmark is INDICATIVE: shown, not graded. Per family, no number is published if the family's latest score or its predicted median is at or above 90% of the ceiling (a saturation statement is given instead), or if the family's latest model has no score to anchor on.
 
 Why each indicative benchmark is not graded:
 
-- **SWE-bench Pro**: 80% coverage 0.5 (needs 0.7); bias 3.46 is more than half the RMSE 5.94.
+- **SWE-bench Pro**: 80% coverage 0.5 (needs 0.7); bias 3.86 is more than half the RMSE 6.23.
 - **Terminal-Bench 2.1**: 2 backtest folds (needs 4).
-- **OSWorld**: bias -4.55 is more than half the RMSE 7.53; estimated ceiling 89.5 merely hugs the best observed score 89.3.
-- **Remote Labor Index**: 2 backtest folds (needs 4).
-- **ARC-AGI-2**: estimated ceiling 95.2 merely hugs the best observed score 95.0.
-- **FrontierMath Tiers 1-3**: no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots); estimated ceiling 95.1 merely hugs the best observed score 95.1.
-- **WebDev Arena**: 80% coverage 0.67 (needs 0.7); no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots).
-- **LMArena text**: 80% coverage 0.67 (needs 0.7); no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots).
+- **OSWorld**: estimated ceiling 90.1 merely hugs the best observed score 89.9.
+- **Remote Labor Index**: 3 backtest folds (needs 4).
+- **ARC-AGI-2**: estimated ceiling 95.6 merely hugs the best observed score 95.4.
+- **ARC-AGI-3**: 0 backtest folds (needs 4).
+- **FrontierMath Tiers 1-3**: bias 4.11 is more than half the RMSE 7.49; no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots); estimated ceiling 95.1 merely hugs the best observed score 95.1.
+- **WebDev Arena**: no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots).
+- **LMArena text**: no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots).
 - **AA Intelligence Index v5**: 3 backtest folds (needs 4); no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots).
 - **Vals Index v2.2**: 0 backtest folds (needs 4); no resolvable source (not a site chart; arena ratings and outside indices are read at mixed snapshots).
 
 Not published at all:
 
 - **GDPval-AA v2.1**: withdrawn: the linear Elo link over-extrapolates (the six highest-ECI models sit about 250 Elo below it; the backtest over-predicted in 10 of 12 folds; v2.0's 80% lower bounds exceeded the best score ever recorded).
-- **ARC-AGI-3**: too thin: only 7 models with both a public ECI and a score (minimum 8).
-- **ForecastBench (baseline)**: no skill: anchored MAE 1.35 vs previous-in-family 1.3 on 11 folds.
-- **Vending-Bench 2**: no skill: anchored MAE 3159.28 vs previous-in-family 2951.29 on 14 folds.
-- **METR 50% time horizon (TH1.1)**: stale: newest scored model was released 2026-04-07 (243 days before 2026-12-06).
+- **ForecastBench (baseline)**: no skill: anchored MAE 1.41 vs previous-in-family 1.38 on 21 folds.
+- **Vending-Bench 2**: no skill: anchored MAE 3150.06 vs previous-in-family 3034.93 on 15 folds.
+- **METR 50% time horizon (TH1.1)**: stale: newest scored model was released 2026-04-07 (260 days before 2026-12-23).
 - **GPQA Diamond**: saturated: every family's latest score is at or above 90% of the estimated ceiling (best 96.5, ceiling 96.7).
-- **Terminal-Bench 2.0**: stale: newest scored model was released 2026-04-23 (227 days before 2026-12-06).
+- **Terminal-Bench 2.0**: stale: newest scored model was released 2026-04-23 (244 days before 2026-12-23).
 - **Terminal-Bench 4.0**: too thin: scores for five Claude models only, all released Sept-Nov 2026.
 
 Saturation statements (published instead of numbers for families at the ceiling):
 
 - SWE-bench Pro is saturating: the best score so far is 93.0 against an estimated ceiling of about 100.0. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable.
-- OSWorld is saturating: the best score so far is 89.3 against an estimated ceiling of about 89.5. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable, opus, sonnet.
-- ARC-AGI-2 is saturating: the best score so far is 95.0 against an estimated ceiling of about 95.2. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable, opus.
+- OSWorld is saturating: the best score so far is 89.9 against an estimated ceiling of about 90.1. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable, opus, sonnet.
+- ARC-AGI-2 is saturating: the best score so far is 95.4 against an estimated ceiling of about 95.6. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable, opus, sonnet.
 - GPQA Diamond is saturating: the best score so far is 96.5 against an estimated ceiling of about 96.7. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable, haiku, opus, sonnet.
 - FrontierMath Tiers 1-3 is saturating: the best score so far is 95.1 against an estimated ceiling of about 95.1. A family already within a tenth of that ceiling gets no numeric prediction: expect its next model at or just below the ceiling, with differences inside the noise. Families at or above 90%: fable, opus, sonnet.
 
-Pooled over benchmarks, anchored intervals cover 46% / 83% / 96% at nominal 50 / 80 / 95% (182 fold-benchmarks); the 50% intervals are stretched by 1.072; the 80% and 95% factors are 1 (no-op).
+Pooled over benchmarks, anchored intervals cover 49% / 83% / 95% at nominal 50 / 80 / 95% (203 fold-benchmarks); the 50% intervals are stretched by 1.018; the 80% and 95% factors are 1 (no-op).
 
 ## 7. Backtests
 
@@ -136,66 +139,66 @@ Folds are (Claude release, lead) for leads of 0, 3 and 6 months; origin = releas
 
 | Method | n | Bias (actual - predicted) | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|
-| Model, date given | 21 | 0.40 | 2.12 | 2.47 | 1.53 | 0.52 | 0.86 | 1.00 |
-| Baseline: previous + 12-month Anthropic slope x elapsed (date given) | 21 | 0.35 | 2.19 | 2.52 | - | - | - | - |
-| Baseline: previous model in family | 20 | 6.58 | 6.58 | 8.34 | - | - | - | - |
-| Baseline: previous + family's mean step | 20 | -0.99 | 4.46 | 5.94 | - | - | - | - |
-| Baseline: trailing-12-month all-lab line | 21 | -3.95 | 4.22 | 5.28 | - | - | - | - |
-| Baseline: all-history all-lab line | 21 | -1.91 | 2.99 | 3.88 | - | - | - | - |
+| Model, date given | 23 | 0.33 | 2.19 | 2.47 | 1.63 | 0.61 | 0.87 | 1.00 |
+| Baseline: previous + 12-month Anthropic slope x elapsed (date given) | 23 | 0.21 | 2.21 | 2.53 | - | - | - | - |
+| Baseline: previous model in family | 22 | 6.28 | 6.28 | 8.01 | - | - | - | - |
+| Baseline: previous + family's mean step | 22 | -0.81 | 4.21 | 5.78 | - | - | - | - |
+| Baseline: trailing-12-month all-lab line | 23 | -4.10 | 4.27 | 5.33 | - | - | - | - |
+| Baseline: all-history all-lab line | 23 | -1.89 | 3.03 | 3.91 | - | - | - | - |
 
 **3 months ahead**
 
 | Method | n | Bias (actual - predicted) | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|
-| Model, date given | 10 | 1.23 | 2.07 | 2.60 | 1.79 | 0.70 | 1.00 | 1.00 |
-| **Model, date not given** | 9 | 0.41 | 2.04 | 2.47 | 1.85 | 1.00 | 1.00 | 1.00 |
-| Baseline: previous + 12-month Anthropic slope x elapsed (date given) | 10 | 0.67 | 2.00 | 2.20 | - | - | - | - |
-| Baseline: same, date not given | 9 | 0.06 | 2.33 | 2.61 | - | - | - | - |
-| Baseline: previous model in family | 9 | 9.56 | 9.56 | 11.20 | - | - | - | - |
-| Baseline: previous + family's mean step | 9 | 1.69 | 4.26 | 5.83 | - | - | - | - |
-| Baseline: trailing-12-month all-lab line | 10 | -4.66 | 4.95 | 6.02 | - | - | - | - |
-| Baseline: all-history all-lab line | 10 | -1.36 | 4.11 | 4.71 | - | - | - | - |
+| Model, date given | 12 | 1.24 | 2.45 | 2.99 | 2.03 | 0.67 | 0.92 | 1.00 |
+| **Model, date not given** | 10 | 0.35 | 1.55 | 2.13 | 1.94 | 0.90 | 1.00 | 1.00 |
+| Baseline: previous + 12-month Anthropic slope x elapsed (date given) | 12 | 0.99 | 2.41 | 2.82 | - | - | - | - |
+| Baseline: same, date not given | 10 | 0.07 | 2.09 | 2.61 | - | - | - | - |
+| Baseline: previous model in family | 11 | 9.26 | 9.26 | 10.70 | - | - | - | - |
+| Baseline: previous + family's mean step | 11 | 2.31 | 4.84 | 6.28 | - | - | - | - |
+| Baseline: trailing-12-month all-lab line | 11 | -5.37 | 5.56 | 6.64 | - | - | - | - |
+| Baseline: all-history all-lab line | 12 | -1.33 | 4.36 | 4.87 | - | - | - | - |
 
 **6 months ahead**
 
 | Method | n | Bias (actual - predicted) | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|
-| Model, date given | 4 | 3.19 | 3.19 | 3.54 | 2.60 | 0.75 | 1.00 | 1.00 |
-| **Model, date not given** | 3 | 5.77 | 5.77 | 5.94 | 3.55 | 0.33 | 1.00 | 1.00 |
-| Baseline: previous + 12-month Anthropic slope x elapsed (date given) | 4 | 2.39 | 3.18 | 3.63 | - | - | - | - |
-| Baseline: same, date not given | 3 | 4.64 | 4.64 | 5.25 | - | - | - | - |
-| Baseline: previous model in family | 3 | 17.63 | 17.63 | 17.63 | - | - | - | - |
-| Baseline: previous + family's mean step | 3 | 8.67 | 8.67 | 9.05 | - | - | - | - |
-| Baseline: trailing-12-month all-lab line | 4 | -4.61 | 6.60 | 7.51 | - | - | - | - |
-| Baseline: all-history all-lab line | 4 | -0.39 | 5.24 | 5.36 | - | - | - | - |
+| Model, date given | 5 | 1.82 | 2.82 | 3.25 | 2.60 | 0.80 | 1.00 | 1.00 |
+| **Model, date not given** | 3 | 5.45 | 5.45 | 5.59 | 3.42 | 0.67 | 1.00 | 1.00 |
+| Baseline: previous + 12-month Anthropic slope x elapsed (date given) | 5 | 2.06 | 2.93 | 3.80 | - | - | - | - |
+| Baseline: same, date not given | 3 | 5.02 | 5.02 | 5.41 | - | - | - | - |
+| Baseline: previous model in family | 4 | 14.79 | 14.79 | 15.55 | - | - | - | - |
+| Baseline: previous + family's mean step | 4 | 8.57 | 8.57 | 8.85 | - | - | - | - |
+| Baseline: trailing-12-month all-lab line | 5 | -4.82 | 5.95 | 6.89 | - | - | - | - |
+| Baseline: all-history all-lab line | 5 | -1.01 | 5.19 | 5.41 | - | - | - | - |
 
 Paired differences in absolute error (model minus baseline; negative = model better), bootstrap 90% interval over folds:
 
 | Lead (yr) | Date | Baseline | n | MAE model | MAE baseline | Difference | 90% low | 90% high | Folds model better |
 |---|---|---|---|---|---|---|---|---|---|
-| 0.00 | given | prev_plus_slope | 21 | 2.12 | 2.19 | -0.08 | -0.32 | 0.17 | 14 |
-| 0.00 | given | prev_in_family | 20 | 2.03 | 6.58 | -4.55 | -6.43 | -2.91 | 18 |
-| 0.00 | given | family_mean_step | 20 | 2.03 | 4.46 | -2.43 | -4.00 | -1.07 | 13 |
-| 0.00 | given | trailing_12m_linear | 21 | 2.12 | 4.22 | -2.11 | -3.33 | -1.02 | 15 |
-| 0.00 | given | all_history_linear | 21 | 2.12 | 2.99 | -0.88 | -1.75 | -0.05 | 13 |
-| 0.25 | given | prev_plus_slope | 10 | 2.07 | 2.00 | 0.07 | -0.63 | 0.87 | 6 |
-| 0.25 | given | prev_in_family | 9 | 1.86 | 9.56 | -7.70 | -10.82 | -4.72 | 9 |
-| 0.25 | given | family_mean_step | 9 | 1.86 | 4.26 | -2.40 | -4.61 | -0.30 | 4 |
-| 0.25 | given | trailing_12m_linear | 10 | 2.07 | 4.95 | -2.87 | -4.68 | -1.05 | 8 |
-| 0.25 | given | all_history_linear | 10 | 2.07 | 4.11 | -2.03 | -3.29 | -0.72 | 8 |
-| 0.25 | not given | prev_plus_slope_date_unknown | 9 | 2.04 | 2.33 | -0.29 | -0.97 | 0.54 | 7 |
-| 0.50 | given | prev_plus_slope | 4 | 3.19 | 3.18 | 0.01 | -0.86 | 1.07 | 3 |
-| 0.50 | given | prev_in_family | 3 | 2.63 | 17.63 | -14.99 | -16.01 | -13.98 | 3 |
-| 0.50 | given | family_mean_step | 3 | 2.63 | 8.67 | -6.04 | -7.45 | -4.62 | 3 |
-| 0.50 | given | trailing_12m_linear | 4 | 3.19 | 6.60 | -3.41 | -6.18 | -0.57 | 3 |
-| 0.50 | given | all_history_linear | 4 | 3.19 | 5.24 | -2.05 | -4.27 | 0.13 | 3 |
-| 0.50 | not given | prev_plus_slope_date_unknown | 3 | 5.77 | 4.64 | 1.13 | 0.24 | 2.02 | 1 |
+| 0.00 | given | prev_plus_slope | 23 | 2.19 | 2.21 | -0.03 | -0.32 | 0.27 | 11 |
+| 0.00 | given | prev_in_family | 22 | 2.10 | 6.28 | -4.18 | -5.94 | -2.60 | 19 |
+| 0.00 | given | family_mean_step | 22 | 2.10 | 4.21 | -2.11 | -3.53 | -0.80 | 15 |
+| 0.00 | given | trailing_12m_linear | 23 | 2.19 | 4.27 | -2.08 | -3.16 | -1.06 | 15 |
+| 0.00 | given | all_history_linear | 23 | 2.19 | 3.03 | -0.84 | -1.69 | -0.04 | 14 |
+| 0.25 | given | prev_plus_slope | 12 | 2.45 | 2.41 | 0.04 | -0.68 | 0.87 | 7 |
+| 0.25 | given | prev_in_family | 11 | 2.34 | 9.26 | -6.92 | -9.67 | -4.50 | 11 |
+| 0.25 | given | family_mean_step | 11 | 2.34 | 4.84 | -2.50 | -4.28 | -0.80 | 6 |
+| 0.25 | given | trailing_12m_linear | 11 | 2.15 | 5.56 | -3.41 | -5.43 | -1.40 | 8 |
+| 0.25 | given | all_history_linear | 12 | 2.45 | 4.36 | -1.91 | -3.24 | -0.66 | 9 |
+| 0.25 | not given | prev_plus_slope_date_unknown | 10 | 1.55 | 2.09 | -0.54 | -1.57 | 0.62 | 7 |
+| 0.50 | given | prev_plus_slope | 5 | 2.82 | 2.93 | -0.10 | -2.00 | 1.65 | 2 |
+| 0.50 | given | prev_in_family | 4 | 2.37 | 14.79 | -12.42 | -16.04 | -8.46 | 4 |
+| 0.50 | given | family_mean_step | 4 | 2.37 | 8.57 | -6.21 | -8.52 | -3.93 | 4 |
+| 0.50 | given | trailing_12m_linear | 5 | 2.82 | 5.95 | -3.13 | -5.50 | -0.85 | 4 |
+| 0.50 | given | all_history_linear | 5 | 2.82 | 5.19 | -2.37 | -4.49 | -0.33 | 4 |
+| 0.50 | not given | prev_plus_slope_date_unknown | 3 | 5.45 | 5.02 | 0.42 | -1.21 | 2.06 | 1 |
 
 **Verdict.** On all folds the model's point forecast is not distinguishable from 'previous-in-family + trailing-12-month Anthropic record slope x elapsed time' at any lead (every paired interval spans zero, or favours the baseline). That baseline is therefore the core of the model: next = predecessor + recent record-line gain. What the model adds is a predictive distribution with tested coverage, a positive-step constraint, and consistency with the long-range paths. It does clearly beat 'previous model in family', 'family mean step' and the two all-lab trend lines.
 
-**What the sample supports.** Lead 0 (n=21) supports an error of roughly 2.5 ECI points RMSE with the date known. Three months ahead (n=10, 9 with the date unknown) supports 'about the same, perhaps 3'. Six months ahead (n=4, 3 date-unknown) supports nothing firmer than 'errors of 4-6 points happened and every one was an under-prediction'. No fold has a lead beyond six months: the Haiku forecast (median lead about eight months) is outside anything tested.
+**What the sample supports.** Lead 0 (n=23) supports an error of roughly 2.5 ECI points RMSE with the date known. Three months ahead (n=12, 10 with the date unknown) supports 'about the same, perhaps 3'. Six months ahead (n=5, 3 date-unknown) supports nothing firmer than 'errors of 4-6 points happened and every one was an under-prediction'. No fold has a lead beyond six months: the Haiku forecast (median lead about eight months) is outside anything tested.
 
-Within-family steps: 21 observed, 0 negative, smallest +0.86. Variants tested on the same folds (no bias term; no step ratio; record line + pooled family offset; a stacked mix of the two) are in the JSON; none is better beyond noise. Monte Carlo noise: a second seed gives RMSE 2.46 vs 2.47 at 0.0 yr, 2.67 vs 2.6 at 0.25 yr, 3.32 vs 3.54 at 0.5 yr.
+Within-family steps: 23 observed, 0 negative, smallest +0.74. Variants tested on the same folds (no bias term; no step ratio; record line + pooled family offset; a stacked mix of the two) are in the JSON; none is better beyond noise. Monte Carlo noise: a second seed gives RMSE 2.69 vs 2.47 at 0.0 yr, 2.73 vs 2.99 at 0.25 yr, 2.78 vs 3.25 at 0.5 yr.
 
 ### 7.2 The projection code itself
 
@@ -205,25 +208,25 @@ The projection code itself (level.LevelProcess.paths, central scenario weights) 
 
 | Horizon (yr) | Variant | n | Folds with a correction | Bias | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0.50 | raw | 17 | 10 | 3.92 | 3.92 | 4.26 | 2.48 | 0.29 | 0.94 | 1.00 |
-| 0.50 | published_config | 17 | 10 | 3.46 | 3.46 | 3.74 | 2.18 | 0.41 | 0.94 | 1.00 |
-| 1.00 | raw | 11 | 4 | 6.60 | 6.60 | 6.88 | 4.11 | 0.27 | 1.00 | 1.00 |
-| 1.00 | published_config | 11 | 4 | 5.70 | 5.70 | 5.88 | 3.49 | 0.36 | 1.00 | 1.00 |
-| 1.50 | raw | 5 | 0 | 9.10 | 9.10 | 9.48 | 5.64 | 0.20 | 1.00 | 1.00 |
-| 1.50 | published_config | 5 | 0 | 9.10 | 9.10 | 9.48 | 5.64 | 0.20 | 1.00 | 1.00 |
+| 0.50 | raw | 17 | 10 | 3.63 | 3.63 | 4.15 | 2.41 | 0.35 | 0.88 | 1.00 |
+| 0.50 | published_config | 17 | 10 | 3.23 | 3.23 | 3.67 | 2.15 | 0.41 | 0.94 | 1.00 |
+| 1.00 | raw | 11 | 4 | 6.26 | 6.26 | 6.69 | 3.98 | 0.36 | 0.73 | 1.00 |
+| 1.00 | published_config | 11 | 4 | 5.52 | 5.52 | 5.81 | 3.43 | 0.45 | 1.00 | 1.00 |
+| 1.50 | raw | 5 | 0 | 8.82 | 8.82 | 8.87 | 5.29 | 0.20 | 1.00 | 1.00 |
+| 1.50 | published_config | 5 | 0 | 8.82 | 8.82 | 8.87 | 5.29 | 0.20 | 1.00 | 1.00 |
 
-Calibration factors (50/80/95%), fitted on 'published_config': 0.5 yr: 1.038/1.0/1.0; 1.0 yr: 1.197/1.0/1.0; 1.5 yr: 1.0/1.0/1.0.
+Calibration factors (50/80/95%), fitted on 'published_config': 0.5 yr: 1.115/1.0/1.0; 1.0 yr: 1.084/1.0/1.0; 1.5 yr: 1.0/1.0/1.0.
 
 **All-lab frontier** (54 folds, 24 origins, 15 distinct outcomes)
 
 | Horizon (yr) | Variant | n | Folds with a correction | Bias | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0.50 | raw | 24 | 10 | 2.56 | 3.42 | 4.31 | 2.31 | 0.79 | 1.00 | 1.00 |
-| 0.50 | published_config | 24 | 10 | 2.23 | 3.33 | 4.26 | 2.27 | 0.88 | 1.00 | 1.00 |
-| 1.00 | raw | 18 | 4 | 3.03 | 4.95 | 5.81 | 3.79 | 0.83 | 1.00 | 1.00 |
-| 1.00 | published_config | 18 | 4 | 2.52 | 5.22 | 5.95 | 3.89 | 0.83 | 1.00 | 1.00 |
-| 1.50 | raw | 12 | 0 | 6.67 | 8.27 | 9.39 | 6.39 | 0.83 | 1.00 | 1.00 |
-| 1.50 | published_config | 12 | 0 | 6.67 | 8.27 | 9.39 | 6.39 | 0.83 | 1.00 | 1.00 |
+| 0.50 | raw | 24 | 10 | 2.07 | 3.23 | 4.11 | 2.31 | 0.92 | 1.00 | 1.00 |
+| 0.50 | published_config | 24 | 10 | 1.80 | 3.18 | 4.07 | 2.30 | 0.88 | 1.00 | 1.00 |
+| 1.00 | raw | 18 | 4 | 2.37 | 4.76 | 5.61 | 3.79 | 1.00 | 1.00 | 1.00 |
+| 1.00 | published_config | 18 | 4 | 1.93 | 4.98 | 5.76 | 3.89 | 0.94 | 1.00 | 1.00 |
+| 1.50 | raw | 12 | 0 | 5.66 | 8.39 | 9.32 | 6.27 | 1.00 | 1.00 | 1.00 |
+| 1.50 | published_config | 12 | 0 | 5.66 | 8.39 | 9.32 | 6.27 | 1.00 | 1.00 | 1.00 |
 
 Calibration factors (50/80/95%), fitted on 'published_config': 0.5 yr: 1.0/1.0/1.0; 1.0 yr: 1.0/1.0/1.0; 1.5 yr: 1.0/1.0/1.0.
 
@@ -231,38 +234,38 @@ Calibration factors (50/80/95%), fitted on 'published_config': 0.5 yr: 1.0/1.0/1
 
 | Series | Origins in | Folds | Slope (ECI/yr) | se |
 |---|---|---|---|---|
-| all | 2024H2 | 21 | 8.11 | 0.60 |
-| all | 2025H1 | 17 | 0.13 | 0.87 |
-| all | 2025H2 | 11 | -0.09 | 1.03 |
-| all | 2026H1 | 5 | 3.76 | 1.26 |
-| anthropic | 2025H1 | 17 | 5.76 | 0.87 |
-| anthropic | 2025H2 | 11 | 8.25 | 0.56 |
-| anthropic | 2026H1 | 5 | 10.14 | 1.35 |
+| all | 2024H2 | 21 | 7.68 | 0.60 |
+| all | 2025H1 | 17 | -0.90 | 0.94 |
+| all | 2025H2 | 11 | -0.75 | 1.19 |
+| all | 2026H1 | 5 | 2.41 | 1.37 |
+| anthropic | 2025H1 | 17 | 5.21 | 0.94 |
+| anthropic | 2025H2 | 11 | 8.50 | 0.67 |
+| anthropic | 2026H1 | 5 | 10.31 | 1.25 |
 
 | Estimate | ECI/yr |
 |---|---|
-| Anthropic series alone (unshrunk; v2.0 used this x 0.8) | 6.57 |
-| All-lab series alone | 4.03 |
-| Random-effects pooled mean (used) | 5.15 (se 1.43) |
-| Between-block sd | 3.67 |
-| Predictive sd for a new block (used as the term's sd) | 3.94 |
+| Anthropic series alone (unshrunk; v2.0 used this x 0.8) | 6.26 |
+| All-lab series alone | 3.32 |
+| Random-effects pooled mean (used) | 4.68 (se 1.58) |
+| Between-block sd | 4.05 |
+| Predictive sd for a new block (used as the term's sd) | 4.35 |
 
-Trend fits ran low on both frontiers over 2024-26, but block slopes range from -0.1 to 10.1 and the series disagree; a random-effects mean across all blocks is used instead of the Anthropic-only estimate, with the between-block spread carried as its uncertainty. Shape: level adjustment = beta x g(h): g = h^2 up to 0.5 yr, 0.25 + (h-0.5) - (h-0.5)^2/2 up to 1.5 yr, 0.75 after (the correction rate tapers in from zero, peaks at 0.5 yr, and is zero from 1.5 yr). Applied to: hold, compounding, explosive. Not applied to: slowdown, reversion, non-Anthropic frontier (slowdown and reversion are the claim that the recent pace does not persist; the other labs' backtest rejected a correction). Size: 3.38 ECI on those paths at end-2027, 3.87 from mid-2028 on. A rolling (out-of-sample) correction exists for only 14 Anthropic folds with 7 distinct outcomes, at horizons [0.5, 1.0] yr (mostly six months). On those it lowered MAE from 5.94 to 4.67; on the all-lab series the same correction changed MAE from 2.14 to 2.32 over 14 folds. Nothing at 1.5 years has been scored with a correction, and at one year only three overlapping folds have. 80% and 95% bands covered throughout; the 50% band was too narrow around a biased median, which the 50% factor repairs where it is above 1. Factors equal to 1 are a no-op.
+Trend fits ran low on both frontiers over 2024-26, but block slopes range from -0.9 to 10.3 and the series disagree; a random-effects mean across all blocks is used instead of the Anthropic-only estimate, with the between-block spread carried as its uncertainty. Shape: level adjustment = beta x g(h): g = h^2 up to 0.5 yr, 0.25 + (h-0.5) - (h-0.5)^2/2 up to 1.5 yr, 0.75 after (the correction rate tapers in from zero, peaks at 0.5 yr, and is zero from 1.5 yr). Applied to: hold, compounding, explosive. Not applied to: slowdown, reversion, non-Anthropic frontier (slowdown and reversion are the claim that the recent pace does not persist; the other labs' backtest rejected a correction). Size: 2.97 ECI on those paths at end-2027, 3.51 from mid-2028 on. A rolling (out-of-sample) correction exists for only 14 Anthropic folds with 7 distinct outcomes, at horizons [0.5, 1.0] yr (mostly six months). On those it lowered MAE from 6.15 to 5.08; on the all-lab series the same correction changed MAE from 1.86 to 2.05 over 14 folds. Nothing at 1.5 years has been scored with a correction, and at one year only three overlapping folds have. 80% and 95% bands covered throughout; the 50% band was too narrow around a biased median, which the 50% factor repairs where it is above 1. Factors equal to 1 are a no-op.
 
 ### 7.3 Leave-future-out IRT refit
 
 Own least-squares 2PL refit of Epoch's benchmark-level inputs, refitted at every fold origin on models released on or before that date, mapped to ECI units by a monotone alignment to the published ECI of those same models. The release backtest is rerun with history from a strict-origin vintage (models released before the origin; in v2.0 the lead-0 vintage included the target) and the target's actual from the release date's vintage. The fit is deterministic; the vintages are stored in data/irt_vintages.csv.gz, which is committed and covered by the input hash (run.py --full rebuilds it; a test recomputes two vintages and compares). In v1 a date-rounding slip excluded the target from its own vintage on a clean cache, which is why the reviewer's clean run found 18 folds instead of 33. Fixed (tolerance on 'on or before'); numbers below are from a clean rebuild.
 
-Reproduction on all data: correlation 0.9973 with Epoch's ECI, RMSE 0.67 above ECI 140. Target shift, vintage vs published: mean absolute 0.8, max 2.59 over 35 folds.
+Reproduction on all data: correlation 0.9976 with Epoch's ECI, RMSE 0.62 above ECI 140. Target shift, vintage vs published: mean absolute 0.84, max 2.39 over 38 folds.
 
 | Lead (yr) | Method | n | RMSE vintage | RMSE published | Bias vintage | Bias published |
 |---|---|---|---|---|---|---|
-| 0.0 | model | 21 | 2.80 | 2.47 | 0.53 | 0.40 |
-| 0.0 | prev_plus_slope | 21 | 3.46 | 2.52 | 0.59 | 0.35 |
-| 0.25 | model | 10 | 2.29 | 2.60 | 0.92 | 1.23 |
-| 0.25 | prev_plus_slope | 10 | 3.14 | 2.20 | 1.10 | 0.67 |
-| 0.5 | model | 4 | 4.08 | 3.54 | 3.53 | 3.19 |
-| 0.5 | prev_plus_slope | 4 | 4.64 | 3.63 | 3.23 | 2.39 |
+| 0.0 | model | 23 | 2.73 | 2.47 | 0.50 | 0.33 |
+| 0.0 | prev_plus_slope | 23 | 3.08 | 2.53 | 0.52 | 0.21 |
+| 0.25 | model | 11 | 2.66 | 2.59 | 0.80 | 0.83 |
+| 0.25 | prev_plus_slope | 11 | 3.22 | 2.33 | 1.15 | 0.53 |
+| 0.5 | model | 4 | 5.20 | 3.41 | 4.27 | 2.90 |
+| 0.5 | prev_plus_slope | 4 | 5.99 | 4.13 | 4.20 | 3.07 |
 
 Scores in Epoch's input file are today's collection; a score measured after the origin for a model released before it cannot be removed (no timestamps).
 
@@ -272,54 +275,55 @@ Conformal-style: per nominal level, the factor by which an interval must be stre
 
 | Set | Folds | Raw 50% | Raw 80% | Raw 95% | Factor 50% | 80% | 95% | 80% factor before floor |
 |---|---|---|---|---|---|---|---|---|
-| Ability, date given, lead 0 | 21 | 0.52 | 0.86 | 1.00 | 1.00 | 1.00 | 1.00 | 0.81 |
-| Ability, date not given, 3-6 months | 12 | 0.83 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.51 |
-| Benchmarks, anchored, pooled | 182 | 0.46 | 0.83 | 0.96 | 1.07 | 1.00 | 1.00 | 0.95 |
+| Ability, date given, lead 0 | 23 | 0.61 | 0.87 | 1.00 | 1.00 | 1.00 | 1.00 | 0.77 |
+| Ability, date not given, 3-6 months | 13 | 0.85 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.46 |
+| Benchmarks, anchored, pooled | 203 | 0.49 | 0.83 | 0.95 | 1.02 | 1.00 | 1.04 | 0.94 |
 
 For ability the raw intervals already cover at or above nominal on all folds, so the factors are 1 and calibration changes nothing there. That is a statement about the folds we have, not about longer leads. The frontier bands use the factors in 7.2.
 
 ## 9. Next-model predictions
 
-Each draw takes a release date from the release forecaster. For Opus, Sonnet and Fable/Mythos the public ECI is the pre-registered combination of two components: A, cap-v2.2's trend method (record-line gain from the shared level paths, scenario mixture, central weights, bias term included, a positive step and measurement noise), and B, aeci-v3.1's next-release distribution (which carries Anthropic's internal models) pushed through the AECI-to-public-ECI bridge. Haiku is A alone. AECI numbers are aeci-v3.1's own (aeci_view); cap-v2.3 issues none.
+Each draw takes a release date from the release forecaster. For Opus, Sonnet and Fable/Mythos the public ECI is the pre-registered combination of two components: A, cap-v2.2's trend method (record-line gain from the shared level paths, scenario mixture, central weights, bias term included, a positive step and measurement noise), and B, aeci-v3.2's next-release distribution (which carries Anthropic's internal models) pushed through the AECI-to-public-ECI bridge. Haiku is A alone. AECI numbers are aeci-v3.2's own (aeci_view); cap-v2.4 issues none.
 
-| Next model | Release (median, 10-90%) | Predecessor ECI | Public ECI, published (80%) | 95% | Trend component A (80%) | Bridged aeci-v3.1, B (80%) | AECI view: aeci-v3.1 graded mixture (80%) | P(below predecessor) | Lead within tested range |
+| Next model | Release (median, 10-90%) | Predecessor ECI | Public ECI, published (80%) | 95% | Trend component A (80%) | Bridged aeci-v3.2, B (80%) | AECI view: aeci-v3.2 graded mixture (80%) | P(below predecessor) | Lead within tested range |
 |---|---|---|---|---|---|---|---|---|---|
-| Claude Opus 5.6 | 2026-12-27 (2026-12-08 to 2027-02-23) | 168.54 | 175.6 (171.1 to 181.0) | 168.9 to 187.1 | 174.7 (170.5 to 182.3) | 176.2 (172.3 to 180.3) | 186.3 (181.8 to 189.2) | 1.9% | yes |
-| Claude Sonnet 5.6 | 2027-01-12 (2026-12-08 to 2027-03-22) | 166.56 | 174.1 (168.5 to 181.8) | 165.8 to 188.6 | 172.9 (168.5 to 181.7) | 175.3 (168.4 to 181.8) | 185.5 (176.2 to 192.3) | 3.7% | yes |
-| Claude Haiku 6 | 2027-07-14 (2027-02-09 to 2027-11-29) | 160.43 | 175.6 (165.6 to 200.3) | 162.7 to 227.1 | 175.6 (165.6 to 200.3) | - | no number (offset only) | 0.4% | no |
-| Claude Fable / Mythos 5.3 | 2027-02-02 (2026-12-16 to 2027-04-14) | 173.44 | 177.6 (173.7 to 184.7) | 171.5 to 191.7 | 178.6 (174.4 to 186.7) | 176.9 (173.1 to 182.3) | 186.3 (184.4 to 193.1) | 8.6% | yes |
+| Claude Opus 5.7 | 2027-03-10 (2027-01-28 to 2027-05-01) | 174.70 | 179.3 (174.3 to 186.1) | 171.8 to 191.5 | 179.5 (175.2 to 187.1) | 179.1 (173.5 to 185.3) | 191.2 (184.2 to 199.1) | 11.8% | yes |
+| Claude Sonnet 5.7 | 2027-03-25 (2027-02-04 to 2027-05-26) | 168.94 | 176.2 (170.0 to 185.0) | 167.3 to 190.9 | 174.5 (169.8 to 183.4) | 178.2 (170.7 to 185.7) | 190.1 (180.3 to 199.7) | 5.8% | yes |
+| Claude Haiku 6 | 2027-07-12 (2027-02-11 to 2027-11-23) | 160.05 | 175.4 (165.4 to 199.8) | 162.3 to 226.1 | 175.4 (165.4 to 199.8) | - | no number (offset only) | 0.4% | no |
+| Claude Fable / Mythos 5.3 | 2027-02-02 (2027-01-05 to 2027-04-08) | 172.09 | 177.3 (172.7 to 184.3) | 170.3 to 190.9 | 177.6 (173.3 to 185.6) | 177.1 (172.1 to 183.3) | 188.3 (182.3 to 196.1) | 7.1% | yes |
 
 Benchmarks (median, 80% interval; 'saturated' = statement only; '-' = the family's latest model has no score to anchor on). Only graded rows enter the scorecard:
 
 | Benchmark | Status | Opus | Sonnet | Haiku | Fable / Mythos |
 |---|---|---|---|---|---|
-| SWE-bench Pro | indicative | saturated | saturated | saturated | saturated |
-| Terminal-Bench 2.1 | indicative | saturated | 89.6 (83.8 to 95.0) | - | - |
+| SWE-bench Pro | indicative | - | - | saturated | saturated |
+| Terminal-Bench 2.1 | indicative | - | - | - | - |
 | OSWorld | indicative | saturated | saturated | saturated | saturated |
-| Remote Labor Index | indicative | 44.9 (25.4 to 70.0) | - | - | 58.4 (37.8 to 82.7) |
+| Remote Labor Index | indicative | 72.0 (47.9 to 90.9) | - | - | 64.5 (40.2 to 87.9) |
 | ARC-AGI-2 | indicative | saturated | saturated | saturated | saturated |
-| Humanity's Last Exam (no tools) | graded | 77.0 (68.5 to 85.2) | 72.0 (60.0 to 84.1) | 76.6 (56.7 to 96.6) | 80.0 (72.7 to 88.4) |
-| FrontierMath Tiers 1-3 | indicative | saturated | saturated | saturated | saturated |
-| WebDev Arena | indicative | 1946 (1839 to 2074) | 1922 (1796 to 2080) | - | - |
-| LMArena text | indicative | 1558 (1509 to 1613) | 1517 (1463 to 1582) | 1496 (1419 to 1650) | - |
-| AA Intelligence Index v5 | indicative | 74.6 (56.8 to 88.0) | 72.2 (51.5 to 88.0) | 73.4 (44.0 to 97.0) | 74.3 (56.4 to 88.5) |
-| Vals Index v2.2 | indicative | 78.9 (64.3 to 89.2) | 80.2 (65.0 to 90.6) | 80.2 (60.1 to 95.7) | 77.1 (61.8 to 88.5) |
+| ARC-AGI-3 | indicative | saturated | saturated | 67.1 (2.9 to 100.0) | saturated |
+| Humanity's Last Exam (no tools) | graded | - | - | 76.8 (57.1 to 96.7) | 81.3 (73.4 to 89.3) |
+| FrontierMath Tiers 1-3 | indicative | - | - | saturated | saturated |
+| WebDev Arena | indicative | - | - | - | - |
+| LMArena text | indicative | - | - | 1497 (1419 to 1651) | - |
+| AA Intelligence Index v5 | indicative | - | - | 73.6 (44.3 to 97.1) | 75.9 (57.8 to 89.3) |
+| Vals Index v2.2 | indicative | - | - | 80.5 (60.5 to 95.9) | 78.2 (63.3 to 89.3) |
 
 ## 10. Projection to 2030
 
-'Backtested through 2027-09-30' means only this: the UNCORRECTED code was run at a 1.0-year horizon from 11 overlapping monthly origins (8 distinct outcomes) in one regime, and under-predicted in 11 of them (mean error +6.6 ECI; 50% coverage 0.36). The corrected configuration that is published has been scored out of sample on only 14 overlapping folds with 7 distinct outcomes, nine of them at six months and none beyond one year. Beyond 2027-09-30 the bands are a scenario projection driven by the stated priors: read each scenario path separately and treat the mixture as a summary of the prior.
+'Backtested through 2027-09-30' means only this: the UNCORRECTED code was run at a 1.0-year horizon from 11 overlapping monthly origins (8 distinct outcomes) in one regime, and under-predicted in 11 of them (mean error +6.3 ECI; 50% coverage 0.45). The corrected configuration that is published has been scored out of sample on only 14 overlapping folds with 7 distinct outcomes, nine of them at six months and none beyond one year. Beyond 2027-09-30 the bands are a scenario projection driven by the stated priors: read each scenario path separately and treat the mixture as a summary of the prior.
 
 ### Scenarios
 
 | Scenario | Definition | Record-line gain in 2027, correction included (80%) | Same, without correction | 2028 | 2030 | Share of paths below pre-break pace, 2027 | Frontier, end-2030 (median) |
 |---|---|---|---|---|---|---|---|
-| slowdown | Below pre-break pace. Training-compute growth follows the 'low' driver path (2.5x, 2x, 1.5x, 1.5x per year 2027-30) and the algorithmic multiplier falls to 0.4-0.9 of its pre-break value within a year. | 12.9 (8.3 to 17.9) | 12.90 | 8.30 | 7.20 | 0.73 | 209.60 |
-| reversion | The 2025-26 step-up was one-off. Pace returns within six months to 0.85-1.15x the pre-break slope (centred on it, so about half these paths run below pre-break pace), then follows the 'central' compute path down. | 16.0 (11.1 to 20.9) | 16.00 | 14.10 | 12.40 | 0.39 | 228.90 |
-| hold | The recent trend holds: the algorithmic multiplier stays where the recent slope puts it; compute follows the 'central' driver path (5x, 4x, 3x, 2.5x). | 24.7 (17.7 to 33.5) | 21.20 | 20.60 | 18.40 | 0.04 | 254.70 |
-| compounding | AI R&D feedback: the algorithmic multiplier doubles every 6-12 months until it reaches 4-7.5x, then stays; 60-100% of the excess over 'hold' is realised; compute on the 'central' or 'high' path. | 34.2 (24.8 to 47.1) | 30.70 | 45.40 | 46.90 | 0.00 | 345.70 |
-| explosive | Bounded explosive tail: the multiplier doubles every 3-6 months to a peak of 8-30x, holds 1-2 years, then settles at 3-6x; same 60-100% realisation haircut. | 54.2 (36.6 to 85.1) | 50.60 | 109.30 | 44.20 | 0.00 | 481.50 |
+| slowdown | Below pre-break pace. Training-compute growth follows the 'low' driver path (2.5x, 2x, 1.5x, 1.5x per year 2027-30) and the algorithmic multiplier falls to 0.4-0.9 of its pre-break value within a year. | 13.5 (8.9 to 18.7) | 13.50 | 8.10 | 7.00 | 0.62 | 209.30 |
+| reversion | The 2025-26 step-up was one-off. Pace returns within six months to 0.85-1.15x the pre-break slope (centred on it, so about half these paths run below pre-break pace), then follows the 'central' compute path down. | 16.1 (11.5 to 21.1) | 16.10 | 13.70 | 11.80 | 0.32 | 227.30 |
+| hold | The recent trend holds: the algorithmic multiplier stays where the recent slope puts it; compute follows the 'central' driver path (5x, 4x, 3x, 2.5x). | 24.3 (17.2 to 33.3) | 21.30 | 20.90 | 18.70 | 0.04 | 254.80 |
+| compounding | AI R&D feedback: the algorithmic multiplier doubles every 6-12 months until it reaches 4-7.5x, then stays; 60-100% of the excess over 'hold' is realised; compute on the 'central' or 'high' path. | 32.2 (23.0 to 44.2) | 29.10 | 43.40 | 45.00 | 0.00 | 338.50 |
+| explosive | Bounded explosive tail: the multiplier doubles every 3-6 months to a peak of 8-30x, holds 1-2 years, then settles at 3-6x; same 60-100% realisation haircut. | 49.4 (33.2 to 74.5) | 46.60 | 102.40 | 42.90 | 0.00 | 467.40 |
 
-Mixture: 21.8 ECI gained in 2027 (19.7 without the correction); pre-break pace 15.0, recent pace 20.8.
+Mixture: 21.5 ECI gained in 2027 (19.7 without the correction); pre-break pace 14.6, recent pace 20.9.
 
 ### Weights
 
@@ -330,57 +334,57 @@ priors. 'central' is the author's judgement; 'sceptic' and 'accelerationist' bra
 | central | 0.12 | 0.28 | 0.38 | 0.16 | 0.06 |
 | sceptic | 0.25 | 0.42 | 0.26 | 0.06 | 0.01 |
 | accelerationist | 0.00 | 0.15 | 0.35 | 0.30 | 0.20 |
-| unweighted_evidence_average | 0.00 | 0.35 | 0.46 | 0.19 | 0.00 |
+| unweighted_evidence_average | 0.00 | 0.25 | 0.53 | 0.22 | 0.00 |
 
-Why the central prior looks as it does. For reversion or slower (40%): the all-lab frontier shows no break; the AECI result depends on the link function and on unreleased models; compute growth cannot stay at 5x/yr; scenario-style forecasts have run at 60-75% of predicted pace. For hold (38%): Anthropic's public-ECI records do bend, and the two earlier breaks in the reference class both persisted for a year or more. For compounding and explosive (22%): Anthropic's S-1/A says the AI R&D threshold is met on the 'expect' prong; point forecasters have under-predicted benchmark progress. The unweighted evidence average: Three numbers that span 0.01 to 0.86 are averaged with equal weight; slowdown and explosive are zero only because the sample contains no such episode. Not an estimate.
+Why the central prior looks as it does. The weights were set in cap-v2.0 and have not been changed since; this is the reasoning given then. For reversion or slower (40%): the all-lab frontier showed no break (weaker on today's data, section 3); the AECI result depends on the link function and on unreleased models; compute growth cannot stay at 5x/yr; scenario-style forecasts have run at 60-75% of predicted pace. For hold (38%): Anthropic's public-ECI records do bend, and the two earlier breaks in the reference class both persisted for a year or more. For compounding and explosive (22%): Anthropic's S-1/A says the AI R&D threshold is met on the 'expect' prong; point forecasters have under-predicted benchmark progress. The unweighted evidence average: Three numbers that span 0.01 to 0.86 are averaged with equal weight; slowdown and explosive are zero only because the sample contains no such episode. Not an estimate.
 
 ### Results (central weights; mixture bands calibrated)
 
 | Date | Anthropic frontier, public ECI (80%) | 95% | Other labs' frontier (80%) | All-lab frontier = larger of the two (80%) | Anthropic leads in | Median beyond measured scale | Share of paths beyond it |
 |---|---|---|---|---|---|---|---|
-| 2026-12-31 | 175.6 (171.9 to 180.1) | 170 to 185 | 172.3 (169.4 to 176.2) | 176.0 (172.8 to 180.5) | 78% | no | 0% |
-| 2027-12-31 | 195.2 (184.5 to 215.6) | 180 to 237 | 188.3 (179.6 to 200.0) | 196.6 (187.1 to 216.7) | 75% | no | 48% |
-| 2028-12-31 | 213.6 (194.9 to 266.1) | 188 to 341 | 204.8 (190.3 to 246.2) | 215.9 (199.3 to 271.3) | 70% | yes | 89% |
-| 2029-12-31 | 230.4 (203.8 to 320.2) | 194 to 455 | 219.7 (199.7 to 306.5) | 233.7 (210.1 to 334.0) | 66% | yes | 97% |
-| 2030-12-31 | 246.8 (212.1 to 373.4) | 199 to 517 | 233.7 (208.2 to 364.5) | 251.1 (220.4 to 399.2) | 64% | yes | 98% |
+| 2026-12-31 | 174.8 (171.1 to 178.8) | 170 to 181 | 177.8 (174.6 to 181.8) | 178.3 (175.3 to 182.1) | 22% | no | 0% |
+| 2027-12-31 | 194.8 (184.7 to 214.7) | 181 to 234 | 190.4 (182.6 to 203.5) | 197.2 (188.0 to 217.2) | 66% | yes | 56% |
+| 2028-12-31 | 212.8 (194.7 to 262.0) | 188 to 334 | 208.2 (194.6 to 254.8) | 217.0 (200.6 to 271.7) | 58% | yes | 92% |
+| 2029-12-31 | 229.6 (203.6 to 313.4) | 194 to 443 | 224.2 (205.1 to 317.8) | 235.4 (212.0 to 335.9) | 54% | yes | 98% |
+| 2030-12-31 | 245.7 (211.7 to 363.8) | 199 to 499 | 239.4 (215.0 to 381.0) | 253.2 (222.7 to 402.0) | 52% | yes | 99% |
 
-Layer agreement: the frontier median is never below the median implied by the next-model layer's own draws (largest shortfall -0.013 ECI across quarters).
+Layer agreement: the frontier median is never below the median implied by the next-model layer's own draws (largest shortfall 0.0 ECI across quarters).
 
 
-**Measured scale.** For each benchmark in Epoch's basket, the ECI at which it is 90% solved is difficulty + 2.2/slope (Epoch's item parameters; all benchmarks, no slope cut-off). The range reported runs from the level where 80% of the basket is that far solved to the level where 90% is; the upper end is the one value the page shades from (the lower end is already close to today's frontier because the basket still holds many old, solved benchmarks). Above the upper end only about one benchmark in ten still separates models, so ECI values are extrapolations of the scale itself. Bands above it are kept in the data and flagged. Range: 182.8 to 195.6; shaded from 195.6; display cap 230. At today's frontier 60% of the basket is already 90% solved.
+**Measured scale.** For each benchmark in Epoch's basket, the ECI at which it is 90% solved is difficulty + 2.2/slope (Epoch's item parameters; all benchmarks, no slope cut-off). The range reported runs from the level where 80% of the basket is that far solved to the level where 90% is; the upper end is the one value the page shades from (the lower end is already close to today's frontier because the basket still holds many old, solved benchmarks). Above the upper end only about one benchmark in ten still separates models, so ECI values are extrapolations of the scale itself. Bands above it are kept in the data and flagged. Range: 180.8 to 193.4; shaded from 193.4; display cap 230. At today's frontier 63% of the basket is already 90% solved.
 
 ### Sensitivity to the prior
 
 | Weighting | Date | Median | 80% low | 80% high |
 |---|---|---|---|---|
-| central | 2027-12-31 | 195 | 184 | 216 |
-| central | 2028-12-31 | 214 | 195 | 266 |
-| central | 2030-12-31 | 247 | 212 | 373 |
+| central | 2027-12-31 | 195 | 185 | 215 |
+| central | 2028-12-31 | 213 | 195 | 262 |
+| central | 2030-12-31 | 246 | 212 | 364 |
 | sceptic | 2027-12-31 | 191 | 183 | 206 |
-| sceptic | 2028-12-31 | 205 | 192 | 234 |
-| sceptic | 2030-12-31 | 231 | 205 | 285 |
-| accelerationist | 2027-12-31 | 202 | 188 | 229 |
-| accelerationist | 2028-12-31 | 233 | 203 | 329 |
-| accelerationist | 2030-12-31 | 292 | 229 | 488 |
-| unweighted_evidence_average | 2027-12-31 | 196 | 185 | 212 |
-| unweighted_evidence_average | 2028-12-31 | 215 | 198 | 253 |
-| unweighted_evidence_average | 2030-12-31 | 249 | 220 | 346 |
+| sceptic | 2028-12-31 | 205 | 192 | 233 |
+| sceptic | 2030-12-31 | 230 | 205 | 285 |
+| accelerationist | 2027-12-31 | 201 | 188 | 226 |
+| accelerationist | 2028-12-31 | 232 | 202 | 323 |
+| accelerationist | 2030-12-31 | 290 | 228 | 472 |
+| unweighted_evidence_average | 2027-12-31 | 196 | 186 | 213 |
+| unweighted_evidence_average | 2028-12-31 | 217 | 199 | 253 |
+| unweighted_evidence_average | 2030-12-31 | 254 | 222 | 346 |
 
 ### Research note 1's central path
 
-Research note 1's central path (17, 17, 16, 15 ECI/yr) is the all-lab frontier continuing at Epoch's reasoning-era slope. For the all-lab series that is our 'hold' and 'reversion' scenarios, which land near it. Our medians are higher for three reasons, in order of size: the Anthropic series has a steeper recent slope than the all-lab series, and Anthropic currently holds the frontier; some prior weight sits on accelerating scenarios; and an explicit under-prediction term is carried where it helped out of sample. Note 1: +65, about 235 by end-2030. Ours, all-lab: slowdown 215, reversion 237, hold 256, compounding 368, explosive 573; mixture median 251.
+Research note 1's central path (17, 17, 16, 15 ECI/yr) is the all-lab frontier continuing at Epoch's reasoning-era slope. For the all-lab series that is our 'hold' and 'reversion' scenarios, which land near it. Our medians are higher for three reasons, in order of size: the Anthropic series has a steeper recent slope than the all-lab series, and Anthropic currently holds the frontier; some prior weight sits on accelerating scenarios; and an explicit under-prediction term is carried where it helped out of sample. Note 1: +65, about 242 by end-2030. Ours, all-lab: slowdown 217, reversion 239, hold 259, compounding 371, explosive 586; mixture median 253.
 
 ### Time horizon
 
-No hours series is published. METR's last measurement is 17.4 hours (Claude Mythos Preview, April 2026) and METR calls estimates above 16 hours unreliable; the fitted link (about 4.75 ECI points per doubling) has no model above public ECI 157.8. Every released frontier model since then, and every projected value, lies beyond that range, so any hours figure would be extrapolation. Qualitatively: if the link held, each further 5 ECI points would double the horizon.
+No hours series is published. METR's last measurement is 17.4 hours (Claude Mythos Preview, April 2026) and METR calls estimates above 16 hours unreliable; the fitted link (about 4.75 ECI points per doubling) has no model above public ECI 157.7. Every released frontier model since then, and every projected value, lies beyond that range, so any hours figure would be extrapolation. Qualitatively: if the link held, each further 5 ECI points would double the horizon.
 
 ### Against external forecasts
 
 | Source | Quantity | Theirs | Ours | Why they differ |
 |---|---|---|---|---|
-| FutureSearch (2026-11-14) | Rise in the highest public ECI held by OpenAI/Anthropic/GDM during 2029 | p10 11.7, p25 18.5, p50 27.3, p75 42.7, p90 74 | p10 9.0, p25 13.3, p50 18.5, p75 29.6, p90 65.9 | Same right-skewed shape. Ours is lower in the middle because the central compute path slows by 2029. |
-| Ho et al., Rosetta Stone naive extrapolation (2025-10; conversion approximate) | All-lab public ECI frontier, Oct 2028 | ~189 (182-196) | median 211.3 (80% 196.4 to 256.4) at 2028-09-30 | Rosetta extrapolates the 2023-25 slope; the frontier is already about 8 ECI above that line. |
-| Epoch AI trend (not a forecast), Nov 2026 | All-lab frontier at 16.6 ECI/yr (14.6-18.7) | straight line reaches 237 at end-2030 | all-lab median 251.1 at 2030-12-31 | See the reconciliation with research note 1. |
+| FutureSearch (2026-11-14) | Rise in the highest public ECI held by OpenAI/Anthropic/GDM during 2029 | p10 11.7, p25 18.5, p50 27.3, p75 42.7, p90 74 | p10 9.2, p25 13.7, p50 19.3, p75 31.7, p90 67.7 | Same right-skewed shape. Ours is lower in the middle because the central compute path slows by 2029. |
+| Ho et al., Rosetta Stone naive extrapolation (2025-10; conversion approximate) | All-lab public ECI frontier, Oct 2028 | ~189 (182-196) | median 212.2 (80% 197.6 to 256.9) at 2028-09-30 | Rosetta extrapolates the 2023-25 slope; the frontier is already about 8 ECI above that line. |
+| Epoch AI trend (not a forecast), Nov 2026 | All-lab frontier at 16.6 ECI/yr (14.6-18.7) | straight line reaches 244 at end-2030 | all-lab median 253.2 at 2030-12-31 | See the reconciliation with research note 1. |
 | AI Futures Project milestones (Automated Coder mid-2028 / mid-2030; SAR 2027 under a held 1.7-1.9x trend) | Capability milestones from a takeoff model | dates of qualitative milestones | no equivalent output | v1 translated ECI into METR-style hours to compare; that translation extrapolated two orders of magnitude beyond METR's measurements and has been withdrawn. The 'compounding' and 'explosive' scenarios are the nearest analogue. |
 
 ## 11. Assumptions that are not estimated
@@ -397,23 +401,23 @@ No hours series is published. METR's last measurement is 17.4 hours (Claude Myth
 | Multiplier ranges per scenario; 60-100% realisation haircut | scenario table | research note 3; AI 2027 ran at 58-75% of pace |
 | Scenario weights | table above | prior |
 | Bridge form and window | straight line; released models of the last 24 months | pre-registration (section 16.1) |
-| Weight of the bridged aeci-v3.1 component | 0.5 (equal pool), kept unless a candidate beat it | pre-registration (section 16.1) |
-| aeci-v3.1's case-(a) weights (Opus/Fable 0.5, Sonnet 0.10) | as published by aeci-v3.1 | aeci-v3.1's judgement, with its sensitivity table |
+| Weight of the bridged aeci-v3.2 component | 0.5 (equal pool), kept unless a candidate beat it | pre-registration (section 16.1) |
+| Weight of case (a), the November internal model ships | 0 for every family, as published by aeci-v3.2 (aeci-v3.1: Opus/Fable 0.5, Sonnet 0.10) | Anthropic says it does not plan to deploy that model |
 | Saturation and staleness thresholds | 90% of ceiling; six months | review decision |
 | Family offset drift (post-2027 family paths) | 1.5 ECI per sqrt(year) | judgement |
 | Fable = Mythos | identical | Anthropic |
 
 ## 12. Limitations
 
-- Small samples: 25 Claude models with a public ECI, 21 within-family steps, 13 models in the AECI-to-public-ECI bridge.
+- Small samples: 35 Claude models with a public ECI, 23 within-family steps, 13 models in the AECI-to-public-ECI bridge.
 - The next-model point forecast is, in effect, 'predecessor + recent record-line slope x elapsed time'. Nothing more elaborate tested better.
-- Backtest evidence stops at six months ahead (4 folds; 3 with the date unknown, all under-predictions). Haiku's forecast is beyond it.
+- Backtest evidence stops at six months ahead (5 folds; 3 with the date unknown, all three under-predictions). Haiku's forecast is beyond it.
 - All backtest folds lie in 2024-26, one regime of rising pace. Every method under-predicted in it.
 - Beyond about 1.5 years the bands are a scenario projection driven by stated priors, not a validated forecast.
 - Above the measured-scale threshold (see scale) today's benchmark basket no longer identifies the scale; values there are flagged, not meaningful measurements.
 - Frontier paths on the 'hold' and faster scenarios carry a pooled under-prediction correction whose out-of-sample test is thin (see projection.bias_term).
-- Both indices are re-estimated on every update. AECI rests on first-party internal benchmarks; the AECI view is aeci-v3.1's, with its own caveats.
-- The internal models enter only through the bridge and aeci-v3.1's next-release distributions; that route has no real-time backtest (they were published on 2026-12-04).
+- Both indices are re-estimated on every update. AECI rests on first-party internal benchmarks; the AECI view is aeci-v3.2's, with its own caveats.
+- The internal models enter only through the bridge and aeci-v3.2's next-release distributions; that route has no real-time backtest (they were published on 2026-12-04).
 - Benchmark predictions are anchored on each family's last score; families near a ceiling get a saturation statement instead.
 - Release dates come from the site's release forecaster; its errors pass straight through.
 - The model cannot see regime changes it has no data on (new architectures, export controls, a compute shock, a pause).
@@ -425,9 +429,9 @@ No hours series is published. METR's last measurement is 17.4 hours (Claude Myth
 ## 13. What would change the forecast
 
 - The next two Anthropic record-setters: near the 20-25 ECI/yr line supports 'hold'; two near 15 shifts weight to reversion.
-- Epoch scoring more of Fable 5.2 (19 benchmarks so far): it anchors the level and every Fable/Mythos prediction.
-- Whether the next Opus or Fable is the November internal model (aeci-v3.1's case a): the bridge puts it at about public ECI 176; the first Epoch score of the next frontier release tests the bridge where it extrapolates.
-- Other labs' frontier bending upward would weaken the 'no industry-wide break' evidence.
+- Epoch scoring more of Opus 5.6 and Sonnet 5.6 (nine benchmarks each so far): Opus 5.6 is the Anthropic record and anchors the next Opus.
+- Whether the November internal model is released after all: aeci-v3.2 gives that no weight; the bridge puts it at about public ECI 176. The first Epoch score of the next frontier release tests the bridge where it extrapolates.
+- Whether other labs' late-2026 step up lasts: the weights still lean on there being no industry-wide break, and that evidence is weaker now.
 - New, harder benchmarks entering Epoch's basket would raise the measured-scale ceiling.
 - Delivered compute against the S-1 commitments; export restrictions.
 
@@ -495,11 +499,11 @@ What moved (v2.0 -> v2.1, then v2.2), as recorded in v2.2's archived output:
 
 ## 15. cap-v2.2's 'with Model 4' what-if (superseded)
 
-cap-v2.2 carried a what-if, `variants.with_model_4`, that re-weighted its paths by the unreleased internal model in the Fable 5.2 card (AECI 178.78 on the Nov 6 fit; very probably the post's September internal model, 181.8 on the post's fit). cap-v2.3 drops it: its level and next-release channels are replaced by aeci-v3.1's next-release distributions through the bridge, which use all three internal models on one fit; its trend channel, which cap-v2.2 found the weakest, is not carried forward. Its full output is in `history/capability_forecast_v2.2_superseded.json` and its method text in this file's git history (cap-v2.2, section 15).
+cap-v2.2 carried a what-if, `variants.with_model_4`, that re-weighted its paths by the unreleased internal model in the Fable 5.2 card (AECI 178.78 on the Nov 6 fit; very probably the post's September internal model, 181.8 on the post's fit). cap-v2.3 dropped it: its level and next-release channels were replaced by aeci-v3.1's next-release distributions through the bridge, which use all three internal models on one fit; its trend channel, which cap-v2.2 found the weakest, is not carried forward. Its full output is in `history/capability_forecast_v2.2_superseded.json` and its method text in this file's git history (cap-v2.2, section 15).
 
-## 16. cap-v2.3
+## 16. The internal-model layer (cap-v2.3, unchanged in cap-v2.4)
 
-cap-v2.3 = cap-v2.2's public-ECI trend engine re-run as of 2026-12-06, plus Anthropic's internal-model evidence brought in through aeci-v3.1's next-release distributions and an AECI-to-public-ECI bridge (leave-one-out-checked in range, extrapolated above 179.4); the AECI view is aeci-v3.1, by reference.
+cap-v2.4 = cap-v2.3's method on new inputs: cap-v2.2's public-ECI trend engine re-run as of 2026-12-23, plus Anthropic's internal-model evidence brought in through aeci-v3.2's next-release distributions and an AECI-to-public-ECI bridge (leave-one-out-checked in range, extrapolated above 179.4); the AECI view is aeci-v3.2, by reference.
 
 ### 16.1 Pre-registration
 
@@ -542,96 +546,96 @@ Written on 2026-12-06, before any cap-v2.3 comparison was run, and committed on 
 
 ### 16.2 The bridge
 
-The two scales agree near Opus 4.6 (157.6 AECI_post, 156.3 public) and part at the top (Opus 5.5: 177.4 vs 168.5; Fable 5.2: 179.4 vs 173.4), so each AECI point above the fit's centre is worth about 0.74 public-ECI points. The November internal model is 6.9 AECI points above the bridge's highest model: an extrapolation, carried with the bridge's coefficient uncertainty.
+The two scales agree near Opus 4.6 (157.6 AECI_post, 156.0 public) and part at the top (Opus 5.5: 177.4 vs 168.3; Fable 5.2: 179.4 vs 172.1), so each AECI point above the fit's centre is worth about 0.72 public-ECI points. The November internal model is 6.9 AECI points above the bridge's highest model: an extrapolation, carried with the bridge's coefficient uncertainty.
 
-Fit: public ECI = 39.107 + 0.7369 x AECI_post (se of b 0.0307); n = 13; in-sample RMSE 1.39, residual sd 1.511, leave-one-out RMSE 1.777 (largest leave-one-out miss 4.022); largest residual +3.02 (Opus 4.1 (no thinking): scored without thinking in the post, with it by Epoch). Residual scale used: 1.777 (the larger of the residual sd and the leave-one-out RMSE).
+Fit: public ECI = 41.078 + 0.7217 x AECI_post (se of b 0.0247); n = 13; in-sample RMSE 1.118, residual sd 1.215, leave-one-out RMSE 1.424 (largest leave-one-out miss 3.4); largest residual +2.55 (Opus 4.1 (no thinking): scored without thinking in the post, with it by Epoch). Residual scale used: 1.424 (the larger of the residual sd and the leave-one-out RMSE).
 
 | Model | Released | AECI (post) | Public ECI | Fitted | Residual | Leave-one-out error |
 |---|---|---|---|---|---|---|
-| 3.7 Sonnet | 2025-02-24 | 140.50 | 141.00 | 142.63 | -1.63 | -2.13 |
-| Opus 4 | 2025-05-22 | 143.50 | 142.90 | 144.85 | -1.95 | -2.39 |
-| Opus 4.1 (no thinking) | 2025-08-05 | 139.40 | 144.84 | 141.82 | 3.02 | 4.02 |
-| Sonnet 4.5 | 2025-09-29 | 148.00 | 147.63 | 148.16 | -0.53 | -0.61 |
-| Opus 4.5 | 2025-11-24 | 151.80 | 151.92 | 150.96 | 0.96 | 1.07 |
-| Opus 4.6 | 2026-02-05 | 157.60 | 156.34 | 155.23 | 1.11 | 1.20 |
-| Opus 4.7 | 2026-04-16 | 161.10 | 157.44 | 157.81 | -0.37 | -0.41 |
-| Opus 4.8 | 2026-05-28 | 164.40 | 159.94 | 160.25 | -0.31 | -0.33 |
-| Fable 5 | 2026-06-09 | 169.90 | 164.13 | 164.30 | -0.17 | -0.19 |
-| Opus 5 | 2026-07-24 | 170.70 | 164.68 | 164.89 | -0.21 | -0.24 |
-| Fable 5.1 | 2026-09-01 | 174.60 | 166.99 | 167.76 | -0.77 | -0.93 |
-| Opus 5.5 | 2026-09-22 | 177.40 | 168.54 | 169.82 | -1.28 | -1.61 |
-| Fable 5.2 | 2026-11-09 | 179.40 | 173.44 | 171.30 | 2.14 | 2.80 |
+| 3.7 Sonnet | 2025-02-24 | 140.50 | 141.26 | 142.47 | -1.21 | -1.58 |
+| Opus 4 | 2025-05-22 | 143.50 | 143.14 | 144.64 | -1.50 | -1.85 |
+| Opus 4.1 (no thinking) | 2025-08-05 | 139.40 | 144.23 | 141.68 | 2.55 | 3.40 |
+| Sonnet 4.5 | 2025-09-29 | 148.00 | 147.14 | 147.89 | -0.75 | -0.86 |
+| Opus 4.5 | 2025-11-24 | 151.80 | 151.12 | 150.63 | 0.49 | 0.55 |
+| Opus 4.6 | 2026-02-05 | 157.60 | 155.96 | 154.82 | 1.14 | 1.24 |
+| Opus 4.7 | 2026-04-16 | 161.10 | 156.92 | 157.34 | -0.42 | -0.46 |
+| Opus 4.8 | 2026-05-28 | 164.40 | 159.60 | 159.72 | -0.12 | -0.13 |
+| Fable 5 | 2026-06-09 | 169.90 | 163.62 | 163.69 | -0.07 | -0.08 |
+| Opus 5 | 2026-07-24 | 170.70 | 164.26 | 164.27 | -0.01 | -0.01 |
+| Fable 5.1 | 2026-09-01 | 174.60 | 166.26 | 167.08 | -0.82 | -0.99 |
+| Opus 5.5 | 2026-09-22 | 177.40 | 168.29 | 169.10 | -0.81 | -1.02 |
+| Fable 5.2 | 2026-11-09 | 179.40 | 172.09 | 170.55 | 1.54 | 2.01 |
 
 The three internal models, mapped (Student-t predictive intervals, coefficient uncertainty included):
 
 | Internal model | Internal date | AECI (post) | Public ECI | sd | 80% low | 80% high | 95% low | 95% high | AECI points above the fit |
 |---|---|---|---|---|---|---|---|---|---|
-| Internal model Aug 2026 | 2026-08-07 | 175.80 | 168.65 | 1.93 | 166.01 | 171.28 | 164.39 | 172.90 | 0.00 |
-| Internal model Sep 2026 | 2026-09-25 | 181.80 | 173.07 | 2.01 | 170.33 | 175.80 | 168.65 | 177.48 | 2.40 |
-| Internal model Nov 2026 | 2026-11-10 | 186.30 | 176.38 | 2.08 | 173.55 | 179.21 | 171.81 | 180.95 | 6.90 |
+| Internal model Aug 2026 | 2026-08-07 | 175.80 | 167.95 | 1.55 | 165.84 | 170.06 | 164.54 | 171.36 | 0.00 |
+| Internal model Sep 2026 | 2026-09-25 | 181.80 | 172.28 | 1.61 | 170.09 | 174.47 | 168.74 | 175.82 | 2.40 |
+| Internal model Nov 2026 | 2026-11-10 | 186.30 | 175.53 | 1.66 | 173.26 | 177.80 | 171.86 | 179.19 | 6.90 |
 
-Not candidates, shown for sensitivity (pre-registration): hinge at 160, same window: n 13, RMSE 1.389, LOO 2.02, Nov internal model 176.52; straight line, all history: n 17, RMSE 1.998, LOO 2.314, Nov internal model 178.53.
+Not candidates, shown for sensitivity (pre-registration): hinge at 160, same window: n 13, RMSE 1.117, LOO 1.62, Nov internal model 175.64; straight line, all history: n 17, RMSE 1.839, LOO 2.137, Nov internal model 177.63.
 
 ### 16.3 The pre-registered comparison
 
-Pre-registration section 4. aeci-v3.1's next-release backtest folds (leads 1 and 3 months, release date given), matched to cap-v2.2's release folds at leads of 1/12 and 1/4 year (origins within three days of each other). B: a normal with aeci-v3.1's fold median and sd = width80 / 2.563 (aeci-v3.1 stores no fold draws), through a bridge refitted on released models in the 24 months before the origin. aeci-v3.1's folds have no case (a): its freeze at the November model exists only live. Targets are on today's Epoch fit and the post's after-the-fact AECI scale, so the test is optimistic for B (aeci-v3.1's own caveat). Opus 4.1 is scored without thinking in the post and with it by Epoch, which handicaps B on those folds; they are kept.
+Pre-registration section 4. aeci-v3.2's next-release backtest folds (leads 1 and 3 months, release date given), matched to cap-v2.2's release folds at leads of 1/12 and 1/4 year (origins within three days of each other). B: a normal with aeci-v3.2's fold median and sd = width80 / 2.563 (aeci-v3.2 stores no fold draws), through a bridge refitted on released models in the 24 months before the origin. The folds have no case (a) (the November internal model ships); aeci-v3.2 gives that case weight 0 live too. Targets are on today's Epoch fit and the post's after-the-fact AECI scale, so the test is optimistic for B (aeci-v3.2's own caveat). Opus 4.1 is scored without thinking in the post and with it by Epoch, which handicaps B on those folds; they are kept.
 
 **pooled**
 
 | Method | n | Bias | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|
-| A: trend (cap-v2.2's method) | 14 | 0.96 | 1.67 | 1.97 | 1.25 | 0.50 | 1.00 | 1.00 |
-| B: aeci-v3.1 through the bridge | 14 | 1.02 | 1.51 | 1.82 | 1.30 | 0.86 | 1.00 | 1.00 |
-| P: equal pool of A and B | 14 | 0.99 | 1.32 | 1.62 | 1.12 | 0.86 | 1.00 | 1.00 |
-| Two-line rule | 14 | 0.63 | 1.83 | 2.11 | - | - | - | - |
+| A: trend (cap-v2.2's method) | 14 | 0.95 | 1.77 | 2.03 | 1.31 | 0.50 | 1.00 | 1.00 |
+| B: aeci-v3.2 through the bridge | 14 | 0.84 | 1.49 | 1.78 | 1.27 | 0.86 | 1.00 | 1.00 |
+| P: equal pool of A and B | 14 | 0.91 | 1.30 | 1.60 | 1.16 | 0.86 | 1.00 | 1.00 |
+| Two-line rule | 14 | 0.43 | 2.05 | 2.31 | - | - | - | - |
 
 **1 month**
 
 | Method | n | Bias | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|
-| A: trend (cap-v2.2's method) | 12 | 0.76 | 1.59 | 1.88 | 1.22 | 0.50 | 1.00 | 1.00 |
-| B: aeci-v3.1 through the bridge | 12 | 1.09 | 1.65 | 1.94 | 1.31 | 0.83 | 1.00 | 1.00 |
-| P: equal pool of A and B | 12 | 0.88 | 1.27 | 1.57 | 1.11 | 0.83 | 1.00 | 1.00 |
-| Two-line rule | 12 | 0.52 | 1.89 | 2.14 | - | - | - | - |
+| A: trend (cap-v2.2's method) | 12 | 0.77 | 1.74 | 1.96 | 1.30 | 0.50 | 1.00 | 1.00 |
+| B: aeci-v3.2 through the bridge | 12 | 0.97 | 1.67 | 1.92 | 1.29 | 0.83 | 1.00 | 1.00 |
+| P: equal pool of A and B | 12 | 0.88 | 1.34 | 1.61 | 1.16 | 0.83 | 1.00 | 1.00 |
+| Two-line rule | 12 | 0.39 | 2.08 | 2.36 | - | - | - | - |
 
 **3 months**
 
 | Method | n | Bias | MAE | RMSE | CRPS | Cov 50% | Cov 80% | Cov 95% |
 |---|---|---|---|---|---|---|---|---|
-| A: trend (cap-v2.2's method) | 2 | 2.16 | 2.16 | 2.40 | 1.45 | 0.50 | 1.00 | 1.00 |
-| B: aeci-v3.1 through the bridge | 2 | 0.64 | 0.64 | 0.81 | 1.25 | 1.00 | 1.00 | 1.00 |
-| P: equal pool of A and B | 2 | 1.61 | 1.61 | 1.91 | 1.21 | 1.00 | 1.00 | 1.00 |
-| Two-line rule | 2 | 1.27 | 1.45 | 1.93 | - | - | - | - |
+| A: trend (cap-v2.2's method) | 2 | 2.00 | 2.00 | 2.41 | 1.36 | 0.50 | 1.00 | 1.00 |
+| B: aeci-v3.2 through the bridge | 2 | 0.03 | 0.41 | 0.42 | 1.18 | 1.00 | 1.00 | 1.00 |
+| P: equal pool of A and B | 2 | 1.07 | 1.07 | 1.51 | 1.20 | 1.00 | 1.00 | 1.00 |
+| Two-line rule | 2 | 0.71 | 1.88 | 2.01 | - | - | - | - |
 
 Paired CRPS differences (bootstrap over target models):
 
 | Candidate | Against | Folds | Targets | Mean difference | 90% low | 90% high | Folds candidate better |
 |---|---|---|---|---|---|---|---|
-| A | P | 14 | 12 | 0.13 | -0.05 | 0.32 | 6 |
-| B | P | 14 | 12 | 0.18 | -0.03 | 0.39 | 4 |
+| A | P | 14 | 12 | 0.15 | -0.01 | 0.32 | 6 |
+| B | P | 14 | 12 | 0.11 | -0.07 | 0.30 | 8 |
 
-**Decision: P.** Neither A nor B beats the equal pool P with a 90% interval below zero (A - P: +0.126 [-0.049, +0.315]; B - P: +0.179 [-0.025, +0.389]), so the pre-registered default, P, is kept. What this comparison does not test: fold-B had no case (a), the 'November internal model ships at 186.3' half that carries the live Opus and Fable forecasts, and it used the post's after-the-fact scale and today's Epoch fit. It checks aeci-v3.1's trend through the bridge, optimistically; it does not validate the internal-model evidence. The intervals look too wide on these folds: 80% coverage is 14/14 for A, 14/14 for B and 14/14 for P, and P's 50% coverage is 0.86 (nominal 0.50).
+**Decision: P.** Neither A nor B beats the equal pool P with a 90% interval below zero (A - P: +0.146 [-0.015, +0.316]; B - P: +0.108 [-0.068, +0.301]), so the pre-registered default, P, is kept. What this comparison does not test: fold-B used the post's after-the-fact scale and today's Epoch fit, and 2 of the 14 folds had an internal model above the released frontier. It checks aeci-v3.2's trend through the bridge, optimistically; it does not validate the internal-model evidence. The intervals look too wide on these folds: 80% coverage is 14/14 for A, 14/14 for B and 14/14 for P, and P's 50% coverage is 0.86 (nominal 0.50).
 
 Every fold:
 
 | Target | Lead (mo) | Origin | Actual ECI | Internal model above released frontier | Bridge n | Error A | Error B | Error P | Error two-line | CRPS A | CRPS B | CRPS P |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Opus 4 | 1 | 2025-04-22 | 142.90 | no | 5 | 0.25 | 0.42 | 0.38 | -2.24 | 2.66 | 0.78 | 1.47 |
-| Opus 4.1 (no thinking) | 1 | 2025-07-05 | 144.84 | no | 6 | -1.06 | -0.48 | -0.80 | -1.49 | 0.70 | 0.68 | 0.66 |
-| Sonnet 4.5 | 1 | 2025-08-29 | 147.63 | no | 6 | 1.20 | -1.00 | 0.49 | 0.67 | 0.77 | 1.36 | 0.90 |
-| Sonnet 4.5 | 3 | 2025-06-29 | 147.63 | no | 6 | 1.11 | 0.15 | 0.59 | -0.18 | 0.84 | 0.81 | 0.81 |
-| Opus 4.5 | 1 | 2025-10-24 | 151.92 | no | 7 | 2.52 | 2.42 | 2.39 | 3.81 | 1.43 | 1.48 | 1.45 |
-| Opus 4.5 | 3 | 2025-08-24 | 151.92 | no | 6 | 3.20 | 1.14 | 2.63 | 2.72 | 2.04 | 1.69 | 1.61 |
-| Opus 4.6 | 1 | 2026-01-05 | 156.34 | no | 8 | 1.27 | 3.11 | 1.92 | 1.63 | 0.79 | 1.87 | 1.20 |
-| Opus 4.7 | 1 | 2026-03-16 | 157.44 | no | 8 | -2.14 | -0.39 | -1.48 | -2.66 | 1.40 | 0.94 | 1.00 |
-| Opus 4.8 | 1 | 2026-04-28 | 159.94 | no | 9 | 0.50 | -1.53 | -0.05 | 0.43 | 0.44 | 1.35 | 0.72 |
-| Fable 5 | 1 | 2026-05-09 | 164.13 | no | 9 | 4.00 | 1.70 | 3.13 | 3.14 | 2.45 | 1.40 | 1.80 |
-| Opus 5 | 1 | 2026-06-24 | 164.68 | no | 10 | 1.61 | 1.54 | 1.57 | 1.58 | 0.93 | 1.26 | 1.05 |
-| Fable 5.1 | 1 | 2026-08-01 | 166.99 | no | 11 | -1.81 | 3.74 | 0.14 | -1.81 | 1.14 | 2.24 | 1.03 |
-| Opus 5.5 | 1 | 2026-08-22 | 168.54 | yes | 11 | 0.49 | 2.15 | 1.06 | 0.56 | 0.60 | 1.33 | 0.85 |
-| Fable 5.2 | 1 | 2026-10-09 | 173.44 | yes | 13 | 2.25 | 1.37 | 1.87 | 2.68 | 1.31 | 1.05 | 1.17 |
+| Opus 4 | 1 | 2025-04-22 | 143.14 | no | 5 | -0.21 | 0.71 | 0.49 | -2.86 | 2.49 | 0.83 | 1.44 |
+| Opus 4.1 (no thinking) | 1 | 2025-07-05 | 144.23 | no | 6 | -1.55 | -1.16 | -1.31 | -2.55 | 1.02 | 0.84 | 0.86 |
+| Sonnet 4.5 | 1 | 2025-08-29 | 147.14 | no | 6 | 1.50 | -1.40 | 0.26 | 0.11 | 1.14 | 1.34 | 1.17 |
+| Sonnet 4.5 | 3 | 2025-06-29 | 147.14 | no | 6 | 0.67 | -0.39 | 0.02 | -1.17 | 0.81 | 0.82 | 0.82 |
+| Opus 4.5 | 1 | 2025-10-24 | 151.12 | no | 7 | 2.13 | 1.91 | 1.92 | 4.09 | 1.34 | 1.25 | 1.28 |
+| Opus 4.5 | 3 | 2025-08-24 | 151.12 | no | 6 | 3.34 | 0.44 | 2.13 | 2.60 | 1.92 | 1.54 | 1.59 |
+| Opus 4.6 | 1 | 2026-01-05 | 155.96 | no | 8 | 1.87 | 3.31 | 2.43 | 2.36 | 1.12 | 2.00 | 1.47 |
+| Opus 4.7 | 1 | 2026-03-16 | 156.92 | no | 8 | -2.16 | -0.38 | -1.46 | -2.64 | 1.42 | 0.88 | 1.00 |
+| Opus 4.8 | 1 | 2026-04-28 | 159.60 | no | 9 | 0.89 | -1.26 | 0.38 | 0.68 | 0.57 | 1.25 | 0.76 |
+| Fable 5 | 1 | 2026-05-09 | 163.62 | no | 9 | 4.14 | 1.82 | 3.24 | 3.38 | 2.50 | 1.40 | 1.84 |
+| Opus 5 | 1 | 2026-06-24 | 164.26 | no | 10 | 1.77 | 1.64 | 1.76 | 1.46 | 0.99 | 1.26 | 1.08 |
+| Fable 5.1 | 1 | 2026-08-01 | 166.26 | no | 11 | -1.85 | 3.45 | 0.10 | -2.08 | 1.20 | 2.08 | 1.02 |
+| Opus 5.5 | 1 | 2026-08-22 | 168.29 | yes | 11 | 0.94 | 2.42 | 1.50 | 0.69 | 0.71 | 1.44 | 0.99 |
+| Fable 5.2 | 1 | 2026-10-09 | 172.09 | yes | 13 | 1.83 | 0.57 | 1.21 | 2.01 | 1.07 | 0.84 | 0.97 |
 
-aeci-v3.1 folds not shared (reported, not dropped after the fact):
+aeci-v3.2 folds not shared (reported, not dropped after the fact):
 
 | Target | Lead (mo) | Origin | Why there is no shared fold |
 |---|---|---|---|
@@ -651,25 +655,25 @@ Folds with an internal model already above the released frontier at the origin: 
 
 ### 16.4 Next release, every cap-v2.2 fold, at 0/1/3/6/12 months
 
-Release date given. cap-v2.3 differs from cap-v2.2 only on folds where a bridged aeci-v3.1 distribution exists (the shared folds above); everywhere else it is the same forecast, and the count of folds where they differ is shown.
+Release date given. cap-v2.4 differs from cap-v2.2 only on folds where a bridged aeci-v3.2 distribution exists (the shared folds above); everywhere else it is the same forecast, and the count of folds where they differ is shown.
 
-| Lead (mo) | Folds | RMSE cap-v2.2 | Bias cap-v2.2 | CRPS cap-v2.2 | RMSE cap-v2.3 | Bias cap-v2.3 | CRPS cap-v2.3 | Folds where they differ | RMSE two-line | Bias two-line |
+| Lead (mo) | Folds | RMSE cap-v2.2 | Bias cap-v2.2 | CRPS cap-v2.2 | RMSE cap-v2.4 | Bias cap-v2.4 | CRPS cap-v2.4 | Folds where they differ | RMSE two-line | Bias two-line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 21 | 2.47 | 0.40 | 1.53 | 2.47 | 0.40 | 1.53 | 0 | 2.52 | 0.35 |
-| 1 | 22 | 3.12 | 1.00 | 1.79 | 3.02 | 1.07 | 1.73 | 12 | 2.83 | 0.66 |
-| 3 | 10 | 2.60 | 1.23 | 1.79 | 2.52 | 1.12 | 1.75 | 2 | 2.20 | 0.67 |
-| 6 | 4 | 3.54 | 3.19 | 2.60 | 3.54 | 3.19 | 2.60 | 0 | 3.63 | 2.39 |
-| 12 | 1 | 4.77 | 4.77 | 2.98 | 4.77 | 4.77 | 2.98 | 0 | 5.04 | 5.04 |
+| 0 | 23 | 2.47 | 0.33 | 1.63 | 2.47 | 0.33 | 1.63 | 0 | 2.53 | 0.21 |
+| 1 | 24 | 3.14 | 0.92 | 1.82 | 3.04 | 0.97 | 1.75 | 12 | 2.76 | 0.50 |
+| 3 | 12 | 2.99 | 1.24 | 2.03 | 2.89 | 1.09 | 2.01 | 2 | 2.82 | 0.99 |
+| 6 | 5 | 3.25 | 1.82 | 2.60 | 3.25 | 1.82 | 2.60 | 0 | 3.80 | 2.06 |
+| 12 | 1 | 4.67 | 4.67 | 2.77 | 4.67 | 4.67 | 2.77 | 0 | 3.87 | 3.87 |
 
 ### 16.5 Frontier, at 0/3/6/12 months
 
-Monthly origins from 2025-01, horizons 3, 6 and 12 months, scored on the running maximum of Anthropic's public ECI. The 3-month horizon is new in cap-v2.3 (cap-v2.2's machine backtest started at 6 months); the 6- and 12-month rows are re-run here with the same code and seeds of their own. Folds overlap heavily. At 0 months the frontier is the standing record itself, observed; every method has zero error by construction. cap-v2.3 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, and aeci-v3.1 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no backtest at all. 80% coverage is 1.00 / 1.00 / 1.00 at 3/6/12 months: the frontier bands look too wide on these overlapping folds (while the medians ran low).
+Monthly origins from 2025-01, horizons 3, 6 and 12 months, scored on the running maximum of Anthropic's public ECI. The 3-month horizon was new in cap-v2.3 (cap-v2.2's machine backtest started at 6 months); the 6- and 12-month rows are re-run here with the same code and seeds of their own. Folds overlap heavily. At 0 months the frontier is the standing record itself, observed; every method has zero error by construction. cap-v2.4 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, and aeci-v3.2 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no backtest at all. 80% coverage is 0.95 / 0.89 / 1.00 at 3/6/12 months: the frontier bands look too wide on these overlapping folds (while the medians ran low).
 
-| Horizon (mo) | Folds | Distinct outcomes | Bias cap-v2.2 = cap-v2.3 | RMSE | CRPS | Cov 80% | Bias two-line | RMSE two-line |
+| Horizon (mo) | Folds | Distinct outcomes | Bias cap-v2.2 = cap-v2.4 | RMSE | CRPS | Cov 80% | Bias two-line | RMSE two-line |
 |---|---|---|---|---|---|---|---|---|
-| 3 | 21 | 12 | 1.97 | 2.45 | 1.36 | 1.00 | 0.86 | 2.30 |
-| 6 | 18 | 11 | 3.08 | 3.48 | 2.05 | 1.00 | 1.80 | 3.13 |
-| 12 | 12 | 8 | 5.12 | 5.37 | 3.17 | 1.00 | 4.44 | 5.48 |
+| 3 | 21 | 12 | 2.06 | 2.58 | 1.43 | 0.95 | 0.88 | 2.52 |
+| 6 | 18 | 11 | 3.21 | 3.68 | 2.16 | 0.89 | 1.82 | 3.68 |
+| 12 | 12 | 8 | 4.88 | 5.22 | 3.16 | 1.00 | 4.28 | 5.91 |
 
 ### 16.6a The 'Internal models: in / out' control
 
@@ -677,63 +681,64 @@ The same forecast with Anthropic's internal models left out: each family's next 
 
 ### 16.6 With and without the internal evidence (a disclosed judgement)
 
-The internal models were published on 2026-12-04, after every backtest origin, so in real time they have no backtest. Treating their values as known at their internal dates, 2 of the 14 shared next-release folds had one above the released frontier at the origin, and no frontier fold can be scored with them because aeci-v3.1 publishes no forecasts made at past origins. Their effect on the published numbers is a disclosed judgement (sensitivity). Same release dates, same record line, same weights; only the next-model draws change. 'Without' is the forecast cap-v2.2's method gives today; the published row minus it is the whole effect of the internal-model evidence, which no backtest supports.
+The internal models were published on 2026-12-04, after every backtest origin, so in real time they have no backtest. Treating their values as known at their internal dates, 2 of the 14 shared next-release folds had one above the released frontier at the origin, and no frontier fold can be scored with them because aeci-v3.2 publishes no forecasts made at past origins. Their effect on the published numbers is a disclosed judgement (sensitivity). Same release dates, same record line, same weights; only the next-model draws change. 'Without' is the forecast cap-v2.2's method gives today; the published row minus it is the whole effect of the internal-model evidence, which no backtest supports.
 
 | Variant | Next Opus | Next Sonnet | Next Fable/Mythos | Frontier 2026-12-31 | 2027-06-30 | 2027-12-31 |
 |---|---|---|---|---|---|---|
-| Published: the pre-registered rule's choice (P) | 175.6 (171.1 to 181.0) | 174.1 (168.5 to 181.8) | 177.6 (173.7 to 184.7) | 175.6 (171.9 to 180.1) | 184.5 (178.5 to 193.7) | 195.2 (184.5 to 215.6) |
-| Without the internal evidence: A alone (cap-v2.2's method, re-run today) | 174.7 (170.5 to 182.3) | 172.9 (168.5 to 181.7) | 178.6 (174.4 to 186.7) | 174.8 (171.7 to 178.8) | 184.6 (178.2 to 194.5) | 195.3 (184.4 to 215.8) |
-| B alone: aeci-v3.1 through the bridge | 176.2 (172.3 to 180.3) | 175.3 (168.4 to 181.8) | 176.9 (173.1 to 182.3) | 176.3 (172.3 to 181.2) | 184.4 (178.8 to 193.0) | 195.1 (184.5 to 215.4) |
-| Equal pool, with aeci-v3.1's case (a) weight set to 0 | 175.4 (170.7 to 182.1) | 174.0 (168.4 to 182.0) | 178.3 (173.5 to 185.9) | 175.5 (171.8 to 181.0) | 184.8 (178.8 to 193.8) | 195.2 (184.6 to 215.6) |
-| Pool with weight 0.25 on B | 175.2 (170.8 to 181.7) | 173.5 (168.5 to 181.7) | 178.0 (174.0 to 185.7) | 175.2 (171.8 to 179.5) | 184.6 (178.3 to 194.1) | 195.2 (184.4 to 215.7) |
-| Pool with weight 0.75 on B | 176.0 (171.6 to 180.7) | 174.7 (168.4 to 181.8) | 177.2 (173.4 to 183.5) | 176.0 (172.0 to 180.7) | 184.5 (178.7 to 193.3) | 195.1 (184.5 to 215.5) |
+| Published: the pre-registered rule's choice (P) | 179.3 (174.3 to 186.1) | 176.2 (170.0 to 185.0) | 177.3 (172.7 to 184.3) | 174.8 (171.1 to 178.8) | 185.2 (179.6 to 193.7) | 194.8 (184.7 to 214.7) |
+| Without the internal evidence: A alone (cap-v2.2's method, re-run today) | 179.5 (175.2 to 187.1) | 174.5 (169.8 to 183.4) | 177.6 (173.3 to 185.6) | 174.7 (171.1 to 178.7) | 184.8 (179.0 to 194.6) | 194.9 (184.3 to 214.8) |
+| B alone: aeci-v3.2 through the bridge | 179.1 (173.5 to 185.3) | 178.2 (170.7 to 185.7) | 177.1 (172.1 to 183.3) | 174.8 (171.1 to 178.8) | 185.4 (180.3 to 192.9) | 194.7 (185.1 to 214.5) |
+| Equal pool, with aeci-v3.2's case (a) weight set to 0 (it is already 0 in aeci-v3.2: same as published, redrawn) | 179.3 (174.4 to 186.2) | 176.2 (170.1 to 185.0) | 177.3 (172.8 to 184.4) | 174.8 (171.1 to 178.8) | 185.2 (179.7 to 193.7) | 194.8 (184.7 to 214.7) |
+| Pool with weight 0.25 on B | 179.4 (174.8 to 186.6) | 175.2 (169.9 to 184.3) | 177.5 (173.0 to 185.0) | 174.8 (171.1 to 178.8) | 185.0 (179.3 to 194.2) | 194.9 (184.5 to 214.7) |
+| Pool with weight 0.75 on B | 179.2 (174.0 to 185.7) | 177.2 (170.3 to 185.3) | 177.2 (172.4 to 183.8) | 174.8 (171.1 to 178.8) | 185.3 (180.0 to 193.3) | 194.7 (184.9 to 214.6) |
 
-### 16.7 How cap-v2.3 and aeci-v3.1 reconcile
+### 16.7 How cap-v2.4 and aeci-v3.2 reconcile
 
-Every aeci-v3.1 number is pushed through the same bridge (with its error) and set beside cap-v2.3's public-ECI number for the same thing; cap-v2.3's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' means cap-v2.3's median, mapped back, is inside aeci-v3.1's 80% interval and the bridged aeci-v3.1 median is inside cap-v2.3's 80% interval. This check is partly circular: half of cap-v2.3's next-release draws are aeci-v3.1 through this same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.1's band, not that either model is right.
+Every aeci-v3.2 number is pushed through the same bridge (with its error) and set beside cap-v2.4's public-ECI number for the same thing; cap-v2.4's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' means cap-v2.4's median, mapped back, is inside aeci-v3.2's 80% interval and the bridged aeci-v3.2 median is inside cap-v2.4's 80% interval. This check is partly circular: half of cap-v2.4's next-release draws are aeci-v3.2 through this same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.2's band, not that either model is right.
 
-| Family | aeci-v3.1 graded mixture, AECI (80%) | Case (a) -> public ECI | Bridged, public ECI (80%) | Trend A (80%) | cap-v2.3 published (80%) | cap-v2.3 median on the AECI scale | Consistent |
+| Family | aeci-v3.2 graded mixture, AECI (80%) | Case (a) -> public ECI | Bridged, public ECI (80%) | Trend A (80%) | cap-v2.4 published (80%) | cap-v2.4 median on the AECI scale | Consistent |
 |---|---|---|---|---|---|---|---|
-| opus | 186.3 (181.8 to 189.2) | 186.3 -> 176.4 | 176.2 (172.3 to 180.3) | 174.7 (170.5 to 182.3) | 175.6 (171.1 to 181.0) | 185.20 | yes |
-| sonnet | 185.5 (176.2 to 192.3) | 186.3 -> 176.4 | 175.3 (168.4 to 181.8) | 172.9 (168.5 to 181.7) | 174.1 (168.5 to 181.8) | 183.23 | yes |
-| fable_mythos | 186.3 (184.4 to 193.1) | 186.3 -> 176.4 | 176.9 (173.1 to 182.3) | 178.6 (174.4 to 186.7) | 177.6 (173.7 to 184.7) | 187.98 | yes |
+| opus | 191.2 (184.2 to 199.1) | 186.3 -> 175.5 | 179.1 (173.5 to 185.3) | 179.5 (175.2 to 187.1) | 179.3 (174.3 to 186.1) | 191.47 | yes |
+| sonnet | 190.1 (180.3 to 199.7) | 186.3 -> 175.5 | 178.2 (170.7 to 185.7) | 174.5 (169.8 to 183.4) | 176.2 (170.0 to 185.0) | 187.27 | yes |
+| fable_mythos | 188.3 (182.3 to 196.1) | 186.3 -> 175.5 | 177.1 (172.1 to 183.3) | 177.6 (173.3 to 185.6) | 177.3 (172.7 to 184.3) | 188.78 | yes |
 
-- opus: Consistent: cap-v2.3's median maps back to AECI 185.2, inside aeci-v3.1's 80% interval (181.8 to 189.2); the bridged aeci-v3.1 median (176.2 public ECI) is inside cap-v2.3's 80% interval.
-- sonnet: Consistent: cap-v2.3's median maps back to AECI 183.2, inside aeci-v3.1's 80% interval (176.2 to 192.3); the bridged aeci-v3.1 median (175.3 public ECI) is inside cap-v2.3's 80% interval.
-- fable_mythos: Consistent: cap-v2.3's median maps back to AECI 188.0, inside aeci-v3.1's 80% interval (184.4 to 193.1); the bridged aeci-v3.1 median (176.9 public ECI) is inside cap-v2.3's 80% interval.
+- opus: Consistent: cap-v2.4's median maps back to AECI 191.5, inside aeci-v3.2's 80% interval (184.2 to 199.1); the bridged aeci-v3.2 median (179.1 public ECI) is inside cap-v2.4's 80% interval.
+- sonnet: Consistent: cap-v2.4's median maps back to AECI 187.3, inside aeci-v3.2's 80% interval (180.3 to 199.7); the bridged aeci-v3.2 median (178.2 public ECI) is inside cap-v2.4's 80% interval.
+- fable_mythos: Consistent: cap-v2.4's median maps back to AECI 188.8, inside aeci-v3.2's 80% interval (182.3 to 196.1); the bridged aeci-v3.2 median (177.1 public ECI) is inside cap-v2.4's 80% interval.
 
 Released frontier:
 
-| Date | aeci-v3.1 released frontier, AECI (80%) | Bridged to public ECI (80%) | cap-v2.3 Anthropic frontier (80%) | cap-v2.3 minus bridged (medians) | Bridged median inside cap-v2.3 80% |
+| Date | aeci-v3.2 released frontier, AECI (80%) | Bridged to public ECI (80%) | cap-v2.4 Anthropic frontier (80%) | cap-v2.4 minus bridged (medians) | Bridged median inside cap-v2.4 80% |
 |---|---|---|---|---|---|
-| 2026-12-31 | 183.3 (179.4 to 186.7) | 174.1 (170.1 to 178.4) | 175.6 (171.9 to 180.1) | 1.49 | yes |
-| 2027-03-31 | 189.7 (184.0 to 195.9) | 178.8 (173.5 to 184.5) | 180.2 (176.1 to 187.1) | 1.33 | yes |
-| 2027-06-30 | 197.3 (187.8 to 205.1) | 184.2 (177.1 to 191.2) | 184.5 (178.5 to 193.7) | 0.26 | yes |
+| 2026-12-31 | 183.6 (183.6 to 185.8) | 173.9 (171.5 to 176.6) | 174.8 (171.1 to 178.8) | 0.91 | yes |
+| 2027-03-31 | 190.2 (183.6 to 196.5) | 178.2 (173.5 to 183.5) | 180.8 (176.1 to 187.3) | 2.59 | yes |
+| 2027-06-30 | 197.5 (187.7 to 205.6) | 183.5 (176.3 to 190.1) | 185.2 (179.6 to 193.7) | 1.73 | yes |
 
-End-2027 (aeci-v3.1 scenario): bridged 194.8 (184.0 to 205.6) against cap-v2.3 195.2 (184.5 to 215.6). aeci-v3.1 labels end-2027 a scenario; bridging it extrapolates about 32 AECI points above the bridge's highest model, so this row is shown, not relied on.
+End-2027 (aeci-v3.2 scenario): bridged 193.9 (183.1 to 204.6) against cap-v2.4 194.8 (184.7 to 214.7). aeci-v3.2 labels end-2027 a scenario; bridging it extrapolates about 32 AECI points above the bridge's highest model, so this row is shown, not relied on.
 
-Today: the best known Anthropic model (Internal model Nov 2026, AECI 186.3) bridges to public ECI 176.38 (80% 173.55 to 179.21), against the best released model's 173.44 (Claude Fable 5.2). It is not added to the public frontier series.
+Today: the best known Anthropic model (Internal model Nov 2026, AECI 186.3) bridges to public ECI 175.53 (80% 173.26 to 177.8), against the best released model's 174.7 (Claude Opus 5.6). It is not added to the public frontier series.
 
-**The 'looks 5-8 points low' note is gone because its cause is gone.** cap-v2.2's own-card AECI medians (next Opus 177.9, Fable/Mythos 182.5) were on each card's own fit, which refits stretch at the top; they could not see the internal models. cap-v2.3 makes no AECI forecast; the AECI view is aeci-v3.1's, and the public-ECI view uses the internal models through the bridge, so the two views are consistent by construction to the extent the table above shows. cap-v2.2's own-card predictions are superseded, not edited: they stay frozen and are graded under their original rules, recorded as cap-v2.2 with `superseded_by` aeci-v3.1 in the scorecard.
+**The 'looks 5-8 points low' note is gone because its cause is gone.** cap-v2.2's own-card AECI medians (next Opus 177.9, Fable/Mythos 182.5) were on each card's own fit, which refits stretch at the top; they could not see the internal models. This model makes no AECI forecast; the AECI view is aeci-v3.2's, and the public-ECI view uses the internal models through the bridge, so the two views are consistent by construction to the extent the table above shows. cap-v2.2's own-card predictions are superseded, not edited: they stay frozen and are graded under their original rules, recorded as cap-v2.2 with `superseded_by` aeci-v3.1 in the scorecard.
 
-### 16.8 What moved, cap-v2.2 -> cap-v2.3
+### 16.8 What moved, cap-v2.3 -> cap-v2.4
 
-- Version: cap-v2.2 (as of 2026-11-16) -> cap-v2.3 (as of 2026-12-06). The trend engine is unchanged and re-run on today's date and release forecast; the internal-model evidence enters the next-release draws (rule: P) and, through them, the near-term frontier.
-- Anthropic frontier, 2026-12-31 median: 174.7 -> 175.6 (80%: 171.7-178.4 -> 171.9-180.1); re-run alone +0.2, internal models +0.7.
-- Anthropic frontier, 2027-12-31 median: 194.7 -> 195.2 (80%: 184.1-215.2 -> 184.5-215.6); re-run alone +0.6, internal models -0.1.
-- Anthropic frontier, 2028-12-31 median: 212.8 -> 213.6 (80%: 194.6-264.3 -> 194.9-266.1); re-run alone +0.9, internal models -0.0.
-- Anthropic frontier, 2030-12-31 median: 245.9 -> 246.8 (80%: 212.1-370.6 -> 212.1-373.4); re-run alone +0.9, internal models +0.0.
-- Claude Opus 5.6 public ECI median: 173.9 -> 175.6 (80%: 169.9-181.1 -> 171.1-181.0); of the change, +0.8 is the old method re-run today (trend alone 174.7) and +0.9 the internal models.
-- Claude Sonnet 5.6 public ECI median: 173.1 -> 174.1 (80%: 168.5-182.3 -> 168.5-181.8); of the change, -0.2 is the old method re-run today (trend alone 172.9) and +1.2 the internal models.
-- Claude Haiku 6 public ECI median: 175.2 -> 175.6 (80%: 165.3-198.7 -> 165.6-200.3); of the change, +0.4 is the old method re-run today (trend alone 175.6) and +0.0 the internal models.
-- Claude Fable / Mythos 5.3 public ECI median: 178.4 -> 177.6 (80%: 174.1-186.4 -> 173.7-184.7); of the change, +0.2 is the old method re-run today (trend alone 178.6) and -0.9 the internal models.
-- AECI: cap-v2.2's own-card layer is superseded by aeci-v3.1; cap-v2.3 issues no AECI predictions and shows aeci-v3.1's numbers as its AECI view. cap-v2.2's own-card predictions stay on file and are graded under their original rules (capability/history/supersessions.json).
-- The 'with Model 4' what-if (variants.with_model_4) is gone: its level and next-release channels are replaced by the bridged aeci-v3.1 distributions; its trend channel (the weakest) is not carried forward. Archived in capability_forecast_v2.2_superseded.json.
-- New frozen predictions: public ECI of the next Opus, Sonnet, Haiku and Fable/Mythos, the graded benchmarks, and Anthropic's released frontier at 2026-12-31 and 2027-12-31.
-- Scenario definitions and weights are unchanged; frontier numbers beyond mid-2027 moved only through the re-run date.
+- Version: cap-v2.3 (as of 2026-12-06) -> cap-v2.4 (as of 2026-12-23). Same method, priors, weights, seed and backtest design; the pre-registered rule, re-applied, picks P again. What is new is the input: Epoch's index refitted with 36 more models, Opus 5.6 and Sonnet 5.6 among them, today's release forecast, and aeci-v3.2 in place of aeci-v3.1.
+- Anthropic frontier, 2026-12-31 median: 175.6 -> 174.8 (80%: 171.9-180.1 -> 171.1-178.8).
+- Anthropic frontier, 2027-12-31 median: 195.2 -> 194.8 (80%: 184.5-215.6 -> 184.7-214.7).
+- Anthropic frontier, 2028-12-31 median: 213.6 -> 212.8 (80%: 194.9-266.1 -> 194.7-262.0).
+- Anthropic frontier, 2030-12-31 median: 246.8 -> 245.7 (80%: 212.1-373.4 -> 211.7-363.8).
+- Next Opus public ECI median: 175.6 -> 179.3 (80%: 171.1-181.0 -> 174.3-186.1), a different event: then the release after Opus 5.5, now the one after Opus 5.6; trend alone 179.5.
+- Next Sonnet public ECI median: 174.1 -> 176.2 (80%: 168.5-181.8 -> 170.0-185.0), a different event: then the release after Sonnet 5.5, now the one after Sonnet 5.6; trend alone 174.5.
+- Next Haiku public ECI median: 175.6 -> 175.4 (80%: 165.6-200.3 -> 165.4-199.8); trend alone 175.4.
+- Next Fable/Mythos public ECI median: 177.6 -> 177.3 (80%: 173.7-184.7 -> 172.7-184.3); trend alone 177.6.
+- The November internal model no longer counts as a possible release: aeci-v3.2 gives that case weight 0, because Anthropic says it does not plan to deploy it, and this model reads the weight from aeci-v3.2's output.
+- New frozen predictions: public ECI of the next Opus, Sonnet, Haiku and Fable/Mythos, Humanity's Last Exam for Haiku and Fable/Mythos, and Anthropic's released frontier at 2026-12-31 and 2027-12-31. There is no Humanity's Last Exam prediction for Opus and Sonnet: the 5.6 system card reports HLE-Diamond instead, so there is no last score to start from.
+- cap-v2.3's and cap-v2.2's other predictions stay open and are graded under their own rules.
 
 ### 16.9 Grading
 
-- cap-v2.3's frozen predictions: `history/predictions_2026-12-06_cap-v2.3.json` (public ECI of the next model in each family, the graded benchmark, and Anthropic's released frontier on public ECI at 2026-12-31 and 2027-12-31), each with its resolution rule and expiry. `run.py` never overwrites a frozen snapshot.
-- cap-v2.2's predictions (`history/predictions_2026-11-16_cap-v2.1.json`) stay open and are graded under their own rules, recorded as `graded_as` cap-v2.2; the four own-card AECI rows also carry `superseded_by` aeci-v3.1 (`history/supersessions.json`).
-- aeci-v3.1's predictions are graded by `capability/aeci/grade.py`, not here.
+- cap-v2.4's frozen predictions: `history/predictions_2026-12-23_cap-v2.4.json` (public ECI of the next model in each family, the graded benchmark, and Anthropic's released frontier on public ECI at 2026-12-31 and 2027-12-31), each with its resolution rule and expiry. `run.py` never overwrites a frozen snapshot.
+- Graded on 2026-12-23: the next Opus and next Sonnet public-ECI predictions of cap-v2.2 and cap-v2.3, against Opus 5.6 (174.70) and Sonnet 5.6 (168.94). All four values fell inside the 80% intervals; both Sonnet medians were 4 to 5 points too high (`scorecard.csv`). These are two outcomes, not four.
+- cap-v2.3's other predictions (`history/predictions_2026-12-06_cap-v2.3.json`) stay open and are graded as cap-v2.3.
+- cap-v2.2's other predictions (`history/predictions_2026-11-16_cap-v2.1.json`) stay open and are graded under their own rules, recorded as `graded_as` cap-v2.2; the four own-card AECI rows also carry `superseded_by` aeci-v3.1 (`history/supersessions.json`).
+- The AECI model's predictions (aeci-v3.1 and aeci-v3.2) are graded by `capability/aeci/grade.py`, not here.

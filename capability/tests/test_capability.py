@@ -122,7 +122,7 @@ class Outputs(unittest.TestCase):
         self.assertEqual(set(ents), {"opus", "sonnet", "haiku", "fable_mythos"})
         ops = [p for p in self.J["open_predictions"] if p["entity"] == "fable_mythos"]
         self.assertEqual({p["family"] for p in ops if p["quantity"] == "eci_public"}, {"fable"})
-        self.assertFalse([p for p in self.J["open_predictions"] if p["family"] == "mythos"])      # cap-v2.3 issues no AECI predictions
+        self.assertFalse([p for p in self.J["open_predictions"] if p["family"] == "mythos"])      # since cap-v2.3 no AECI predictions are issued here
 
     def test_regression_is_rare_but_possible(self):
         cl = self.d.claude().sort_values("t")
@@ -366,7 +366,7 @@ class V23(unittest.TestCase):
         nov = next(r for r in self.V["internal_models"] if r["name"] == "Internal model Nov 2026")
         self.assertLess(b0["lo80"], nov["eci_mean"])
 
-    def test_aeci_view_is_aeci_v3_1_and_no_aeci_is_forecast_here(self):
+    def test_aeci_view_is_the_aeci_model_and_no_aeci_is_forecast_here(self):
         self.assertFalse([p for p in self.J["open_predictions"] if "aeci" in p["quantity"]])
         self.assertEqual(self.J["aeci"]["version"], self.A["metadata"]["model_version"])
         for ent, fam in (("opus", "opus"), ("sonnet", "sonnet"), ("fable_mythos", "fable")):
@@ -445,21 +445,50 @@ class Supersession(unittest.TestCase):
         self.assertEqual(self.S["records"][0]["superseded_by"], "aeci-v3.1")
         self.assertEqual(self.S["labels"][self.F.name]["graded_as"], "cap-v2.2")
 
-    def test_v2_3_snapshot_is_frozen_and_new(self):
+    def test_snapshots_are_frozen_and_new(self):
         J = strict(ROOT / "output" / "capability_forecast.json")
-        snap = strict(ROOT / "history" / "predictions_2026-12-06_cap-v2.3.json")
-        self.assertTrue(snap["frozen"])
-        self.assertEqual(snap["open_predictions"], J["open_predictions"])
-        old_ids = {p["id"] for p in strict(self.F)["open_predictions"]}
-        self.assertFalse(old_ids & {p["id"] for p in snap["open_predictions"]})
+        v23 = strict(ROOT / "history" / "predictions_2026-12-06_cap-v2.3.json")
+        arch = strict(ROOT / "history" / "capability_forecast_v2.3_superseded.json")
+        now = strict(ROOT / "history" / "predictions_2026-12-23_cap-v2.4.json")
+        self.assertTrue(v23["frozen"] and now["frozen"])
+        self.assertEqual(v23["open_predictions"], arch["open_predictions"])       # what cap-v2.3 published
+        self.assertEqual(now["open_predictions"], J["open_predictions"])
+        ids = [p["id"] for S in (strict(self.F), v23, now) for p in S["open_predictions"]]
+        self.assertEqual(len(ids), len(set(ids)))                                 # no version reuses another's ids
+
+    def test_first_graded_rows_are_the_frozen_predictions(self):
+        """The rows graded on 2026-12-23 carry the frozen numbers, their own version's label and Epoch's first values."""
+        import csv
+        frozen = {p["id"]: p for n in ("predictions_2026-11-16_cap-v2.1.json", "predictions_2026-12-06_cap-v2.3.json")
+                  for p in strict(ROOT / "history" / n)["open_predictions"]}
+        with open(ROOT / "scorecard.csv", newline="") as fh:
+            rows = {r["id"]: r for r in csv.DictReader(fh)}
+        for pre, label in (("2026-11-16:cap-v2.1", "cap-v2.2"), ("2026-12-06:cap-v2.3", "cap-v2.3")):
+            for ent, actual in (("opus", 174.70), ("sonnet", 168.94)):
+                r_, p = rows[f"{pre}:{ent}:next:eci"], frozen[f"{pre}:{ent}:next:eci"]
+                self.assertEqual((r_["status"], r_["graded_as"], r_["superseded_by"]), ("resolved", label, ""))
+                self.assertEqual([float(r_[k]) for k in ("median", "lo80", "hi80")], [p[k] for k in ("median", "lo80", "hi80")])
+                self.assertAlmostEqual(float(r_["actual"]), actual)
+                self.assertEqual(r_["in80"] == "1", p["lo80"] <= actual <= p["hi80"])
 
     def test_grader_grades_superseded_predictions_under_their_own_rule(self):
         grade = _cap_grade()
         import io
         import contextlib
         fake = {"opus": {"model": "Claude Opus 5.6", "date": "2026-12-20", "family": "opus"}}
-        saved = (grade.next_release, grade.lookup, grade.FIRST)
+        saved = (grade.next_release, grade.lookup, grade.FIRST, grade.ROOT)
+        # an empty scorecard: the real one already holds the 2026-12-23 grades, and a graded prediction is not graded twice
+        import tempfile
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        (Path(tmp.name) / "data").symlink_to(ROOT.parent / "data")
+        bare = Path(tmp.name) / "capability"
+        bare.mkdir()
+        for q in ROOT.iterdir():
+            if q.name != "scorecard.csv":
+                (bare / q.name).symlink_to(q)
         try:
+            grade.ROOT = bare
             grade.next_release = lambda rels, fam, issued: fake.get(fam)
             grade.lookup = lambda q, fam, rel: ((180.0, "test") if q in ("aeci_own_card", "eci_public") else (None, "test"))
             grade.FIRST = ROOT / "history" / "__no_such_file__.csv"
@@ -467,11 +496,12 @@ class Supersession(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 grade.main(["--dry-run", "--today", "2027-01-05"])
         finally:
-            grade.next_release, grade.lookup, grade.FIRST = saved
+            grade.next_release, grade.lookup, grade.FIRST, grade.ROOT = saved
         out = buf.getvalue()
         self.assertIn("2026-11-16:cap-v2.1:opus:next:aeci_own_card [cap-v2.2, superseded by aeci-v3.1]: predicted 177.94", out)
         self.assertIn("2026-11-16:cap-v2.1:opus:next:eci [cap-v2.2]: predicted 173.86", out)
         self.assertIn("2026-12-06:cap-v2.3:opus:next:eci [cap-v2.3]", out)
+        self.assertIn("2026-12-23:cap-v2.4:opus:next:eci [cap-v2.4]", out)
 
     def test_frontier_grading_rule(self):
         grade = _cap_grade()
@@ -548,7 +578,13 @@ class Units(unittest.TestCase):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             grade.main(["--dry-run", "--today", "2029-01-01"])
-        n_open = sum(len(strict(f)["open_predictions"]) for f in (ROOT / "history").glob("predictions_*.json") if not strict(f).get("withdrawn"))
+        import csv
+        with open(ROOT / "scorecard.csv", newline="") as fh:
+            done = [r["id"] for r in csv.DictReader(fh)]
+        self.assertEqual(len(done), len(set(done)))
+        ids = {p["id"] for f in (ROOT / "history").glob("predictions_*.json") if not strict(f).get("withdrawn") for p in strict(f)["open_predictions"]}
+        self.assertTrue(set(done) <= ids)                                 # graded rows are frozen predictions
+        n_open = len(ids) - len(done)
         m = re.search(r"graded (\d+), expired (\d+)", buf.getvalue())
         self.assertEqual(int(m.group(1)) + int(m.group(2)), n_open)       # every open prediction is accounted for, none dropped
         self.assertIn("0 still open", buf.getvalue())

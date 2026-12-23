@@ -1,1 +1,5 @@
 id,status,graded_as,superseded_by,issued,entity,family,quantity,model,release_date,target_date,median,lo50,hi50,lo80,hi80,lo95,hi95,actual,error,in50,in80,in95,value_first_seen,graded_on,source
+2026-11-16:cap-v2.1:opus:next:eci,resolved,cap-v2.2,,2026-11-16,opus,opus,eci_public,Claude Opus 5.6,2026-12-21,,173.86,171.6,176.9,169.92,181.14,168.22,188.83,174.7,0.84,1,1,1,2026-12-23,2026-12-23,eci_public.csv
+2026-11-16:cap-v2.1:sonnet:next:eci,resolved,cap-v2.2,,2026-11-16,sonnet,sonnet,eci_public,Claude Sonnet 5.6,2026-12-21,,173.13,170.4,177.04,168.5,182.35,166.61,192.19,168.94,-4.19,0,1,1,2026-12-23,2026-12-23,eci_public.csv
+2026-12-06:cap-v2.3:opus:next:eci,resolved,cap-v2.3,,2026-12-06,opus,opus,eci_public,Claude Opus 5.6,2026-12-21,,175.57,173.17,178.05,171.09,181.03,168.92,187.09,174.7,-0.87,1,1,1,2026-12-23,2026-12-23,eci_public.csv
+2026-12-06:cap-v2.3:sonnet:next:eci,resolved,cap-v2.3,,2026-12-06,sonnet,sonnet,eci_public,Claude Sonnet 5.6,2026-12-21,,174.12,170.86,177.69,168.47,181.82,165.79,188.57,168.94,-5.18,0,1,1,2026-12-23,2026-12-23,eci_public.csv

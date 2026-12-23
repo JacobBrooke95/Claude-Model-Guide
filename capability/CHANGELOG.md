@@ -1,5 +1,59 @@
 # Capability forecast: changes
 
+## cap-v2.4, 2026-12-23 (approved by the owner the same day)
+
+A re-run of cap-v2.3 on new inputs. Method, priors, weights, seed and backtest design are unchanged; the pre-registered rule, re-applied, picks the equal mix again.
+
+**Graded first** (against Epoch's first values, `scorecard.csv`)
+
+| Prediction | Median (80%) | Actual | Error (actual minus median) | In 50% / 80% |
+|---|---|---|---|---|
+| cap-v2.2, next Opus | 173.86 (169.92-181.14) | 174.70 (Opus 5.6) | +0.84 | yes / yes |
+| cap-v2.3, next Opus | 175.57 (171.09-181.03) | 174.70 (Opus 5.6) | -0.87 | yes / yes |
+| cap-v2.2, next Sonnet | 173.13 (168.50-182.35) | 168.94 (Sonnet 5.6) | -4.19 | no / yes |
+| cap-v2.3, next Sonnet | 174.12 (168.47-181.82) | 168.94 (Sonnet 5.6) | -5.18 | no / yes |
+
+These are two outcomes, not four. Sonnet 5.6 landed just above the bottom of both 80% intervals. v2.3's internal-model layer moved the next Sonnet up by 1.2, away from the result.
+
+**Inputs**
+
+- Epoch's index, downloaded 2026-12-23: `eci_public.csv` (256 to 292 models), `eci_benchmarks.csv`, `eci_benchmark_difficulty.csv` and `eci_posterior_draws.csv.gz`, all from one download. Epoch refits every model on each update: the 256 models in both files moved by -0.35 on average (sd 0.78). Fable 5.2 moved most among recent Claude models, from 173.44 to 172.09; Opus 5.5 went from 168.54 to 168.29.
+- Opus 5.6 (174.70) is now Anthropic's public-ECI record. GPT-Ada (177.25) is above it.
+- aeci-v3.2 replaces aeci-v3.1. It gives no weight to the November internal model shipping, because Anthropic says it does not plan to deploy it. cap reads that weight from the AECI output, so no code changed for it.
+- Not refreshed: the other benchmark files in `data/raw` (Epoch hub scores, Artificial Analysis, Vals, LMArena) are still the 2026-11-16 pull.
+
+**Numbers (public ECI, median and 80%)**
+
+"Refit only" is cap-v2.3 run again with its own date and inputs, but with Epoch's new values for the 256 models it already had. The next Opus and next Sonnet are different events in the two versions, so their rows are not like for like.
+
+| | cap-v2.3 | Refit only | cap-v2.4 |
+|---|---|---|---|
+| Next Opus | 175.6 (171.1-181.0), after 5.5 | 175.0 | 179.3 (174.3-186.1), after 5.6 |
+| Next Sonnet | 174.1 (168.5-181.8), after 5.5 | 173.5 | 176.2 (170.0-185.0), after 5.6 |
+| Next Haiku | 175.6 (165.6-200.3) | 175.3 | 175.4 (165.4-199.8) |
+| Next Fable/Mythos | 177.6 (173.7-184.7) | 176.5 | 177.3 (172.7-184.3) |
+| Anthropic frontier, end-2026 | 175.6 (171.9-180.1) | 174.5 | 174.8 (171.1-178.8) |
+| Anthropic frontier, end-2027 | 195.2 (184.5-215.6) | 194.5 | 194.8 (184.7-214.7) |
+| Anthropic frontier, end-2028 | 213.6 (194.9-266.1) | 212.8 | 212.8 (194.7-262.0) |
+| Anthropic frontier, end-2030 | 246.8 (212.1-373.4) | 245.7 | 245.7 (211.7-363.8) |
+
+Anthropic leads all labs in 22% of paths at end-2026 (78% in cap-v2.3), 66% at end-2027 (75%) and 52% at end-2030 (64%). GPT-Ada is the main reason.
+
+**Records**
+
+- cap-v2.3's output is archived unedited at `history/capability_forecast_v2.3_superseded.json`. Its frozen predictions, and cap-v2.2's, are unedited; what is not graded stays open. Nothing was added to `history/supersessions.json`: a new version beside open predictions is not a supersession.
+- New frozen predictions: `history/predictions_2026-12-23_cap-v2.4.json` (8). None for Humanity's Last Exam for Opus or Sonnet: the 5.6 system card reports HLE-Diamond, so there is no last score to start from.
+
+**Noted, not changed**
+
+- Three checks in `tests/test_capability.py` fail on this version and were left as they are. They are limits on the results, not version strings, so loosening them is the owner's call:
+  - `test_regression_is_rare_but_possible` wants the chance that a next model scores below its predecessor under 10%. For the next Opus it is 11.8% (trend alone 7.3%, bridged AECI 16.0%). The bridged half does not know Opus 5.6's own public ECI, which is 1.1 points above where the bridge puts its early version (183.6 maps to 173.6).
+  - `test_scenarios_do_what_their_definitions_say` wants more than 70% of slowdown paths below the pre-break pace in 2027. It is 62%. The slowdown takes a year to phase in from the issue date, so a later issue date leaves more of 2027 at the old pace. Moving only the date, on the older models, already gives 63%.
+  - `test_benchmark_predictions_do_not_contradict_observed_scores` wants more than 10 benchmark predictions to check. There are 10, all of which pass, because Opus 5.6 and Sonnet 5.6 have few scores in the inputs yet.
+- The dated frontier predictions do not match their own resolution rule at the low end. The rule freezes the record at issue (Opus 5.6, 174.70), so the result cannot be lower, yet the 2026-12-31 prediction runs from 171.1 (80%). The model lets the record move as Epoch refits; the rule does not. cap-v2.3's has the same fault (record 173.44, low end 171.9). The 2027-12-31 range sits above the record and is not affected in practice.
+- `capability/aeci/tests` now has a failing check, `test_normalise_equals_disk`: `aeci/data/public_eci.csv` copies the public ECI values from before this refresh. It clears when aeci is next re-run; aeci-v3.2 was not touched here.
+- The central scenario weights were set partly because the all-lab frontier showed no break. On today's data that evidence is weaker (hinge weight 0.37 against 0.34 for a straight line; it was 0.19 against 0.44). The weights were not changed.
+
 ## aeci-v3.2, 2026-12-21 (the AECI view only; cap-v2.3 not re-run)
 
 Opus 5.6 and Sonnet 5.6 shipped on 2026-12-21. The release forecast retired its Opus pause overlay, and aeci-v3.1's code could not run without it.

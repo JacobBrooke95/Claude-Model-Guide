@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 
 SEED = 20261116
-AS_OF = "2026-12-06"
-MODEL_VERSION = "cap-v2.3"
-PREDICTION_VERSION = "cap-v2.3"      # version under which the open predictions are issued (cap-v2.2's were issued as cap-v2.1)
+AS_OF = "2026-12-23"
+MODEL_VERSION = "cap-v2.4"
+PREDICTION_VERSION = "cap-v2.4"      # version under which the open predictions are issued (cap-v2.2's were issued as cap-v2.1)
 
 ROOT = Path(__file__).resolve().parents[1]          # capability/
 REPO = ROOT.parent

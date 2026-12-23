@@ -10,7 +10,7 @@
 /* Page-specific styles. Same layout and palette as the release forecast (forecast/page_template.html):
    a 960px column of white cards on the site's cream ground, light and dark. Shared pieces (navbar,
    footer, the (i) and text-labelled disclosures, .chart-tip, .chart-caveat) come from styles.css.
-   Public-ECI numbers are read at load from capability/output/capability_forecast.json (cap-v2.3); the AECI view's
+   Public-ECI numbers are read at load from capability/output/capability_forecast.json (cap-v2.4); the AECI view's
    numbers are the AECI model's (aeci-v3.2), written into the page by scripts/build-site-data.py. */
 :root {
   --ground-a: #fdf6e3; --ground-b: #f5e6d3;
@@ -191,13 +191,13 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   <header class="cf-card">
     <h1 class="cf-title">Claude Capability <span class="info-tail">Forecast&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-page" aria-label="About this page"><span aria-hidden="true">i</span></button></span></h1>
     <div class="info-panel" id="info-page" hidden="until-found">
-      <p><strong>What this is.</strong> One capability forecast with two views. <strong>Public ECI</strong> (the default) is cap-v2.3: a statistical extrapolation with stated priors of where the next model in each Claude family will land on Epoch's public Capabilities Index and on several benchmarks, and of Anthropic's best released model to the end of 2030; since v2.3 it also uses Anthropic's internal models, through a bridge from Anthropic's index (leave-one-out-checked in range, extrapolated above 179.4). A control switches them in (published) or out (a what-if). <strong>AECI</strong> is Anthropic's own index on the fit of its December 4, 2026 post, forecast by a separate model (aeci-v3.2, an update of the independently reviewed aeci-v3.1) whose numbers this page shows as published.</p>
+      <p><strong>What this is.</strong> One capability forecast with two views. <strong>Public ECI</strong> (the default) is cap-v2.4: a statistical extrapolation with stated priors of where the next model in each Claude family will land on Epoch's public Capabilities Index and on several benchmarks, and of Anthropic's best released model to the end of 2030; since v2.3 it also uses Anthropic's internal models, through a bridge from Anthropic's index (leave-one-out-checked in range, extrapolated above 179.4). A control switches them in (published) or out (a what-if). <strong>AECI</strong> is Anthropic's own index on the fit of its December 4, 2026 post, forecast by a separate model (aeci-v3.2, an update of the independently reviewed aeci-v3.1) whose numbers this page shows as published.</p>
       <p><strong>What it is not.</strong> It is not a roadmap and it uses no inside information. The near term (to <span data-f="validated"></span>) is covered by a backtest of the projection code on past data, with the limits stated on the chart. Everything after that date is a scenario projection: a weighted mix of five stated scenarios whose weights are judgement, labelled as such on the chart.</p>
       <p id="info-page-version"></p>
     </div>
     <p class="cf-sub">Estimated scores for Anthropic's next models, and where the frontier may be by 2030.</p>
     <div class="cf-asof" id="asof"></div>
-    <p class="v23-note" id="v23-note"><b>What changed in v2.3.</b> One forecast, two views. The AECI view became aeci-v3.1 (Anthropic's index on its December 4 post fit; now aeci-v3.2), which replaces this model's own AECI predictions; the public-ECI view now counts Anthropic's three internal models through a bridge between the two indices. The superseded v2.2 AECI predictions stay on the record and will still be graded: <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-11-16_cap-v2.1.json">v2.2 predictions</a> &middot; <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/supersessions.json">supersession record</a>.</p>
+    <p class="v23-note" id="v23-note"><b>What changed in v2.4.</b> The method is the same; the inputs are new. Epoch has scored Opus 5.6 (174.7) and Sonnet 5.6 (168.9), so the next Opus and next Sonnet are now the models after those two. The earlier forecasts of them have been <a href="#open">scored</a>: all fell inside their 80% intervals, and both Sonnet forecasts were 4 to 5 points too high. The AECI input is now aeci-v3.2. Earlier predictions: <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-12-06_cap-v2.3.json">v2.3</a> &middot; <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-11-16_cap-v2.1.json">v2.2</a>.</p>
     <p class="v23-note" id="view-dates" hidden></p>
   </header>
 
@@ -229,7 +229,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       <div class="cf-ctl" id="ctl-weight"><label for="sel-weight">Weighting</label><select id="sel-weight"></select></div>
       <div class="cf-ctl" id="ctl-others" hidden><div class="cf-seg" data-ctl="others"><button type="button" data-toggle aria-pressed="false">Other labs’ frontier</button></div></div>
     </div>
-    <p class="view-tag" id="chart-view-tag">Public ECI &middot; cap-v2.3</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
+    <p class="view-tag" id="chart-view-tag">Public ECI &middot; cap-v2.4</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
     <div class="cf-chart" id="main-chart" role="img" aria-label="Chart of Claude model capability index scores since 2024 with a forecast band to 2030"></div>
     <p class="chart-caveat" id="chart-caveat"></p>
     <div class="cf-legend" id="chart-legend"></div>
@@ -256,7 +256,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       <div class="cf-ctl int" id="ctl-int2"><span id="lab-int2">Internal models</span><div class="cf-seg" role="group" aria-labelledby="lab-int2" data-ctl="int">
         <button type="button" data-v="in" aria-pressed="true">In (published)</button><button type="button" data-v="out" aria-pressed="false">Out (what-if)</button></div></div></div>
     <div id="next-eci">
-      <p class="view-tag">Public ECI &middot; cap-v2.3</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
+      <p class="view-tag">Public ECI &middot; cap-v2.4</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
       <div class="nm-grid" id="nm-grid"></div>
       <p class="note" id="next-eci-note"></p>
     </div>
@@ -326,7 +326,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     <p class="note" id="rmse-note"></p>
     <h3>Coverage: how often the truth fell inside the interval</h3>
     <div class="tbl"><table id="cov-table"></table></div>
-    <h3>cap-v2.3 against cap-v2.2 and the two-line rule</h3>
+    <h3>cap-v2.4 against cap-v2.2 and the two-line rule</h3>
     <div class="tbl"><table id="v23-rel-table"></table></div>
     <p class="note" id="v23-rel-note"></p>
     <div class="tbl"><table id="v23-fr-table"></table></div>
@@ -407,7 +407,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   </div>
 
   <div class="footer">
-    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Mon 12•21•26</p>
+    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Wed 12•23•26</p>
     <p>Index data from <a href="https://epoch.ai/benchmarks/eci" target="_blank" rel="noopener">Epoch AI</a> and <a href="https://www.anthropic.com/system-cards" target="_blank" rel="noopener">Anthropic system cards</a></p>
   </div>
 </div>
@@ -501,6 +501,8 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   // The AECI view: the AECI model's numbers, written into this page (window.AECI_FORECAST) by scripts/build-site-data.py
   const AF = () => window.AECI_FORECAST || null;
   const AV = () => (AF() || {}).version || 'the AECI model';
+  const CV = () => (D.metadata || {}).model_version || 'this model';   // the public-ECI model's version
+  const BV = () => (D.aeci || {}).version || 'the AECI model';           // the AECI version it was built on
   // case (a), the Nov internal model ships, is shown only while some family gives it weight (none since aeci-v3.2)
   const CASE_A = () => ((AF() || {}).next || []).some(r => r.caseAWeight > 0);
   // public-ECI numbers built on an older AECI forecast than the one in the AECI view
@@ -1195,9 +1197,9 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     // chart info
     setText('info-chart-valid', boundaryNote());
     setText('info-chart-scale', (D.scale || {}).rule || '');
-    $('info-chart-scales').innerHTML = esc(A.primary_scale || '') + ' The page opens on public ECI because the bands, the backtested range, the measured-scale line and all ' + ((D.history || {}).claude || []).filter(m => ok(m.eci)).length + ' scored models are on that scale. The AECI view shows ' + esc(AV()) + '’s fans on the fit of Anthropic’s December 4 post, the same scale as the <a href="claude-models.html#aeci">Claude Guide</a>’s AECI chart. The two scales agree near Opus 4.6 and part at the top (Opus 5.5: 177.4 on the post’s fit, 168.5 on public ECI), so their numbers are not interchangeable.';
+    $('info-chart-scales').innerHTML = esc(A.primary_scale || '') + ' The page opens on public ECI because the bands, the backtested range, the measured-scale line and all ' + ((D.history || {}).claude || []).filter(m => ok(m.eci)).length + ' scored models are on that scale. The AECI view shows ' + esc(AV()) + '’s fans on the fit of Anthropic’s December 4 post, the same scale as the <a href="claude-models.html#aeci">Claude Guide</a>’s AECI chart. The two scales agree near Opus 4.6 and part at the top (Opus 5.5: 177.4 on the post’s fit, 168.3 on public ECI), so their numbers are not interchangeable.';
     const V3 = D.v23 || {}, bd = V3.bridge || {}, im = V3.internal_models || [];
-    setText('info-chart-internal', im.length ? 'Anthropic’s December 4 post shows three unreleased, unnamed internal models at AECI ' + im.map(r => num(r.aeci_post, 1)).join(', ') + '. In the public-ECI view they are drawn where the bridge puts them (' + im.map(r => num(r.eci_mean, 1)).join(', ') + ', with 80% bars) at their internal dates, for reference: Epoch has not scored them, so they are never part of the released frontier. They enter the forecast only through aeci-v3.1’s next-release distributions. In the AECI view they are the post’s own values.' : '');
+    setText('info-chart-internal', im.length ? 'Anthropic’s December 4 post shows three unreleased, unnamed internal models at AECI ' + im.map(r => num(r.aeci_post, 1)).join(', ') + '. In the public-ECI view they are drawn where the bridge puts them (' + im.map(r => num(r.eci_mean, 1)).join(', ') + ', with 80% bars) at their internal dates, for reference: Epoch has not scored them, so they are never part of the released frontier. They enter the forecast only through ' + BV() + '’s next-release distributions. In the AECI view they are the post’s own values.' : '');
     HAS_OTHERS = !!(((P.series || {}).non_anthropic_frontier_eci || []).length || ((D.history || {}).other_labs || []).length);
     $('ctl-others').hidden = !HAS_OTHERS;
     const bn = [H.backtested_through_caveat, P.backtested_through_caveat].find(x => typeof x === 'string' && x);
@@ -1253,22 +1255,22 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       const tested = f.lead_tested !== false;
       const leadTxt = leadMo == null ? '' : 'about ' + (leadMo < 1.5 ? Math.round(leadMo * 30) + ' days' : Math.round(leadMo) + ' months') + ' ahead';
       const testNote = mixed
-        ? 'How tested: ' + leadTxt + '. The trend half is inside the backtested range; the internal-model half is not tested: the comparison that chose the mix had no “November model ships” case and used after-the-fact scales, so it was optimistic.'
+        ? 'How tested: ' + leadTxt + '. The trend half is inside the backtested range; the internal-model half is not tested: the comparison that chose the mix used after-the-fact scales and almost no internal models, so it was optimistic.'
         : tested
         ? 'How tested: ' + leadTxt + ', inside the backtested range (up to ' + (maxLead != null ? Math.round(maxLead * 12) + ' months' : 'six months') + ').'
         : 'How tested: ' + leadTxt + ', beyond anything backtested (longest lead tested: ' + (maxLead != null ? Math.round(maxLead * 12) + ' months, ' + nMax + ' folds' : 'six months') + ').';
       const comp = vo ? '<div class="nm-comp">Trend method alone · published (internal models in) <b>' + num((f.eci || {}).median) + '</b>, shift <b>' + signed(v.median - (f.eci || {}).median) + '</b></div>'
-        : cp.bridged_aeci_B ? '<div class="nm-comp">Trend <b>' + num(cp.trend_A.median) + '</b> · aeci-v3.1 bridged <b>' + num(cp.bridged_aeci_B.median) + '</b> · ' + (cp.rule === 'P' ? 'equal mix' : cp.rule === 'B' ? 'bridged only' : 'trend') + '</div>'
-        : '<div class="nm-comp">Trend only: aeci-v3.1 publishes no Haiku number.</div>';
+        : cp.bridged_aeci_B ? '<div class="nm-comp">Trend <b>' + num(cp.trend_A.median) + '</b> · ' + esc(BV()) + ' bridged <b>' + num(cp.bridged_aeci_B.median) + '</b> · ' + (cp.rule === 'P' ? 'equal mix' : cp.rule === 'B' ? 'bridged only' : 'trend') + '</div>'
+        : '<div class="nm-comp">Trend only: ' + esc(BV()) + ' publishes no Haiku number.</div>';
       const aeciLine = av.number_published
-        ? '<div class="nm-line">(a) Nov internal model ships: <b>' + num(av.case_a) + '</b><br>(b) another checkpoint: <b>' + num(av.case_b.median) + '</b> (80%: ' + rng(av.case_b.lo80, av.case_b.hi80) + ')' + (/low confidence/.test(av.headline_number || '') ? ' <span class="chip warn">low confidence</span>' : '') + '</div>'
-        : '<div class="nm-line">No number: about ' + num((av.offset_below_internal_frontier || {}).median, 0) + ' points below the internal frontier at its release (aeci-v3.1).</div>';
+        ? (!(av.case_a_weight > 0) ? '<div class="nm-line">Median <b>' + num(av.case_b.median) + '</b> (80%: ' + rng(av.case_b.lo80, av.case_b.hi80) + ')' : '<div class="nm-line">(a) Nov internal model ships: <b>' + num(av.case_a) + '</b><br>(b) another checkpoint: <b>' + num(av.case_b.median) + '</b> (80%: ' + rng(av.case_b.lo80, av.case_b.hi80) + ')') + (/low confidence/.test(av.headline_number || '') ? ' <span class="chip warn">low confidence</span>' : '') + '</div>'
+        : '<div class="nm-line">No number: about ' + num((av.offset_below_internal_frontier || {}).median, 0) + ' points below the internal frontier at its release (' + esc(BV()) + ').</div>';
       return '<article class="nm' + (twin ? ' twin' : '') + (vo ? ' whatif' : '') + '" style="--c:' + famVar(twin ? 'fable' : f.entity) + '">' +
         (vo ? '<div class="nm-whatif">What-if: internal models out · not graded</div>' : '') + '<div class="nm-name">' + esc(short(f.name)) + '</div><div class="nm-prev">after ' + esc(String(e.previous_model || '—').split(' / ').map(short).join(' / ')) + (ok(e.previous_eci) ? ' (ECI ' + num(e.previous_eci) + ')' : '') + '</div>' +
         '<div class="lab">Public ECI, median</div><div class="big">' + num(v.median) + '</div>' + comp +
         '<dl><dt>50%</dt><dd>' + rng(v.lo50, v.hi50) + '</dd><dt>80%</dt><dd>' + rng(v.lo80, v.hi80) + '</dd><dt>95%</dt><dd>' + rng(v.lo95, v.hi95) + '</dd></dl>' +
         '<div class="lab">Release</div><div class="nm-line"><b>' + esc(fmtD(w.median)) + '</b><br>10–90%: ' + esc(fmtS(w.q10)) + ' – ' + esc(fmtS(w.q90)) + '</div>' +
-        '<div class="lab">' + esc(av.version || 'aeci-v3.1') + ' (Dec 4 post fit)' + (BEHIND() ? ', the earlier version used here' : '') + '</div>' + aeciLine +
+        '<div class="lab">' + esc(av.version || BV()) + ' (Dec 4 post fit)' + (BEHIND() ? ', the earlier version used here' : '') + '</div>' + aeciLine +
         '<div class="lab">Benchmarks, graded' + (vo ? ' (published, internal models in)' : '') + '</div>' + (gradedOf(f, e).slice(0, 3).map(b => '<div class="nm-line">' + esc(b.title || b.benchmark) + ' <b>' + num(b.median, Math.abs(b.median) >= 1000 ? 0 : 1) + '</b> (' + rng(b.lo80, b.hi80, Math.abs(b.median) >= 1000 ? 0 : 1) + ')</div>').join('') || '<div class="nm-line">No graded benchmark prediction for this family.</div>') +
         (sat.length ? '<div class="nm-line">Saturated, no number: ' + esc(sat.join(', ')) + '. Expect the next model at or just below the ceiling.</div>' : '') +
         (ok(e.p_regression_below_predecessor) ? '<div class="nm-line" style="margin-top:6px">Chance it scores below its predecessor: <b>' + pct(e.p_regression_below_predecessor, 1) + '</b></div>' : '') +
@@ -1277,8 +1279,8 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     };
     renderCards();
     setText('info-next-how', (D.next_models || {}).note || '');
-    setText('info-next-aeci', 'The AECI lines on the cards are aeci-v3.1’s numbers, the ones this forecast was built on' + (BEHIND() ? '; the AECI view shows its update, ' + AV() : '') + '. Both are on the fit of Anthropic’s December 4, 2026 post, as published; this model forecasts no AECI of its own. aeci-v3.1 had two cases: (a) the November internal model ships under that name, at its value; (b) another checkpoint ships. cap-v2.2’s own-card AECI predictions are superseded by aeci-v3.1 and stay on the record.');
-    setText('info-next-internal', 'For Opus, Sonnet and Fable/Mythos the public-ECI number is an equal mix, fixed in advance, of two forecasts: the trend method of earlier versions, and aeci-v3.1’s next-release distribution (which knows Anthropic’s internal models) carried onto public ECI by the bridge. In the one comparison both could take (14 past releases) the mix scored better than either alone, though not decisively, and that comparison did not test the internal models: its aeci-v3.1 forecasts had no “November model ships” case and used after-the-fact scales, so it was optimistic. The internal models only exist from August 2026, so their effect is untested; the “Internal models” control shows the forecast without them.');
+    setText('info-next-aeci', 'The AECI lines on the cards are ' + BV() + '’s numbers, the ones this forecast was built on' + (BEHIND() ? '; the AECI view shows its update, ' + AV() : '') + '. They are on the fit of Anthropic’s December 4, 2026 post, as published; this model forecasts no AECI of its own. ' + BV() + ' does not count the November internal model as a possible release, because Anthropic says it does not plan to deploy it. cap-v2.2’s own-card AECI predictions were superseded by aeci-v3.1 and stay on the record.');
+    setText('info-next-internal', 'For Opus, Sonnet and Fable/Mythos the public-ECI number is an equal mix, fixed in advance, of two forecasts: the trend method of earlier versions, and ' + BV() + '’s next-release distribution (which knows Anthropic’s internal models) carried onto public ECI by the bridge. In the one comparison both could take (' + (((D.v23 || {}).selection || {}).folds || []).length + ' past cases) the mix scored better than either alone, though not decisively, and that comparison did not test the internal models: it used after-the-fact scales and almost no cases with an internal model in them, so it was optimistic. The internal models only exist from August 2026, so their effect is untested; the “Internal models” control shows the forecast without them.');
     renderV23();
     setText('info-next-bench', L.method || '');
     setText('info-next-twin', (D.families || {}).twin || '');
@@ -1405,8 +1407,8 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     table('openb-table', head, op.filter(o => !isIndex(o)).map(opRow));
     $('btn-openb').textContent = 'Benchmark predictions (' + op.filter(o => !isIndex(o)).length + ')';
     const issued = op.length ? op[0].issued : M.as_of;
-    setText('open-lede', op.length + ' predictions issued ' + fmtD(issued) + ' by cap-v2.3' + (issued < '2026-12-21' ? ', before Opus 5.6 and Sonnet 5.6 shipped on December 21, so its next Opus and next Sonnet are those two' : '') + '. Each next-model prediction is scored when its model ships and Epoch publishes a number (the first release of its family after the issue date); each frontier prediction a month after its date, from the first public scores of every Claude release up to it.');
-    $('open-v22').innerHTML = 'Still on the record: cap-v2.2’s 12 predictions of November 16, 2026 (<a href="' + REPO + 'capability/history/predictions_2026-11-16_cap-v2.1.json">file</a>). Its public-ECI and HLE predictions stay open and are graded as cap-v2.2. Its four AECI own-card predictions (next Opus 177.9, Sonnet 177.3, Haiku 179.4, Fable/Mythos 182.5) are superseded by aeci-v3.1 and will still be graded under their original rule (<a href="' + REPO + 'capability/history/supersessions.json">supersession record</a>). The AECI model’s own predictions are graded in <code>capability/aeci/</code>.';
+    setText('open-lede', op.length + ' predictions issued ' + fmtD(issued) + ' by ' + CV() + '. Its next Opus and next Sonnet are the models after Opus 5.6 and Sonnet 5.6. Each next-model prediction is scored when its model ships and Epoch publishes a number (the first release of its family after the issue date); each frontier prediction a month after its date, from the first public scores of every Claude release up to it.');
+    $('open-v22').innerHTML = 'Still on the record: cap-v2.3’s 10 predictions of December 6, 2026 (<a href="' + REPO + 'capability/history/predictions_2026-12-06_cap-v2.3.json">file</a>) and cap-v2.2’s 12 of November 16 (<a href="' + REPO + 'capability/history/predictions_2026-11-16_cap-v2.1.json">file</a>). The next Opus and next Sonnet public-ECI predictions in both are scored below; the rest stay open and are graded under the version that made them. cap-v2.2’s four AECI own-card predictions (next Opus 177.9, Sonnet 177.3, Haiku 179.4, Fable/Mythos 182.5) are superseded by aeci-v3.1 and will still be graded under their original rule (<a href="' + REPO + 'capability/history/supersessions.json">supersession record</a>). The AECI model’s own predictions are graded in <code>capability/aeci/</code>.';
 
     // method and limits
     const cav = (M.caveats || []).slice(), want = [/small sample/i, /AECI|re-estimated/i, /scenario projection|stated priors/i, /under-predict/i, /backtest evidence stops|beyond it/i, /no longer identifies|benchmark basket/i];
@@ -1457,23 +1459,23 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     $('ctl-others').hidden = aeci || !HAS_OTHERS;
     const bb_ = $('bt-boundary'); if (bb_ && bb_.textContent) bb_.hidden = aeci;
     const tag = $('chart-view-tag');
-    tag.textContent = aeci ? 'AECI · ' + AV() + ' · fit of Anthropic’s Dec 4, 2026 post' : 'Public ECI · cap-v2.3';
+    tag.textContent = aeci ? 'AECI · ' + AV() + ' · fit of Anthropic’s Dec 4, 2026 post' : 'Public ECI · ' + CV();
     tag.classList.toggle('aeci', aeci);
     $('main-chart').setAttribute('aria-label', aeci ? 'Chart of Anthropic’s AECI on the December 4, 2026 post’s fit: released and internal models, and ' + AV() + '’s forecast fans to mid-2027'
       : 'Chart of Claude model capability index scores since 2024 with a forecast band to 2030');
     drawMain();
   }
 
-  // ---------- cap-v2.3: the AECI view's tables, the bridge, the reconciliation, the comparison ----------
+  // ---------- the AECI view's tables, the bridge, the reconciliation, the comparison ----------
   function renderV23() {
     const V3 = D.v23 || {}, A = AF();
     const iv = q => q && ok(q.median) ? num(q.median) + ' <small>(' + rng(q.lo80, q.hi80) + ')</small>' : '—';
     const ENT = { opus: 'Opus', sonnet: 'Sonnet', fable_mythos: 'Fable / Mythos', haiku: 'Haiku' };
-    setText('next-eci-note', 'Public ECI, cap-v2.3. For Opus, Sonnet and Fable/Mythos each number mixes the trend method with aeci-v3.1’s forecast carried onto public ECI by the bridge (so Anthropic’s internal models count); Haiku is trend only. The AECI line on each card is aeci-v3.1’s own number, on a different scale.');
+    setText('next-eci-note', 'Public ECI, ' + CV() + '. For Opus, Sonnet and Fable/Mythos each number mixes the trend method with ' + BV() + '’s forecast carried onto public ECI by the bridge (so Anthropic’s internal models count); Haiku is trend only. The AECI line on each card is ' + BV() + '’s own number, on a different scale.');
     document.querySelectorAll('[data-aeci-version]').forEach(el => { el.textContent = AV(); });
     if (BEHIND()) {
       $('view-dates').hidden = false;
-      $('view-dates').innerHTML = '<b>The two views are from different days.</b> Public ECI (' + esc((D.metadata || {}).model_version || 'cap-v2.3') + ') was issued ' + esc(fmtD((D.metadata || {}).as_of)) + ' on ' + esc(D.aeci.version) + ', before Opus 5.6 and Sonnet 5.6 shipped on December 21: its “next Opus” and “next Sonnet” are those two models, and it has not been re-run, because neither has a public ECI yet. The AECI view (' + esc(AV()) + ', ' + esc(fmtD(A.asOf)) + ') already counts them and forecasts the ones after.';
+      $('view-dates').innerHTML = '<b>The two views are from different days.</b> Public ECI (' + esc(CV()) + ') was issued ' + esc(fmtD((D.metadata || {}).as_of)) + ' on ' + esc(BV()) + ' and has not been re-run since; the AECI view is ' + esc(AV()) + ' (' + esc(fmtD(A.asOf)) + ').';
     }
     // AECI view
     if (A) {
@@ -1500,10 +1502,10 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     }
     // reconciliation
     const rc = V3.reconciliation || {};
-    setText('recon-how', (BEHIND() ? 'This compares cap-v2.3 with aeci-v3.1, the AECI forecast it was built on, not with ' + AV() + ' above. ' : '') + (rc.how || '') + ' The bridge is a straight line from the post’s AECI to public ECI (see “The bridge” below).');
-    table('recon-table', ['Next', 'aeci-v3.1, AECI <small>graded mix (80%)</small>', 'Same, on public ECI <small>through the bridge</small>', 'cap-v2.3, public ECI', 'cap-v2.3 on the AECI scale', 'Consistent'],
+    setText('recon-how', (BEHIND() ? 'This compares ' + CV() + ' with ' + BV() + ', the AECI forecast it was built on, not with ' + AV() + ' above. ' : '') + (rc.how || '') + ' The bridge is a straight line from the post’s AECI to public ECI (see “The bridge” below).');
+    table('recon-table', ['Next', esc(BV()) + ', AECI <small>graded mix (80%)</small>', 'Same, on public ECI <small>through the bridge</small>', esc(CV()) + ', public ECI', esc(CV()) + ' on the AECI scale', 'Consistent'],
       (rc.next_release || []).map(r => [{ v: esc(ENT[r.entity] || r.entity), cls: 'l' }, iv(r.aeci_mixture), iv(r.bridged_B), iv(r.published), num(r.published_median_on_aeci_scale), { v: r.consistent ? 'yes' : 'no', cls: '' }]));
-    table('recon-frontier', ['Released frontier', 'aeci-v3.1, AECI', 'Same, on public ECI', 'cap-v2.3, public ECI', 'Difference of medians'],
+    table('recon-frontier', ['Released frontier', esc(BV()) + ', AECI', 'Same, on public ECI', esc(CV()) + ', public ECI', 'Difference of medians'],
       (rc.released_frontier || []).map(r => [{ v: esc(fmtD(r.date)), cls: 'l' }, iv(r.aeci_released_frontier), iv(r.bridged), iv(r.cap_v2_3_anthropic_frontier), (r.difference_of_medians > 0 ? '+' : '') + num(r.difference_of_medians)]));
     const nw = rc.internal_frontier_now || {}, br = nw.bridged || {}, rec = nw.released_public_record || {};
     setText('recon-now', ok(br.eci_mean) ? 'Today the best known Anthropic model (' + nw.model + ', AECI ' + num(nw.aeci, 1) + ') maps to about ' + num(br.eci_mean) + ' public ECI (80% ' + rng(br.lo80, br.hi80) + '), against the best released model’s ' + num(rec.eci, 2) + ' (' + short(rec.model) + '). The bridge extrapolates ' + num(br.extrapolation_above_fit, 1) + ' AECI points above its highest model there. It is not added to the released frontier.' : '');
@@ -1522,14 +1524,14 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     }
     // backtests
     const rt = V3.release_backtest || [];
-    table('v23-rel-table', ['Forecast made', 'Folds', 'cap-v2.2 <small>RMSE</small>', 'cap-v2.3 <small>RMSE</small>', 'Two-line rule <small>RMSE</small>', 'cap-v2.2 <small>CRPS</small>', 'cap-v2.3 <small>CRPS</small>', 'Folds that differ'],
+    table('v23-rel-table', ['Forecast made', 'Folds', 'cap-v2.2 <small>RMSE</small>', esc(CV()) + ' <small>RMSE</small>', 'Two-line rule <small>RMSE</small>', 'cap-v2.2 <small>CRPS</small>', esc(CV()) + ' <small>CRPS</small>', 'Folds that differ'],
       rt.map(r => [{ v: esc(r.lead_months === 0 ? 'At release' : r.lead_months + (r.lead_months === 1 ? ' month' : ' months') + ' ahead'), cls: 'l' }, String((r.cap_v2_2 || {}).n), num((r.cap_v2_2 || {}).rmse, 2), num((r.cap_v2_3 || {}).rmse, 2), num((r.two_line || {}).rmse, 2), num((r.cap_v2_2 || {}).crps, 2), num((r.cap_v2_3 || {}).crps, 2), String((r.cap_v2_3 || {}).n_folds_differing_from_v2_2)]));
-    setText('v23-rel-note', 'Next release, public ECI, release date given, every fold. cap-v2.3 differs from cap-v2.2 only where aeci-v3.1 has a backtest fold to carry over (1 and 3 months); elsewhere they are the same forecast. Those aeci-v3.1 folds had no “November model ships” case and used after-the-fact scales, so the cap-v2.3 rows are optimistic and say nothing about the internal models. The 12-month row is a single fold (Fable 5, the first of its family).');
+    setText('v23-rel-note', 'Next release, public ECI, release date given, every fold. ' + CV() + ' differs from cap-v2.2 only where ' + BV() + ' has a backtest fold to carry over (1 and 3 months); elsewhere they are the same forecast. Those folds used after-the-fact scales, so the ' + CV() + ' rows are optimistic and say almost nothing about the internal models. The 12-month row is a single fold (Fable 5, the first of its family).');
     const fb = V3.frontier_backtest || {};
-    table('v23-fr-table', ['Frontier, ahead', 'Folds', 'Distinct outcomes', 'cap-v2.2 = cap-v2.3 <small>bias</small>', '<small>RMSE</small>', 'Two-line rule <small>bias</small>', '<small>RMSE</small>'],
+    table('v23-fr-table', ['Frontier, ahead', 'Folds', 'Distinct outcomes', 'cap-v2.2 = ' + esc(CV()) + ' <small>bias</small>', '<small>RMSE</small>', 'Two-line rule <small>bias</small>', '<small>RMSE</small>'],
       (fb.table || []).map(r => [{ v: r.horizon_months + ' months', cls: 'l' }, String(r.n), String(r.n_distinct_outcomes), (r.cap_v2_2.bias > 0 ? '+' : '') + num(r.cap_v2_2.bias, 2), num(r.cap_v2_2.rmse, 2), (r.two_line.bias > 0 ? '+' : '') + num(r.two_line.bias, 2), num(r.two_line.rmse, 2)]));
     setText('v23-fr-note', [fb.zero_months, fb.cap_v2_3_note, fb.coverage_note, 'Monthly origins overlap heavily, and every method ran low in this one regime of rising pace.'].filter(Boolean).join(' '));
-    const sel = V3.selection || {}, NM = { A: 'Trend (cap-v2.2’s method)', B: 'aeci-v3.1 through the bridge', P: 'Equal mix (published)', two_line: 'Two-line rule' };
+    const sel = V3.selection || {}, NM = { A: 'Trend (cap-v2.2’s method)', B: BV() + ' through the bridge', P: 'Equal mix (published)', two_line: 'Two-line rule' };
     setText('sel-design', sel.design || '');
     const ps = (sel.summary || {}).pooled || {};
     table('sel-table', ['Method', 'Folds', 'Bias', 'RMSE', 'CRPS', '80% coverage'], ['A', 'B', 'P', 'two_line'].filter(k => ps[k]).map(k => ({ hl: k === sel.chosen, cells: [{ v: esc(NM[k]), cls: 'l' }, String(ps[k].n), (ps[k].bias > 0 ? '+' : '') + num(ps[k].bias, 2), num(ps[k].rmse, 2), ok(ps[k].crps) ? num(ps[k].crps, 2) : '—', ok(ps[k].cov80) ? pct(ps[k].cov80) : '—'] })));
@@ -1559,8 +1561,8 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     if (!rows.length) return;
     const yn = v => v === '1' || v === 'True' || v === 'true' ? 'yes' : v === '' ? '—' : 'no';
     $('scorecard').innerHTML = '<p class="note">' + rows.length + ' resolved.</p><div class="tbl"><table class="wide" id="score-table"></table></div>';
-    table('score-table', ['Model', { h: 'Quantity', l: true }, 'Predicted', '80% interval', 'Actual', 'Error', 'In 80%', 'Graded'],
-      rows.map(r => [{ v: famDot(r.family) + esc(short(r.model) || r.entity), cls: 'l' }, { v: esc(pretty(r.quantity)), cls: 'l' }, num(+r.median), rng(+r.lo80, +r.hi80), num(+r.actual), r.error === '' ? '—' : (+r.error > 0 ? '+' : '') + num(+r.error, 2), { v: yn(r.in80), cls: '' }, { v: esc(r.graded_on || '—'), cls: 'num' }]));
+    table('score-table', ['Model', { h: 'Forecast', l: true }, { h: 'Quantity', l: true }, 'Predicted', '80% interval', 'Actual', 'Error', 'In 80%', 'Graded'],
+      rows.map(r => [{ v: famDot(r.family) + esc(short(r.model) || r.entity), cls: 'l' }, { v: esc(r.graded_as || '—') + '<br><small>' + esc(fmtS(r.issued)) + '</small>', cls: 'l' }, { v: esc(r.quantity === 'eci_public' ? 'Public ECI' : pretty(r.quantity)), cls: 'l' }, num(+r.median), rng(+r.lo80, +r.hi80), num(+r.actual), r.error === '' ? '—' : (+r.error > 0 ? '+' : '') + num(+r.error, 2), { v: yn(r.in80), cls: '' }, { v: esc(r.graded_on || '—'), cls: 'num' }]));
   }
 
   // ---------- controls ----------

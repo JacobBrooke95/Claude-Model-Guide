@@ -1,260 +1,296 @@
 model_id,scale,fit,fit_order,fit_date,value,lo,hi,ci_level,ci_kind,local_lo,local_hi,value_type,own_card,n_benchmarks,status
-Claude Fable 5.2,eci_public,epoch_bayes_2026-11,0,2026-11-16,173.44,169.93,177.49,0.9,credible,,,published,,19.0,VERIFIED
-Gemini 4 Carbon,eci_public,epoch_bayes_2026-11,0,2026-11-16,169.76,166.48,173.5,0.9,credible,,,published,,14.0,VERIFIED
-GPT-6 Astra,eci_public,epoch_bayes_2026-11,0,2026-11-16,169.0,166.08,172.26,0.9,credible,,,published,,26.0,VERIFIED
-Claude Opus 5.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,168.54,165.63,171.83,0.9,credible,,,published,,23.0,VERIFIED
-GPT-6.1 Sol,eci_public,epoch_bayes_2026-11,0,2026-11-16,168.48,165.49,171.8,0.9,credible,,,published,,21.0,VERIFIED
-GPT-6.1 Terra,eci_public,epoch_bayes_2026-11,0,2026-11-16,167.67,164.73,170.98,0.9,credible,,,published,,13.0,VERIFIED
-Claude Fable 5.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,166.99,164.23,170.11,0.9,credible,,,published,,25.0,VERIFIED
-Claude Sonnet 5.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,166.56,163.76,169.58,0.9,credible,,,published,,20.0,VERIFIED
-Gemini 4 Argon,eci_public,epoch_bayes_2026-11,0,2026-11-16,166.48,163.77,169.46,0.9,credible,,,published,,22.0,VERIFIED
-Claude Opus 5,eci_public,epoch_bayes_2026-11,0,2026-11-16,164.68,162.14,167.49,0.9,credible,,,published,,24.0,VERIFIED
-Claude Fable 5,eci_public,epoch_bayes_2026-11,0,2026-11-16,164.13,161.68,166.83,0.9,credible,,,published,,26.0,VERIFIED
-GPT-6 Sol,eci_public,epoch_bayes_2026-11,0,2026-11-16,163.75,161.33,166.42,0.9,credible,,,published,,20.0,VERIFIED
-GPT-5.6 Sol,eci_public,epoch_bayes_2026-11,0,2026-11-16,162.99,160.68,165.49,0.9,credible,,,published,,27.0,VERIFIED
-GPT-5.5 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,162.7,159.98,165.86,0.9,credible,,,published,,10.0,VERIFIED
-Muse Wonder,eci_public,epoch_bayes_2026-11,0,2026-11-16,161.68,159.36,164.34,0.9,credible,,,published,,13.0,VERIFIED
-Kimi K3.1 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,161.37,158.99,164.0,0.9,credible,,,published,,13.0,VERIFIED
-GPT-5.6 Terra,eci_public,epoch_bayes_2026-11,0,2026-11-16,160.73,158.47,163.25,0.9,credible,,,published,,20.0,VERIFIED
-Claude Haiku 5.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,160.43,158.27,162.87,0.9,credible,,,published,,19.0,VERIFIED
-GPT-5.4 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,160.24,157.75,163.04,0.9,credible,,,published,,9.0,VERIFIED
-GPT-5.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,160.1,158.12,162.36,0.9,credible,,,published,,28.0,VERIFIED
-Claude Opus 4.8,eci_public,epoch_bayes_2026-11,0,2026-11-16,159.94,157.86,162.2,0.9,credible,,,published,,26.0,VERIFIED
-DeepSeek V4.1 Flash 1017,eci_public,epoch_bayes_2026-11,0,2026-11-16,159.41,157.01,162.0,0.9,credible,,,published,,11.0,VERIFIED
-Gemini 3.8 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,158.79,156.77,160.94,0.9,credible,,,published,,23.0,VERIFIED
-Kimi K3,eci_public,epoch_bayes_2026-11,0,2026-11-16,158.58,156.6,160.8,0.9,credible,,,published,,22.0,VERIFIED
-Gemini 3.7 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,158.36,156.35,160.59,0.9,credible,,,published,,18.0,VERIFIED
-Muse Spark 1.3,eci_public,epoch_bayes_2026-11,0,2026-11-16,158.24,156.03,160.58,0.9,credible,,,published,,14.0,VERIFIED
-GPT-5.4,eci_public,epoch_bayes_2026-11,0,2026-11-16,157.85,155.93,159.9,0.9,credible,,,published,,24.0,VERIFIED
-Grok 4.6,eci_public,epoch_bayes_2026-11,0,2026-11-16,157.79,155.77,159.95,0.9,credible,,,published,,20.0,VERIFIED
-Qwen 3.8 Max,eci_public,epoch_bayes_2026-11,0,2026-11-16,157.59,155.42,159.96,0.9,credible,,,published,,13.0,VERIFIED
-Claude Opus 4.7,eci_public,epoch_bayes_2026-11,0,2026-11-16,157.44,155.52,159.56,0.9,credible,,,published,,24.0,VERIFIED
-GPT-5.2 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,157.27,154.92,159.87,0.9,credible,,,published,,6.0,VERIFIED
-GLM-5.3,eci_public,epoch_bayes_2026-11,0,2026-11-16,157.1,154.94,159.53,0.9,credible,,,published,,16.0,VERIFIED
-Claude Sonnet 5,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.94,154.84,159.2,0.9,credible,,,published,,18.0,VERIFIED
-DeepSeek V4.1 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.7,154.79,158.78,0.9,credible,,,published,,19.0,VERIFIED
-GPT-5.6 Luna,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.67,154.83,158.69,0.9,credible,,,published,,21.0,VERIFIED
-GPT-6 Luna,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.41,154.45,158.5,0.9,credible,,,published,,18.0,VERIFIED
-Claude Opus 4.6,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.34,154.55,158.31,0.9,credible,,,published,,27.0,VERIFIED
-Grok 4.7,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.18,154.23,158.27,0.9,credible,,,published,,19.0,VERIFIED
-Gemini 3.1 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,156.18,154.39,158.14,0.9,credible,,,published,,28.0,VERIFIED
-Qwen3.8 Max (0902),eci_public,epoch_bayes_2026-11,0,2026-11-16,155.97,153.85,158.27,0.9,credible,,,published,,9.0,VERIFIED
-DeepSeek V4 Pro 0813,eci_public,epoch_bayes_2026-11,0,2026-11-16,155.94,154.06,158.01,0.9,credible,,,published,,16.0,VERIFIED
-Muse Spark Open,eci_public,epoch_bayes_2026-11,0,2026-11-16,155.42,153.36,157.7,0.9,credible,,,published,,8.0,VERIFIED
-Gemini 3.5 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,155.28,153.47,157.27,0.9,credible,,,published,,18.0,VERIFIED
-Gemini 3.6 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,155.21,153.39,157.2,0.9,credible,,,published,,17.0,VERIFIED
-Muse Spark 1.2,eci_public,epoch_bayes_2026-11,0,2026-11-16,155.04,152.77,157.54,0.9,credible,,,published,,9.0,VERIFIED
-Grok 4.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,154.98,153.22,156.88,0.9,credible,,,published,,19.0,VERIFIED
-Muse Spark 1.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,154.87,152.25,157.62,0.9,credible,,,published,,7.0,VERIFIED
-Mistral Large 4,eci_public,epoch_bayes_2026-11,0,2026-11-16,154.62,151.79,157.54,0.9,credible,,,published,,7.0,VERIFIED
-Qwen3.7-Max,eci_public,epoch_bayes_2026-11,0,2026-11-16,154.54,152.52,156.67,0.9,credible,,,published,,12.0,VERIFIED
-GPT-5.2,eci_public,epoch_bayes_2026-11,0,2026-11-16,154.46,152.83,156.22,0.9,credible,,,published,,26.0,VERIFIED
-DeepSeek V4 Flash 0731,eci_public,epoch_bayes_2026-11,0,2026-11-16,154.41,152.56,156.38,0.9,credible,,,published,,15.0,VERIFIED
-GLM-5.3-Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,153.82,152.0,155.78,0.9,credible,,,published,,14.0,VERIFIED
-Muse Spark,eci_public,epoch_bayes_2026-11,0,2026-11-16,153.14,151.01,155.43,0.9,credible,,,published,,5.0,VERIFIED
-GLM-5.2,eci_public,epoch_bayes_2026-11,0,2026-11-16,153.03,151.34,154.83,0.9,credible,,,published,,20.0,VERIFIED
-Gemini 3 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,152.98,151.37,154.69,0.9,credible,,,published,,19.0,VERIFIED
-Claude Sonnet 4.6,eci_public,epoch_bayes_2026-11,0,2026-11-16,152.86,151.17,154.65,0.9,credible,,,published,,21.0,VERIFIED
-Mistral Large 4 Preview,eci_public,epoch_bayes_2026-11,0,2026-11-16,152.69,150.85,154.7,0.9,credible,,,published,,16.0,VERIFIED
-Qwen 3.8 27B,eci_public,epoch_bayes_2026-11,0,2026-11-16,152.64,150.64,154.76,0.9,credible,,,published,,9.0,VERIFIED
-Gemini 3 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,152.32,150.75,154.03,0.9,credible,,,published,,20.0,VERIFIED
-Grok 4.20,eci_public,epoch_bayes_2026-11,0,2026-11-16,152.28,150.58,154.08,0.9,credible,,,published,,15.0,VERIFIED
-Claude Opus 4.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,151.92,150.32,153.58,0.9,credible,,,published,,29.0,VERIFIED
-Kimi K2.6,eci_public,epoch_bayes_2026-11,0,2026-11-16,151.56,149.79,153.46,0.9,credible,,,published,,15.0,VERIFIED
-GPT-5 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,151.23,149.31,153.29,0.9,credible,,,published,,7.0,VERIFIED
-Kimi K2.7 Code,eci_public,epoch_bayes_2026-11,0,2026-11-16,151.15,149.08,153.28,0.9,credible,,,published,,11.0,VERIFIED
-GPT-5.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,150.94,149.36,152.58,0.9,credible,,,published,,19.0,VERIFIED
-Beam 1.0,eci_public,epoch_bayes_2026-11,0,2026-11-16,150.91,148.73,153.16,0.9,credible,,,published,,4.0,VERIFIED
-Inkling-Small,eci_public,epoch_bayes_2026-11,0,2026-11-16,150.75,149.0,152.61,0.9,credible,,,published,,9.0,VERIFIED
-GLM-5.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,150.73,148.59,152.88,0.9,credible,,,published,,11.0,VERIFIED
-DeepSeek-V4-Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,150.17,148.4,152.01,0.9,credible,,,published,,14.0,VERIFIED
-GPT-5,eci_public,epoch_bayes_2026-11,0,2026-11-16,150.0,,,0.9,credible,,,published,,28.0,VERIFIED
-Grok 4.3 Beta,eci_public,epoch_bayes_2026-11,0,2026-11-16,149.89,147.95,151.87,0.9,credible,,,published,,11.0,VERIFIED
-Qwen 3.6 Max (Preview),eci_public,epoch_bayes_2026-11,0,2026-11-16,149.83,147.87,151.99,0.9,credible,,,published,,9.0,VERIFIED
-GPT-5.4 Mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,149.34,147.68,151.06,0.9,credible,,,published,,15.0,VERIFIED
-Qwen 3.6 Plus,eci_public,epoch_bayes_2026-11,0,2026-11-16,148.88,146.81,151.03,0.9,credible,,,published,,10.0,VERIFIED
-Kimi K2.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,148.76,147.22,150.35,0.9,credible,,,published,,14.0,VERIFIED
-Inkling,eci_public,epoch_bayes_2026-11,0,2026-11-16,148.39,146.77,150.01,0.9,credible,,,published,,17.0,VERIFIED
-Qwen3.5 397B-A17B,eci_public,epoch_bayes_2026-11,0,2026-11-16,147.9,145.75,150.12,0.9,credible,,,published,,7.0,VERIFIED
-Qwen3.7-Plus,eci_public,epoch_bayes_2026-11,0,2026-11-16,147.87,145.8,149.96,0.9,credible,,,published,,8.0,VERIFIED
-MiniMax-M3,eci_public,epoch_bayes_2026-11,0,2026-11-16,147.74,145.56,149.98,0.9,credible,,,published,,12.0,VERIFIED
-Claude Sonnet 4.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,147.63,146.17,149.15,0.9,credible,,,published,,26.0,VERIFIED
-o3-pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,147.46,145.61,149.34,0.9,credible,,,published,,7.0,VERIFIED
-Qwen 3.5 Plus (hosted 397B-A17B),eci_public,epoch_bayes_2026-11,0,2026-11-16,147.29,145.42,149.21,0.9,credible,,,published,,11.0,VERIFIED
-o3,eci_public,epoch_bayes_2026-11,0,2026-11-16,147.05,145.54,148.62,0.9,credible,,,published,,25.0,VERIFIED
-Nemotron 3 Ultra,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.95,144.75,149.19,0.9,credible,,,published,,10.0,VERIFIED
-Grok 4,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.9,145.4,148.42,0.9,credible,,,published,,17.0,VERIFIED
-DeepSeek-V4-Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.85,143.58,150.14,0.9,credible,,,published,,4.0,VERIFIED
-Qwen3.6 27B,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.73,144.48,149.04,0.9,credible,,,published,,6.0,VERIFIED
-GLM-5,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.48,144.84,148.16,0.9,credible,,,published,,10.0,VERIFIED
-GPT-5.4 Nano,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.4,144.72,148.1,0.9,credible,,,published,,13.0,VERIFIED
-DeepSeek-V3.2,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.25,144.72,147.79,0.9,credible,,,published,,14.0,VERIFIED
-GPT-5 mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,146.09,144.57,147.62,0.9,credible,,,published,,17.0,VERIFIED
-Gemini 3.5 Flash-Lite,eci_public,epoch_bayes_2026-11,0,2026-11-16,145.63,143.98,147.33,0.9,credible,,,published,,13.0,VERIFIED
-Kimi K2 Thinking,eci_public,epoch_bayes_2026-11,0,2026-11-16,145.43,143.58,147.25,0.9,credible,,,published,,9.0,VERIFIED
-o4-mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,145.25,143.67,146.8,0.9,credible,,,published,,22.0,VERIFIED
-Gemini 3.1 Flash-Lite,eci_public,epoch_bayes_2026-11,0,2026-11-16,145.01,142.75,147.21,0.9,credible,,,published,,8.0,VERIFIED
-Gemini 2.5 Pro (Jun 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,144.87,143.39,146.33,0.9,credible,,,published,,20.0,VERIFIED
-Claude Opus 4.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,144.84,142.99,146.6,0.9,credible,,,published,,16.0,VERIFIED
-DeepSeek-V3.2-Exp,eci_public,epoch_bayes_2026-11,0,2026-11-16,144.38,142.14,146.76,0.9,credible,,,published,,8.0,VERIFIED
-Grok 4 Fast,eci_public,epoch_bayes_2026-11,0,2026-11-16,144.31,142.2,146.41,0.9,credible,,,published,,6.0,VERIFIED
-Gemma 4 31B IT,eci_public,epoch_bayes_2026-11,0,2026-11-16,144.27,141.71,146.83,0.9,credible,,,published,,7.0,VERIFIED
-Qwen 3.6 35B-A3B,eci_public,epoch_bayes_2026-11,0,2026-11-16,144.02,142.08,145.9,0.9,credible,,,published,,9.0,VERIFIED
-Qwen3.5-35B-A3B,eci_public,epoch_bayes_2026-11,0,2026-11-16,143.98,141.41,146.63,0.9,credible,,,published,,4.0,VERIFIED
-Gemini 2.5 Pro (Mar 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,143.95,142.0,145.95,0.9,credible,,,published,,10.0,VERIFIED
-Qwen 3.5 Flash (hosted 35B-A3B),eci_public,epoch_bayes_2026-11,0,2026-11-16,143.81,141.84,145.74,0.9,credible,,,published,,9.0,VERIFIED
-Qwen 3.6 Flash,eci_public,epoch_bayes_2026-11,0,2026-11-16,143.65,141.63,145.66,0.9,credible,,,published,,10.0,VERIFIED
-GLM-4.7,eci_public,epoch_bayes_2026-11,0,2026-11-16,143.28,141.29,145.28,0.9,credible,,,published,,11.0,VERIFIED
-Qwen3-235B-A22B-Thinking (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,143.21,141.32,145.09,0.9,credible,,,published,,10.0,VERIFIED
-Claude Opus 4,eci_public,epoch_bayes_2026-11,0,2026-11-16,142.9,141.3,144.47,0.9,credible,,,published,,19.0,VERIFIED
-Claude Haiku 4.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,142.83,141.13,144.48,0.9,credible,,,published,,16.0,VERIFIED
-Qwen3-Max,eci_public,epoch_bayes_2026-11,0,2026-11-16,142.57,140.55,144.58,0.9,credible,,,published,,10.0,VERIFIED
-Gemini 2.5 Flash (Sep 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,141.93,139.12,144.59,0.9,credible,,,published,,4.0,VERIFIED
-Claude Sonnet 4,eci_public,epoch_bayes_2026-11,0,2026-11-16,141.86,140.27,143.36,0.9,credible,,,published,,21.0,VERIFIED
-Gemma 4 26B A4B,eci_public,epoch_bayes_2026-11,0,2026-11-16,141.64,139.09,144.14,0.9,credible,,,published,,5.0,VERIFIED
-Mistral Medium 3.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,141.59,138.38,144.64,0.9,credible,,,published,,6.0,VERIFIED
-Gemini 2.5 Flash (May 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,141.58,139.42,143.67,0.9,credible,,,published,,7.0,VERIFIED
-Kimi K2 (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,141.24,138.27,143.93,0.9,credible,,,published,,6.0,VERIFIED
-o1,eci_public,epoch_bayes_2026-11,0,2026-11-16,141.16,139.47,142.84,0.9,credible,,,published,,17.0,VERIFIED
-Claude 3.7 Sonnet,eci_public,epoch_bayes_2026-11,0,2026-11-16,141.0,139.33,142.58,0.9,credible,,,published,,18.0,VERIFIED
-Gemini 2.5 Pro (May 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,140.87,138.47,143.31,0.9,credible,,,published,,7.0,VERIFIED
-DeepSeek-V3.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,140.85,137.55,143.95,0.9,credible,,,published,,5.0,VERIFIED
-Gemini 2.5 Flash (Jun 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,140.81,138.43,143.04,0.9,credible,,,published,,7.0,VERIFIED
-Gemini 2.5 Flash (Apr 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,140.75,138.33,143.05,0.9,credible,,,published,,7.0,VERIFIED
-DeepSeek-R1 (May 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,140.73,138.8,142.54,0.9,credible,,,published,,11.0,VERIFIED
-o3-mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,140.61,138.83,142.31,0.9,credible,,,published,,19.0,VERIFIED
-gpt-oss-120b,eci_public,epoch_bayes_2026-11,0,2026-11-16,140.16,138.18,142.05,0.9,credible,,,published,,13.0,VERIFIED
-Grok-3 mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,139.88,138.05,141.67,0.9,credible,,,published,,9.0,VERIFIED
-Qwen3.5-9B,eci_public,epoch_bayes_2026-11,0,2026-11-16,139.32,136.95,141.58,0.9,credible,,,published,,5.0,VERIFIED
-GPT-5 nano,eci_public,epoch_bayes_2026-11,0,2026-11-16,139.1,137.04,141.05,0.9,credible,,,published,,17.0,VERIFIED
-DeepSeek-R1,eci_public,epoch_bayes_2026-11,0,2026-11-16,138.59,136.69,140.38,0.9,credible,,,published,,11.0,VERIFIED
-Qwen3-235B-A22B,eci_public,epoch_bayes_2026-11,0,2026-11-16,138.42,136.01,140.74,0.9,credible,,,published,,8.0,VERIFIED
-Qwen3-30B-A3B-Thinking (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,138.35,135.6,140.96,0.9,credible,,,published,,4.0,VERIFIED
-Qwen3-235B-A22B-Instruct (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,138.05,135.76,140.27,0.9,credible,,,published,,7.0,VERIFIED
-Grok 3,eci_public,epoch_bayes_2026-11,0,2026-11-16,137.49,135.5,139.3,0.9,credible,,,published,,12.0,VERIFIED
-Qwen3-32B,eci_public,epoch_bayes_2026-11,0,2026-11-16,136.89,134.37,139.28,0.9,credible,,,published,,6.0,VERIFIED
-QwQ-32B,eci_public,epoch_bayes_2026-11,0,2026-11-16,136.48,133.57,139.2,0.9,credible,,,published,,4.0,VERIFIED
-GPT-4.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,136.45,134.31,138.45,0.9,credible,,,published,,11.0,VERIFIED
-GPT-4.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,136.15,134.1,138.03,0.9,credible,,,published,,17.0,VERIFIED
-Qwen3-14B,eci_public,epoch_bayes_2026-11,0,2026-11-16,136.14,133.42,138.69,0.9,credible,,,published,,5.0,VERIFIED
-Gemini 2.0 Pro,eci_public,epoch_bayes_2026-11,0,2026-11-16,135.34,132.48,138.01,0.9,credible,,,published,,5.0,VERIFIED
-o1-mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,135.3,133.04,137.43,0.9,credible,,,published,,10.0,VERIFIED
-DeepSeek-V3 (Mar 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,135.18,132.9,137.35,0.9,credible,,,published,,10.0,VERIFIED
-Qwen3-30B-A3B-Instruct (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,135.15,132.2,137.97,0.9,credible,,,published,,4.0,VERIFIED
-gpt-oss-20b,eci_public,epoch_bayes_2026-11,0,2026-11-16,134.97,132.27,137.46,0.9,credible,,,published,,6.0,VERIFIED
-GPT-4.1 mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,134.2,131.88,136.34,0.9,credible,,,published,,15.0,VERIFIED
-Qwen3-30B-A3B,eci_public,epoch_bayes_2026-11,0,2026-11-16,134.14,131.3,136.77,0.9,credible,,,published,,6.0,VERIFIED
-Gemini 2.0 Flash (Feb 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,133.94,131.41,136.2,0.9,credible,,,published,,11.0,VERIFIED
-o1-preview,eci_public,epoch_bayes_2026-11,0,2026-11-16,133.84,131.2,136.29,0.9,credible,,,published,,8.0,VERIFIED
-Gemini 2.0 Flash Thinking (Jan 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,133.77,130.68,136.55,0.9,credible,,,published,,6.0,VERIFIED
-Claude 3.5 Sonnet (October 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,133.43,131.1,135.62,0.9,credible,,,published,,17.0,VERIFIED
-Gemini 2.5 Flash-Lite (Jun 2025),eci_public,epoch_bayes_2026-11,0,2026-11-16,133.05,129.12,136.84,0.9,credible,,,published,,4.0,VERIFIED
-Mistral Medium 3,eci_public,epoch_bayes_2026-11,0,2026-11-16,132.81,130.09,135.26,0.9,credible,,,published,,5.0,VERIFIED
-Qwen3-8B,eci_public,epoch_bayes_2026-11,0,2026-11-16,132.09,128.87,135.01,0.9,credible,,,published,,5.0,VERIFIED
-Llama 4 Maverick,eci_public,epoch_bayes_2026-11,0,2026-11-16,132.08,129.58,134.27,0.9,credible,,,published,,13.0,VERIFIED
-DeepSeek-V3,eci_public,epoch_bayes_2026-11,0,2026-11-16,131.7,128.94,134.15,0.9,credible,,,published,,14.0,VERIFIED
-Qwen2.5-Max,eci_public,epoch_bayes_2026-11,0,2026-11-16,131.15,128.17,133.73,0.9,credible,,,published,,6.0,VERIFIED
-Gemini 1.5 Pro (Sept 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,130.37,127.6,132.84,0.9,credible,,,published,,11.0,VERIFIED
-Claude 3.5 Sonnet,eci_public,epoch_bayes_2026-11,0,2026-11-16,130.0,,,0.9,credible,,,published,,12.0,VERIFIED
-Grok-2 (Dec 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,129.73,126.78,132.31,0.9,credible,,,published,,7.0,VERIFIED
-Phi-4,eci_public,epoch_bayes_2026-11,0,2026-11-16,129.04,125.79,131.94,0.9,credible,,,published,,5.0,VERIFIED
-GPT-4o (Nov 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,128.84,125.95,131.35,0.9,credible,,,published,,15.0,VERIFIED
-GPT-4o (May 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,128.16,125.28,130.81,0.9,credible,,,published,,8.0,VERIFIED
-Llama 3.1-405B,eci_public,epoch_bayes_2026-11,0,2026-11-16,127.8,124.76,130.52,0.9,credible,,,published,,15.0,VERIFIED
-Llama 4 Scout,eci_public,epoch_bayes_2026-11,0,2026-11-16,127.68,124.73,130.29,0.9,credible,,,published,,9.0,VERIFIED
-Gemma 3 27B,eci_public,epoch_bayes_2026-11,0,2026-11-16,127.51,124.29,130.42,0.9,credible,,,published,,8.0,VERIFIED
-Qwen2.5-72B,eci_public,epoch_bayes_2026-11,0,2026-11-16,127.18,124.21,129.8,0.9,credible,,,published,,18.0,VERIFIED
-GPT-4o (Aug 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,127.05,123.95,129.82,0.9,credible,,,published,,10.0,VERIFIED
-Gemini 1.5 Flash (Sep 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,126.96,123.67,129.9,0.9,credible,,,published,,10.0,VERIFIED
-GPT-4.1 nano,eci_public,epoch_bayes_2026-11,0,2026-11-16,126.77,123.76,129.43,0.9,credible,,,published,,13.0,VERIFIED
-Mistral Large 2 (Jul 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,126.34,122.93,129.43,0.9,credible,,,published,,6.0,VERIFIED
-Llama 3.3 70B,eci_public,epoch_bayes_2026-11,0,2026-11-16,126.13,123.12,128.96,0.9,credible,,,published,,10.0,VERIFIED
-GPT-4 Turbo (Apr 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,125.82,122.58,128.75,0.9,credible,,,published,,8.0,VERIFIED
-Claude 3 Opus,eci_public,epoch_bayes_2026-11,0,2026-11-16,125.52,122.44,128.23,0.9,credible,,,published,,13.0,VERIFIED
-Gemini 1.5 Pro (May 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,125.31,121.93,128.4,0.9,credible,,,published,,6.0,VERIFIED
-Claude 3.5 Haiku,eci_public,epoch_bayes_2026-11,0,2026-11-16,124.93,121.67,127.91,0.9,credible,,,published,,11.0,VERIFIED
-GPT-4 Turbo (Nov 2023),eci_public,epoch_bayes_2026-11,0,2026-11-16,124.77,121.4,127.69,0.9,credible,,,published,,6.0,VERIFIED
-Llama 3.1-70B,eci_public,epoch_bayes_2026-11,0,2026-11-16,124.7,121.4,127.55,0.9,credible,,,published,,9.0,VERIFIED
-GPT-4o mini,eci_public,epoch_bayes_2026-11,0,2026-11-16,123.86,120.46,126.91,0.9,credible,,,published,,19.0,VERIFIED
-Llama 3.2 90B,eci_public,epoch_bayes_2026-11,0,2026-11-16,122.85,119.04,126.2,0.9,credible,,,published,,6.0,VERIFIED
-Qwen2-72B,eci_public,epoch_bayes_2026-11,0,2026-11-16,122.3,118.69,125.53,0.9,credible,,,published,,6.0,VERIFIED
-GPT-4 (Mar 2023),eci_public,epoch_bayes_2026-11,0,2026-11-16,121.77,117.74,125.26,0.9,credible,,,published,,7.0,VERIFIED
-Llama 3-70B,eci_public,epoch_bayes_2026-11,0,2026-11-16,121.22,117.3,124.73,0.9,credible,,,published,,7.0,VERIFIED
-"DeepSeek-V2 (MoE-236B, May 2024)",eci_public,epoch_bayes_2026-11,0,2026-11-16,120.88,114.09,127.71,0.9,credible,,,published,,7.0,VERIFIED
-Gemini 1.5 Flash (May 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,120.42,116.33,124.06,0.9,credible,,,published,,6.0,VERIFIED
-GPT-4 (Jun 2023),eci_public,epoch_bayes_2026-11,0,2026-11-16,120.13,116.39,123.57,0.9,credible,,,published,,11.0,VERIFIED
-Mistral Large,eci_public,epoch_bayes_2026-11,0,2026-11-16,119.81,115.53,123.5,0.9,credible,,,published,,5.0,VERIFIED
-Claude 3 Sonnet,eci_public,epoch_bayes_2026-11,0,2026-11-16,119.45,115.15,123.26,0.9,credible,,,published,,7.0,VERIFIED
-Qwen2.5-Coder-32B,eci_public,epoch_bayes_2026-11,0,2026-11-16,118.94,110.07,127.78,0.9,credible,,,published,,5.0,VERIFIED
-Mixtral 8x22B,eci_public,epoch_bayes_2026-11,0,2026-11-16,118.69,114.33,122.62,0.9,credible,,,published,,6.0,VERIFIED
-Gemma 2 27B,eci_public,epoch_bayes_2026-11,0,2026-11-16,118.59,114.18,122.46,0.9,credible,,,published,,6.0,VERIFIED
-Claude 3 Haiku,eci_public,epoch_bayes_2026-11,0,2026-11-16,117.7,113.36,121.45,0.9,credible,,,published,,9.0,VERIFIED
-Claude 2,eci_public,epoch_bayes_2026-11,0,2026-11-16,117.06,112.46,121.24,0.9,credible,,,published,,6.0,VERIFIED
-phi-3-small 7.4B,eci_public,epoch_bayes_2026-11,0,2026-11-16,116.45,110.61,122.12,0.9,credible,,,published,,8.0,VERIFIED
-phi-3-medium 14B,eci_public,epoch_bayes_2026-11,0,2026-11-16,114.35,109.5,118.71,0.9,credible,,,published,,10.0,VERIFIED
-Claude Instant,eci_public,epoch_bayes_2026-11,0,2026-11-16,114.16,107.53,120.13,0.9,credible,,,published,,5.0,VERIFIED
-PaLM 2-L,eci_public,epoch_bayes_2026-11,0,2026-11-16,114.1,98.86,129.85,0.9,credible,,,published,,4.0,VERIFIED
-Qwen2.5-Coder-14B,eci_public,epoch_bayes_2026-11,0,2026-11-16,113.92,104.8,122.54,0.9,credible,,,published,,5.0,VERIFIED
-Mistral NeMo,eci_public,epoch_bayes_2026-11,0,2026-11-16,113.88,108.48,118.46,0.9,credible,,,published,,6.0,VERIFIED
-Mixtral 8x7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,113.22,108.14,117.66,0.9,credible,,,published,,12.0,VERIFIED
-GPT-3.5 Turbo (Jan 2024),eci_public,epoch_bayes_2026-11,0,2026-11-16,113.06,107.89,117.64,0.9,credible,,,published,,9.0,VERIFIED
-GPT-3.5 Turbo (Nov 2023),eci_public,epoch_bayes_2026-11,0,2026-11-16,112.91,107.37,117.57,0.9,credible,,,published,,8.0,VERIFIED
-Gemma 2 9B,eci_public,epoch_bayes_2026-11,0,2026-11-16,112.7,106.91,117.71,0.9,credible,,,published,,6.0,VERIFIED
-Llama 3.1-8B,eci_public,epoch_bayes_2026-11,0,2026-11-16,111.14,105.46,116.2,0.9,credible,,,published,,10.0,VERIFIED
-phi-3-mini 3.8B,eci_public,epoch_bayes_2026-11,0,2026-11-16,110.63,104.05,116.49,0.9,credible,,,published,,8.0,VERIFIED
-Stable Beluga 2,eci_public,epoch_bayes_2026-11,0,2026-11-16,109.53,102.02,116.1,0.9,credible,,,published,,7.0,VERIFIED
-Llama 3-8B,eci_public,epoch_bayes_2026-11,0,2026-11-16,109.42,103.76,114.34,0.9,credible,,,published,,10.0,VERIFIED
-Qwen2.5-Coder (7B),eci_public,epoch_bayes_2026-11,0,2026-11-16,107.7,97.99,116.17,0.9,credible,,,published,,5.0,VERIFIED
-Falcon-180B,eci_public,epoch_bayes_2026-11,0,2026-11-16,107.11,98.08,115.0,0.9,credible,,,published,,8.0,VERIFIED
-GPT-3.5 Turbo (Jun 2023),eci_public,epoch_bayes_2026-11,0,2026-11-16,105.99,97.61,113.34,0.9,credible,,,published,,4.0,VERIFIED
-Llama 2-70B,eci_public,epoch_bayes_2026-11,0,2026-11-16,105.85,99.77,111.11,0.9,credible,,,published,,14.0,VERIFIED
-Gemma 7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,103.27,95.38,109.95,0.9,credible,,,published,,10.0,VERIFIED
-Mistral 7B v0.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,102.84,94.95,109.55,0.9,credible,,,published,,10.0,VERIFIED
-Yi-9B,eci_public,epoch_bayes_2026-11,0,2026-11-16,102.31,90.75,112.18,0.9,credible,,,published,,4.0,VERIFIED
-Qwen-14B,eci_public,epoch_bayes_2026-11,0,2026-11-16,101.86,93.21,109.3,0.9,credible,,,published,,6.0,VERIFIED
-LLaMA-65B,eci_public,epoch_bayes_2026-11,0,2026-11-16,101.68,93.01,109.06,0.9,credible,,,published,,10.0,VERIFIED
-DeepSeek-Coder-V2-Lite-Base,eci_public,epoch_bayes_2026-11,0,2026-11-16,99.67,88.7,108.69,0.9,credible,,,published,,4.0,VERIFIED
-Falcon 2 11B,eci_public,epoch_bayes_2026-11,0,2026-11-16,99.33,88.61,108.87,0.9,credible,,,published,,4.0,VERIFIED
-Nemotron-4 15B,eci_public,epoch_bayes_2026-11,0,2026-11-16,99.24,90.07,107.26,0.9,credible,,,published,,7.0,VERIFIED
-internlm-20b,eci_public,epoch_bayes_2026-11,0,2026-11-16,99.09,89.46,107.32,0.9,credible,,,published,,6.0,VERIFIED
-PaLM 2-M,eci_public,epoch_bayes_2026-11,0,2026-11-16,98.32,85.29,110.23,0.9,credible,,,published,,5.0,VERIFIED
-Qwen2.5-Coder-3B,eci_public,epoch_bayes_2026-11,0,2026-11-16,97.17,82.74,109.28,0.9,credible,,,published,,4.0,VERIFIED
-Llama 2-13B,eci_public,epoch_bayes_2026-11,0,2026-11-16,96.66,87.58,104.62,0.9,credible,,,published,,11.0,VERIFIED
-LLaMA-33B,eci_public,epoch_bayes_2026-11,0,2026-11-16,96.64,86.97,104.97,0.9,credible,,,published,,10.0,VERIFIED
-Phi-2,eci_public,epoch_bayes_2026-11,0,2026-11-16,96.38,86.27,104.55,0.9,credible,,,published,,8.0,VERIFIED
-StarCoder 2 15B,eci_public,epoch_bayes_2026-11,0,2026-11-16,96.31,84.69,106.29,0.9,credible,,,published,,4.0,VERIFIED
-Yi 6B,eci_public,epoch_bayes_2026-11,0,2026-11-16,94.43,83.72,103.34,0.9,credible,,,published,,6.0,VERIFIED
-PaLM 2-S,eci_public,epoch_bayes_2026-11,0,2026-11-16,94.12,80.52,106.08,0.9,credible,,,published,,5.0,VERIFIED
-Llama 2-34B,eci_public,epoch_bayes_2026-11,0,2026-11-16,94.09,83.74,102.91,0.9,credible,,,published,,8.0,VERIFIED
-Baichuan2-13B,eci_public,epoch_bayes_2026-11,0,2026-11-16,91.97,80.92,101.21,0.9,credible,,,published,,7.0,VERIFIED
-Falcon-40B,eci_public,epoch_bayes_2026-11,0,2026-11-16,90.88,79.76,100.11,0.9,credible,,,published,,10.0,VERIFIED
-Qwen2.5-Coder (1.5B),eci_public,epoch_bayes_2026-11,0,2026-11-16,89.31,76.27,99.99,0.9,credible,,,published,,5.0,VERIFIED
-Qwen-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,89.22,77.66,99.04,0.9,credible,,,published,,6.0,VERIFIED
-MPT-30B,eci_public,epoch_bayes_2026-11,0,2026-11-16,85.49,73.34,95.39,0.9,credible,,,published,,8.0,VERIFIED
-LLaMA-13B,eci_public,epoch_bayes_2026-11,0,2026-11-16,85.42,73.81,95.79,0.9,credible,,,published,,10.0,VERIFIED
-internlm-7b,eci_public,epoch_bayes_2026-11,0,2026-11-16,84.84,72.09,95.6,0.9,credible,,,published,,7.0,VERIFIED
-Baichuan 2-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,83.75,70.67,94.83,0.9,credible,,,published,,6.0,VERIFIED
-INTELLECT-1,eci_public,epoch_bayes_2026-11,0,2026-11-16,83.54,70.8,94.72,0.9,credible,,,published,,6.0,VERIFIED
-Llama 2-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,83.38,70.61,94.13,0.9,credible,,,published,,10.0,VERIFIED
-LLaMA-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,77.53,63.71,89.48,0.9,credible,,,published,,10.0,VERIFIED
-DeepSeek Coder 33B,eci_public,epoch_bayes_2026-11,0,2026-11-16,76.59,61.11,90.0,0.9,credible,,,published,,4.0,VERIFIED
-vicuna-13b-v1.1,eci_public,epoch_bayes_2026-11,0,2026-11-16,76.4,61.46,89.3,0.9,credible,,,published,,7.0,VERIFIED
-Gemma 2B,eci_public,epoch_bayes_2026-11,0,2026-11-16,76.01,61.36,88.4,0.9,credible,,,published,,8.0,VERIFIED
-CodeQwen1.5-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,75.18,58.1,88.84,0.9,credible,,,published,,4.0,VERIFIED
-chatglm2-6b,eci_public,epoch_bayes_2026-11,0,2026-11-16,73.99,58.22,87.26,0.9,credible,,,published,,7.0,VERIFIED
-MPT-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,73.72,59.23,86.28,0.9,credible,,,published,,10.0,VERIFIED
-Falcon-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,73.37,58.12,86.51,0.9,credible,,,published,,10.0,VERIFIED
-StarCoder 2 7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,72.65,55.19,87.06,0.9,credible,,,published,,4.0,VERIFIED
-XGen-7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,70.59,53.99,84.6,0.9,credible,,,published,,6.0,VERIFIED
-Phi-1.5,eci_public,epoch_bayes_2026-11,0,2026-11-16,68.7,50.94,83.51,0.9,credible,,,published,,5.0,VERIFIED
-Qwen2.5-Coder-0.5B,eci_public,epoch_bayes_2026-11,0,2026-11-16,68.36,48.96,83.62,0.9,credible,,,published,,5.0,VERIFIED
-DeepSeek Coder 6.7B,eci_public,epoch_bayes_2026-11,0,2026-11-16,67.77,49.0,82.69,0.9,credible,,,published,,4.0,VERIFIED
-StarCoder 2 3B,eci_public,epoch_bayes_2026-11,0,2026-11-16,66.94,47.63,82.54,0.9,credible,,,published,,4.0,VERIFIED
-open_llama_7b,eci_public,epoch_bayes_2026-11,0,2026-11-16,64.42,45.98,80.05,0.9,credible,,,published,,6.0,VERIFIED
-Qwen-1_8B,eci_public,epoch_bayes_2026-11,0,2026-11-16,59.93,40.86,76.12,0.9,credible,,,published,,6.0,VERIFIED
-RedPajama-INCITE-7B-Base,eci_public,epoch_bayes_2026-11,0,2026-11-16,58.01,37.71,75.17,0.9,credible,,,published,,6.0,VERIFIED
-Dolly 2.0-12b,eci_public,epoch_bayes_2026-11,0,2026-11-16,55.82,35.14,73.78,0.9,credible,,,published,,6.0,VERIFIED
-Cerebras-GPT-13B,eci_public,epoch_bayes_2026-11,0,2026-11-16,49.33,26.86,68.67,0.9,credible,,,published,,6.0,VERIFIED
+GPT-Ada,eci_public,epoch_bayes_2026-11,0,2026-12-23,177.25,172.55,182.73,0.9,credible,,,published,,11.0,VERIFIED
+Claude Opus 5.6,eci_public,epoch_bayes_2026-11,0,2026-12-23,174.7,169.98,180.18,0.9,credible,,,published,,9.0,VERIFIED
+GPT-6.3 Astra,eci_public,epoch_bayes_2026-11,0,2026-12-23,174.66,170.54,179.24,0.9,credible,,,published,,15.0,VERIFIED
+Claude Fable 5.2,eci_public,epoch_bayes_2026-11,0,2026-12-23,172.09,168.64,175.92,0.9,credible,,,published,,24.0,VERIFIED
+GPT-6.2 Astra,eci_public,epoch_bayes_2026-11,0,2026-12-23,171.04,167.78,174.69,0.9,credible,,,published,,20.0,VERIFIED
+Gemini 4 Neon,eci_public,epoch_bayes_2026-11,0,2026-12-23,170.89,167.62,174.55,0.9,credible,,,published,,22.0,VERIFIED
+Gemini 4 Carbon,eci_public,epoch_bayes_2026-11,0,2026-12-23,169.61,166.55,173.11,0.9,credible,,,published,,21.0,VERIFIED
+GPT-6 Astra,eci_public,epoch_bayes_2026-11,0,2026-12-23,169.43,166.37,172.84,0.9,credible,,,published,,28.0,VERIFIED
+GPT-6.2 Sol,eci_public,epoch_bayes_2026-11,0,2026-12-23,169.33,166.13,172.89,0.9,credible,,,published,,19.0,VERIFIED
+Claude Sonnet 5.6,eci_public,epoch_bayes_2026-11,0,2026-12-23,168.94,165.36,172.79,0.9,credible,,,published,,9.0,VERIFIED
+Claude Opus 5.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,168.29,165.35,171.53,0.9,credible,,,published,,25.0,VERIFIED
+GPT-6.1 Sol,eci_public,epoch_bayes_2026-11,0,2026-12-23,168.0,165.1,171.29,0.9,credible,,,published,,23.0,VERIFIED
+GPT-6.1 Terra,eci_public,epoch_bayes_2026-11,0,2026-12-23,167.52,164.51,170.79,0.9,credible,,,published,,16.0,VERIFIED
+Gemini Helium,eci_public,epoch_bayes_2026-11,0,2026-12-23,166.72,163.64,170.2,0.9,credible,,,published,,9.0,VERIFIED
+Gemini 4 Argon,eci_public,epoch_bayes_2026-11,0,2026-12-23,166.5,163.8,169.61,0.9,credible,,,published,,25.0,VERIFIED
+Claude Fable 5.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,166.26,163.52,169.16,0.9,credible,,,published,,27.0,VERIFIED
+Claude Sonnet 5.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,165.94,163.25,168.92,0.9,credible,,,published,,22.0,VERIFIED
+Gemini 4 Hydrogen,eci_public,epoch_bayes_2026-11,0,2026-12-23,165.63,162.99,168.51,0.9,credible,,,published,,21.0,VERIFIED
+Claude Opus 5,eci_public,epoch_bayes_2026-11,0,2026-12-23,164.26,161.76,166.94,0.9,credible,,,published,,25.0,VERIFIED
+GPT-6 Sol,eci_public,epoch_bayes_2026-11,0,2026-12-23,163.85,161.35,166.57,0.9,credible,,,published,,22.0,VERIFIED
+Claude Fable 5,eci_public,epoch_bayes_2026-11,0,2026-12-23,163.62,161.18,166.31,0.9,credible,,,published,,26.0,VERIFIED
+GPT-5.5 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,163.01,160.22,166.08,0.9,credible,,,published,,10.0,VERIFIED
+GPT-5.6 Sol,eci_public,epoch_bayes_2026-11,0,2026-12-23,162.92,160.6,165.55,0.9,credible,,,published,,28.0,VERIFIED
+Muse Wonder,eci_public,epoch_bayes_2026-11,0,2026-12-23,161.66,159.39,164.2,0.9,credible,,,published,,17.0,VERIFIED
+Kimi K3.1 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,161.08,158.81,163.6,0.9,credible,,,published,,18.0,VERIFIED
+GPT-5.6 Terra,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.56,158.35,163.09,0.9,credible,,,published,,21.0,VERIFIED
+GPT-5.4 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.3,157.78,163.12,0.9,credible,,,published,,9.0,VERIFIED
+Tencent Hy4,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.29,157.97,162.81,0.9,credible,,,published,,10.0,VERIFIED
+Muse Ember 1.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.28,157.86,162.97,0.9,credible,,,published,,9.0,VERIFIED
+GPT-5.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.16,158.06,162.5,0.9,credible,,,published,,28.0,VERIFIED
+Mistral 5 Flash Preview,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.13,157.7,162.71,0.9,credible,,,published,,8.0,VERIFIED
+Claude Haiku 5.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,160.05,157.88,162.42,0.9,credible,,,published,,22.0,VERIFIED
+Claude Opus 4.8,eci_public,epoch_bayes_2026-11,0,2026-12-23,159.6,157.59,161.84,0.9,credible,,,published,,26.0,VERIFIED
+Qwen4-Max,eci_public,epoch_bayes_2026-11,0,2026-12-23,159.55,157.32,162.06,0.9,credible,,,published,,14.0,VERIFIED
+DeepSeek V4.1 Flash 1017,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.75,156.64,161.14,0.9,credible,,,published,,14.0,VERIFIED
+Inkling 2 Small,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.46,155.92,161.29,0.9,credible,,,published,,5.0,VERIFIED
+Kimi K3,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.36,156.4,160.52,0.9,credible,,,published,,23.0,VERIFIED
+Gemini 3.7 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.32,156.33,160.48,0.9,credible,,,published,,18.0,VERIFIED
+Gemini 3.8 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.17,156.17,160.26,0.9,credible,,,published,,24.0,VERIFIED
+Muse Spark 1.3,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.15,156.19,160.35,0.9,credible,,,published,,16.0,VERIFIED
+Muse Ember,eci_public,epoch_bayes_2026-11,0,2026-12-23,158.09,155.96,160.36,0.9,credible,,,published,,13.0,VERIFIED
+GPT-5.4,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.69,155.85,159.75,0.9,credible,,,published,,24.0,VERIFIED
+Grok 4.6,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.62,155.66,159.79,0.9,credible,,,published,,21.0,VERIFIED
+GLM-5.4,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.52,155.23,159.91,0.9,credible,,,published,,11.0,VERIFIED
+Mistral 5 Nano Preview,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.43,155.23,159.89,0.9,credible,,,published,,7.0,VERIFIED
+Qwen 3.8 Max,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.4,155.3,159.59,0.9,credible,,,published,,13.0,VERIFIED
+Amazon Ergo,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.22,155.04,159.54,0.9,credible,,,published,,11.0,VERIFIED
+GPT-5.2 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,157.21,154.89,159.72,0.9,credible,,,published,,6.0,VERIFIED
+Claude Opus 4.7,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.92,155.07,158.92,0.9,credible,,,published,,24.0,VERIFIED
+GPT-6 Luna,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.86,154.96,158.83,0.9,credible,,,published,,20.0,VERIFIED
+GLM-5.3,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.81,154.83,159.01,0.9,credible,,,published,,17.0,VERIFIED
+Muse Glimmer 1.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.81,154.58,159.18,0.9,credible,,,published,,8.0,VERIFIED
+GPT-5.6 Luna,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.71,154.85,158.73,0.9,credible,,,published,,22.0,VERIFIED
+Claude Sonnet 5,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.7,154.79,158.81,0.9,credible,,,published,,18.0,VERIFIED
+DeepSeek V4.1 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.66,154.74,158.67,0.9,credible,,,published,,20.0,VERIFIED
+Grok 4.7,eci_public,epoch_bayes_2026-11,0,2026-12-23,156.2,154.32,158.23,0.9,credible,,,published,,21.0,VERIFIED
+Claude Opus 4.6,eci_public,epoch_bayes_2026-11,0,2026-12-23,155.96,154.23,157.84,0.9,credible,,,published,,27.0,VERIFIED
+Gemini 3.1 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,155.75,154.06,157.61,0.9,credible,,,published,,28.0,VERIFIED
+DeepSeek V4 Pro 0813,eci_public,epoch_bayes_2026-11,0,2026-12-23,155.68,153.8,157.71,0.9,credible,,,published,,17.0,VERIFIED
+Qwen3.8 Max (0902),eci_public,epoch_bayes_2026-11,0,2026-12-23,155.64,153.58,157.84,0.9,credible,,,published,,10.0,VERIFIED
+Muse Spark Open,eci_public,epoch_bayes_2026-11,0,2026-12-23,155.25,153.21,157.47,0.9,credible,,,published,,10.0,VERIFIED
+Gemini 3.5 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.94,153.12,156.85,0.9,credible,,,published,,18.0,VERIFIED
+Gemini 3.6 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.83,153.04,156.74,0.9,credible,,,published,,17.0,VERIFIED
+Muse Glimmer 1.5 INT4,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.76,152.44,157.09,0.9,credible,,,published,,8.0,VERIFIED
+Grok 4.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.74,152.99,156.67,0.9,credible,,,published,,19.0,VERIFIED
+Muse Spark 1.2,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.69,152.41,157.12,0.9,credible,,,published,,10.0,VERIFIED
+Muse Spark 1.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.59,152.13,157.27,0.9,credible,,,published,,7.0,VERIFIED
+Qwen3.7-Max,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.38,152.49,156.32,0.9,credible,,,published,,13.0,VERIFIED
+GPT-5.2,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.37,152.76,156.16,0.9,credible,,,published,,26.0,VERIFIED
+DeepSeek V4 Flash 0731,eci_public,epoch_bayes_2026-11,0,2026-12-23,154.09,152.28,156.08,0.9,credible,,,published,,15.0,VERIFIED
+Mistral Large 4,eci_public,epoch_bayes_2026-11,0,2026-12-23,153.9,151.34,156.51,0.9,credible,,,published,,8.0,VERIFIED
+GLM-5.3-Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,153.42,151.68,155.32,0.9,credible,,,published,,15.0,VERIFIED
+GLM-5.2,eci_public,epoch_bayes_2026-11,0,2026-12-23,153.0,151.3,154.85,0.9,credible,,,published,,20.0,VERIFIED
+Gemini 3 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,152.7,151.13,154.37,0.9,credible,,,published,,19.0,VERIFIED
+Mistral Large 4 Preview,eci_public,epoch_bayes_2026-11,0,2026-12-23,152.47,150.69,154.28,0.9,credible,,,published,,17.0,VERIFIED
+Gemini 3 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,152.17,150.64,153.79,0.9,credible,,,published,,20.0,VERIFIED
+Muse Spark,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.93,150.05,153.91,0.9,credible,,,published,,5.0,VERIFIED
+Claude Sonnet 4.6,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.88,150.28,153.66,0.9,credible,,,published,,21.0,VERIFIED
+Grok 4.20,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.69,150.01,153.42,0.9,credible,,,published,,15.0,VERIFIED
+Kimi K2.6,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.52,149.71,153.33,0.9,credible,,,published,,15.0,VERIFIED
+GPT-5 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.48,149.49,153.5,0.9,credible,,,published,,7.0,VERIFIED
+Claude Opus 4.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.12,149.63,152.71,0.9,credible,,,published,,30.0,VERIFIED
+Kimi K2.7 Code,eci_public,epoch_bayes_2026-11,0,2026-12-23,151.02,149.01,153.07,0.9,credible,,,published,,11.0,VERIFIED
+Inkling 2 Mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.96,149.25,152.85,0.9,credible,,,published,,12.0,VERIFIED
+Beam 1.0,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.88,148.7,153.16,0.9,credible,,,published,,5.0,VERIFIED
+Qwen4-35B-A3B,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.88,148.81,152.96,0.9,credible,,,published,,9.0,VERIFIED
+Qwen 3.8 27B,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.7,148.92,152.58,0.9,credible,,,published,,17.0,VERIFIED
+GPT-5.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.67,149.17,152.28,0.9,credible,,,published,,19.0,VERIFIED
+Inkling-Small,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.49,148.78,152.27,0.9,credible,,,published,,10.0,VERIFIED
+GLM-5.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.35,148.46,152.23,0.9,credible,,,published,,11.0,VERIFIED
+GPT-5,eci_public,epoch_bayes_2026-11,0,2026-12-23,150.0,,,0.9,credible,,,published,,29.0,VERIFIED
+DeepSeek-V4-Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,149.94,148.26,151.7,0.9,credible,,,published,,14.0,VERIFIED
+Doubao-Seed-2.0 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,149.81,146.6,153.35,0.9,credible,,,published,,4.0,VERIFIED
+Grok 4.3 Beta,eci_public,epoch_bayes_2026-11,0,2026-12-23,149.62,147.82,151.55,0.9,credible,,,published,,11.0,VERIFIED
+Qwen 3.6 Max (Preview),eci_public,epoch_bayes_2026-11,0,2026-12-23,149.23,147.41,151.13,0.9,credible,,,published,,9.0,VERIFIED
+Doubao Seed 2.0 Lite (Apr 2026),eci_public,epoch_bayes_2026-11,0,2026-12-23,149.23,146.02,152.75,0.9,credible,,,published,,4.0,VERIFIED
+GPT-5.4 Mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,149.23,147.53,150.89,0.9,credible,,,published,,15.0,VERIFIED
+MiniMax-M3,eci_public,epoch_bayes_2026-11,0,2026-12-23,148.75,146.67,150.86,0.9,credible,,,published,,13.0,VERIFIED
+Qwen 3.6 Plus,eci_public,epoch_bayes_2026-11,0,2026-12-23,148.59,146.69,150.51,0.9,credible,,,published,,10.0,VERIFIED
+Kimi K2.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,148.48,146.91,150.05,0.9,credible,,,published,,14.0,VERIFIED
+Inkling,eci_public,epoch_bayes_2026-11,0,2026-12-23,147.92,146.35,149.51,0.9,credible,,,published,,18.0,VERIFIED
+Qwen3.7-Plus,eci_public,epoch_bayes_2026-11,0,2026-12-23,147.6,145.6,149.7,0.9,credible,,,published,,8.0,VERIFIED
+Qwen3.5 397B-A17B,eci_public,epoch_bayes_2026-11,0,2026-12-23,147.58,145.45,149.79,0.9,credible,,,published,,7.0,VERIFIED
+o3-pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,147.32,145.31,149.33,0.9,credible,,,published,,7.0,VERIFIED
+Claude Sonnet 4.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,147.14,145.71,148.59,0.9,credible,,,published,,26.0,VERIFIED
+o3,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.89,145.4,148.42,0.9,credible,,,published,,25.0,VERIFIED
+Qwen 3.5 Plus (hosted 397B-A17B),eci_public,epoch_bayes_2026-11,0,2026-12-23,146.86,145.03,148.67,0.9,credible,,,published,,11.0,VERIFIED
+Nemotron 3 Ultra,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.79,144.73,148.82,0.9,credible,,,published,,11.0,VERIFIED
+Qwen3.6 27B,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.67,144.55,148.83,0.9,credible,,,published,,6.0,VERIFIED
+DeepSeek-V4-Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.65,143.42,150.1,0.9,credible,,,published,,4.0,VERIFIED
+GPT-5.4 Nano,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.61,144.85,148.36,0.9,credible,,,published,,13.0,VERIFIED
+Grok 4,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.56,145.02,148.11,0.9,credible,,,published,,17.0,VERIFIED
+GLM-5,eci_public,epoch_bayes_2026-11,0,2026-12-23,146.32,144.62,147.99,0.9,credible,,,published,,10.0,VERIFIED
+DeepSeek-V3.2,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.95,144.4,147.46,0.9,credible,,,published,,14.0,VERIFIED
+GPT-5 mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.87,144.2,147.49,0.9,credible,,,published,,17.0,VERIFIED
+Gemma 4 31B IT,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.85,144.02,147.66,0.9,credible,,,published,,12.0,VERIFIED
+Kimi K2 Thinking,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.79,143.95,147.59,0.9,credible,,,published,,9.0,VERIFIED
+MiniMax-M2.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.65,143.51,147.71,0.9,credible,,,published,,6.0,VERIFIED
+Gemini 3.5 Flash-Lite,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.51,143.87,147.2,0.9,credible,,,published,,14.0,VERIFIED
+Gemma 4 31B IT QAT,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.34,143.16,147.55,0.9,credible,,,published,,7.0,VERIFIED
+Doubao Seed 1.8,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.14,142.18,148.42,0.9,credible,,,published,,4.0,VERIFIED
+o4-mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,145.06,143.53,146.58,0.9,credible,,,published,,22.0,VERIFIED
+Gemini 2.5 Pro (Jun 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,144.76,143.26,146.22,0.9,credible,,,published,,20.0,VERIFIED
+DeepSeek-V3.2-Exp,eci_public,epoch_bayes_2026-11,0,2026-12-23,144.44,142.18,146.82,0.9,credible,,,published,,8.0,VERIFIED
+Qwen3.7 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,144.41,142.08,146.73,0.9,credible,,,published,,4.0,VERIFIED
+Gemini 2.5 Pro (Mar 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,144.29,142.28,146.3,0.9,credible,,,published,,10.0,VERIFIED
+Grok 4 Fast,eci_public,epoch_bayes_2026-11,0,2026-12-23,144.29,142.09,146.47,0.9,credible,,,published,,6.0,VERIFIED
+Claude Opus 4.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,144.23,142.47,145.93,0.9,credible,,,published,,16.0,VERIFIED
+Gemini 3.1 Flash-Lite,eci_public,epoch_bayes_2026-11,0,2026-12-23,144.2,142.21,146.19,0.9,credible,,,published,,9.0,VERIFIED
+Qwen 3.5 Flash (hosted 35B-A3B),eci_public,epoch_bayes_2026-11,0,2026-12-23,144.06,142.07,146.11,0.9,credible,,,published,,9.0,VERIFIED
+Qwen 3.6 Flash,eci_public,epoch_bayes_2026-11,0,2026-12-23,143.98,142.0,145.99,0.9,credible,,,published,,10.0,VERIFIED
+Qwen 3.6 35B-A3B,eci_public,epoch_bayes_2026-11,0,2026-12-23,143.91,142.05,145.77,0.9,credible,,,published,,9.0,VERIFIED
+Qwen3.5-35B-A3B,eci_public,epoch_bayes_2026-11,0,2026-12-23,143.87,141.31,146.5,0.9,credible,,,published,,4.0,VERIFIED
+GLM-4.7,eci_public,epoch_bayes_2026-11,0,2026-12-23,143.81,141.84,145.82,0.9,credible,,,published,,11.0,VERIFIED
+Qwen3-235B-A22B-Thinking (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,143.58,141.64,145.55,0.9,credible,,,published,,10.0,VERIFIED
+Claude Opus 4,eci_public,epoch_bayes_2026-11,0,2026-12-23,143.14,141.5,144.69,0.9,credible,,,published,,19.0,VERIFIED
+Qwen3-Max,eci_public,epoch_bayes_2026-11,0,2026-12-23,142.19,140.0,144.33,0.9,credible,,,published,,10.0,VERIFIED
+Claude Sonnet 4,eci_public,epoch_bayes_2026-11,0,2026-12-23,142.0,140.37,143.56,0.9,credible,,,published,,21.0,VERIFIED
+Gemini 2.5 Flash (Sep 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,141.9,139.12,144.56,0.9,credible,,,published,,4.0,VERIFIED
+Claude Haiku 4.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,141.9,140.08,143.65,0.9,credible,,,published,,17.0,VERIFIED
+Gemini 2.5 Flash (Jun 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,141.48,139.08,143.81,0.9,credible,,,published,,7.0,VERIFIED
+Gemini 2.5 Flash (May 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,141.39,139.0,143.58,0.9,credible,,,published,,7.0,VERIFIED
+Claude 3.7 Sonnet,eci_public,epoch_bayes_2026-11,0,2026-12-23,141.26,139.54,142.88,0.9,credible,,,published,,18.0,VERIFIED
+Gemma 4 26B A4B,eci_public,epoch_bayes_2026-11,0,2026-12-23,141.17,138.9,143.41,0.9,credible,,,published,,6.0,VERIFIED
+o1,eci_public,epoch_bayes_2026-11,0,2026-12-23,141.02,139.37,142.65,0.9,credible,,,published,,17.0,VERIFIED
+DeepSeek-R1 (May 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,140.85,138.95,142.63,0.9,credible,,,published,,11.0,VERIFIED
+DeepSeek-V3.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,140.72,137.51,143.9,0.9,credible,,,published,,5.0,VERIFIED
+Gemini 2.5 Pro (May 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,140.63,138.28,142.93,0.9,credible,,,published,,7.0,VERIFIED
+Gemini 2.5 Flash (Apr 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,140.51,137.97,142.86,0.9,credible,,,published,,7.0,VERIFIED
+Kimi K2 (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,140.45,137.39,143.34,0.9,credible,,,published,,6.0,VERIFIED
+o3-mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,140.43,138.6,142.11,0.9,credible,,,published,,19.0,VERIFIED
+Grok-3 mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,140.31,138.35,142.14,0.9,credible,,,published,,9.0,VERIFIED
+gpt-oss-120b,eci_public,epoch_bayes_2026-11,0,2026-12-23,139.69,137.82,141.55,0.9,credible,,,published,,14.0,VERIFIED
+Mistral Medium 3.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,139.62,136.69,142.57,0.9,credible,,,published,,7.0,VERIFIED
+Qwen3.5-9B,eci_public,epoch_bayes_2026-11,0,2026-12-23,139.42,137.12,141.67,0.9,credible,,,published,,5.0,VERIFIED
+GPT-5 nano,eci_public,epoch_bayes_2026-11,0,2026-12-23,138.89,136.84,140.82,0.9,credible,,,published,,17.0,VERIFIED
+DeepSeek-R1,eci_public,epoch_bayes_2026-11,0,2026-12-23,138.64,136.73,140.49,0.9,credible,,,published,,11.0,VERIFIED
+Qwen3-235B-A22B,eci_public,epoch_bayes_2026-11,0,2026-12-23,138.4,136.04,140.67,0.9,credible,,,published,,8.0,VERIFIED
+Qwen3-235B-A22B-Instruct (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,138.35,135.92,140.63,0.9,credible,,,published,,7.0,VERIFIED
+Grok 3,eci_public,epoch_bayes_2026-11,0,2026-12-23,138.18,136.2,140.13,0.9,credible,,,published,,12.0,VERIFIED
+Qwen3-30B-A3B-Thinking (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,138.09,135.63,140.49,0.9,credible,,,published,,4.0,VERIFIED
+Qwen3-32B,eci_public,epoch_bayes_2026-11,0,2026-12-23,136.71,134.3,138.93,0.9,credible,,,published,,6.0,VERIFIED
+GPT-4.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,136.7,134.68,138.71,0.9,credible,,,published,,11.0,VERIFIED
+QwQ-32B,eci_public,epoch_bayes_2026-11,0,2026-12-23,136.35,133.78,138.84,0.9,credible,,,published,,4.0,VERIFIED
+GPT-4.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,136.27,134.3,138.14,0.9,credible,,,published,,17.0,VERIFIED
+Qwen3-14B,eci_public,epoch_bayes_2026-11,0,2026-12-23,135.9,133.31,138.3,0.9,credible,,,published,,5.0,VERIFIED
+DeepSeek-V3 (Mar 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,135.35,133.16,137.4,0.9,credible,,,published,,10.0,VERIFIED
+Gemini 2.0 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,135.34,132.67,137.92,0.9,credible,,,published,,5.0,VERIFIED
+o1-mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,135.18,132.94,137.29,0.9,credible,,,published,,10.0,VERIFIED
+gpt-oss-20b,eci_public,epoch_bayes_2026-11,0,2026-12-23,134.74,132.17,137.17,0.9,credible,,,published,,6.0,VERIFIED
+GPT-4.1 mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,134.56,132.27,136.63,0.9,credible,,,published,,15.0,VERIFIED
+Qwen3-30B-A3B-Instruct (Jul 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,134.52,131.72,137.25,0.9,credible,,,published,,4.0,VERIFIED
+Qwen3-30B-A3B,eci_public,epoch_bayes_2026-11,0,2026-12-23,134.06,131.36,136.56,0.9,credible,,,published,,6.0,VERIFIED
+Gemini 2.0 Flash (Feb 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,133.8,131.43,136.0,0.9,credible,,,published,,11.0,VERIFIED
+Gemini 2.0 Flash Thinking (Jan 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,133.46,130.49,136.13,0.9,credible,,,published,,6.0,VERIFIED
+o1-preview,eci_public,epoch_bayes_2026-11,0,2026-12-23,133.42,130.94,135.8,0.9,credible,,,published,,8.0,VERIFIED
+Claude 3.5 Sonnet (October 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,133.12,130.81,135.33,0.9,credible,,,published,,17.0,VERIFIED
+Mistral Medium 3,eci_public,epoch_bayes_2026-11,0,2026-12-23,133.09,130.32,135.63,0.9,credible,,,published,,5.0,VERIFIED
+Gemini 2.5 Flash-Lite (Jun 2025),eci_public,epoch_bayes_2026-11,0,2026-12-23,133.07,129.31,136.65,0.9,credible,,,published,,4.0,VERIFIED
+Llama 4 Maverick,eci_public,epoch_bayes_2026-11,0,2026-12-23,132.27,129.85,134.52,0.9,credible,,,published,,13.0,VERIFIED
+Qwen3-8B,eci_public,epoch_bayes_2026-11,0,2026-12-23,132.0,128.96,134.71,0.9,credible,,,published,,5.0,VERIFIED
+DeepSeek-V3,eci_public,epoch_bayes_2026-11,0,2026-12-23,131.74,129.15,134.19,0.9,credible,,,published,,14.0,VERIFIED
+Qwen2.5-Max,eci_public,epoch_bayes_2026-11,0,2026-12-23,131.24,128.39,133.86,0.9,credible,,,published,,6.0,VERIFIED
+Gemini 1.5 Pro (Sept 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,130.47,127.92,132.9,0.9,credible,,,published,,11.0,VERIFIED
+Claude 3.5 Sonnet,eci_public,epoch_bayes_2026-11,0,2026-12-23,130.0,,,0.9,credible,,,published,,12.0,VERIFIED
+Grok-2 (Dec 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,129.86,127.06,132.46,0.9,credible,,,published,,7.0,VERIFIED
+Phi-4,eci_public,epoch_bayes_2026-11,0,2026-12-23,129.7,126.7,132.49,0.9,credible,,,published,,5.0,VERIFIED
+GPT-4o (May 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,128.56,125.79,131.16,0.9,credible,,,published,,8.0,VERIFIED
+GPT-4o (Nov 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,128.45,125.58,131.04,0.9,credible,,,published,,15.0,VERIFIED
+Llama 3.1-405B,eci_public,epoch_bayes_2026-11,0,2026-12-23,128.24,125.28,130.93,0.9,credible,,,published,,15.0,VERIFIED
+Llama 4 Scout,eci_public,epoch_bayes_2026-11,0,2026-12-23,128.19,125.14,130.88,0.9,credible,,,published,,9.0,VERIFIED
+Mistral Large 2 (Nov 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,127.82,124.69,130.62,0.9,credible,,,published,,5.0,VERIFIED
+GPT-4o (Aug 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,127.6,124.66,130.34,0.9,credible,,,published,,10.0,VERIFIED
+Qwen2.5-72B,eci_public,epoch_bayes_2026-11,0,2026-12-23,127.56,124.84,130.11,0.9,credible,,,published,,18.0,VERIFIED
+Gemma 3 27B,eci_public,epoch_bayes_2026-11,0,2026-12-23,127.43,124.27,130.25,0.9,credible,,,published,,8.0,VERIFIED
+Gemini 1.5 Flash (Sep 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,127.16,124.05,130.11,0.9,credible,,,published,,10.0,VERIFIED
+GPT-4.1 nano,eci_public,epoch_bayes_2026-11,0,2026-12-23,127.02,123.8,129.92,0.9,credible,,,published,,13.0,VERIFIED
+Mistral Large 2 (Jul 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,126.93,123.7,129.82,0.9,credible,,,published,,6.0,VERIFIED
+Llama 3.3 70B,eci_public,epoch_bayes_2026-11,0,2026-12-23,126.55,123.49,129.34,0.9,credible,,,published,,10.0,VERIFIED
+Mistral Small 3.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,126.31,123.02,129.3,0.9,credible,,,published,,4.0,VERIFIED
+GPT-4 Turbo (Apr 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,126.25,123.16,129.09,0.9,credible,,,published,,8.0,VERIFIED
+Claude 3 Opus,eci_public,epoch_bayes_2026-11,0,2026-12-23,125.91,123.03,128.6,0.9,credible,,,published,,13.0,VERIFIED
+Gemini 1.5 Pro (May 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,125.91,122.7,128.86,0.9,credible,,,published,,6.0,VERIFIED
+Llama 3.1-70B,eci_public,epoch_bayes_2026-11,0,2026-12-23,125.07,121.92,128.02,0.9,credible,,,published,,9.0,VERIFIED
+GPT-4 Turbo (Nov 2023),eci_public,epoch_bayes_2026-11,0,2026-12-23,124.97,121.78,128.0,0.9,credible,,,published,,6.0,VERIFIED
+Claude 3.5 Haiku,eci_public,epoch_bayes_2026-11,0,2026-12-23,124.62,121.3,127.71,0.9,credible,,,published,,11.0,VERIFIED
+GPT-4o mini,eci_public,epoch_bayes_2026-11,0,2026-12-23,123.4,119.91,126.51,0.9,credible,,,published,,19.0,VERIFIED
+Llama 3.2 90B,eci_public,epoch_bayes_2026-11,0,2026-12-23,123.34,119.52,126.83,0.9,credible,,,published,,6.0,VERIFIED
+GPT-4 (Mar 2023),eci_public,epoch_bayes_2026-11,0,2026-12-23,122.77,118.86,126.3,0.9,credible,,,published,,7.0,VERIFIED
+Qwen2-72B,eci_public,epoch_bayes_2026-11,0,2026-12-23,122.73,119.13,126.08,0.9,credible,,,published,,6.0,VERIFIED
+Llama 3-70B,eci_public,epoch_bayes_2026-11,0,2026-12-23,121.59,117.78,125.01,0.9,credible,,,published,,7.0,VERIFIED
+Gemini 1.5 Flash (May 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,120.79,116.79,124.27,0.9,credible,,,published,,6.0,VERIFIED
+"DeepSeek-V2 (MoE-236B, May 2024)",eci_public,epoch_bayes_2026-11,0,2026-12-23,120.66,113.66,127.73,0.9,credible,,,published,,7.0,VERIFIED
+Gemma 3 12B,eci_public,epoch_bayes_2026-11,0,2026-12-23,120.61,115.89,124.75,0.9,credible,,,published,,4.0,VERIFIED
+Mistral Large,eci_public,epoch_bayes_2026-11,0,2026-12-23,120.36,116.19,124.11,0.9,credible,,,published,,5.0,VERIFIED
+Claude 3 Sonnet,eci_public,epoch_bayes_2026-11,0,2026-12-23,120.13,116.24,123.83,0.9,credible,,,published,,7.0,VERIFIED
+GPT-4 (Jun 2023),eci_public,epoch_bayes_2026-11,0,2026-12-23,119.91,116.01,123.41,0.9,credible,,,published,,11.0,VERIFIED
+Mixtral 8x22B,eci_public,epoch_bayes_2026-11,0,2026-12-23,119.09,114.93,122.84,0.9,credible,,,published,,6.0,VERIFIED
+Gemma 2 27B,eci_public,epoch_bayes_2026-11,0,2026-12-23,119.05,114.74,122.88,0.9,credible,,,published,,6.0,VERIFIED
+Qwen2.5-Coder-32B,eci_public,epoch_bayes_2026-11,0,2026-12-23,118.88,109.95,127.46,0.9,credible,,,published,,5.0,VERIFIED
+Claude 3 Haiku,eci_public,epoch_bayes_2026-11,0,2026-12-23,118.14,113.89,121.93,0.9,credible,,,published,,9.0,VERIFIED
+Claude 2,eci_public,epoch_bayes_2026-11,0,2026-12-23,117.43,112.81,121.53,0.9,credible,,,published,,6.0,VERIFIED
+Claude 2.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,116.5,111.38,121.03,0.9,credible,,,published,,5.0,VERIFIED
+Qwen2.5-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,116.37,111.19,121.0,0.9,credible,,,published,,6.0,VERIFIED
+phi-3-small 7.4B,eci_public,epoch_bayes_2026-11,0,2026-12-23,116.16,110.45,121.88,0.9,credible,,,published,,8.0,VERIFIED
+Gemini 1.0 Pro,eci_public,epoch_bayes_2026-11,0,2026-12-23,114.58,109.25,119.11,0.9,credible,,,published,,5.0,VERIFIED
+Mistral NeMo,eci_public,epoch_bayes_2026-11,0,2026-12-23,114.31,109.19,118.75,0.9,credible,,,published,,6.0,VERIFIED
+Claude Instant,eci_public,epoch_bayes_2026-11,0,2026-12-23,114.31,107.53,120.22,0.9,credible,,,published,,5.0,VERIFIED
+phi-3-medium 14B,eci_public,epoch_bayes_2026-11,0,2026-12-23,114.2,109.21,118.78,0.9,credible,,,published,,10.0,VERIFIED
+PaLM 2-L,eci_public,epoch_bayes_2026-11,0,2026-12-23,113.85,98.3,130.83,0.9,credible,,,published,,4.0,VERIFIED
+Qwen2.5-Coder-14B,eci_public,epoch_bayes_2026-11,0,2026-12-23,113.62,104.62,121.78,0.9,credible,,,published,,5.0,VERIFIED
+Mixtral 8x7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,113.41,108.44,117.88,0.9,credible,,,published,,12.0,VERIFIED
+GPT-3.5 Turbo (Nov 2023),eci_public,epoch_bayes_2026-11,0,2026-12-23,112.23,106.45,117.27,0.9,credible,,,published,,8.0,VERIFIED
+Gemma 2 9B,eci_public,epoch_bayes_2026-11,0,2026-12-23,112.06,105.67,117.54,0.9,credible,,,published,,6.0,VERIFIED
+GPT-3.5 Turbo (Jan 2024),eci_public,epoch_bayes_2026-11,0,2026-12-23,111.42,105.61,116.59,0.9,credible,,,published,,9.0,VERIFIED
+Llama 3.1-8B,eci_public,epoch_bayes_2026-11,0,2026-12-23,110.83,104.48,116.41,0.9,credible,,,published,,10.0,VERIFIED
+phi-3-mini 3.8B,eci_public,epoch_bayes_2026-11,0,2026-12-23,110.23,103.8,116.01,0.9,credible,,,published,,8.0,VERIFIED
+Yi-34B,eci_public,epoch_bayes_2026-11,0,2026-12-23,110.19,104.29,115.37,0.9,credible,,,published,,5.0,VERIFIED
+Llama 3-8B,eci_public,epoch_bayes_2026-11,0,2026-12-23,109.8,103.93,115.09,0.9,credible,,,published,,10.0,VERIFIED
+Stable Beluga 2,eci_public,epoch_bayes_2026-11,0,2026-12-23,108.95,101.55,115.77,0.9,credible,,,published,,7.0,VERIFIED
+Qwen2.5-Coder (7B),eci_public,epoch_bayes_2026-11,0,2026-12-23,107.28,97.49,116.22,0.9,credible,,,published,,5.0,VERIFIED
+Falcon-180B,eci_public,epoch_bayes_2026-11,0,2026-12-23,106.39,97.53,114.66,0.9,credible,,,published,,8.0,VERIFIED
+GPT-3.5 Turbo (Jun 2023),eci_public,epoch_bayes_2026-11,0,2026-12-23,105.36,96.36,112.98,0.9,credible,,,published,,4.0,VERIFIED
+Llama 2-70B,eci_public,epoch_bayes_2026-11,0,2026-12-23,104.6,97.33,111.04,0.9,credible,,,published,,14.0,VERIFIED
+Gemma 7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,102.62,94.59,109.62,0.9,credible,,,published,,10.0,VERIFIED
+Mistral 7B v0.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,102.19,93.83,109.27,0.9,credible,,,published,,10.0,VERIFIED
+Yi-9B,eci_public,epoch_bayes_2026-11,0,2026-12-23,101.87,90.47,111.68,0.9,credible,,,published,,4.0,VERIFIED
+Qwen-14B,eci_public,epoch_bayes_2026-11,0,2026-12-23,101.09,92.0,109.0,0.9,credible,,,published,,6.0,VERIFIED
+LLaMA-65B,eci_public,epoch_bayes_2026-11,0,2026-12-23,100.69,91.85,108.37,0.9,credible,,,published,,10.0,VERIFIED
+DeepSeek-Coder-V2-Lite-Base,eci_public,epoch_bayes_2026-11,0,2026-12-23,98.64,87.58,107.84,0.9,credible,,,published,,4.0,VERIFIED
+Nemotron-4 15B,eci_public,epoch_bayes_2026-11,0,2026-12-23,98.27,88.65,106.48,0.9,credible,,,published,,7.0,VERIFIED
+Falcon 2 11B,eci_public,epoch_bayes_2026-11,0,2026-12-23,98.24,87.4,107.84,0.9,credible,,,published,,4.0,VERIFIED
+internlm-20b,eci_public,epoch_bayes_2026-11,0,2026-12-23,98.22,88.2,106.84,0.9,credible,,,published,,6.0,VERIFIED
+PaLM 2-M,eci_public,epoch_bayes_2026-11,0,2026-12-23,97.12,83.39,109.39,0.9,credible,,,published,,5.0,VERIFIED
+Qwen2.5-Coder-3B,eci_public,epoch_bayes_2026-11,0,2026-12-23,96.41,82.79,108.65,0.9,credible,,,published,,4.0,VERIFIED
+Phi-2,eci_public,epoch_bayes_2026-11,0,2026-12-23,95.63,85.44,104.07,0.9,credible,,,published,,8.0,VERIFIED
+LLaMA-33B,eci_public,epoch_bayes_2026-11,0,2026-12-23,95.51,85.53,104.03,0.9,credible,,,published,,10.0,VERIFIED
+StarCoder 2 15B,eci_public,epoch_bayes_2026-11,0,2026-12-23,95.38,83.03,105.53,0.9,credible,,,published,,4.0,VERIFIED
+Llama 2-13B,eci_public,epoch_bayes_2026-11,0,2026-12-23,94.53,84.62,103.24,0.9,credible,,,published,,11.0,VERIFIED
+Yi 6B,eci_public,epoch_bayes_2026-11,0,2026-12-23,93.52,82.92,102.65,0.9,credible,,,published,,6.0,VERIFIED
+Llama 2-34B,eci_public,epoch_bayes_2026-11,0,2026-12-23,93.12,82.61,101.99,0.9,credible,,,published,,8.0,VERIFIED
+PaLM 2-S,eci_public,epoch_bayes_2026-11,0,2026-12-23,92.61,78.6,104.89,0.9,credible,,,published,,5.0,VERIFIED
+Baichuan2-13B,eci_public,epoch_bayes_2026-11,0,2026-12-23,90.9,79.4,100.59,0.9,credible,,,published,,7.0,VERIFIED
+Falcon-40B,eci_public,epoch_bayes_2026-11,0,2026-12-23,89.66,78.57,99.13,0.9,credible,,,published,,10.0,VERIFIED
+Qwen2.5-Coder (1.5B),eci_public,epoch_bayes_2026-11,0,2026-12-23,88.25,74.96,99.29,0.9,credible,,,published,,5.0,VERIFIED
+Qwen-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,87.81,75.93,97.85,0.9,credible,,,published,,6.0,VERIFIED
+LLaMA-13B,eci_public,epoch_bayes_2026-11,0,2026-12-23,84.08,72.01,94.43,0.9,credible,,,published,,10.0,VERIFIED
+MPT-30B,eci_public,epoch_bayes_2026-11,0,2026-12-23,84.06,71.81,94.97,0.9,credible,,,published,,8.0,VERIFIED
+internlm-7b,eci_public,epoch_bayes_2026-11,0,2026-12-23,83.45,70.94,94.26,0.9,credible,,,published,,7.0,VERIFIED
+Baichuan 2-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,82.37,68.54,93.59,0.9,credible,,,published,,6.0,VERIFIED
+INTELLECT-1,eci_public,epoch_bayes_2026-11,0,2026-12-23,82.17,69.15,93.58,0.9,credible,,,published,,6.0,VERIFIED
+Llama 2-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,81.91,69.16,92.81,0.9,credible,,,published,,10.0,VERIFIED
+LLaMA-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,75.63,61.41,87.75,0.9,credible,,,published,,10.0,VERIFIED
+vicuna-13b-v1.1,eci_public,epoch_bayes_2026-11,0,2026-12-23,74.72,58.95,88.49,0.9,credible,,,published,,7.0,VERIFIED
+DeepSeek Coder 33B,eci_public,epoch_bayes_2026-11,0,2026-12-23,74.63,58.14,88.29,0.9,credible,,,published,,4.0,VERIFIED
+Gemma 2B,eci_public,epoch_bayes_2026-11,0,2026-12-23,74.27,59.32,86.76,0.9,credible,,,published,,8.0,VERIFIED
+CodeQwen1.5-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,73.17,55.85,86.96,0.9,credible,,,published,,4.0,VERIFIED
+chatglm2-6b,eci_public,epoch_bayes_2026-11,0,2026-12-23,72.5,55.65,86.1,0.9,credible,,,published,,7.0,VERIFIED
+MPT-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,71.53,56.57,84.34,0.9,credible,,,published,,10.0,VERIFIED
+Falcon-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,71.3,55.87,84.28,0.9,credible,,,published,,10.0,VERIFIED
+StarCoder 2 7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,70.68,53.07,85.07,0.9,credible,,,published,,4.0,VERIFIED
+Baichuan1-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,69.83,53.12,83.97,0.9,credible,,,published,,4.0,VERIFIED
+XGen-7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,68.46,51.11,82.67,0.9,credible,,,published,,6.0,VERIFIED
+Qwen2.5-Coder-0.5B,eci_public,epoch_bayes_2026-11,0,2026-12-23,66.75,46.69,83.0,0.9,credible,,,published,,5.0,VERIFIED
+Phi-1.5,eci_public,epoch_bayes_2026-11,0,2026-12-23,66.37,47.58,81.7,0.9,credible,,,published,,5.0,VERIFIED
+DeepSeek Coder 6.7B,eci_public,epoch_bayes_2026-11,0,2026-12-23,65.53,46.62,81.21,0.9,credible,,,published,,4.0,VERIFIED
+StarCoder 2 3B,eci_public,epoch_bayes_2026-11,0,2026-12-23,64.75,45.05,80.5,0.9,credible,,,published,,4.0,VERIFIED
+open_llama_7b,eci_public,epoch_bayes_2026-11,0,2026-12-23,61.83,42.4,77.56,0.9,credible,,,published,,6.0,VERIFIED
+RedPajama-INCITE-7B-Base,eci_public,epoch_bayes_2026-11,0,2026-12-23,58.67,39.19,75.49,0.9,credible,,,published,,6.0,VERIFIED
+Dolly 2.0-12b,eci_public,epoch_bayes_2026-11,0,2026-12-23,56.72,36.32,73.97,0.9,credible,,,published,,6.0,VERIFIED
+Qwen-1_8B,eci_public,epoch_bayes_2026-11,0,2026-12-23,53.42,32.3,71.44,0.9,credible,,,published,,6.0,VERIFIED
+Cerebras-GPT-13B,eci_public,epoch_bayes_2026-11,0,2026-12-23,49.29,26.33,68.05,0.9,credible,,,published,,6.0,VERIFIED
 Claude Opus 4.7,aeci,opus4.8,1,2026-05-28,154.1,,,0.95,global,,,printed,0.0,,VERIFIED
 Claude Opus 4.8,aeci,opus4.8,1,2026-05-28,155.5,,,0.95,global,,,printed,1.0,11.0,VERIFIED
 Claude Mythos Preview,aeci,opus4.8,1,2026-05-28,158.3,,,0.95,global,,,printed,0.0,,VERIFIED

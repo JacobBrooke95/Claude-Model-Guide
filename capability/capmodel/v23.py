@@ -1,7 +1,7 @@
-"""cap-v2.3: internal-model evidence in the public-ECI forecast, by consuming aeci-v3.1's published
+"""cap-v2.3's layer, unchanged in cap-v2.4: internal-model evidence in the public-ECI forecast, by consuming aeci-v3.2's published
 next-release distributions through the pre-registered bridge (capmodel/prereg_v23.py).
 
-Nothing of aeci-v3.1 is re-implemented here: its output JSON and its backtest CSV are read as inputs.
+Nothing of aeci-v3.2 is re-implemented here: its output JSON and its backtest CSV are read as inputs.
 """
 from __future__ import annotations
 import numpy as np
@@ -14,8 +14,8 @@ from . import bridge as br
 
 AECI_JSON = ROOT / "aeci" / "output" / "aeci_forecast.json"
 AECI_BT = ROOT / "aeci" / "output" / "backtest_next_release.csv"
-AECI_HISTORY = "capability/aeci/history/predictions_2026-12-05_aeci-v3.1.json"
-ENT_TO_AECI = {"opus": "opus", "sonnet": "sonnet", "fable_mythos": "fable"}   # Haiku: aeci-v3.1 publishes no number
+AECI_HISTORY = "capability/aeci/history/predictions_2026-12-21_aeci-v3.2.json"
+ENT_TO_AECI = {"opus": "opus", "sonnet": "sonnet", "fable_mythos": "fable"}   # Haiku: aeci-v3.2 publishes no number
 W_POOL = 0.5                                                                    # pre-registered: equal-weight linear pool
 LEAD_OF_MONTHS = {1: round(1 / 12, 4), 3: 0.25}
 QK = (("lo95", 0.025), ("lo80", 0.10), ("lo50", 0.25), ("median", 0.5), ("hi50", 0.75), ("hi80", 0.90), ("hi95", 0.975))
@@ -25,7 +25,7 @@ def load_aeci():
     return load_json(AECI_JSON)
 
 
-# ------------------------------------------------------------------ sampling aeci-v3.1's published distributions
+# ------------------------------------------------------------------ sampling aeci-v3.2's published distributions
 def sample_quantiles(q: dict, n: int, rng) -> np.ndarray:
     """Draws from a distribution given by its 2.5/10/25/50/75/90/97.5% quantiles: the quantile function is
     taken as piecewise linear in the normal score, extended linearly beyond the outer quantiles."""
@@ -41,7 +41,7 @@ def sample_quantiles(q: dict, n: int, rng) -> np.ndarray:
 
 
 def aeci_next_draws(entry: dict, n: int, rng, case_a_weight=None) -> np.ndarray:
-    """aeci-v3.1's graded next-release mixture: case (a) the November internal model ships (a point at its
+    """aeci-v3.2's graded next-release mixture: case (a) the November internal model ships (a point at its
     value) with the published weight, else case (b) from its published quantiles."""
     w = entry["mixture"]["case_a_weight"] if case_a_weight is None else case_a_weight
     b = sample_quantiles(entry["case_b"]["aeci"], n, rng)
@@ -89,7 +89,7 @@ def _paired(rows, a, b, rng, nboot=4000):
 
 
 def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4000):
-    """Pre-registration section 4. Folds = aeci-v3.1's next-release folds that cap-v2.2's method also has."""
+    """Pre-registration section 4. Folds = aeci-v3.2's next-release folds that cap-v2.2's method also has."""
     abt = pd.read_csv(AECI_BT)
     name_to_id = dict(zip(pairs.post_name, pairs.model_id))
     two = rel[rel.method == "prev_plus_slope"].set_index("fold")["median"]
@@ -142,13 +142,13 @@ def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4
         why = "%s beats P with a 90%% interval below zero (%+.3f [%+.3f, %+.3f]); the rule selects it." % (chosen, best["diff"], best["lo90"], best["hi90"])
     ie = [r for r in rows if r["internal_evidence"]]
     cov = summ["pooled"]
-    why += (" What this comparison does not test: fold-B had no case (a), the 'November internal model ships at 186.3' half that carries "
-            "the live Opus and Fable forecasts, and it used the post's after-the-fact scale and today's Epoch fit. It checks aeci-v3.1's "
-            "trend through the bridge, optimistically; it does not validate the internal-model evidence.")
+    why += (" What this comparison does not test: fold-B used the post's after-the-fact scale and today's Epoch fit, and "
+            "%d of the %d folds had an internal model above the released frontier. It checks aeci-v3.2's "
+            "trend through the bridge, optimistically; it does not validate the internal-model evidence.") % (len(ie), len(rows))
     coverage_note = ("The intervals look too wide on these folds: 80%% coverage is %d/%d for A, %d/%d for B and %d/%d for P, and P's 50%% "
                      "coverage is %.2f (nominal 0.50)." % (round(cov["A"]["cov80"] * cov["A"]["n"]), cov["A"]["n"], round(cov["B"]["cov80"] * cov["B"]["n"]),
                                                           cov["B"]["n"], round(cov["P"]["cov80"] * cov["P"]["n"]), cov["P"]["n"], cov["P"]["cov50"]))
-    return dict(coverage_note=coverage_note, not_tested="fold-B had no case (a) and used after-the-fact scales: optimistic, and silent on the internal models",
+    return dict(coverage_note=coverage_note, not_tested="fold-B used after-the-fact scales: optimistic, and close to silent on the internal models",
         folds=[dict(target=r["target"], model_id=r["model_id"], lead_months=r["lead_months"], origin=r["origin"], y=r["y"],
                     internal_evidence=r["internal_evidence"], internal_known_aeci=r["internal_known"], released_frontier_aeci=r["released_frontier"],
                     bridge_n=r["bridge_n"], bridge_b=r["bridge_b"],
@@ -163,19 +163,19 @@ def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4
             scores={k: _score(ie, k) for k in ("A", "B", "P", "two_line")},
             note="Folds whose origin already had an internal model above the released frontier (treating the post's values as known at "
                  "their internal dates; in real time none was known before 2026-12-04). Too few to test anything."),
-        design="Pre-registration section 4. aeci-v3.1's next-release backtest folds (leads 1 and 3 months, release date given), matched "
+        design="Pre-registration section 4. aeci-v3.2's next-release backtest folds (leads 1 and 3 months, release date given), matched "
                "to cap-v2.2's release folds at leads of 1/12 and 1/4 year (origins within three days of each other). B: a normal with "
-               "aeci-v3.1's fold median and sd = width80 / 2.563 (aeci-v3.1 stores no fold draws), through a bridge refitted on released "
-               "models in the 24 months before the origin. aeci-v3.1's folds have no case (a): its freeze at the November model exists only "
-               "live. Targets are on today's Epoch fit and the post's after-the-fact AECI scale, so the test is optimistic for B (aeci-v3.1's "
+               "aeci-v3.2's fold median and sd = width80 / 2.563 (aeci-v3.2 stores no fold draws), through a bridge refitted on released "
+               "models in the 24 months before the origin. The folds have no case (a) (the November internal model ships); aeci-v3.2 gives "
+               "that case weight 0 live too. Targets are on today's Epoch fit and the post's after-the-fact AECI scale, so the test is optimistic for B (aeci-v3.2's "
                "own caveat). Opus 4.1 is scored without thinking in the post and with it by Epoch, which handicaps B on those folds; they "
                "are kept.")
 
 
 # ------------------------------------------------------------------ next-release table at 0/1/3/6/12 months
 def release_table(rel: pd.DataFrame, rel_extra: pd.DataFrame, sel: dict):
-    """cap-v2.2 vs the two-line rule vs cap-v2.3 on every cap-v2.2 release fold. cap-v2.3 differs from cap-v2.2 only on
-    folds where the selection backtest has a bridged aeci-v3.1 distribution; there it takes the selected candidate."""
+    """cap-v2.2 vs the two-line rule vs cap-v2.4 on every cap-v2.2 release fold. cap-v2.4 differs from cap-v2.2 only on
+    folds where the selection backtest has a bridged aeci-v3.2 distribution; there it takes the selected candidate."""
     allr = pd.concat([rel, rel_extra[~rel_extra.fold.isin(rel.fold)]], ignore_index=True)
     chosen = sel["chosen"]
     sub = {f"{f['model_id']}|{LEAD_OF_MONTHS[f['lead_months']]}": f for f in sel["folds"]}
@@ -253,43 +253,43 @@ def frontier_backtest(d, mf, B=30, n=1500):
         zero_months="At 0 months the frontier is the standing record itself, observed; every method has zero error by construction.",
         coverage_note="80%% coverage is %s at 3/6/12 months: the frontier bands look too wide on these overlapping folds (while the medians ran low)."
                       % " / ".join("%.2f" % r["cap_v2_2"]["cov80"] for r in out),
-        cap_v2_3_note="cap-v2.3 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, "
-                      "and aeci-v3.1 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no "
+        cap_v2_3_note="cap-v2.4 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, "
+                      "and aeci-v3.2 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no "
                       "backtest at all.",
         design="Monthly origins from 2025-01, horizons 3, 6 and 12 months, scored on the running maximum of Anthropic's public ECI. The "
-               "3-month horizon is new in cap-v2.3 (cap-v2.2's machine backtest started at 6 months); the 6- and 12-month rows are re-run "
+               "3-month horizon was new in cap-v2.3 (cap-v2.2's machine backtest started at 6 months); the 6- and 12-month rows are re-run "
                "here with the same code and seeds of their own. Folds overlap heavily.",
         per_fold=[dict(t0=x["t0"], h=x["h"], y=x["y"], cap_median=round(x["cap"]["median"], 2), cap_err=round(x["cap"]["err"], 2),
                        two_line=round(x["two_line"]["median"], 2), two_line_err=round(x["two_line"]["err"], 2)) for x in rows])
 
 
-# ------------------------------------------------------------------ the AECI view (aeci-v3.1, by reference)
+# ------------------------------------------------------------------ the AECI view (aeci-v3.2, by reference)
 def _q(d, keys=("median", "lo50", "hi50", "lo80", "hi80", "lo95", "hi95")):
     return {k: d[k] for k in keys if k in d}
 
 
 def aeci_view_entry(AJ, ent):
-    """aeci-v3.1's own numbers for one family, copied as published (AECI on the post's fit)."""
+    """aeci-v3.2's own numbers for one family, copied as published (AECI on the post's fit)."""
     meta = AJ["metadata"]
     if ent == "haiku":
         h = AJ["next_release"]["haiku"]
-        return dict(source="aeci-v3.1", version=meta["model_version"], as_of=meta["as_of"], number_published=False,
+        return dict(source="aeci-v3.2", version=meta["model_version"], as_of=meta["as_of"], number_published=False,
                     offset_below_internal_frontier=_q(h["offset_below_internal_frontier"]), expected_date=h["expected_date"]["median"],
                     note=h["note"])
     e = AJ["next_release"][ENT_TO_AECI[ent]]
-    return dict(source="aeci-v3.1", version=meta["model_version"], as_of=meta["as_of"], number_published=True,
+    return dict(source="aeci-v3.2", version=meta["model_version"], as_of=meta["as_of"], number_published=True,
                 case_a=e["case_a"]["aeci"], case_a_label=e["case_a"]["label"], case_a_weight=e["mixture"]["case_a_weight"],
                 case_b=_q(e["case_b"]["aeci"]), mixture_graded=_q(e["mixture"]["aeci"]), headline_number=e["headline_number"],
                 expected_date=e["expected_date"]["median"], graded_in=AECI_HISTORY)
 
 
-def aeci_reference(AJ):
+def aeci_reference(AJ, n_models):
     m, h, disp = AJ["metadata"], AJ["headline"], AJ["display"]
     return dict(
-        view="aeci-v3.1", note="cap-v2.3 does not forecast AECI. Its AECI view is aeci-v3.1 (capability/aeci/), read from "
+        view="aeci-v3.2", note="cap-v2.4 does not forecast AECI. Its AECI view is aeci-v3.2 (capability/aeci/), read from "
                                "capability/aeci/output/aeci_forecast.json as an input and graded by capability/aeci/grade.py.",
-        primary_scale="Public ECI is the modelling scale of cap-v2.3 (256 models, four years, posterior draws, refittable inputs). AECI "
-                      "numbers are aeci-v3.1's, on the single fit in Anthropic's 4 December 2026 post; cap-v2.3 issues none.",
+        primary_scale="Public ECI is the modelling scale of cap-v2.4 (%d models, four years, posterior draws, refittable inputs). AECI "
+                      "numbers are aeci-v3.2's, on the single fit in Anthropic's 4 December 2026 post; cap-v2.4 issues none." % n_models,
         source="capability/aeci/output/aeci_forecast.json", version=m["model_version"], as_of=m["as_of"], scale=m["scale"],
         internal_frontier_now=h["internal_frontier_now"], released_frontier_now=h["released_frontier_now"],
         internal_frontier=h["internal_frontier"], released_frontier=h["released_frontier"], scenario_end_2027=h["scenario_end_2027"],
@@ -320,11 +320,11 @@ def reconcile(AJ, BR, nxt, series, n=40000):
             bridged_B=_q(B), trend_A=_q(A), published=_q(pub),
             published_median_on_aeci_scale=round(back, 2), inside_aeci_v3_1_80=a_in, bridged_median_inside_published_80=b_in,
             consistent=a_in and b_in,
-            reading=("Consistent: cap-v2.3's median maps back to AECI %.1f, inside aeci-v3.1's 80%% interval (%.1f to %.1f); the bridged "
-                     "aeci-v3.1 median (%.1f public ECI) is inside cap-v2.3's 80%% interval." % (back, mix["lo80"], mix["hi80"], B["median"]))
+            reading=("Consistent: cap-v2.4's median maps back to AECI %.1f, inside aeci-v3.2's 80%% interval (%.1f to %.1f); the bridged "
+                     "aeci-v3.2 median (%.1f public ECI) is inside cap-v2.4's 80%% interval." % (back, mix["lo80"], mix["hi80"], B["median"]))
             if (a_in and b_in) else
-            ("Not fully consistent: cap-v2.3's median maps back to AECI %.1f against aeci-v3.1's 80%% interval %.1f to %.1f, and the bridged "
-             "aeci-v3.1 median is %.1f against cap-v2.3's 80%% interval %.1f to %.1f. The gap comes from the trend component (A, median "
+            ("Not fully consistent: cap-v2.4's median maps back to AECI %.1f against aeci-v3.2's 80%% interval %.1f to %.1f, and the bridged "
+             "aeci-v3.2 median is %.1f against cap-v2.4's 80%% interval %.1f to %.1f. The gap comes from the trend component (A, median "
              "%.1f), which carries half the weight and knows nothing of the internal models."
              % (back, mix["lo80"], mix["hi80"], B["median"], pub["lo80"], pub["hi80"], A["median"]))))
     fr = []
@@ -348,13 +348,13 @@ def reconcile(AJ, BR, nxt, series, n=40000):
     return dict(
         next_release=rows, released_frontier=fr,
         end_2027_scenario=dict(aeci_released_median=sc["median"], bridged=_q(end27), cap_v2_3=_q(c27) if c27 else None,
-                               note="aeci-v3.1 labels end-2027 a scenario; bridging it extrapolates about %.0f AECI points above the "
+                               note="aeci-v3.2 labels end-2027 a scenario; bridging it extrapolates about %.0f AECI points above the "
                                     "bridge's highest model, so this row is shown, not relied on." % (sc["median"] - BR.x_range[1])),
         internal_frontier_now=dict(model=AJ["headline"]["internal_frontier_now"]["model"], aeci=AJ["headline"]["internal_frontier_now"]["value"],
                                    bridged=now),
-        how="Every aeci-v3.1 number is pushed through the same bridge (with its error) and set beside cap-v2.3's public-ECI number for "
-            "the same thing; cap-v2.3's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' "
-            "means cap-v2.3's median, mapped back, is inside aeci-v3.1's 80% interval and the bridged aeci-v3.1 median is inside "
-            "cap-v2.3's 80% interval. This check is partly circular: half of cap-v2.3's next-release draws are aeci-v3.1 through this "
-            "same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.1's "
+        how="Every aeci-v3.2 number is pushed through the same bridge (with its error) and set beside cap-v2.4's public-ECI number for "
+            "the same thing; cap-v2.4's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' "
+            "means cap-v2.4's median, mapped back, is inside aeci-v3.2's 80% interval and the bridged aeci-v3.2 median is inside "
+            "cap-v2.4's 80% interval. This check is partly circular: half of cap-v2.4's next-release draws are aeci-v3.2 through this "
+            "same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.2's "
             "band, not that either model is right.")

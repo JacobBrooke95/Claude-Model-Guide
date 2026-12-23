@@ -1,58 +1,60 @@
 benchmark_name,is_anchor,benchmark_release_date,edi,estimated_slope_scaled,status,source_url,as_of
-LAMBADA,False,2016-06-20,42.11191739216315,0.02199557899022139,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-TriviaQA,False,2017-05-09,48.191714436449715,0.022622128083568907,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-PIQA,False,2019-11-26,60.34307642403895,0.014260355967315402,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-HellaSwag,False,2019-05-19,61.69162950192617,0.025332762739788864,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-OpenBookQA,False,2018-09-08,93.12956044379884,0.052537340410469105,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-GSM8K,False,2021-10-27,94.02129438104342,0.06376622821806535,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-ARC AI2,False,2018-03-14,94.48758431501834,0.053215176450165005,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Winogrande,False,2019-07-24,102.43222902144016,0.03150301478305548,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-MMLU,False,2020-09-07,102.43545213202897,0.05265863443852644,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-BBH,False,2022-10-17,105.91564942757516,0.06619341459433924,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-GeoBench,False,2025-03-01,118.90141112325978,0.03547234127681512,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-ANLI,False,2019-10-31,122.2548693923582,0.07512011624380197,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-MATH level 5,False,2021-03-05,126.02593728791578,0.15556135184616376,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Fiction.LiveBench,False,2025-02-21,133.36713520523324,0.11730691896294355,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-GPQA diamond,False,2023-11-20,133.91119283186973,0.11580188593327503,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-DTBench,False,2026-08-12,135.68002843730133,0.09191002038507819,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-METR Time Horizons,False,2025-03-19,136.03301544393457,0.05831623114453718,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-OTIS Mock AIME 2024-2025,False,2024-12-19,137.15830718766406,0.17127254605803433,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Aider polyglot,False,2024-12-21,138.1302134325377,0.1557887504297072,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-CadEval,False,2025-04-22,139.13171547897016,0.09866465062580208,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-WeirdML,False,2025-01-16,145.49716436061516,0.07925161282035284,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-ARC-AGI,False,2019-11-05,145.50148794828573,0.20454164601397237,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-The Agent Company,False,2024-12-18,146.0313428199183,0.14821244368282968,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Cybench,False,2024-08-15,146.16012241259872,0.14334711032093297,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-OSWorld,False,2024-04-11,146.75394348408682,0.14981925041641864,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Terminal Bench,False,2025-05-19,149.42383822441738,0.16376224133249218,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-FrontierMath-Tiers-1-3-v2-Private,False,2026-06-12,150.70934056501292,0.16588037221992832,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Surface Evolver Bench,False,2026-06-19,150.72339790132486,0.14466673141266456,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-FrontierMath-2025-02-28-Private,False,2025-02-28,150.7754471432648,0.206848671645531,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-LMCA,False,2026-08-12,152.03533467516365,0.07095963529081502,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-SimpleBench,False,2024-10-31,152.2243160022737,0.09616470667950237,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-VPCT,False,2025-01-30,153.14509010142922,0.16387866407354684,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-ARC-AGI-2,False,2025-03-24,154.6274372715524,0.21787273985337585,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Balrog,False,2024-11-20,154.65529956635294,0.046124810782023365,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-DeepResearch Bench,False,2025-06-13,154.7839079517069,0.03193000143161891,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-GDPval,False,2025-09-25,154.79424122793802,0.10193706629292434,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-ProofBench,False,2026-01-30,156.46078891463895,0.2736300460070355,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-APEX-Agents,False,2026-01-21,156.97545660445462,0.09295326387115493,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-SimpleQA Verified,False,2025-09-09,157.0279630949175,0.07428493687515257,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-FrontierMath-Tier-4-v2-Private,False,2026-06-12,158.7097187452467,0.24718244437890446,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-FrontierMath-Tier-4-2025-07-01-Private,False,2025-07-11,158.90887865651555,0.23937353922643181,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-MirrorCode,False,2026-06-26,159.78396330122638,0.16896880355070965,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-GSO-Bench,False,2025-05-29,159.81334148435482,0.18280537601144953,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Chess Puzzles,False,2025-12-10,161.69876976084421,0.11096286357160756,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-ExploitBench,False,2026-05-13,163.32588326736584,0.1269776811737659,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-FrontierCode,False,2026-06-08,163.84562750723512,0.08654981056001794,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-EBR-bench,False,2026-07-01,163.97327827509633,0.19463762886899183,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Mystery Game Puzzles,False,2026-07-30,164.5559741296311,0.15261958829213262,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-FrontierSWE,False,2026-09-02,165.4774820047539,0.15070550856033516,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Furniture Assembly,False,2026-09-23,165.90592862726155,0.30043733497403163,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-WeirdML v3,False,2026-09-18,168.11568757154643,0.15767204017719477,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-OSWorld 2.0,False,2026-06-26,169.94048303941312,0.15007862408332193,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-PostTrainBench,False,2026-03-11,173.14200672873557,0.06759350465706807,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-Remote Labor Index,False,2025-10-29,176.74965295747796,0.15222453928701313,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-CL-bench Life,False,2026-04-29,177.29878252778195,0.07256403593061311,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-SpireClimb,False,2026-10-14,177.68235518608057,0.22062911041408306,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
-CL-bench,False,2026-02-03,180.33997910585137,0.050504379644997925,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-11-16
+LAMBADA,False,2016-06-20,37.927623458674674,0.02090081728948542,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+TriviaQA,False,2017-05-09,45.68958708466673,0.021847498350584516,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+PIQA,False,2019-11-26,58.666221393846165,0.013945148843066482,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+HellaSwag,False,2019-05-19,60.24423009568565,0.024866466337101822,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+OpenBookQA,False,2018-09-08,92.10191600599354,0.051800978206390104,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+GSM8K,False,2021-10-27,93.14183613801009,0.06270125102892529,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+ARC AI2,False,2018-03-14,93.47035348015594,0.0517493943223954,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+MMLU,False,2020-09-07,101.48830218169866,0.049483641860940064,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Winogrande,False,2019-07-24,101.74545395215414,0.030607025319413138,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+BBH,False,2022-10-17,105.1192343560071,0.06446835858249798,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+GeoBench,False,2025-03-01,119.22035417559793,0.03618991142262852,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+ANLI,False,2019-10-31,122.02637882357381,0.07534546517645127,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+MATH level 5,False,2021-03-05,126.23669231801239,0.16287595853483236,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Fiction.LiveBench,False,2025-02-21,133.50003161467114,0.12046970039732757,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+GPQA diamond,False,2023-11-20,133.8033176280633,0.1189565995162571,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+DTBench,False,2026-08-12,135.67767604053415,0.09485070220434948,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+METR Time Horizons,False,2025-03-19,136.09384666774662,0.059692130086725484,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+OTIS Mock AIME 2024-2025,False,2024-12-19,137.16365904985085,0.1951430039149156,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Aider polyglot,False,2024-12-21,138.18263213256103,0.16128315626602072,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+CadEval,False,2025-04-22,139.12912311759695,0.1008899892140549,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+ARC-AGI,False,2019-11-05,145.03926146794845,0.231254729338474,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+WeirdML,False,2025-01-16,145.33894610559537,0.08010639090741595,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Cybench,False,2024-08-15,145.87499598650544,0.14741557688284818,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+The Agent Company,False,2024-12-18,146.04933842269062,0.1476727146699005,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+OSWorld,False,2024-04-11,146.38443240814044,0.16273479755941528,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Terminal Bench,False,2025-05-19,149.10844355857796,0.16499350510633232,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+FrontierMath-2025-02-28-Private,False,2025-02-28,149.78381344131694,0.2737877037209744,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+FrontierMath-Tiers-1-3-v2-Private,False,2026-06-12,150.50720837748108,0.16897620806947958,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Surface Evolver Bench,False,2026-06-19,150.59515523977018,0.14855972500379733,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+LMCA,False,2026-08-12,151.9872382016084,0.0706901407533765,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+VPCT,False,2025-01-30,151.9925494928497,0.19968230088326852,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+SimpleBench,False,2024-10-31,152.1022736022546,0.09367185378553387,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+DeepResearch Bench,False,2025-06-13,154.23844139974366,0.03288964142506519,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+GDPval,False,2025-09-25,154.26935383722787,0.10517436478402456,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+ARC-AGI-2,False,2025-03-24,154.33003333490691,0.25160084783293457,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Balrog,False,2024-11-20,154.42033467389666,0.048014380291841983,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+CritPt v2,False,2026-10-22,155.45865123485206,0.12743932305107017,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+FrontierMath-Tier-4-2025-07-01-Private,False,2025-07-11,155.66700498763763,0.35446850711981925,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+ProofBench,False,2026-01-30,156.24143254530057,0.2657209326564853,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+APEX-Agents,False,2026-01-21,156.30392231985198,0.08975638737397232,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+SimpleQA Verified,False,2025-09-09,158.4688593547604,0.07567335954924856,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+FrontierMath-Tier-4-v2-Private,False,2026-06-12,158.49211066677066,0.2553320811048901,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+GSO-Bench,False,2025-05-29,159.40791151174594,0.21223635952623499,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+MirrorCode,False,2026-06-26,159.8813595169835,0.15674101825873746,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Chess Puzzles,False,2025-12-10,161.49961025509793,0.11484987301623482,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+ExploitBench,False,2026-05-13,162.7034558033858,0.12981528635326722,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Mystery Game Puzzles,False,2026-07-30,162.7674081516998,0.1838288324708589,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+EBR-bench,False,2026-07-01,163.20746893432104,0.21581424165066126,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+FrontierCode,False,2026-06-08,163.57244408789404,0.08703935755617183,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+FrontierSWE,False,2026-09-02,165.2397556500693,0.15033184091007684,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Furniture Assembly,False,2026-09-23,165.5245003501384,0.2870766310217243,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+WeirdML v3,False,2026-09-18,167.58107759792856,0.16699845084142165,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+OSWorld 2.0,False,2026-06-26,167.61581467519204,0.20838992009956533,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+SpireClimb,False,2026-10-14,173.10153865668744,0.3190018787562454,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+CL-bench Life,False,2026-04-29,174.5696619371068,0.0813538729430285,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+PostTrainBench,False,2026-03-11,174.9165874439236,0.05653378591500766,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+MazeBench,False,2026-09-04,175.50095640144403,0.3275440515247678,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+Remote Labor Index,False,2025-10-29,177.08285596763233,0.1508058088096248,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23
+CL-bench,False,2026-02-03,177.21287948102798,0.056422299678878414,VERIFIED,https://epoch.ai/data/edi_scores.csv,2026-12-23

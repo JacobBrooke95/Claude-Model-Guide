@@ -6,8 +6,8 @@ release date in the 24 months before the origin (at least 5). Predictive Student
 coefficient uncertainty included, residual scale = max(in-sample residual sd, leave-one-out RMSE).
 
 Inputs, read and never re-derived:
-  capability/aeci/data/models.csv      the post's values (aeci-v3.1's copy of Figure 2's data)
-  capability/aeci/data/public_eci.csv  release_id -> Epoch's model name (aeci-v3.1's crosswalk)
+  capability/aeci/data/models.csv      the post's values (aeci-v3.2's copy of Figure 2's data)
+  capability/aeci/data/public_eci.csv  release_id -> Epoch's model name (aeci-v3.2's crosswalk)
   capability/data/models.csv           Epoch's public ECI, as this model already uses it
 """
 from __future__ import annotations
