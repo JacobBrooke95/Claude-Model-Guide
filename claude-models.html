@@ -194,6 +194,7 @@
                 <h2 class="section-title">Capability <span class="info-tail">Profile&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-capability-profile" aria-label="About Capability Profile"><span aria-hidden="true">i</span></button></span></h2>
                 <div class="info-panel" id="info-capability-profile" hidden="until-found"><p>Where each family's newest model is strongest. Ten evaluations, all scored 0&ndash;100, re-pulled together on November 9, 2026. Nine come from Artificial Analysis's single harness at max effort; SWE-bench Pro is Anthropic's own system-card figure. Hover over or tap any point for the raw score.</p></div>
                 <div class="benchmark-chart-container">
+                    <p class="chart-caveat">Shows the 5.5 generation of Opus and Sonnet. Opus 5.6 and Sonnet 5.6 are not on it yet: several of these tests have been retired or replaced, so neither has a score on them.</p>
                     <div id="radar-chart"></div>
                     <div class="benchmark-legend">
                         <div class="benchmark-legend-item">
@@ -287,7 +288,7 @@
                         </div>
                         <div class="benchmark-legend-item">
                             <svg class="benchmark-legend-dot" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px;"><circle cx="7" cy="7" r="6" fill="#fffdfa" stroke="#3a3330" stroke-width="1.4" /><circle cx="7" cy="7" r="2.8" fill="none" stroke="#3a3330" stroke-width="1.4" /></svg>
-                            <span>Anthropic internal models (unreleased), by the working paper's code names: M2 = "Model 2", M2e = "Model 2 early"; &asymp; read off its figure</span>
+                            <span>Anthropic internal models, by the working paper's code names: M2 = "Model 2", M2e = "Model 2 early"; M6 is an early Opus 5.6, the others are unreleased; &asymp; read off its figure</span>
                         </div>
                         <div class="benchmark-legend-item">
                             <svg class="benchmark-legend-dot" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px;"><circle cx="7" cy="7" r="6" fill="#fffdfa" stroke="#3a3330" stroke-width="1.4" stroke-dasharray="2.4 1.8" /><circle cx="7" cy="7" r="2.8" fill="none" stroke="#3a3330" stroke-width="1.4" stroke-dasharray="1.5 1.5" /></svg>
@@ -739,9 +740,10 @@
                     <p class="benchmark-note">
                         ARC-AGI-2 tests abstract reasoning on novel visual puzzles built to resist memorization — humans score ~60%, and most frontier models were in the single digits at launch. Higher is better.<br>
                         Scores are each model's strongest listed configuration on the ARC Prize leaderboard, read from its published data files on July 29, 2026 — which is why two figures differ slightly from the Max-effort runs quoted elsewhere: Opus 4.6's best run is 120K-High at 69.2% (Max: 68.8%), Sonnet 4.6's is High at 60.4% (Max: 58.3%). Opus 5 at max effort reaches 90.4% at $2.06 per task — well clear of the ~60% human bar, though not the top of the board. Note Opus 4.8 (72.1%) scored slightly <em>below</em> Opus 4.7 here, a reminder that a newer model is not uniformly better on every eval. Haiku 4.5 <em>is</em> listed, at 4.0% ($0.38/task) — roughly where whole frontier lineups sat when ARC-AGI-2 launched. The Fable line was added after that read: ARC Prize verified Fable 5 on August 3 at 89.2% (Max, $2.11/task), and Fable 5.1 on its September 1 release day at 90.0% (Max, $4.49/task) — a 0.8-point step that still leaves it 0.4 behind Opus 5, at more than twice Opus 5's cost per task. Sonnet 5.5 (September 28) and Haiku 5.5 (October 7) had no entry on October 10 and were both listed by the November 9 read: Sonnet 5.5 at 83.9% (XHigh, $0.55/task) and Haiku 5.5 at 61.3% (XHigh, $0.08/task), which puts the newest Haiku at about the human figure, where Haiku 4.5 scored 4.0%. Neither has a Max run listed. Mythos 5, 5.1 and 5.2 and Sonnet 5 have no entry (data files checked November 9, 2026).<br>
-                        <strong>Fable 5.2 (Nov 9, 2026) leads the Claude series at 93.8%</strong>, verified by ARC Prize and read from its data files on release day. That is 0.4 points over Opus 5.5 and 3.8 over Fable 5.1, at $0.98 per task against Fable 5.1's $4.49 (Opus 5.5 is still cheaper, at $0.41). Its best run is at XHigh; Max scores 92.5% at $2.81 per task. It is third on the board, behind GPT-6 Astra (95.0%) and GPT-6.1 Sol (94.2%). With five Claude models between 83.9% and 93.8%, this eval is close to used up for the series, which is why the <a href="#arc-agi-3">ARC-AGI-3 chart</a> below matters more now.<br>
+                        <strong>Fable 5.2 (Nov 9, 2026) led the Claude series before Opus 5.6, at 93.8%</strong>, verified by ARC Prize and read from its data files on release day. That is 0.4 points over Opus 5.5 and 3.8 over Fable 5.1, at $0.98 per task against Fable 5.1's $4.49 (Opus 5.5 is still cheaper, at $0.41). Its best run is at XHigh; Max scores 92.5% at $2.81 per task. It was third on the board that day, behind GPT-6 Astra (95.0%) and GPT-6.1 Sol (94.2%). With five Claude models between 83.9% and 93.8%, this eval is close to used up for the series, which is why the <a href="#arc-agi-3">ARC-AGI-3 chart</a> below matters more now.<br>
                         <strong>Opus 5.5 (Sep 22, 2026) led the Claude series before that, at 93.3%</strong>, read from ARC Prize's data files on September 28 (it had no entry on its release day). That is 2.9 points over Opus 5 and 3.3 over Fable 5.1, and it costs $0.41 per task against Opus 5's $2.06 and Fable 5.1's $4.49. Its best run is at High effort, not Max: xhigh scores 92.5% and Max 91.7%, and ARC Prize flags the Max run as covering only part of the dataset. Opus 5.5 still has no ARC-AGI-3 run (November 9).<br>
-                        <strong>ARC-AGI-3 is no longer drawn here.</strong> Until November 9, 2026 this chart carried it as a dashed Opus line and a hollow Fable 5.2 point. It is a different benchmark on a different scale of difficulty, and seven Claude models now have a score on it, so it has <a href="#arc-agi-3">its own chart</a>, directly below.
+                        <strong>Opus 5.6 (Dec 21, 2026) now leads the Claude series at 95.4%</strong> (Max, $0.74 per task), 1.7 points over Fable 5.2 and just behind the board's best, GPT-6.2 Astra and GPT-6.3 Astra at 95.8%. Its Low-effort run scores 95.0% at $0.21 per task. Sonnet 5.6 scores 92.1% (High, $0.20 per task), up from Sonnet 5.5's 83.9%. Both were read from ARC Prize's data files on December 23.<br>
+                        <strong>ARC-AGI-3 is no longer drawn here.</strong> Until November 9, 2026 this chart carried it as a dashed Opus line and a hollow Fable 5.2 point. It is a different benchmark on a different scale of difficulty, and nine Claude models now have a score on it, so it has <a href="#arc-agi-3">its own chart</a>, directly below.
                     </p>
                     <div class="benchmark-paper-links">
                         <div class="benchmark-paper-link-row">
@@ -755,7 +757,7 @@
 
             <div class="benchmark-section" id="arc-agi-3">
                 <h2 class="section-title">ARC-AGI-3 Interactive <span class="info-tail">Reasoning&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-arc-agi-3-interactive-reasoning" aria-label="About ARC-AGI-3 Interactive Reasoning"><span aria-hidden="true">i</span></button></span></h2>
-                <div class="info-panel" id="info-arc-agi-3-interactive-reasoning" hidden="until-found"><p>Where ARC-AGI-2 shows a static puzzle, ARC-AGI-3 drops an agent into a small game with no instructions: it has to work out the rules and the goal by acting, and is scored on how efficiently it finishes compared with people. Each model's best ARC Prize-verified score on the Standard harness, read November 9, 2026.</p></div>
+                <div class="info-panel" id="info-arc-agi-3-interactive-reasoning" hidden="until-found"><p>Where ARC-AGI-2 shows a static puzzle, ARC-AGI-3 drops an agent into a small game with no instructions: it has to work out the rules and the goal by acting, and is scored on how efficiently it finishes compared with people. Each model's best ARC Prize-verified score on the Standard harness; the 5.6 models were read December 23, 2026, the rest November 9.</p></div>
                 <div class="benchmark-chart-container">
                     <div id="arc3-chart"></div>
                     <div class="benchmark-legend">
@@ -782,11 +784,11 @@
                     </div>
                     <p class="benchmark-note">
                         ARC Prize calls ARC-AGI-3 an interactive reasoning benchmark: agents "explore novel environments, acquire goals on the fly" and learn inside each game, "instead of solving static puzzles". The score is not a pass rate. In ARC Prize's words, "a 100% score means AI agents can beat every game as efficiently as humans", and every environment is one people can solve, which is what the dashed line at the top marks. It is a definition, not a measured human panel: the data files have a human-panel row for ARC-AGI-1 and -2 and none for ARC-AGI-3. Results are on the semi-private set of 55 games.<br>
-                        <strong>What is plotted.</strong> One solid point per model: its best verified score on ARC Prize's Standard harness, with the reasoning effort that produced it in the label. Seven Claude models have one. Opus 4.6 scored 0.5% (Max), Opus 4.7 0.2% (High), Opus 4.8 1.5% (High), then Opus 5 30.2% (High), which ARC Prize recorded as the highest score on the board on July 24, 2026, from a run that cost about $20.7k. Sonnet 5.5 is at 24.3% (XHigh), Haiku 5.5 at 0.5% (Max), and <strong>Fable 5.2 at 81.2% (XHigh)</strong>, the highest Standard-harness score on the board on its release day, ahead of GPT-6 Astra's 62.7%. Only the Opus points are joined, because no other family has two.<br>
-                        <strong>The efforts are not the same, and more is not always better.</strong> Four of the seven were run at one setting only: Opus 4.6 at Max, Opus 4.7, 4.8 and 5 at High (ARC Prize says Opus 5 was "evaluated only at High reasoning effort" because of the short testing window), and Haiku 5.5 at Max. The other two are plotted at their best of several. Sonnet 5.5 falls from 24.3% at XHigh to 1.2% at High and 0.4% at Medium and Low, so its point depends almost entirely on the setting. Fable 5.2 scores 79.3% at High, the figure Anthropic's system card quotes, 73.3% at Medium and 52.0% at Low, and drops to 65.7% at Max, where ARC Prize notes that 28 of the 55 games ran for the full 12-hour limit. Read the Opus slope loosely for the same reason.<br>
-                        <strong>The hollow points are a second harness.</strong> The Standard harness lets a model carry forward notes it chooses to keep. The Provider Adapter harness, which ARC Prize added this autumn, preserves the model's opaque reasoning state between requests and compacts long conversations, so it can reuse earlier work. Three Claude models have been run on both, and the gap is large: Sonnet 5.5 goes from 24.3% to 72.4% (XHigh), Haiku 5.5 from 0.5% to 2.8% (Max), and Fable 5.2 from 81.2% to 97.7% (High), second on that harness to GPT-6 Astra's 99.95%. Each hollow point sits above its own model's solid one, joined by a dotted stem, and is never joined to another model: the four Opus runs predate the split and have no adapter score. Costs are per run, not per task: about $21.9k for Fable 5.2's plotted run, $7.4k for Sonnet 5.5's and $388 for Haiku 5.5's.<br>
-                        <strong>Not evaluated</strong> (ARC Prize data files and result pages checked November 9, 2026): Opus 5.5, Fable 5.1 and Fable 5, which all have ARC-AGI-2 scores and a dash under ARC-AGI-3; Sonnet 5, which is not on the board at all; Sonnet 4.6, Opus 4.5, Haiku 4.5, Sonnet 4.5 and everything older; and Mythos 5, 5.1 and 5.2, which outside boards cannot run. So there is no Fable line yet, and nothing between Opus 5 and Fable 5.2 to say when the jump from 30% to 81% happened. All 24 Claude runs on the board, plotted or not, are recorded in <code>data/benchmarks.json</code>.<br>
-                        <strong>Opus 5.6 and Sonnet 5.6 (Dec 21, 2026) are not on the board yet</strong> (ARC Prize data files of December 17, read on release day). Their joint <a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf" target="_blank" rel="noopener">system card</a> (section 8.16) quotes ARC Prize's figures: Opus 5.6 81.4% Standard and 100.0% Provider Adapter at max effort, 86.6% and 100.0% at xhigh; Sonnet 5.6, from an earlier snapshot, 63.7% and 90.7% at max, 70.7% and 90.9% at xhigh. As with every system-card figure on this chart, they are not plotted until ARC Prize lists them.
+                        <strong>What is plotted.</strong> One solid point per model: its best verified score on ARC Prize's Standard harness, with the reasoning effort that produced it in the label. Nine Claude models have one. Opus 4.6 scored 0.5% (Max), Opus 4.7 0.2% (High), Opus 4.8 1.5% (High), then Opus 5 30.2% (High), which ARC Prize recorded as the highest score on the board on July 24, 2026, from a run that cost about $20.7k. Sonnet 5.5 is at 24.3% (XHigh), Haiku 5.5 at 0.5% (Max), and <strong>Fable 5.2 at 81.2% (XHigh)</strong>, the highest Standard-harness score on the board on its release day, ahead of GPT-6 Astra's 62.7%. Opus and Sonnet are joined; Fable and Haiku have one point each.<br>
+                        <strong>The efforts are not the same, and more is not always better.</strong> Five of the nine were run at one setting only: Opus 4.6 at Max, Opus 4.7, 4.8 and 5 at High (ARC Prize says Opus 5 was "evaluated only at High reasoning effort" because of the short testing window), and Haiku 5.5 at Max. The other four are plotted at their best of several. Sonnet 5.5 falls from 24.3% at XHigh to 1.2% at High and 0.4% at Medium and Low, so its point depends almost entirely on the setting. Fable 5.2 scores 79.3% at High, the figure Anthropic's system card quotes, 73.3% at Medium and 52.0% at Low, and drops to 65.7% at Max, where ARC Prize notes that 28 of the 55 games ran for the full 12-hour limit. Read the Opus slope loosely for the same reason.<br>
+                        <strong>The hollow points are a second harness.</strong> The Standard harness lets a model carry forward notes it chooses to keep. The Provider Adapter harness, which ARC Prize added this autumn, preserves the model's opaque reasoning state between requests and compacts long conversations, so it can reuse earlier work. Five Claude models have been run on both. The gap is large for the first three: Sonnet 5.5 goes from 24.3% to 72.4% (XHigh), Haiku 5.5 from 0.5% to 2.8% (Max), and Fable 5.2 from 81.2% to 97.7% (High), second on that harness to GPT-6 Astra's 99.95%. Each hollow point sits above its own model's solid one, joined by a dotted stem, and is never joined to another model: the four Opus runs before 5.6 predate the split and have no adapter score. Costs are per run, not per task: about $21.9k for Fable 5.2's plotted run, $7.4k for Sonnet 5.5's and $388 for Haiku 5.5's.<br>
+                        <strong>Not evaluated</strong> (ARC Prize data files and result pages checked November 9, 2026): Opus 5.5, Fable 5.1 and Fable 5, which all have ARC-AGI-2 scores and a dash under ARC-AGI-3; Sonnet 5, which is not on the board at all; Sonnet 4.6, Opus 4.5, Haiku 4.5, Sonnet 4.5 and everything older; and Mythos 5, 5.1 and 5.2, which outside boards cannot run. So there is no Fable line yet, and nothing between Opus 5 and Fable 5.2 to say when the jump from 30% to 81% happened. All 44 Claude runs on the board, plotted or not, are recorded in <code>data/benchmarks.json</code>.<br>
+                        <strong>Opus 5.6 and Sonnet 5.6 (Dec 21, 2026)</strong> were read from ARC Prize's data files on December 23. <strong>Opus 5.6 scores 86.6%</strong> on the Standard harness (XHigh), the highest Claude score and 5.4 points over Fable 5.2, and reaches 100% with the Provider Adapter at both XHigh and Max. Sonnet 5.6 scores 70.7% (XHigh), up from Sonnet 5.5's 24.3%, and 92.8% with the adapter. Both do worse at Max than at XHigh on the Standard harness (81.4% and 63.7%). ARC Prize marks both plotted Standard runs, and Sonnet 5.6's adapter run, as covering only part of the dataset, so small gaps between them mean little.
                     </p>
                     <div class="benchmark-paper-links">
                         <div class="benchmark-paper-link-row">
@@ -892,7 +894,7 @@
         </div>
 
         <div class="footer">
-            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Mon 12•21•26</p>
+            <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Wed 12•23•26</p>
             <p>Data sourced from <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic News</a></p>
         </div>
     </div>
@@ -1610,7 +1612,7 @@
 
             // A maintained date, not new Date(): a live stamp would silently re-date
             // July's benchmark pulls every day forever. The forecast alone is live.
-            lastUpdated.textContent = 'December 21, 2026';
+            lastUpdated.textContent = 'December 23, 2026';
             // The date only. What changed goes in changelog.html, newest entry first
             // (moved off this page on 2026-12-15 at the owner's request).
 
@@ -3051,12 +3053,14 @@
                     { model: 'Opus 4.7', date: '2026-04-16', score: 75.8 },
                     { model: 'Opus 4.8', date: '2026-05-28', score: 72.1 },
                     { model: 'Opus 5', date: '2026-07-24', score: 90.4 },
-                    { model: 'Opus 5.5', date: '2026-09-22', score: 93.3 }
+                    { model: 'Opus 5.5', date: '2026-09-22', score: 93.3 },
+                    { model: 'Opus 5.6', date: '2026-12-21', score: 95.4 }
                 ],
                 sonnet: [
                     { model: 'Sonnet 4.5', date: '2025-09-29', score: 13.6 },
                     { model: 'Sonnet 4.6', date: '2026-02-17', score: 60.4 },
-                    { model: 'Sonnet 5.5', date: '2026-09-28', score: 83.9 }
+                    { model: 'Sonnet 5.5', date: '2026-09-28', score: 83.9 },
+                    { model: 'Sonnet 5.6', date: '2026-12-21', score: 92.1 }
                 ],
                 haiku: [
                     { model: 'Haiku 4.5', date: '2025-10-15', score: 4.0 },
@@ -3150,10 +3154,12 @@
                     { model: 'Opus 4.6', date: '2026-02-05', score: 0.51, config: 'Max', cost: 8866 },
                     { model: 'Opus 4.7', date: '2026-04-16', score: 0.18, config: 'High', cost: 10000 },
                     { model: 'Opus 4.8', date: '2026-05-28', score: 1.52, config: 'High', cost: 10000 },
-                    { model: 'Opus 5', date: '2026-07-24', score: 30.16, config: 'High', cost: 20657 }
+                    { model: 'Opus 5', date: '2026-07-24', score: 30.16, config: 'High', cost: 20657 },
+                    { model: 'Opus 5.6', date: '2026-12-21', score: 86.56, config: 'XHigh', cost: 12008 }
                 ],
                 sonnet: [
-                    { model: 'Sonnet 5.5', date: '2026-09-28', score: 24.31, config: 'XHigh', cost: 7394 }
+                    { model: 'Sonnet 5.5', date: '2026-09-28', score: 24.31, config: 'XHigh', cost: 7394 },
+                    { model: 'Sonnet 5.6', date: '2026-12-21', score: 70.7, config: 'XHigh', cost: 7231 }
                 ],
                 haiku: [
                     { model: 'Haiku 5.5', date: '2026-10-07', score: 0.45, config: 'Max', cost: 388 }
@@ -3167,13 +3173,15 @@
             const arc3Adapter = [
                 { model: 'Sonnet 5.5', fam: 'sonnet', date: '2026-09-28', score: 72.44, config: 'XHigh', cost: 8170 },
                 { model: 'Haiku 5.5', fam: 'haiku', date: '2026-10-07', score: 2.82, config: 'Max', cost: 437 },
-                { model: 'Fable 5.2', fam: 'fable', date: '2026-11-09', score: 97.72, config: 'High', cost: 18625 }
+                { model: 'Fable 5.2', fam: 'fable', date: '2026-11-09', score: 97.72, config: 'High', cost: 18625 },
+                { model: 'Opus 5.6', fam: 'opus', date: '2026-12-21', score: 100, config: 'XHigh', cost: 7613 },
+                { model: 'Sonnet 5.6', fam: 'sonnet', date: '2026-12-21', score: 92.76, config: 'XHigh', cost: 5823 }
             ];
             // <<< generated:arc-agi-3-adapter
 
             const colors = { opus: '#9d7bb0', sonnet: '#d4836a', haiku: '#8fa882', fable: '#c09a5b' };
 
-            const { W, H, pad } = frame(800, 380, { top: 34, right: 25, bottom: 55, left: 55 });
+            const { W, H, pad } = frame(800, UI.compact ? 390 : 430, { top: UI.compact ? 44 : 64, right: UI.compact ? 25 : 105, bottom: 55, left: 55 });
             const cw = W - pad.left - pad.right;
             const ch = H - pad.top - pad.bottom;
 
@@ -3224,6 +3232,9 @@
             const lineSegPoints = [];
             const softSegPoints = [];
             const adapterDots = [];
+            // Opus 5.6 and Sonnet 5.6 share a date, so their four points share one column:
+            // stack those labels down the right-hand side
+            const FIRST = { 'Opus 5.6': [[11, 19, 'start']], 'Opus 5.6 adapter': [[9, -12, 'start']], 'Sonnet 5.6 adapter': [[11, 5, 'start']], 'Sonnet 5.6': [[9, 21, 'start']] };
             const std = {};
             Object.entries(arc3Data).forEach(([series, points]) => {
                 const color = colors[series];
@@ -3254,7 +3265,7 @@
                     svg += `<circle cx="${px}" cy="${py}" r="5" fill="${color}" stroke="white" stroke-width="2"><title>${tip}</title></circle>`;
                     // Phones drop the effort from the label (it is in the tap-tip): with it, the
                     // wider boxes left only Fable 5.2 labelled.
-                    labelItems.push({ px, py, color, name: p.model, tip,
+                    labelItems.push({ px, py, color, name: p.model, tip, first: UI.compact ? undefined : FIRST[p.model],
                                       value: UI.compact ? `${p.score.toFixed(1)}%` : `${p.score.toFixed(1)}% (${p.config})` });
                 });
             });
@@ -3270,11 +3281,11 @@
                     svg += `<circle cx="${px}" cy="${py}" r="11" fill="transparent"><title>${tip}</title></circle>`;
                     return;
                 }
-                labelItems.push({ px, py, color, series: 'adapter-' + p.fam, name: 'with adapter',
+                labelItems.push({ px, py, color, series: 'adapter-' + p.fam, name: 'with adapter', first: FIRST[p.model + ' adapter'],
                                   value: `${p.score.toFixed(1)}% (${p.config})`, tip });
             });
 
-            svg += placeLabels(labelItems, { x: pad.left - 2, y: 4, w: cw + 4, h: pad.top + ch },
+            svg += placeLabels(labelItems, { x: pad.left - 2, y: 4, w: W - pad.left - 4, h: pad.top + ch },
                 [annotationBox(topTextRight, topTextY, topText, 10.5)]
                     .concat(adapterDots, lineObstacles(lineSegPoints.concat([[[pad.left, topY], [W - pad.right, topY]]]))),
                 lineObstacles(softSegPoints));
@@ -3627,7 +3638,7 @@
                 paper_points: [
                     { model: 'Model 2 early', paper_name: 'Model 2 early', short: 'M2e', chart_label: 'Model 2 early (Jul 2026)', date: '2026-07-09', date_basis: 'internal release, read off the figure', score: 172.0, read_off: 172.1, on_frontier: true, value_type: 'read_off_vector', accuracy: 'about ±0.2 points, ±2 days', unnamed: true },
                     { model: 'Model 5', paper_name: 'Model 5', short: 'M5', chart_label: 'Model 5 (Oct 2026)', date: '2026-10-20', date_basis: 'internal release, read off the figure', score: 180.0, read_off: 180.1, on_frontier: false, value_type: 'read_off_vector', accuracy: 'about ±0.2 points, ±2 days', unnamed: true },
-                    { model: 'Model 6', paper_name: 'Model 6', short: 'M6', chart_label: 'Model 6 (Nov 2026)', date: '2026-11-05', date_basis: 'internal release, read off the figure', score: 183.6, read_off: 183.7, on_frontier: true, value_type: 'read_off_vector', accuracy: 'about ±0.2 points, ±2 days', unnamed: true }
+                    { model: 'Model 6', paper_name: 'Model 6', short: 'M6', chart_label: 'Model 6 (Nov 2026)', date: '2026-11-05', date_basis: 'internal release, read off the figure', score: 183.6, read_off: 183.7, on_frontier: true, value_type: 'read_off_vector', accuracy: 'about ±0.2 points, ±2 days', unnamed: true, early_version_of: 'Opus 5.6' }
                 ]
             };
             // <<< generated:aeci-internal
@@ -3842,8 +3853,9 @@
                 const px = x(p.date), py = y(p.score), ink = '#3a3330';
                 const val = (p.readOff ? '≈' : '') + p.score.toFixed(1);
                 const below = p.on_frontier === false;
+                const early = p.early_version_of;
                 const tip = p.readOff
-                    ? `${p.chart_label}: an unreleased Anthropic internal model, "${p.paper_name}" in Anthropic's working paper of December 10, 2026 ("Recursive self-improvement and the pace of AI progress", Figure 1), not a released product; the paper's code name, and any link to Opus, Sonnet or Fable is speculation. ` +
+                    ? `${p.chart_label}: ${early ? `an early version of ${early}` : 'an unreleased Anthropic internal model'}, "${p.paper_name}" in Anthropic's working paper of December 10, 2026 ("Recursive self-improvement and the pace of AI progress", Figure 1), ${early ? `identified in the ${early} system card (December 21, 2026). The released ${early} has no AECI value of its own` : "not a released product; the paper's code name, and any link to Opus, Sonnet or Fable is speculation"}. ` +
                       `AECI about ${p.score.toFixed(1)}, read off the paper's vector figure by this site (±0.2 points), not a published value; the figure uses the same scores as the December 4 post, so this is the scale of the released points here. ` +
                       `Dated at internal release, about ${fmtDay(p.date)} (±2 days). ` +
                       (below ? 'Hollow in the paper\'s figure: below the frontier when it was made, and not in the paper\'s trend.' : 'On the frontier in the paper\'s figure.')
@@ -4118,7 +4130,9 @@
                 if (internalView) {
                     tip += `${whenOf(st.from)} and ${whenOf(st.to)}, ${st.days} day${st.days === 1 ? '' : 's'} apart`;
                     const im = [st.from, st.to].filter(p => p.internal);
-                    if (im.length) tip += ` · ${im.map(p => p.label).join(' and ')}: unreleased Anthropic internal model${im.length > 1 ? 's' : ''}, by the code names of Anthropic's December 10, 2026 working paper; any link to a named model is speculation`;
+                    const un = im.filter(p => !p.early_version_of);
+                    im.filter(p => p.early_version_of).forEach(p => { tip += ` · ${p.label}: an early version of ${p.early_version_of}, per that model's system card`; });
+                    if (un.length) tip += ` · ${un.map(p => p.label).join(' and ')}: unreleased Anthropic internal model${un.length > 1 ? 's' : ''}, by the code names of Anthropic's December 10, 2026 working paper; any link to a named model is speculation`;
                     if (im.some(p => p.readOff)) tip += ` · ${im.filter(p => p.readOff).map(p => p.model).join(' and ')}: AECI read off the working paper's figure by this site (about ±0.2), not a published value`;
                 } else {
                     tip += `public release ${fmtDay(st.from.date)} and ${fmtDay(st.to.date)}, ${st.days} days apart`;
@@ -5052,8 +5066,8 @@
                 { id: 'vals-tb21', name: 'Vals AI Terminal-Bench 2.1', short: 'Vals TB 2.1', url: 'https://www.vals.ai/benchmarks/terminal-bench-2-1', feeds: 'Terminal-Bench 2.1 chart', lastChecked: '2026-12-21' },
                 { id: 'aa-gdpval', name: 'Artificial Analysis GDPval-AA', short: 'AA GDPval', url: 'https://artificialanalysis.ai/evaluations/gdpval-aa', feeds: 'GDPval-AA chart', lastChecked: '2026-12-21' },
                 { id: 'aa-suite', name: 'Artificial Analysis model records', short: 'AA suite', url: 'https://artificialanalysis.ai/models', feeds: 'Capability Profile (nine of ten axes)', lastChecked: '2026-12-21' },
-                { id: 'arc-agi-2', name: 'ARC Prize ARC-AGI-2', short: 'ARC-AGI-2', url: 'https://arcprize.org/leaderboard', feeds: 'ARC-AGI-2 chart', lastChecked: '2026-12-21' },
-                { id: 'arc-agi-3', name: 'ARC Prize ARC-AGI-3', short: 'ARC-AGI-3', url: 'https://arcprize.org/leaderboard', feeds: 'ARC-AGI-3 chart', lastChecked: '2026-12-21' },
+                { id: 'arc-agi-2', name: 'ARC Prize ARC-AGI-2', short: 'ARC-AGI-2', url: 'https://arcprize.org/leaderboard', feeds: 'ARC-AGI-2 chart', lastChecked: '2026-12-23' },
+                { id: 'arc-agi-3', name: 'ARC Prize ARC-AGI-3', short: 'ARC-AGI-3', url: 'https://arcprize.org/leaderboard', feeds: 'ARC-AGI-3 chart', lastChecked: '2026-12-23' },
                 { id: 'scale-rli', name: 'Scale AI / CAIS Remote Labor Index', short: 'Scale RLI', url: 'https://labs.scale.com/leaderboard/rli', feeds: 'Remote Labor Index chart', lastChecked: '2026-12-21' },
                 { id: 'scale-hle', name: 'Scale AI / CAIS Humanity\'s Last Exam', short: 'Scale HLE', url: 'https://labs.scale.com/leaderboard/humanitys_last_exam', feeds: 'Humanity\'s Last Exam chart (context only: the chart plots Anthropic\'s system-card figures)', lastChecked: '2026-12-21' },
                 { id: 'andon-vb2', name: 'Andon Labs Vending-Bench 2', short: 'Vending-Bench 2', url: 'https://andonlabs.com/evals/vending-bench-2', feeds: 'Vending-Bench Earnings chart', lastChecked: '2026-12-21' },
@@ -5081,8 +5095,8 @@
             rows: [
                 { model: 'fable5', board: 'vals-tb21', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-21', value: 80.5, note: 'On the chart\'s first pull of the board, 2026-07-25.' },
                 { model: 'fable5', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-06-09', lastChecked: '2026-12-21', value: 1623, note: 'On the chart in the release-day commit; that commit does not say when the board was read, so it stays an upper bound.' },
-                { model: 'fable5', board: 'arc-agi-2', status: 'listed', firstListed: '2026-08-03', basis: 'ARC Prize verified Fable 5 on Aug 3, 2026 (chart note)', firstSeen: '2026-09-02', lastChecked: '2026-12-21', value: 89.2 },
-                { model: 'fable5', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No v3 row; a dash in both ARC-AGI-3 columns of the leaderboard table on 2026-11-09. Fable 5.2 is the first Fable with a verified score.' },
+                { model: 'fable5', board: 'arc-agi-2', status: 'listed', firstListed: '2026-08-03', basis: 'ARC Prize verified Fable 5 on Aug 3, 2026 (chart note)', firstSeen: '2026-09-02', lastChecked: '2026-12-23', value: 89.2 },
+                { model: 'fable5', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-23', note: 'No v3 row; a dash in both ARC-AGI-3 columns of the leaderboard table on 2026-11-09. Fable 5.2 is the first Fable with a verified score.' },
                 { model: 'fable5', board: 'scale-rli', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-21', value: 15.83, note: 'In the July 2026 results; first read 2026-07-29.' },
                 { model: 'fable5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-21', value: 5680, note: 'On the July 29 pull, when the chart moved to the VB2 board.' },
                 { model: 'fable5', board: 'andon-arena', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-21', value: 4244, note: 'In the round Andon dates 2026-06-09.' },
@@ -5095,22 +5109,22 @@
                 { model: 'mythos5', board: 'andon-arena', status: 'not_applicable', lastChecked: null, note: 'Restricted access: third-party boards cannot run it.' },
                 { model: 'sonnet5', board: 'vals-tb21', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-21', value: 74.5, note: 'On the chart\'s first pull of the board, 2026-07-25.' },
                 { model: 'sonnet5', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-07-01', lastChecked: '2026-12-21', value: 1473, note: 'First on the chart in the 2026-07-01 commit.' },
-                { model: 'sonnet5', board: 'arc-agi-2', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No entry in the data files on any read through 2026-11-09.' },
-                { model: 'sonnet5', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'Not on the ARC Prize board at all (no v1, v2 or v3 row) on 2026-11-09.' },
+                { model: 'sonnet5', board: 'arc-agi-2', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-23', note: 'No entry in the data files on any read through 2026-11-09.' },
+                { model: 'sonnet5', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-23', note: 'Not on the ARC Prize board at all (no v1, v2 or v3 row) on 2026-11-09.' },
                 { model: 'sonnet5', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on any read through 2026-11-09.' },
                 { model: 'sonnet5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', notListedAsOf: '2026-07-01', lastChecked: '2026-12-21', value: 6378, note: 'Not yet run on Vending-Bench on 2026-07-01; on the July 29 pull.' },
                 { model: 'sonnet5', board: 'andon-arena', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'Has never entered a round.' },
                 { model: 'opus5', board: 'vals-tb21', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-21', value: 84.6, note: 'On the chart\'s first pull of the board, 2026-07-25, the day after release.' },
                 { model: 'opus5', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-21', value: 1734, note: 'First on the chart in the 2026-07-25 commit.' },
-                { model: 'opus5', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-21', value: 90.4, note: 'First on the chart in the 2026-07-25 commit, the day after release.' },
-                { model: 'opus5', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-21', value: 30.16, note: 'High, the only effort run; on the July 29 read of v3.json. The results page says it was the top score as of July 24, which is a claim about rank, not a stated listing date.' },
+                { model: 'opus5', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-07-25', lastChecked: '2026-12-23', value: 90.4, note: 'First on the chart in the 2026-07-25 commit, the day after release.' },
+                { model: 'opus5', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-23', value: 30.16, note: 'High, the only effort run; on the July 29 read of v3.json. The results page says it was the top score as of July 24, which is a claim about rank, not a stated listing date.' },
                 { model: 'opus5', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'Shipped three weeks after the July results; no row since.' },
                 { model: 'opus5', board: 'andon-vb2', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-21', value: 11182, note: 'On the July 29 pull.' },
                 { model: 'opus5', board: 'andon-arena', status: 'listed', firstSeen: '2026-07-29', lastChecked: '2026-12-21', value: 7044, note: 'In the round Andon dates 2026-07-24.' },
                 { model: 'fable51', board: 'vals-tb21', status: 'listed', firstListed: '2026-08-31', basis: 'Vals board update of Aug 31, 2026, as recorded when the row was read on Sep 2', firstSeen: '2026-09-02', lastChecked: '2026-12-21', value: 85.0, note: 'The update stamp is the day before the Sep 1 release.' },
                 { model: 'fable51', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-09-02', lastChecked: '2026-12-21', value: 1768, note: 'On the Sep 2 (v2) pull.' },
-                { model: 'fable51', board: 'arc-agi-2', status: 'listed', firstListed: '2026-09-01', basis: 'ARC Prize verified Fable 5.1 on its Sep 1 release day (chart note)', firstSeen: '2026-09-02', lastChecked: '2026-12-21', value: 90.0 },
-                { model: 'fable51', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No v3 row; its results page shows a dash under ARC-AGI-3 (2026-11-09).' },
+                { model: 'fable51', board: 'arc-agi-2', status: 'listed', firstListed: '2026-09-01', basis: 'ARC Prize verified Fable 5.1 on its Sep 1 release day (chart note)', firstSeen: '2026-09-02', lastChecked: '2026-12-23', value: 90.0 },
+                { model: 'fable51', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-23', note: 'No v3 row; its results page shows a dash under ARC-AGI-3 (2026-11-09).' },
                 { model: 'fable51', board: 'scale-rli', status: 'listed', firstListed: '2026-09-17', basis: 'the board entry\'s createdAt, 2026-09-17', firstSeen: '2026-10-10', lastChecked: '2026-12-21', value: 17.92 },
                 { model: 'fable51', board: 'scale-hle', status: 'listed', firstListed: '2026-09-03', basis: 'the board entry\'s createdAt, 2026-09-03', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 46.5, note: 'Listed as \'Fable 5.1 (xhigh)\'. Not the figure the chart plots (60.9, Anthropic\'s).' },
                 { model: 'fable51', board: 'andon-vb2', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-21', value: 5422, note: 'Added from the board on Sep 28.' },
@@ -5126,8 +5140,8 @@
                 { model: 'opus55', board: 'vals-tb21', status: 'listed', firstListed: '2026-09-27', basis: 'Vals\'s September 27 update, per the chart note', firstSeen: '2026-09-28', lastChecked: '2026-12-21', value: 87.6 },
                 { model: 'opus55', board: 'aa-gdpval', status: 'listed', firstListed: '2026-09-22', basis: 'the board was pulled on Sep 22, 2026, release day, and already had it', firstSeen: '2026-09-22', lastChecked: '2026-12-21', value: 1866 },
                 { model: 'opus55', board: 'aa-suite', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-21', note: 'On the radar from the 2026-09-28 rebuild.' },
-                { model: 'opus55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-09-28', notListedAsOf: '2026-09-22', lastChecked: '2026-12-21', value: 93.3, note: 'No entry on release day; read from the data files on Sep 28.' },
-                { model: 'opus55', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No v3 row; its results page lists five ARC-AGI-1 and -2 runs and a dash under ARC-AGI-3 (re-checked 2026-11-09).' },
+                { model: 'opus55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-09-28', notListedAsOf: '2026-09-22', lastChecked: '2026-12-23', value: 93.3, note: 'No entry on release day; read from the data files on Sep 28.' },
+                { model: 'opus55', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-23', note: 'No v3 row; its results page lists five ARC-AGI-1 and -2 runs and a dash under ARC-AGI-3 (re-checked 2026-11-09).' },
                 { model: 'opus55', board: 'scale-rli', status: 'listed', firstListed: '2026-10-07', basis: 'the board entry\'s createdAt, 2026-10-07', firstSeen: '2026-10-10', lastChecked: '2026-12-21', value: 21.25 },
                 { model: 'opus55', board: 'scale-hle', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on 2026-11-09.' },
                 { model: 'opus55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-09-28', lastChecked: '2026-12-21', value: 9235, note: 'Added from the board on Sep 28.' },
@@ -5136,8 +5150,8 @@
                 { model: 'sonnet55', board: 'vals-tb21', status: 'listed', firstListed: '2026-09-27', basis: 'Vals\'s September 27 update, per the chart note', firstSeen: '2026-09-28', lastChecked: '2026-12-21', value: 83.1, note: 'The update stamp is the day before the Sep 28 release.' },
                 { model: 'sonnet55', board: 'aa-gdpval', status: 'listed', firstListed: '2026-09-28', basis: 're-read Sep 28, 2026, release day, to add it; AA ran it on a pre-release deployment', firstSeen: '2026-09-28', lastChecked: '2026-12-21', value: 1838 },
                 { model: 'sonnet55', board: 'aa-suite', status: 'listed', firstListed: '2026-09-28', basis: 'AA values for it were read on Sep 28, 2026, release day (the Nov 9 pull log compares against them)', firstSeen: '2026-09-28', lastChecked: '2026-12-21' },
-                { model: 'sonnet55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-21', value: 83.9, note: 'Listed some time between the Oct 10 and Nov 9 reads.' },
-                { model: 'sonnet55', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 24.31, note: 'XHigh, Standard harness (72.44 with the Provider Adapter). The board states no result date.' },
+                { model: 'sonnet55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-23', value: 83.9, note: 'Listed some time between the Oct 10 and Nov 9 reads.' },
+                { model: 'sonnet55', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-11-09', lastChecked: '2026-12-23', value: 24.31, note: 'XHigh, Standard harness (72.44 with the Provider Adapter). The board states no result date.' },
                 { model: 'sonnet55', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on 2026-10-10, 2026-11-09 or 2026-12-11.' },
                 { model: 'sonnet55', board: 'scale-hle', status: 'listed', firstListed: '2026-10-12', basis: 'the board entry\'s createdAt, 2026-10-12', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 46.12, note: 'Listed as \'Sonnet 5.5 (xhigh)\'. Not the figure the chart plots (56.9, Anthropic\'s).' },
                 { model: 'sonnet55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-10-10', notListedAsOf: '2026-09-28', lastChecked: '2026-12-21', value: 11165, note: 'No run on Sep 28, release day; on the board by Oct 10.' },
@@ -5146,8 +5160,8 @@
                 { model: 'haiku55', board: 'vals-tb21', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No run on 2026-10-10 or 2026-11-09 (Haiku 4.5 Thinking is still the board\'s newest Haiku).' },
                 { model: 'haiku55', board: 'aa-gdpval', status: 'listed', firstSeen: '2026-10-10', lastChecked: '2026-12-21', value: 1629, note: 'On AA\'s October 10 board at 1618; no read between release and then.' },
                 { model: 'haiku55', board: 'aa-suite', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-21', note: 'On 2026-10-10 AA showed only an Intelligence Index for it.' },
-                { model: 'haiku55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-21', value: 61.3, note: 'Listed some time between the Oct 10 and Nov 9 reads.' },
-                { model: 'haiku55', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 0.45, note: 'Max, Standard harness, the only effort run (2.82 with the Provider Adapter). The board states no result date.' },
+                { model: 'haiku55', board: 'arc-agi-2', status: 'listed', firstSeen: '2026-11-09', notListedAsOf: '2026-10-10', lastChecked: '2026-12-23', value: 61.3, note: 'Listed some time between the Oct 10 and Nov 9 reads.' },
+                { model: 'haiku55', board: 'arc-agi-3', status: 'listed', firstSeen: '2026-11-09', lastChecked: '2026-12-23', value: 0.45, note: 'Max, Standard harness, the only effort run (2.82 with the Provider Adapter). The board states no result date.' },
                 { model: 'haiku55', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on 2026-10-10, 2026-11-09 or 2026-12-11.' },
                 { model: 'haiku55', board: 'scale-hle', status: 'listed', firstListed: '2026-10-08', basis: 'the board entry\'s createdAt, 2026-10-08', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 30.12, note: 'Not the figure the chart plots (45.9, Anthropic\'s).' },
                 { model: 'haiku55', board: 'andon-vb2', status: 'listed', firstSeen: '2026-10-10', lastChecked: '2026-12-21', value: 3602, note: 'On the board by Oct 10, flagged New.' },
@@ -5156,8 +5170,8 @@
                 { model: 'fable52', board: 'vals-tb21', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on the Vals 2.1 board or tbench.ai\'s 2.1 leaderboard; Vals\'s Fable 5.2 page lists Terminal-Bench 4.0 only (65.15%).' },
                 { model: 'fable52', board: 'aa-gdpval', status: 'listed', firstListed: '2026-11-09', basis: 'read from the board on release day: "Claude Fable 5.2 (Max, Default Fallback)" 1830.73', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 1833 },
                 { model: 'fable52', board: 'aa-suite', status: 'listed', firstListed: '2026-11-09', basis: 'read from AA\'s model records on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-21' },
-                { model: 'fable52', board: 'arc-agi-2', status: 'listed', firstListed: '2026-11-09', basis: 'verified by ARC Prize and read from its data files on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 93.8 },
-                { model: 'fable52', board: 'arc-agi-3', status: 'listed', firstListed: '2026-11-09', basis: 'read from evaluations.json (v3_Semi_Private) on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-21', value: 81.17, note: 'XHigh, Standard harness; the chart labels it 81.2. 97.72 with the Provider Adapter (High).' },
+                { model: 'fable52', board: 'arc-agi-2', status: 'listed', firstListed: '2026-11-09', basis: 'verified by ARC Prize and read from its data files on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-23', value: 93.8 },
+                { model: 'fable52', board: 'arc-agi-3', status: 'listed', firstListed: '2026-11-09', basis: 'read from evaluations.json (v3_Semi_Private) on release day', firstSeen: '2026-11-09', lastChecked: '2026-12-23', value: 81.17, note: 'XHigh, Standard harness; the chart labels it 81.2. 97.72 with the Provider Adapter (High).' },
                 { model: 'fable52', board: 'scale-rli', status: 'listed', firstListed: '2026-11-09', basis: 'the board entry\'s createdAt, 2026-11-09T20:13Z', firstSeen: '2026-12-09', notListedAsOf: '2026-11-09', lastChecked: '2026-12-21', value: 41.25, note: '\'Claude Fable 5.2\', rank 1 on the board. The site\'s Nov 9 read found no row; the entry was created later that day. Re-read 2026-12-11 (unchanged, now rank 1 ahead of Gemini 4 Neon 23.33). The chart plots this row since 2026-12-11; from 2026-11-09 it showed the system card\'s 41.3 as a hollow point.' },
                 { model: 'fable52', board: 'scale-hle', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day.' },
                 { model: 'fable52', board: 'andon-vb2', status: 'listed', firstSeen: '2026-12-09', notListedAsOf: '2026-11-09', lastChecked: '2026-12-21', value: 9628, note: '$9,628.48 (+/- $726 SEM), rank 13, untiered, flagged New. The board states no date for the entry. Re-read 2026-12-11 (unchanged); on the chart since then.' },
@@ -5181,8 +5195,8 @@
                 { model: 'opus56', board: 'vals-tb21', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day; the 2.1 board\'s page still reads \'Updated 10/1/2026\'. The model appears in Vals\'s site navigation (dated Dec 21), but not on this board.' },
                 { model: 'opus56', board: 'aa-gdpval', status: 'listed', firstListed: '2026-12-21', basis: 'read from the board on release day: "Claude Opus 5.6 (Max, Default Fallback)" 1765.79', firstSeen: '2026-12-21', lastChecked: '2026-12-21', value: 1766, note: 'Rank 11 (-22/+22); xhigh 1717. The system card quotes 1766.' },
                 { model: 'opus56', board: 'aa-suite', status: 'listed', firstListed: '2026-12-21', basis: 'read from AA\'s model records on release day (Intelligence Index v5.1 65 at max effort)', firstSeen: '2026-12-21', lastChecked: '2026-12-21', note: 'Not on the radar: which models the Capability Profile plots is the owner\'s call, and the swap now also touches its SWE-bench Pro axis (retired in the system card) and AA\'s move to Intelligence Index v5.1.' },
-                { model: 'opus56', board: 'arc-agi-2', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row in the data files (generatedAt 2026-12-17). The system card reports no ARC-AGI-2 figure.' },
-                { model: 'opus56', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row in v3.json or evaluations.json (generatedAt 2026-12-17). The system card (sec. 8.16) quotes ARC Prize\'s figures: Standard 86.6 at Xhigh and 81.4 at Max, Provider Adapter 100.0 at both; not a board listing.' },
+                { model: 'opus56', board: 'arc-agi-2', status: 'listed', firstListed: '2026-12-21', basis: 'in the board\'s data file (v2.json, generatedAt 2026-12-21T20:57Z), published after that day\'s earlier read found no row', firstSeen: '2026-12-23', lastChecked: '2026-12-23', value: 95.4, note: 'Max; Low 95.0.' },
+                { model: 'opus56', board: 'arc-agi-3', status: 'listed', firstListed: '2026-12-21', basis: 'in the board\'s data file (v3.json, generatedAt 2026-12-21T21:30Z), published after that day\'s earlier read found no row', firstSeen: '2026-12-23', lastChecked: '2026-12-23', value: 86.56, note: 'XHigh, Standard harness. 100 with the Provider Adapter (XHigh).' },
                 { model: 'opus56', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day (read rendered). Meanwhile the chart plots, as a hollow point, the 52.9% (127 of 240) that the system card (sec. 8.14.1) reports from a Scale AI-run evaluation: a first-party report, not a board listing, so this stays pending.' },
                 { model: 'opus56', board: 'scale-hle', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day. The system card reports HLE-Diamond only.' },
                 { model: 'opus56', board: 'andon-vb2', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No entry on release day (read rendered, all rows). Andon has retired Vending-Bench 2 (see the board note).' },
@@ -5194,8 +5208,8 @@
                 { model: 'sonnet56', board: 'vals-tb21', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day; the 2.1 board\'s page still reads \'Updated 10/1/2026\'. The model appears in Vals\'s site navigation (dated Dec 21), but not on this board.' },
                 { model: 'sonnet56', board: 'aa-gdpval', status: 'listed', firstListed: '2026-12-21', basis: 'read from the board on release day: "Claude Sonnet 5.6 (Max, Default Fallback)" 1801.27', firstSeen: '2026-12-21', lastChecked: '2026-12-21', value: 1801, note: 'Rank 8 (-21/+21); xhigh 1751. The system card quotes 1801.' },
                 { model: 'sonnet56', board: 'aa-suite', status: 'listed', firstListed: '2026-12-21', basis: 'read from AA\'s model records on release day (Intelligence Index v5.1 59 at max effort)', firstSeen: '2026-12-21', lastChecked: '2026-12-21', note: 'Not on the radar; see the Opus 5.6 row.' },
-                { model: 'sonnet56', board: 'arc-agi-2', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row in the data files (generatedAt 2026-12-17). The system card reports no ARC-AGI-2 figure.' },
-                { model: 'sonnet56', board: 'arc-agi-3', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row in v3.json or evaluations.json (generatedAt 2026-12-17). The system card (sec. 8.16) quotes ARC Prize\'s figures for an earlier snapshot: Standard 70.7 at Xhigh and 63.7 at Max, Provider Adapter 90.9 and 90.7; not a board listing.' },
+                { model: 'sonnet56', board: 'arc-agi-2', status: 'listed', firstListed: '2026-12-21', basis: 'in the board\'s data file (v2.json, generatedAt 2026-12-21T20:57Z), published after that day\'s earlier read found no row', firstSeen: '2026-12-23', lastChecked: '2026-12-23', value: 92.1, note: 'High; Max 91.3.' },
+                { model: 'sonnet56', board: 'arc-agi-3', status: 'listed', firstListed: '2026-12-21', basis: 'in the board\'s data file (v3.json, generatedAt 2026-12-21T21:30Z), published after that day\'s earlier read found no row', firstSeen: '2026-12-23', lastChecked: '2026-12-23', value: 70.7, note: 'XHigh, Standard harness. 92.76 with the Provider Adapter (XHigh).' },
                 { model: 'sonnet56', board: 'scale-rli', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day; the system card has no RLI figure for Sonnet 5.6.' },
                 { model: 'sonnet56', board: 'scale-hle', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No row on release day. The system card reports HLE-Diamond only.' },
                 { model: 'sonnet56', board: 'andon-vb2', status: 'pending', notListedAsOf: '2026-12-21', lastChecked: '2026-12-21', note: 'No entry on release day (read rendered, all rows). Andon has retired Vending-Bench 2 (see the board note).' },
