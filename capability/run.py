@@ -83,7 +83,7 @@ def check():
     else:
         problems.append("history/supersessions.json missing")
     if any(p["quantity"] == "aeci_own_card" for p in J["open_predictions"]):
-        problems.append("cap-v2.4 issues no AECI predictions (the AECI view is aeci-v3.2's)")
+        problems.append("cap-v2.5 issues no AECI predictions (the AECI view is aeci-v3.2's)")
     if not (ROOT / "METHODS.md").exists():
         problems.append("METHODS.md missing")
     if problems:

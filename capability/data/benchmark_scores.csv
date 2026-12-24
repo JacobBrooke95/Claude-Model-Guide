@@ -35,6 +35,33 @@ aa_index,Muse Ember,36.0213,aa,max over configs,VERIFIED,Meta AI,,2026-11-09,158
 aa_index,Gemini 4 Carbon,60.0257,aa,max over configs,VERIFIED,Google DeepMind,,2026-11-10,169.61
 aa_index,Gemini 4 Hydrogen,53.9192,aa,max over configs,VERIFIED,Google DeepMind,,2026-11-12,165.63
 aa_index,Qwen4-Max,42.8915,aa,max over configs,VERIFIED,Alibaba,,2026-11-16,159.55
+aa_index_v51,GLM-5.3-Flash,25.8964,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
+aa_index_v51,Grok 4.7,34.3926,aa,max over configs,VERIFIED,xAI,,2026-09-21,156.2
+aa_index_v51,GPT-6 Luna,24.3862,aa,max over configs,VERIFIED,OpenAI,,2026-09-22,156.86
+aa_index_v51,Beam 1.0,15.3988,aa,max over configs,VERIFIED,Reflection,,2026-10-05,150.88
+aa_index_v51,Claude Haiku 5.5,34.1524,aa,max over configs,VERIFIED,Anthropic,haiku,2026-10-07,160.05
+aa_index_v51,Muse Wonder,40.3103,aa,max over configs,VERIFIED,Meta AI,,2026-10-12,161.66
+aa_index_v51,Kimi K3.1 Pro,43.1575,aa,max over configs,VERIFIED,Moonshot,,2026-10-23,161.08
+aa_index_v51,GPT-6.1 Terra,47.0573,aa,max over configs,VERIFIED,OpenAI,,2026-10-26,167.52
+aa_index_v51,Mistral Large 4,24.4039,aa,max over configs,VERIFIED,Mistral AI,,2026-10-29,153.9
+aa_index_v51,Tencent Hy4,32.2165,aa,max over configs,VERIFIED,Tencent,,2026-11-04,160.29
+aa_index_v51,Inkling 2 Small,27.8827,aa,max over configs,VERIFIED,Thinking Machines,,2026-11-05,158.46
+aa_index_v51,Claude Fable 5.2,61.8858,aa,max over configs,VERIFIED,Anthropic,fable,2026-11-09,172.09
+aa_index_v51,Gemini 4 Carbon,55.3159,aa,max over configs,VERIFIED,Google DeepMind,,2026-11-10,169.61
+aa_index_v51,Gemini 4 Hydrogen,50.8868,aa,max over configs,VERIFIED,Google DeepMind,,2026-11-12,165.63
+aa_index_v51,Qwen4-Max,39.4395,aa,max over configs,VERIFIED,Alibaba,,2026-11-16,159.55
+aa_index_v51,GPT-6.2 Sol,53.8089,aa,max over configs,VERIFIED,OpenAI,,2026-11-17,169.33
+aa_index_v51,Gemini 4 Neon,59.3904,aa,max over configs,VERIFIED,Google DeepMind,,2026-11-18,170.89
+aa_index_v51,Inkling 2 Mini,19.008,aa,max over configs,VERIFIED,Thinking Machines,,2026-11-20,150.96
+aa_index_v51,GLM-5.4,37.173,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-11-23,157.52
+aa_index_v51,Amazon Ergo,35.0743,aa,max over configs,VERIFIED,Amazon,,2026-12-01,157.22
+aa_index_v51,Qwen4-35B-A3B,23.9683,aa,max over configs,VERIFIED,Alibaba,,2026-12-04,150.88
+aa_index_v51,Muse Ember 1.1,37.3732,aa,max over configs,VERIFIED,Meta AI,,2026-12-08,160.28
+aa_index_v51,GPT-6.3 Astra,61.4583,aa,max over configs,VERIFIED,OpenAI,,2026-12-11,174.66
+aa_index_v51,Gemini Helium,55.3116,aa,max over configs,VERIFIED,Google DeepMind,,2026-12-18,166.72
+aa_index_v51,Muse Glimmer 1.5,30.9563,aa,max over configs,VERIFIED,Meta AI,,2026-12-18,156.81
+aa_index_v51,Claude Opus 5.6,65.2297,aa,max over configs,VERIFIED,Anthropic,opus,2026-12-21,174.7
+aa_index_v51,Claude Sonnet 5.6,59.3084,aa,max over configs,VERIFIED,Anthropic,sonnet,2026-12-21,168.94
 arc_agi_2,GPT-4o mini,0.0,hub,best config per model,VERIFIED,OpenAI,,2024-07-18,123.4
 arc_agi_2,o1-mini,0.83,hub,best config per model,VERIFIED,OpenAI,,2024-09-12,135.18
 arc_agi_2,Gemini 1.5 Pro (Sept 2024),0.8,hub,best config per model,VERIFIED,Google DeepMind,,2024-09-24,130.47
@@ -81,7 +108,7 @@ arc_agi_2,GLM-5,4.859999999999999,hub,best config per model,VERIFIED,Z.ai (Zhipu
 arc_agi_2,MiniMax-M2.5,4.859999999999999,hub,best config per model,VERIFIED,MiniMax,,2026-02-12,145.65
 arc_agi_2,Claude Sonnet 4.6,60.4,site,,VERIFIED,Anthropic,sonnet,2026-02-17,151.88
 arc_agi_2,Grok 4.20,65.14,hub,best config per model,VERIFIED,xAI,,2026-02-17,151.69
-arc_agi_2,Gemini 3.1 Pro,77.10000000000001,hub,best config per model,VERIFIED,Google DeepMind,,2026-02-19,155.75
+arc_agi_2,Gemini 3.1 Pro,77.08,hub,best config per model,VERIFIED,Google DeepMind,,2026-02-19,155.75
 arc_agi_2,GPT-5.4,73.95,hub,best config per model,VERIFIED,OpenAI,,2026-03-05,157.69
 arc_agi_2,GPT-5.4 Pro,83.33,hub,best config per model,VERIFIED,OpenAI,,2026-03-05,160.3
 arc_agi_2,GPT-5.4 Mini,18.9,hub,best config per model,VERIFIED,OpenAI,,2026-03-17,149.23
@@ -96,7 +123,7 @@ arc_agi_2,GLM-5.2,22.775000000000002,hub,best config per model,VERIFIED,Z.ai (Zh
 arc_agi_2,Grok 4.5,52.64,hub,best config per model,VERIFIED,xAI,,2026-07-08,154.74
 arc_agi_2,GPT-5.6 Luna,59.540000000000006,hub,best config per model,VERIFIED,OpenAI,,2026-07-09,156.71
 arc_agi_2,GPT-5.6 Sol,92.5,hub,best config per model,VERIFIED,OpenAI,,2026-07-09,162.92
-arc_agi_2,GPT-5.6 Terra,83.89999999999999,hub,best config per model,VERIFIED,OpenAI,,2026-07-09,160.56
+arc_agi_2,GPT-5.6 Terra,82.5,hub,best config per model,VERIFIED,OpenAI,,2026-07-09,160.56
 arc_agi_2,Inkling,36.52777777777778,hub,best config per model,VERIFIED,Thinking Machines,,2026-07-15,147.92
 arc_agi_2,Inkling-Small,40.13888888888888,hub,best config per model,VERIFIED,Thinking Machines,,2026-07-15,150.49
 arc_agi_2,Kimi K3,60.416666666666664,hub,best config per model,VERIFIED,Moonshot,,2026-07-16,158.36
@@ -127,6 +154,13 @@ arc_agi_2,DeepSeek V4.1 Flash 1017,78.05555555555556,hub,best config per model,V
 arc_agi_2,Inkling 2 Small,81.66666666666667,hub,best config per model,VERIFIED,Thinking Machines,,2026-11-05,158.46
 arc_agi_2,Claude Fable 5.2,93.8,site,,VERIFIED,Anthropic,fable,2026-11-09,172.09
 arc_agi_2,Gemini 4 Carbon,94.16666666666667,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-10,169.61
+arc_agi_2,Gemini 4 Hydrogen,92.5,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-12,165.63
+arc_agi_2,GPT-6.2 Astra,95.83333333333336,hub,best config per model,VERIFIED,OpenAI,,2026-11-17,171.04
+arc_agi_2,GPT-6.2 Sol,85.83333333333333,hub,best config per model,VERIFIED,OpenAI,,2026-11-17,169.33
+arc_agi_2,Gemini 4 Neon,93.75,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-18,170.89
+arc_agi_2,Inkling 2 Mini,49.30555555555555,hub,best config per model,VERIFIED,Thinking Machines,,2026-11-20,150.96
+arc_agi_2,Amazon Ergo,55.41666666666667,hub,best config per model,VERIFIED,Amazon,,2026-12-01,157.22
+arc_agi_2,GPT-6.3 Astra,95.83333333333336,hub,best config per model,VERIFIED,OpenAI,,2026-12-11,174.66
 arc_agi_2,Claude Opus 5.6,95.4,site,,VERIFIED,Anthropic,opus,2026-12-21,174.7
 arc_agi_2,Claude Sonnet 5.6,92.1,site,,VERIFIED,Anthropic,sonnet,2026-12-21,168.94
 arc_agi_3,Claude Opus 4.6,0.51,site,Max,VERIFIED,Anthropic,opus,2026-02-05,155.96
@@ -194,6 +228,7 @@ frontiermath_t13,GPT-5.4 Pro,82.45614035087719,hub,best config per model,VERIFIE
 frontiermath_t13,GPT-5.4 Mini,51.2280701754386,hub,best config per model,VERIFIED,OpenAI,,2026-03-17,149.23
 frontiermath_t13,GPT-5.4 Nano,44.91228070175438,hub,best config per model,VERIFIED,OpenAI,,2026-03-17,146.61
 frontiermath_t13,Qwen 3.6 Plus,38.24561403508772,hub,best config per model,VERIFIED,Alibaba,,2026-03-31,148.59
+frontiermath_t13,Gemma 4 31B IT,40.0,hub,best config per model,VERIFIED,Google DeepMind,,2026-04-02,145.85
 frontiermath_t13,GLM-5.1,36.84210526315789,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-04-07,150.35
 frontiermath_t13,Qwen 3.6 35B-A3B,20.35087719298245,hub,best config per model,VERIFIED,Alibaba,,2026-04-14,143.91
 frontiermath_t13,Claude Opus 4.7,70.17543859649122,hub,best config per model,VERIFIED,Anthropic,opus,2026-04-16,156.92
@@ -208,6 +243,7 @@ frontiermath_t13,Gemini 3.5 Flash,62.807017543859644,hub,best config per model,V
 frontiermath_t13,Qwen3.7-Max,64.56140350877193,hub,best config per model,VERIFIED,Alibaba,,2026-05-19,154.38
 frontiermath_t13,Claude Opus 4.8,80.0,hub,best config per model,VERIFIED,Anthropic,opus,2026-05-28,159.6
 frontiermath_t13,Qwen3.7-Plus,34.3859649122807,hub,best config per model,VERIFIED,Alibaba,,2026-06-02,147.6
+frontiermath_t13,Gemma 4 31B IT QAT,30.87719298245614,hub,best config per model,VERIFIED,Google DeepMind,,2026-06-05,145.34
 frontiermath_t13,Claude Fable 5,87.01754385964912,hub,best config per model,VERIFIED,Anthropic,fable,2026-06-09,163.62
 frontiermath_t13,Kimi K2.7 Code,54.03508771929825,hub,best config per model,VERIFIED,Moonshot,,2026-06-12,151.02
 frontiermath_t13,GLM-5.2,59.205776173285194,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-06-16,153.0
@@ -250,56 +286,125 @@ frontiermath_t13,Muse Spark Open,69.82456140350877,hub,best config per model,VER
 frontiermath_t13,DeepSeek V4.1 Flash 1017,71.2280701754386,hub,best config per model,VERIFIED,DeepSeek,,2026-10-17,158.75
 frontiermath_t13,Kimi K3.1 Pro,78.24561403508771,hub,best config per model,VERIFIED,Moonshot,,2026-10-23,161.08
 frontiermath_t13,GPT-6.1 Terra,90.87719298245615,hub,best config per model,VERIFIED,OpenAI,,2026-10-26,167.52
+frontiermath_t13,Tencent Hy4,83.15789473684211,hub,best config per model,VERIFIED,Tencent,,2026-11-04,160.29
 frontiermath_t13,Claude Fable 5.2,95.0877192982456,hub,best config per model,VERIFIED,Anthropic,fable,2026-11-09,172.09
+frontiermath_t13,Muse Ember,72.63157894736842,hub,best config per model,VERIFIED,Meta AI,,2026-11-09,158.09
 frontiermath_t13,Gemini 4 Carbon,90.52631578947367,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-10,169.61
-gdpval_aa,Llama 4 Scout,-156.1,aa,max over configs,VERIFIED,Meta AI,,2025-04-05,128.19
-gdpval_aa,Llama 4 Maverick,-268.12,aa,max over configs,VERIFIED,Meta AI,,2025-04-06,132.27
+frontiermath_t13,Gemini 4 Hydrogen,88.0701754385965,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-12,165.63
+frontiermath_t13,Qwen4-Max,78.59649122807018,hub,best config per model,VERIFIED,Alibaba,,2026-11-16,159.55
+frontiermath_t13,GPT-6.2 Astra,92.63157894736842,hub,best config per model,VERIFIED,OpenAI,,2026-11-17,171.04
+frontiermath_t13,GPT-6.2 Sol,92.63157894736842,hub,best config per model,VERIFIED,OpenAI,,2026-11-17,169.33
+frontiermath_t13,Gemini 4 Neon,91.2280701754386,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-18,170.89
+frontiermath_t13,Inkling 2 Mini,41.05263157894737,hub,best config per model,VERIFIED,Thinking Machines,,2026-11-20,150.96
+frontiermath_t13,GLM-5.4,67.36842105263158,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-11-23,157.52
+frontiermath_t13,Amazon Ergo,69.82456140350877,hub,best config per model,VERIFIED,Amazon,,2026-12-01,157.22
+frontiermath_t13,Qwen4-35B-A3B,49.47368421052631,hub,best config per model,VERIFIED,Alibaba,,2026-12-04,150.88
+frontiermath_t13,Muse Ember 1.1,80.0,hub,best config per model,VERIFIED,Meta AI,,2026-12-08,160.28
+frontiermath_t13,GPT-6.3 Astra,94.38596491228071,hub,best config per model,VERIFIED,OpenAI,,2026-12-11,174.66
+frontiermath_t13,Mistral 5 Flash Preview,82.10526315789474,hub,best config per model,VERIFIED,"Mistral AI,Nvidia",,2026-12-17,160.13
+frontiermath_t13,Mistral 5 Nano Preview,77.54385964912281,hub,best config per model,VERIFIED,"Mistral AI,Nvidia",,2026-12-17,157.43
+frontiermath_t13,Gemini Helium,88.7719298245614,hub,best config per model,VERIFIED,Google DeepMind,,2026-12-18,166.72
+frontiermath_t13,Muse Glimmer 1.5,74.73684210526315,hub,best config per model,VERIFIED,Meta AI,,2026-12-18,156.81
+frontiermath_t13,Muse Glimmer 1.5 INT4,68.77192982456141,hub,best config per model,VERIFIED,Meta AI,,2026-12-18,154.76
+frontiermath_t13,GPT-Ada,94.38596491228071,hub,best config per model,VERIFIED,OpenAI,,2026-12-21,177.25
+gdpval_aa,GPT-4o mini,-10.23,aa,max over configs,VERIFIED,OpenAI,,2024-07-18,123.4
+gdpval_aa,Claude 3.5 Haiku,222.95,aa,max over configs,VERIFIED,Anthropic,haiku,2024-11-04,124.62
+gdpval_aa,DeepSeek-V3,-16.31,aa,max over configs,VERIFIED,DeepSeek,,2024-12-26,131.74
+gdpval_aa,DeepSeek-R1,307.48,aa,max over configs,VERIFIED,DeepSeek,,2025-01-20,138.64
+gdpval_aa,o3-mini,242.53,aa,max over configs,VERIFIED,OpenAI,,2025-01-31,140.43
+gdpval_aa,Mistral Small 3.1,389.12,aa,max over configs,VERIFIED,Mistral AI,,2025-03-17,126.31
+gdpval_aa,Llama 4 Scout,-150.77,aa,max over configs,VERIFIED,Meta AI,,2025-04-05,128.19
+gdpval_aa,Llama 4 Maverick,-262.8,aa,max over configs,VERIFIED,Meta AI,,2025-04-06,132.27
+gdpval_aa,GPT-4.1 mini,282.49,aa,max over configs,VERIFIED,OpenAI,,2025-04-14,134.56
+gdpval_aa,GPT-4.1 nano,-200.95,aa,max over configs,VERIFIED,OpenAI,,2025-04-14,127.02
+gdpval_aa,Qwen3-8B,-36.13,aa,max over configs,VERIFIED,Alibaba,,2025-04-28,132.0
+gdpval_aa,Qwen3-14B,-12.24,aa,max over configs,VERIFIED,Alibaba,,2025-04-29,135.9
+gdpval_aa,Qwen3-32B,45.85,aa,max over configs,VERIFIED,Alibaba,,2025-04-29,136.71
 gdpval_aa,Claude Sonnet 4,701.0,site,,VERIFIED,Anthropic,sonnet,2025-05-22,142.0
-gdpval_aa,gpt-oss-120b,615.28,aa,max over configs,VERIFIED,OpenAI,,2025-08-05,139.69
-gdpval_aa,gpt-oss-20b,346.87,aa,max over configs,VERIFIED,OpenAI,,2025-08-05,134.74
+gdpval_aa,gpt-oss-120b,620.59,aa,max over configs,VERIFIED,OpenAI,,2025-08-05,139.69
+gdpval_aa,gpt-oss-20b,352.22,aa,max over configs,VERIFIED,OpenAI,,2025-08-05,134.74
+gdpval_aa,GPT-5,931.03,aa,max over configs,VERIFIED,OpenAI,,2025-08-07,150.0
+gdpval_aa,GPT-5 mini,778.23,aa,max over configs,VERIFIED,OpenAI,,2025-08-07,145.87
 gdpval_aa,Claude Sonnet 4.5,918.0,site,,VERIFIED,Anthropic,sonnet,2025-09-29,147.14
 gdpval_aa,Claude Haiku 4.5,742.0,site,,VERIFIED,Anthropic,haiku,2025-10-15,141.9
-gdpval_aa,Qwen3.5 397B-A17B,800.35,aa,max over configs,VERIFIED,Alibaba,,2026-02-13,147.58
+gdpval_aa,GPT-5.1,839.15,aa,max over configs,VERIFIED,OpenAI,,2025-11-13,150.67
+gdpval_aa,DeepSeek-V3.2,703.69,aa,max over configs,VERIFIED,DeepSeek,,2025-12-01,145.95
+gdpval_aa,GLM-4.7,1026.94,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2025-12-22,143.81
+gdpval_aa,Kimi K2.5,851.49,aa,max over configs,VERIFIED,Moonshot,,2026-01-27,148.48
+gdpval_aa,Qwen3.5 397B-A17B,805.78,aa,max over configs,VERIFIED,Alibaba,,2026-02-13,147.58
 gdpval_aa,Claude Sonnet 4.6,1243.0,site,,VERIFIED,Anthropic,sonnet,2026-02-17,151.88
-gdpval_aa,Qwen3.5-9B,426.25,aa,max over configs,VERIFIED,Alibaba,,2026-02-24,139.42
-gdpval_aa,Gemma 4 26B A4B,572.54,aa,max over configs,VERIFIED,Google DeepMind,,2026-04-02,141.17
-gdpval_aa,Qwen 3.6 35B-A3B,898.86,aa,max over configs,VERIFIED,Alibaba,,2026-04-14,143.91
+gdpval_aa,Qwen3.5-35B-A3B,621.17,aa,max over configs,VERIFIED,Alibaba,,2026-02-24,143.87
+gdpval_aa,Qwen3.5-9B,431.61,aa,max over configs,VERIFIED,Alibaba,,2026-02-24,139.42
+gdpval_aa,Gemini 3.1 Flash-Lite,443.0,aa,max over configs,VERIFIED,Google,,2026-03-03,144.2
+gdpval_aa,GPT-5.4,1261.25,aa,max over configs,VERIFIED,OpenAI,,2026-03-05,157.69
+gdpval_aa,GPT-5.4 Mini,1026.72,aa,max over configs,VERIFIED,OpenAI,,2026-03-17,149.23
+gdpval_aa,GPT-5.4 Nano,959.47,aa,max over configs,VERIFIED,OpenAI,,2026-03-17,146.61
+gdpval_aa,Qwen 3.6 Plus,1002.05,aa,max over configs,VERIFIED,Alibaba,,2026-03-31,148.59
+gdpval_aa,Gemma 4 26B A4B,577.86,aa,max over configs,VERIFIED,Google DeepMind,,2026-04-02,141.17
+gdpval_aa,GLM-5.1,1130.48,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-04-07,150.35
+gdpval_aa,Muse Spark,1011.09,aa,max over configs,VERIFIED,Meta AI,,2026-04-08,151.93
+gdpval_aa,Qwen 3.6 35B-A3B,904.17,aa,max over configs,VERIFIED,Alibaba,,2026-04-14,143.91
 gdpval_aa,Claude Opus 4.7,1364.0,site,,VERIFIED,Anthropic,opus,2026-04-16,156.92
-gdpval_aa,Mistral Medium 3.5,768.53,aa,max over configs,VERIFIED,Mistral AI,,2026-04-28,139.62
+gdpval_aa,Kimi K2.6,1052.46,aa,max over configs,VERIFIED,Moonshot,,2026-04-20,151.52
+gdpval_aa,Qwen3.6 27B,997.72,aa,max over configs,VERIFIED,Alibaba,,2026-04-22,146.67
+gdpval_aa,GPT-5.5,1362.39,aa,max over configs,VERIFIED,OpenAI,,2026-04-23,160.16
+gdpval_aa,Mistral Medium 3.5,773.91,aa,max over configs,VERIFIED,Mistral AI,,2026-04-28,139.62
+gdpval_aa,Gemini 3.5 Flash,1216.12,aa,max over configs,VERIFIED,Google DeepMind,,2026-05-19,154.94
+gdpval_aa,Qwen3.7-Max,1139.77,aa,max over configs,VERIFIED,Alibaba,,2026-05-19,154.38
 gdpval_aa,Claude Opus 4.8,1466.0,site,,VERIFIED,Anthropic,opus,2026-05-28,159.6
-gdpval_aa,MiniMax-M3,1249.67,aa,max over configs,VERIFIED,MiniMax,,2026-06-01,148.75
-gdpval_aa,Qwen3.7-Plus,774.43,aa,max over configs,VERIFIED,Alibaba,,2026-06-02,147.6
+gdpval_aa,MiniMax-M3,1255.68,aa,max over configs,VERIFIED,MiniMax,,2026-06-01,148.75
+gdpval_aa,Qwen3.7-Plus,779.75,aa,max over configs,VERIFIED,Alibaba,,2026-06-02,147.6
 gdpval_aa,Claude Fable 5,1623.0,site,,VERIFIED,Anthropic,fable,2026-06-09,163.62
-gdpval_aa,Kimi K2.7 Code,1045.88,aa,max over configs,VERIFIED,Moonshot,,2026-06-12,151.02
+gdpval_aa,Kimi K2.7 Code,1051.88,aa,max over configs,VERIFIED,Moonshot,,2026-06-12,151.02
+gdpval_aa,GLM-5.2,1384.69,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-06-16,153.0
 gdpval_aa,Claude Sonnet 5,1473.0,site,,VERIFIED,Anthropic,sonnet,2026-06-30,156.7
-gdpval_aa,Inkling,1080.29,aa,max over configs,VERIFIED,Thinking Machines,,2026-07-15,147.92
-gdpval_aa,Inkling-Small,1132.8,aa,max over configs,VERIFIED,Thinking Machines,,2026-07-15,150.49
-gdpval_aa,Gemini 3.5 Flash-Lite,994.42,aa,max over configs,VERIFIED,Google DeepMind,,2026-07-21,145.51
+gdpval_aa,Grok 4.5,1394.18,aa,max over configs,VERIFIED,xAI,,2026-07-08,154.74
+gdpval_aa,GPT-5.6 Luna,1476.51,aa,max over configs,VERIFIED,OpenAI,,2026-07-09,156.71
+gdpval_aa,GPT-5.6 Sol,1625.38,aa,max over configs,VERIFIED,OpenAI,,2026-07-09,162.92
+gdpval_aa,GPT-5.6 Terra,1467.59,aa,max over configs,VERIFIED,OpenAI,,2026-07-09,160.56
+gdpval_aa,Muse Spark 1.1,1221.03,aa,max over configs,VERIFIED,Meta AI,,2026-07-09,154.59
+gdpval_aa,Inkling,1086.31,aa,max over configs,VERIFIED,Thinking Machines,,2026-07-15,147.92
+gdpval_aa,Inkling-Small,1138.22,aa,max over configs,VERIFIED,Thinking Machines,,2026-07-15,150.49
+gdpval_aa,Kimi K3,1523.57,aa,max over configs,VERIFIED,Moonshot,,2026-07-16,158.36
+gdpval_aa,Gemini 3.5 Flash-Lite,999.83,aa,max over configs,VERIFIED,Google DeepMind,,2026-07-21,145.51
+gdpval_aa,Gemini 3.6 Flash,1299.74,aa,max over configs,VERIFIED,Google DeepMind,,2026-07-21,154.83
 gdpval_aa,Claude Opus 5,1734.0,site,,VERIFIED,Anthropic,opus,2026-07-24,164.26
-gdpval_aa,DeepSeek V4 Pro 0813,1455.59,aa,max over configs,VERIFIED,DeepSeek,,2026-08-13,155.68
-gdpval_aa,GLM-5.3,1654.78,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-08-14,156.81
-gdpval_aa,Qwen 3.8 27B,1426.15,aa,max over configs,VERIFIED,Alibaba,,2026-08-14,150.7
-gdpval_aa,GLM-5.3-Flash,1648.28,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
+gdpval_aa,DeepSeek V4 Flash 0731,1445.42,aa,max over configs,VERIFIED,DeepSeek,,2026-07-31,154.09
+gdpval_aa,Qwen 3.8 Max,1680.07,aa,max over configs,VERIFIED,Alibaba,,2026-08-02,157.4
+gdpval_aa,Muse Spark 1.2,1485.75,aa,max over configs,VERIFIED,Meta AI,,2026-08-05,154.69
+gdpval_aa,Grok 4.6,1665.42,aa,max over configs,VERIFIED,xAI,,2026-08-12,157.62
+gdpval_aa,DeepSeek V4 Pro 0813,1463.19,aa,max over configs,VERIFIED,DeepSeek,,2026-08-13,155.68
+gdpval_aa,Gemini 3.7 Flash,1411.38,aa,max over configs,VERIFIED,Google DeepMind,,2026-08-13,158.32
+gdpval_aa,GLM-5.3,1664.68,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-08-14,156.81
+gdpval_aa,Qwen 3.8 27B,1430.97,aa,max over configs,VERIFIED,Alibaba,,2026-08-14,150.7
+gdpval_aa,GLM-5.3-Flash,1654.53,aa,max over configs,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
 gdpval_aa,Claude Fable 5.1,1768.0,site,,VERIFIED,Anthropic,fable,2026-09-01,166.26
-gdpval_aa,Gemini 3.8 Flash,1442.03,aa,max over configs,VERIFIED,Google DeepMind,,2026-09-02,158.17
-gdpval_aa,GPT-6 Astra,1587.0,aa,max over configs,VERIFIED,OpenAI,,2026-09-03,169.43
-gdpval_aa,Grok 4.7,1718.16,aa,max over configs,VERIFIED,xAI,,2026-09-21,156.2
+gdpval_aa,Gemini 3.8 Flash,1452.58,aa,max over configs,VERIFIED,Google DeepMind,,2026-09-02,158.17
+gdpval_aa,Muse Spark 1.3,1680.99,aa,max over configs,VERIFIED,Meta AI,,2026-09-02,158.15
+gdpval_aa,GPT-6 Astra,1595.12,aa,max over configs,VERIFIED,OpenAI,,2026-09-03,169.43
+gdpval_aa,DeepSeek V4.1 Flash,1600.0,aa,max over configs,VERIFIED,DeepSeek,,2026-09-09,156.66
+gdpval_aa,Grok 4.7,1722.55,aa,max over configs,VERIFIED,xAI,,2026-09-21,156.2
 gdpval_aa,Claude Opus 5.5,1866.0,site,,VERIFIED,Anthropic,opus,2026-09-22,168.29
-gdpval_aa,GPT-6 Luna,1443.29,aa,max over configs,VERIFIED,OpenAI,,2026-09-22,156.86
+gdpval_aa,GPT-6 Luna,1451.44,aa,max over configs,VERIFIED,OpenAI,,2026-09-22,156.86
+gdpval_aa,GPT-6 Sol,1519.85,aa,max over configs,VERIFIED,OpenAI,,2026-09-22,163.85
 gdpval_aa,Claude Sonnet 5.5,1838.0,site,,VERIFIED,Anthropic,sonnet,2026-09-28,165.94
-gdpval_aa,GPT-6.1 Sol,1607.47,aa,max over configs,VERIFIED,OpenAI,,2026-09-29,168.0
+gdpval_aa,GPT-6.1 Sol,1613.44,aa,max over configs,VERIFIED,OpenAI,,2026-09-29,168.0
 gdpval_aa,Beam 1.0,1177.08,aa,max over configs,VERIFIED,Reflection,,2026-10-05,150.88
+gdpval_aa,Mistral Large 4 Preview,1434.33,aa,max over configs,VERIFIED,Mistral AI,,2026-10-06,152.47
 gdpval_aa,Claude Haiku 5.5,1629.0,site,,VERIFIED,Anthropic,haiku,2026-10-07,160.05
 gdpval_aa,Muse Wonder,1770.34,aa,max over configs,VERIFIED,Meta AI,,2026-10-12,161.66
-gdpval_aa,Gemini 4 Argon,1633.51,aa,max over configs,VERIFIED,Google DeepMind,,2026-10-13,166.5
+gdpval_aa,Gemini 4 Argon,1639.81,aa,max over configs,VERIFIED,Google DeepMind,,2026-10-13,166.5
 gdpval_aa,Muse Spark Open,1401.12,aa,max over configs,VERIFIED,Meta AI,,2026-10-15,155.25
 gdpval_aa,DeepSeek V4.1 Flash 1017,1745.77,aa,max over configs,VERIFIED,DeepSeek,,2026-10-17,158.75
 gdpval_aa,Kimi K3.1 Pro,1860.57,aa,max over configs,VERIFIED,Moonshot,,2026-10-23,161.08
-gdpval_aa,GPT-6.1 Terra,1475.84,aa,max over configs,VERIFIED,OpenAI,,2026-10-26,167.52
+gdpval_aa,GPT-6.1 Terra,1480.53,aa,max over configs,VERIFIED,OpenAI,,2026-10-26,167.52
 gdpval_aa,Inkling 2 Small,1630.23,aa,max over configs,VERIFIED,Thinking Machines,,2026-11-05,158.46
 gdpval_aa,Claude Fable 5.2,1833.0,site,,VERIFIED,Anthropic,fable,2026-11-09,172.09
 gdpval_aa,Gemini 4 Carbon,1732.68,aa,max over configs,VERIFIED,Google DeepMind,,2026-11-10,169.61
-gdpval_aa,Qwen4-Max,1808.69,aa,max over configs,VERIFIED,Alibaba,,2026-11-16,159.55
+gdpval_aa,Qwen4-Max,1815.13,aa,max over configs,VERIFIED,Alibaba,,2026-11-16,159.55
+gdpval_aa,GPT-6.2 Astra,1568.98,aa,max over configs,VERIFIED,OpenAI,,2026-11-17,171.04
+gdpval_aa,GPT-6.2 Sol,1551.76,aa,max over configs,VERIFIED,OpenAI,,2026-11-17,169.33
+gdpval_aa,Inkling 2 Mini,1318.54,aa,max over configs,VERIFIED,Thinking Machines,,2026-11-20,150.96
 gdpval_aa,Claude Opus 5.6,1766.0,site,,VERIFIED,Anthropic,opus,2026-12-21,174.7
 gdpval_aa,Claude Sonnet 5.6,1801.0,site,,VERIFIED,Anthropic,sonnet,2026-12-21,168.94
 gpqa_diamond,GPT-4 (Mar 2023),35.73232323232323,hub,best config per model,VERIFIED,OpenAI,,2023-03-14,122.77
@@ -406,6 +511,7 @@ gpqa_diamond,Claude Opus 4.5,86.0479797979798,hub,best config per model,VERIFIED
 gpqa_diamond,DeepSeek-V3.2,83.42352092352094,hub,best config per model,VERIFIED,DeepSeek,,2025-12-01,145.95
 gpqa_diamond,GPT-5.2,91.4,hub,best config per model,VERIFIED,OpenAI,,2025-12-11,154.37
 gpqa_diamond,Gemini 3 Flash,89.39393939393939,hub,best config per model,VERIFIED,Google DeepMind,,2025-12-17,152.17
+gpqa_diamond,Doubao Seed 1.8,81.06060606060606,hub,best config per model,VERIFIED,ByteDance,,2025-12-18,145.14
 gpqa_diamond,GLM-4.7,83.33333333333334,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2025-12-22,143.81
 gpqa_diamond,Kimi K2.5,87.6,hub,best config per model,VERIFIED,Moonshot,,2026-01-27,148.48
 gpqa_diamond,Claude Opus 4.6,90.53030303030305,hub,best config per model,VERIFIED,Anthropic,opus,2026-02-05,155.96
@@ -426,7 +532,7 @@ gpqa_diamond,GPT-5.4 Mini,86.86868686868688,hub,best config per model,VERIFIED,O
 gpqa_diamond,GPT-5.4 Nano,78.47,hub,best config per model,VERIFIED,OpenAI,,2026-03-17,146.61
 gpqa_diamond,Qwen 3.6 Plus,88.38383838383838,hub,best config per model,VERIFIED,Alibaba,,2026-03-31,148.59
 gpqa_diamond,Gemma 4 26B A4B,73.23232323232324,hub,best config per model,VERIFIED,Google DeepMind,,2026-04-02,141.17
-gpqa_diamond,Gemma 4 31B IT,75.75757575757575,hub,best config per model,VERIFIED,Google DeepMind,,2026-04-02,145.85
+gpqa_diamond,Gemma 4 31B IT,86.5530303030303,hub,best config per model,VERIFIED,Google DeepMind,,2026-04-02,145.85
 gpqa_diamond,GLM-5.1,89.8989898989899,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-04-07,150.35
 gpqa_diamond,Muse Spark,89.8,hub,best config per model,VERIFIED,Meta AI,,2026-04-08,151.93
 gpqa_diamond,Qwen 3.6 35B-A3B,84.84848484848484,hub,best config per model,VERIFIED,Alibaba,,2026-04-14,143.91
@@ -446,6 +552,7 @@ gpqa_diamond,Claude Opus 4.8,91.03535353535354,hub,best config per model,VERIFIE
 gpqa_diamond,MiniMax-M3,90.90909090909092,hub,best config per model,VERIFIED,MiniMax,,2026-06-01,148.75
 gpqa_diamond,Qwen3.7-Plus,87.87878787878788,hub,best config per model,VERIFIED,Alibaba,,2026-06-02,147.6
 gpqa_diamond,Nemotron 3 Ultra,85.35353535353535,hub,best config per model,VERIFIED,Nvidia,,2026-06-04,146.79
+gpqa_diamond,Gemma 4 31B IT QAT,85.16414141414141,hub,best config per model,VERIFIED,Google DeepMind,,2026-06-05,145.34
 gpqa_diamond,Claude Fable 5,93.87626262626264,hub,best config per model,VERIFIED,Anthropic,fable,2026-06-09,163.62
 gpqa_diamond,Kimi K2.7 Code,87.87878787878788,hub,best config per model,VERIFIED,Moonshot,,2026-06-12,151.02
 gpqa_diamond,GLM-5.2,91.8560606060606,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-06-16,153.0
@@ -467,6 +574,7 @@ gpqa_diamond,Grok 4.6,94.00252525252523,hub,best config per model,VERIFIED,xAI,,
 gpqa_diamond,DeepSeek V4 Pro 0813,91.66666666666666,hub,best config per model,VERIFIED,DeepSeek,,2026-08-13,155.68
 gpqa_diamond,Gemini 3.7 Flash,94.82323232323232,hub,best config per model,VERIFIED,Google DeepMind,,2026-08-13,158.32
 gpqa_diamond,GLM-5.3,90.90909090909092,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-08-14,156.81
+gpqa_diamond,Qwen 3.8 27B,89.20454545454545,hub,best config per model,VERIFIED,Alibaba,,2026-08-14,150.7
 gpqa_diamond,GLM-5.3-Flash,90.15151515151516,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
 gpqa_diamond,Qwen3.8 Max (0902),92.2979797979798,hub,best config per model,VERIFIED,Alibaba,,2026-09-01,155.64
 gpqa_diamond,Gemini 3.8 Flash,95.39141414141415,hub,best config per model,VERIFIED,Google DeepMind,,2026-09-02,158.17
@@ -486,8 +594,26 @@ gpqa_diamond,DeepSeek V4.1 Flash 1017,93.18181818181817,hub,best config per mode
 gpqa_diamond,Kimi K3.1 Pro,94.1919191919192,hub,best config per model,VERIFIED,Moonshot,,2026-10-23,161.08
 gpqa_diamond,GPT-6.1 Terra,94.31818181818183,hub,best config per model,VERIFIED,OpenAI,,2026-10-26,167.52
 gpqa_diamond,Mistral Large 4,90.15151515151516,hub,best config per model,VERIFIED,Mistral AI,,2026-10-29,153.9
+gpqa_diamond,Tencent Hy4,91.28787878787878,hub,best config per model,VERIFIED,Tencent,,2026-11-04,160.29
 gpqa_diamond,Claude Fable 5.2,96.02272727272728,hub,best config per model,VERIFIED,Anthropic,fable,2026-11-09,172.09
 gpqa_diamond,Gemini 4 Carbon,96.52777777777779,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-10,169.61
+gpqa_diamond,Gemini 4 Hydrogen,96.78030303030305,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-12,165.63
+gpqa_diamond,Qwen4-Max,94.00252525252523,hub,best config per model,VERIFIED,Alibaba,,2026-11-16,159.55
+gpqa_diamond,GPT-6.2 Astra,96.84343434343434,hub,best config per model,VERIFIED,OpenAI,,2026-11-17,171.04
+gpqa_diamond,GPT-6.2 Sol,96.21212121212122,hub,best config per model,VERIFIED,OpenAI,,2026-11-17,169.33
+gpqa_diamond,Gemini 4 Neon,96.27525252525253,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-18,170.89
+gpqa_diamond,Inkling 2 Mini,86.93181818181817,hub,best config per model,VERIFIED,Thinking Machines,,2026-11-20,150.96
+gpqa_diamond,GLM-5.4,90.53030303030305,hub,best config per model,VERIFIED,Z.ai (Zhipu AI),,2026-11-23,157.52
+gpqa_diamond,Amazon Ergo,91.54040404040404,hub,best config per model,VERIFIED,Amazon,,2026-12-01,157.22
+gpqa_diamond,Qwen4-35B-A3B,88.0050505050505,hub,best config per model,VERIFIED,Alibaba,,2026-12-04,150.88
+gpqa_diamond,Muse Ember 1.1,92.2979797979798,hub,best config per model,VERIFIED,Meta AI,,2026-12-08,160.28
+gpqa_diamond,GPT-6.3 Astra,96.52777777777779,hub,best config per model,VERIFIED,OpenAI,,2026-12-11,174.66
+gpqa_diamond,Mistral 5 Flash Preview,93.62373737373736,hub,best config per model,VERIFIED,"Mistral AI,Nvidia",,2026-12-17,160.13
+gpqa_diamond,Mistral 5 Nano Preview,91.4141414141414,hub,best config per model,VERIFIED,"Mistral AI,Nvidia",,2026-12-17,157.43
+gpqa_diamond,Gemini Helium,93.62373737373736,hub,best config per model,VERIFIED,Google DeepMind,,2026-12-18,166.72
+gpqa_diamond,Muse Glimmer 1.5,90.27777777777779,hub,best config per model,VERIFIED,Meta AI,,2026-12-18,156.81
+gpqa_diamond,Muse Glimmer 1.5 INT4,89.01515151515152,hub,best config per model,VERIFIED,Meta AI,,2026-12-18,154.76
+gpqa_diamond,GPT-Ada,96.40151515151516,hub,best config per model,VERIFIED,OpenAI,,2026-12-21,177.25
 hle,Claude Sonnet 4.5,17.7,site,,VERIFIED,Anthropic,sonnet,2025-09-29,147.14
 hle,Claude Haiku 4.5,10.2,site,,VERIFIED,Anthropic,haiku,2025-10-15,141.9
 hle,Claude Opus 4.5,30.8,site,,VERIFIED,Anthropic,opus,2025-11-24,151.12
@@ -657,7 +783,7 @@ rli,GPT-5,1.67,hub,best config per model,VERIFIED,OpenAI,,2025-08-07,150.0
 rli,Claude Sonnet 4.5,2.08,site,,VERIFIED,Anthropic,sonnet,2025-09-29,147.14
 rli,Gemini 3 Pro,1.25,hub,best config per model,VERIFIED,Google DeepMind,,2025-11-18,152.7
 rli,Claude Opus 4.5,3.75,site,,VERIFIED,Anthropic,opus,2025-11-24,151.12
-rli,GPT-5.2,2.50199999999999,hub,best config per model,VERIFIED,OpenAI,,2025-12-11,154.37
+rli,GPT-5.2,2.5,hub,best config per model,VERIFIED,OpenAI,,2025-12-11,154.37
 rli,Claude Opus 4.6,4.17,site,,VERIFIED,Anthropic,opus,2026-02-05,155.96
 rli,GPT-5.5,6.25,hub,best config per model,VERIFIED,OpenAI,,2026-04-23,160.16
 rli,Claude Opus 4.8,8.33,site,,VERIFIED,Anthropic,opus,2026-05-28,159.6
@@ -666,9 +792,13 @@ rli,Gemini 3.7 Flash,5.0,hub,best config per model,VERIFIED,Google DeepMind,,202
 rli,Claude Fable 5.1,17.92,site,,VERIFIED,Anthropic,fable,2026-09-01,166.26
 rli,Gemini 3.8 Flash,5.83,hub,best config per model,VERIFIED,Google DeepMind,,2026-09-02,158.17
 rli,GPT-6 Astra,20.82999999999999,hub,best config per model,VERIFIED,OpenAI,,2026-09-03,169.43
+rli,DeepSeek V4.1 Flash,9.58,hub,best config per model,VERIFIED,DeepSeek,,2026-09-09,156.66
 rli,Claude Opus 5.5,21.25,site,,VERIFIED,Anthropic,opus,2026-09-22,168.29
 rli,Gemini 4 Argon,17.07999999999999,hub,best config per model,VERIFIED,Google DeepMind,,2026-10-13,166.5
 rli,Claude Fable 5.2,41.25,site,,VERIFIED,Anthropic,fable,2026-11-09,172.09
+rli,Gemini 4 Carbon,20.0,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-10,169.61
+rli,Gemini 4 Hydrogen,15.0,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-12,165.63
+rli,Gemini 4 Neon,23.32999999999999,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-18,170.89
 rli,Claude Opus 5.6,52.9,site,reported_by=anthropic,VERIFIED,Anthropic,opus,2026-12-21,174.7
 swe_bench_pro,Claude Opus 4.5,52.0,site,,VERIFIED,Anthropic,opus,2025-11-24,151.12
 swe_bench_pro,Claude Opus 4.6,53.4,site,,VERIFIED,Anthropic,opus,2026-02-05,155.96
@@ -688,9 +818,9 @@ terminal_bench_2,Gemini 2.5 Pro (Jun 2025),32.6404494382,hub,best config per mod
 terminal_bench_2,Gemini 2.5 Flash (Jun 2025),17.0786516854,hub,best config per model,VERIFIED,Google DeepMind,,2025-06-17,141.48
 terminal_bench_2,Grok 4,27.200000000000003,hub,best config per model,VERIFIED,xAI,,2025-07-09,146.56
 terminal_bench_2,Kimi K2 (Jul 2025),27.800000000000004,hub,best config per model,VERIFIED,Moonshot,,2025-07-12,140.45
-terminal_bench_2,Claude Opus 4.1,38.0,hub,best config per model,VERIFIED,Anthropic,opus,2025-08-05,144.23
-terminal_bench_2,gpt-oss-120b,18.7,hub,best config per model,VERIFIED,OpenAI,,2025-08-05,139.69
-terminal_bench_2,gpt-oss-20b,3.4000000000000004,hub,best config per model,VERIFIED,OpenAI,,2025-08-05,134.74
+terminal_bench_2,Claude Opus 4.1,37.9775280899,hub,best config per model,VERIFIED,Anthropic,opus,2025-08-05,144.23
+terminal_bench_2,gpt-oss-120b,18.689138576799998,hub,best config per model,VERIFIED,OpenAI,,2025-08-05,139.69
+terminal_bench_2,gpt-oss-20b,3.3707865169,hub,best config per model,VERIFIED,OpenAI,,2025-08-05,134.74
 terminal_bench_2,GPT-5,49.606741573,hub,best config per model,VERIFIED,OpenAI,,2025-08-07,150.0
 terminal_bench_2,GPT-5 mini,34.8314606742,hub,best config per model,VERIFIED,OpenAI,,2025-08-07,145.87
 terminal_bench_2,GPT-5 nano,21.79775280899999,hub,best config per model,VERIFIED,OpenAI,,2025-08-07,138.89
@@ -727,34 +857,70 @@ terminal_bench_2_1,Claude Opus 5,84.6,site,,VERIFIED,Anthropic,opus,2026-07-24,1
 terminal_bench_2_1,Claude Fable 5.1,85.0,site,,VERIFIED,Anthropic,fable,2026-09-01,166.26
 terminal_bench_2_1,Claude Opus 5.5,87.6,site,,VERIFIED,Anthropic,opus,2026-09-22,168.29
 terminal_bench_2_1,Claude Sonnet 5.5,83.1,site,,VERIFIED,Anthropic,sonnet,2026-09-28,165.94
-vals_index,Inkling,28.961,vals,best config,VERIFIED,Thinking Machines,,2026-07-15,147.92
-vals_index,Inkling-Small,27.588,vals,best config,VERIFIED,Thinking Machines,,2026-07-15,150.49
-vals_index,Kimi K3,52.955,vals,best config,VERIFIED,Moonshot,,2026-07-16,158.36
-vals_index,DeepSeek V4 Pro 0813,52.974,vals,best config,VERIFIED,DeepSeek,,2026-08-13,155.68
-vals_index,GLM-5.3,59.847,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-08-14,156.81
-vals_index,GLM-5.3-Flash,50.861,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
-vals_index,Gemini 3.8 Flash,55.951,vals,best config,VERIFIED,Google DeepMind,,2026-09-02,158.17
-vals_index,GPT-6 Astra,65.023,vals,best config,VERIFIED,OpenAI,,2026-09-03,169.43
-vals_index,Grok 4.7,58.615,vals,best config,VERIFIED,xAI,,2026-09-21,156.2
-vals_index,Claude Opus 5.5,70.143,vals,best config,VERIFIED,Anthropic,opus,2026-09-22,168.29
-vals_index,GPT-6 Luna,52.322,vals,best config,VERIFIED,OpenAI,,2026-09-22,156.86
-vals_index,Claude Sonnet 5.5,70.854,vals,best config,VERIFIED,Anthropic,sonnet,2026-09-28,165.94
-vals_index,GPT-6.1 Sol,63.944,vals,best config,VERIFIED,OpenAI,,2026-09-29,168.0
-vals_index,Beam 1.0,43.424,vals,best config,VERIFIED,Reflection,,2026-10-05,150.88
-vals_index,Claude Haiku 5.5,58.727,vals,best config,VERIFIED,Anthropic,haiku,2026-10-07,160.05
-vals_index,Muse Wonder,64.877,vals,best config,VERIFIED,Meta AI,,2026-10-12,161.66
-vals_index,Gemini 4 Argon,69.389,vals,best config,VERIFIED,Google DeepMind,,2026-10-13,166.5
-vals_index,Muse Spark Open,48.567,vals,best config,VERIFIED,Meta AI,,2026-10-15,155.25
-vals_index,DeepSeek V4.1 Flash 1017,61.257,vals,best config,VERIFIED,DeepSeek,,2026-10-17,158.75
-vals_index,Kimi K3.1 Pro,62.52,vals,best config,VERIFIED,Moonshot,,2026-10-23,161.08
-vals_index,GPT-6.1 Terra,60.536,vals,best config,VERIFIED,OpenAI,,2026-10-26,167.52
-vals_index,Tencent Hy4,59.353,vals,best config,VERIFIED,Tencent,,2026-11-04,160.29
-vals_index,Inkling 2 Small,56.081,vals,best config,VERIFIED,Thinking Machines,,2026-11-05,158.46
-vals_index,Claude Fable 5.2,71.309,vals,best config,VERIFIED,Anthropic,fable,2026-11-09,172.09
-vals_index,Muse Ember,60.475,vals,best config,VERIFIED,Meta AI,,2026-11-09,158.09
-vals_index,Gemini 4 Carbon,70.45,vals,best config,VERIFIED,Google DeepMind,,2026-11-10,169.61
-vals_index,Gemini 4 Hydrogen,68.492,vals,best config,VERIFIED,Google DeepMind,,2026-11-12,165.63
-vals_index,Qwen4-Max,63.197,vals,best config,VERIFIED,Alibaba,,2026-11-16,159.55
+vals_index,Inkling,28.124,vals,best config,VERIFIED,Thinking Machines,,2026-07-15,147.92
+vals_index,Inkling-Small,26.62,vals,best config,VERIFIED,Thinking Machines,,2026-07-15,150.49
+vals_index,Kimi K3,50.945,vals,best config,VERIFIED,Moonshot,,2026-07-16,158.36
+vals_index,DeepSeek V4 Pro 0813,50.81,vals,best config,VERIFIED,DeepSeek,,2026-08-13,155.68
+vals_index,GLM-5.3,58.4,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-08-14,156.81
+vals_index,GLM-5.3-Flash,49.478,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
+vals_index,Qwen3.8 Max (0902),57.47,vals,best config,VERIFIED,Alibaba,,2026-09-01,155.64
+vals_index,Gemini 3.8 Flash,53.539,vals,best config,VERIFIED,Google DeepMind,,2026-09-02,158.17
+vals_index,GPT-6 Astra,63.552,vals,best config,VERIFIED,OpenAI,,2026-09-03,169.43
+vals_index,Grok 4.7,56.528,vals,best config,VERIFIED,xAI,,2026-09-21,156.2
+vals_index,Claude Opus 5.5,68.703,vals,best config,VERIFIED,Anthropic,opus,2026-09-22,168.29
+vals_index,GPT-6 Luna,50.33,vals,best config,VERIFIED,OpenAI,,2026-09-22,156.86
+vals_index,Claude Sonnet 5.5,69.449,vals,best config,VERIFIED,Anthropic,sonnet,2026-09-28,165.94
+vals_index,GPT-6.1 Sol,62.257,vals,best config,VERIFIED,OpenAI,,2026-09-29,168.0
+vals_index,Beam 1.0,41.597,vals,best config,VERIFIED,Reflection,,2026-10-05,150.88
+vals_index,Claude Haiku 5.5,57.036,vals,best config,VERIFIED,Anthropic,haiku,2026-10-07,160.05
+vals_index,Muse Wonder,62.925,vals,best config,VERIFIED,Meta AI,,2026-10-12,161.66
+vals_index,Gemini 4 Argon,67.371,vals,best config,VERIFIED,Google DeepMind,,2026-10-13,166.5
+vals_index,Muse Spark Open,45.428,vals,best config,VERIFIED,Meta AI,,2026-10-15,155.25
+vals_index,DeepSeek V4.1 Flash 1017,59.661,vals,best config,VERIFIED,DeepSeek,,2026-10-17,158.75
+vals_index,Kimi K3.1 Pro,60.88,vals,best config,VERIFIED,Moonshot,,2026-10-23,161.08
+vals_index,GPT-6.1 Terra,59.502,vals,best config,VERIFIED,OpenAI,,2026-10-26,167.52
+vals_index,Tencent Hy4,57.874,vals,best config,VERIFIED,Tencent,,2026-11-04,160.29
+vals_index,Inkling 2 Small,54.285,vals,best config,VERIFIED,Thinking Machines,,2026-11-05,158.46
+vals_index,Claude Fable 5.2,70.059,vals,best config,VERIFIED,Anthropic,fable,2026-11-09,172.09
+vals_index,Muse Ember,58.066,vals,best config,VERIFIED,Meta AI,,2026-11-09,158.09
+vals_index,Gemini 4 Carbon,68.829,vals,best config,VERIFIED,Google DeepMind,,2026-11-10,169.61
+vals_index,Gemini 4 Hydrogen,67.074,vals,best config,VERIFIED,Google DeepMind,,2026-11-12,165.63
+vals_index,Qwen4-Max,61.658,vals,best config,VERIFIED,Alibaba,,2026-11-16,159.55
+vals_index,GPT-6.2 Astra,66.355,vals,best config,VERIFIED,OpenAI,,2026-11-17,171.04
+vals_index,GPT-6.2 Sol,65.067,vals,best config,VERIFIED,OpenAI,,2026-11-17,169.33
+vals_index,Gemini 4 Neon,69.23,vals,best config,VERIFIED,Google DeepMind,,2026-11-18,170.89
+vals_index,Inkling 2 Mini,44.028,vals,best config,VERIFIED,Thinking Machines,,2026-11-20,150.96
+vals_index,GLM-5.4,56.168,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-11-23,157.52
+vals_index,Muse Ember 1.1,61.728,vals,best config,VERIFIED,Meta AI,,2026-12-08,160.28
+vals_index_v23,Inkling,28.312,vals,best config,VERIFIED,Thinking Machines,,2026-07-15,147.92
+vals_index_v23,Inkling-Small,26.62,vals,best config,VERIFIED,Thinking Machines,,2026-07-15,150.49
+vals_index_v23,Kimi K3,51.148,vals,best config,VERIFIED,Moonshot,,2026-07-16,158.36
+vals_index_v23,GLM-5.3-Flash,49.572,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-08-20,153.42
+vals_index_v23,Claude Opus 5.5,68.597,vals,best config,VERIFIED,Anthropic,opus,2026-09-22,168.29
+vals_index_v23,Claude Sonnet 5.5,69.67,vals,best config,VERIFIED,Anthropic,sonnet,2026-09-28,165.94
+vals_index_v23,GPT-6.1 Sol,62.545,vals,best config,VERIFIED,OpenAI,,2026-09-29,168.0
+vals_index_v23,Beam 1.0,41.653,vals,best config,VERIFIED,Reflection,,2026-10-05,150.88
+vals_index_v23,Claude Haiku 5.5,57.182,vals,best config,VERIFIED,Anthropic,haiku,2026-10-07,160.05
+vals_index_v23,Muse Wonder,63.274,vals,best config,VERIFIED,Meta AI,,2026-10-12,161.66
+vals_index_v23,Muse Spark Open,45.579,vals,best config,VERIFIED,Meta AI,,2026-10-15,155.25
+vals_index_v23,DeepSeek V4.1 Flash 1017,59.702,vals,best config,VERIFIED,DeepSeek,,2026-10-17,158.75
+vals_index_v23,Kimi K3.1 Pro,61.149,vals,best config,VERIFIED,Moonshot,,2026-10-23,161.08
+vals_index_v23,GPT-6.1 Terra,59.837,vals,best config,VERIFIED,OpenAI,,2026-10-26,167.52
+vals_index_v23,Inkling 2 Small,54.393,vals,best config,VERIFIED,Thinking Machines,,2026-11-05,158.46
+vals_index_v23,Claude Fable 5.2,70.351,vals,best config,VERIFIED,Anthropic,fable,2026-11-09,172.09
+vals_index_v23,Muse Ember,58.407,vals,best config,VERIFIED,Meta AI,,2026-11-09,158.09
+vals_index_v23,Gemini 4 Carbon,69.273,vals,best config,VERIFIED,Google DeepMind,,2026-11-10,169.61
+vals_index_v23,Gemini 4 Hydrogen,67.295,vals,best config,VERIFIED,Google DeepMind,,2026-11-12,165.63
+vals_index_v23,GPT-6.2 Astra,66.909,vals,best config,VERIFIED,OpenAI,,2026-11-17,171.04
+vals_index_v23,GPT-6.2 Sol,65.004,vals,best config,VERIFIED,OpenAI,,2026-11-17,169.33
+vals_index_v23,Gemini 4 Neon,69.759,vals,best config,VERIFIED,Google DeepMind,,2026-11-18,170.89
+vals_index_v23,Inkling 2 Mini,44.104,vals,best config,VERIFIED,Thinking Machines,,2026-11-20,150.96
+vals_index_v23,GLM-5.4,56.091,vals,best config,VERIFIED,Z.ai (Zhipu AI),,2026-11-23,157.52
+vals_index_v23,Muse Ember 1.1,61.718,vals,best config,VERIFIED,Meta AI,,2026-12-08,160.28
+vals_index_v23,GPT-6.3 Astra,71.74,vals,best config,VERIFIED,OpenAI,,2026-12-11,174.66
+vals_index_v23,Gemini Helium,63.552,vals,best config,VERIFIED,Google DeepMind,,2026-12-18,166.72
+vals_index_v23,Claude Opus 5.6,70.032,vals,best config,VERIFIED,Anthropic,opus,2026-12-21,174.7
+vals_index_v23,Claude Sonnet 5.6,68.283,vals,best config,VERIFIED,Anthropic,sonnet,2026-12-21,168.94
 vending_bench_2,Gemini 2.5 Pro (Jun 2025),573.6420000000003,hub,best config per model,VERIFIED,Google DeepMind,,2025-06-05,144.76
 vending_bench_2,Gemini 2.5 Flash (Jun 2025),548.836,hub,best config per model,VERIFIED,Google DeepMind,,2025-06-17,141.48
 vending_bench_2,Qwen3-235B-A22B-Thinking (Jul 2025),-11.340000000000078,hub,best config per model,VERIFIED,Alibaba,,2025-07-25,143.58
@@ -818,6 +984,8 @@ vending_bench_2,Gemini 4 Argon,13718.158333333333,hub,best config per model,VERI
 vending_bench_2,GPT-6.1 Terra,9107.458333333334,hub,best config per model,VERIFIED,OpenAI,,2026-10-26,167.52
 vending_bench_2,Claude Fable 5.2,9628.0,site,,VERIFIED,Anthropic,fable,2026-11-09,172.09
 vending_bench_2,Gemini 4 Carbon,16484.20666666667,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-10,169.61
+vending_bench_2,Gemini 4 Hydrogen,14549.489999999998,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-12,165.63
+vending_bench_2,Gemini 4 Neon,16843.41,hub,best config per model,VERIFIED,Google DeepMind,,2026-11-18,170.89
 webdev_arena,Gemini 2.5 Pro (Jun 2025),1225.73,hub,best config per model,VERIFIED,Google DeepMind,,2025-06-05,144.76
 webdev_arena,Claude Opus 4.1,1388.97,hub,best config per model,VERIFIED,Anthropic,opus,2025-08-05,144.23
 webdev_arena,GPT-5,1419.52,hub,best config per model,VERIFIED,OpenAI,,2025-08-07,150.0

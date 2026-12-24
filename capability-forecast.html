@@ -10,7 +10,7 @@
 /* Page-specific styles. Same layout and palette as the release forecast (forecast/page_template.html):
    a 960px column of white cards on the site's cream ground, light and dark. Shared pieces (navbar,
    footer, the (i) and text-labelled disclosures, .chart-tip, .chart-caveat) come from styles.css.
-   Public-ECI numbers are read at load from capability/output/capability_forecast.json (cap-v2.4); the AECI view's
+   Public-ECI numbers are read at load from capability/output/capability_forecast.json (cap-v2.5); the AECI view's
    numbers are the AECI model's (aeci-v3.2), written into the page by scripts/build-site-data.py. */
 :root {
   --ground-a: #fdf6e3; --ground-b: #f5e6d3;
@@ -191,13 +191,13 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   <header class="cf-card">
     <h1 class="cf-title">Claude Capability <span class="info-tail">Forecast&nbsp;<button type="button" class="info-btn" aria-expanded="false" aria-controls="info-page" aria-label="About this page"><span aria-hidden="true">i</span></button></span></h1>
     <div class="info-panel" id="info-page" hidden="until-found">
-      <p><strong>What this is.</strong> One capability forecast with two views. <strong>Public ECI</strong> (the default) is cap-v2.4: a statistical extrapolation with stated priors of where the next model in each Claude family will land on Epoch's public Capabilities Index and on several benchmarks, and of Anthropic's best released model to the end of 2030; since v2.3 it also uses Anthropic's internal models, through a bridge from Anthropic's index (leave-one-out-checked in range, extrapolated above 179.4). A control switches them in (published) or out (a what-if). <strong>AECI</strong> is Anthropic's own index on the fit of its December 4, 2026 post, forecast by a separate model (aeci-v3.2, an update of the independently reviewed aeci-v3.1) whose numbers this page shows as published.</p>
+      <p><strong>What this is.</strong> One capability forecast with two views. <strong>Public ECI</strong> (the default) is cap-v2.5: a statistical extrapolation with stated priors of where the next model in each Claude family will land on Epoch's public Capabilities Index and on several benchmarks, and of Anthropic's best released model to the end of 2030; since v2.3 it also uses Anthropic's internal models, through a bridge from Anthropic's index (leave-one-out-checked in range, extrapolated above 179.4). A control switches them in (published) or out (a what-if). <strong>AECI</strong> is Anthropic's own index on the fit of its December 4, 2026 post, forecast by a separate model (aeci-v3.2, an update of the independently reviewed aeci-v3.1) whose numbers this page shows as published.</p>
       <p><strong>What it is not.</strong> It is not a roadmap and it uses no inside information. The near term (to <span data-f="validated"></span>) is covered by a backtest of the projection code on past data, with the limits stated on the chart. Everything after that date is a scenario projection: a weighted mix of five stated scenarios whose weights are judgement, labelled as such on the chart.</p>
       <p id="info-page-version"></p>
     </div>
     <p class="cf-sub">Estimated scores for Anthropic's next models, and where the frontier may be by 2030.</p>
     <div class="cf-asof" id="asof"></div>
-    <p class="v23-note" id="v23-note"><b>What changed in v2.4.</b> The method is the same; the inputs are new. Epoch has scored Opus 5.6 (174.7) and Sonnet 5.6 (168.9), so the next Opus and next Sonnet are now the models after those two. The earlier forecasts of them have been <a href="#open">scored</a>: all fell inside their 80% intervals, and both Sonnet forecasts were 4 to 5 points too high. The AECI input is now aeci-v3.2. Earlier predictions: <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-12-06_cap-v2.3.json">v2.3</a> &middot; <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-11-16_cap-v2.1.json">v2.2</a>.</p>
+    <p class="v23-note" id="v23-note"><b>What changed in v2.5.</b> The half of the forecast that uses Anthropic’s internal models now also knows the last model’s public score. That raises the next Opus, Sonnet and Fable estimates by about half a point and makes a step backwards less likely. Past forecasts do not show whether it is more accurate. The frontier predictions we <a href="#open">score</a> can no longer fall below today’s record, because the scoring rule does not allow it. Most benchmark scores were refreshed on December 24, 2026; LMArena’s are still from November. Earlier predictions: <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-12-23_cap-v2.4.json">v2.4</a> &middot; <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-12-06_cap-v2.3.json">v2.3</a> &middot; <a href="https://github.com/JacobBrooke95/Claude-Model-Guide/blob/main/capability/history/predictions_2026-11-16_cap-v2.1.json">v2.2</a>.</p>
     <p class="v23-note" id="view-dates" hidden></p>
   </header>
 
@@ -229,7 +229,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       <div class="cf-ctl" id="ctl-weight"><label for="sel-weight">Weighting</label><select id="sel-weight"></select></div>
       <div class="cf-ctl" id="ctl-others" hidden><div class="cf-seg" data-ctl="others"><button type="button" data-toggle aria-pressed="false">Other labs’ frontier</button></div></div>
     </div>
-    <p class="view-tag" id="chart-view-tag">Public ECI &middot; cap-v2.4</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
+    <p class="view-tag" id="chart-view-tag">Public ECI &middot; cap-v2.5</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
     <div class="cf-chart" id="main-chart" role="img" aria-label="Chart of Claude model capability index scores since 2024 with a forecast band to 2030"></div>
     <p class="chart-caveat" id="chart-caveat"></p>
     <div class="cf-legend" id="chart-legend"></div>
@@ -256,7 +256,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       <div class="cf-ctl int" id="ctl-int2"><span id="lab-int2">Internal models</span><div class="cf-seg" role="group" aria-labelledby="lab-int2" data-ctl="int">
         <button type="button" data-v="in" aria-pressed="true">In (published)</button><button type="button" data-v="out" aria-pressed="false">Out (what-if)</button></div></div></div>
     <div id="next-eci">
-      <p class="view-tag">Public ECI &middot; cap-v2.4</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
+      <p class="view-tag">Public ECI &middot; cap-v2.5</p><p class="whatif-badge" data-whatif hidden>What-if: internal models out &mdash; not graded</p>
       <div class="nm-grid" id="nm-grid"></div>
       <p class="note" id="next-eci-note"></p>
     </div>
@@ -326,7 +326,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     <p class="note" id="rmse-note"></p>
     <h3>Coverage: how often the truth fell inside the interval</h3>
     <div class="tbl"><table id="cov-table"></table></div>
-    <h3>cap-v2.4 against cap-v2.2 and the two-line rule</h3>
+    <h3>cap-v2.5 against cap-v2.2 and the two-line rule</h3>
     <div class="tbl"><table id="v23-rel-table"></table></div>
     <p class="note" id="v23-rel-note"></p>
     <div class="tbl"><table id="v23-fr-table"></table></div>
@@ -407,7 +407,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   </div>
 
   <div class="footer">
-    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Wed 12•23•26</p>
+    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Thu 12•24•26</p>
     <p>Index data from <a href="https://epoch.ai/benchmarks/eci" target="_blank" rel="noopener">Epoch AI</a> and <a href="https://www.anthropic.com/system-cards" target="_blank" rel="noopener">Anthropic system cards</a></p>
   </div>
 </div>
@@ -1093,7 +1093,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     const A_ = AF();
     let cav = S.aeci
       ? 'AECI view: ' + AV() + '’s forecast, as published, on the single fit in Anthropic’s December 4, 2026 post. Released models at public dates; internal models (double rings) at internal dates. Coral: the released frontier; grey, dashed: the internal frontier. Fans run to ' + (A_ ? fmtD(A_.until) : 'mid-2027') + ' and are cut at ' + (A_ ? A_.cap : 200) + '; end-2027 is a labelled scenario. ' + (CASE_A() ? 'Diamonds: each family’s next release if another checkpoint ships (case b), with its 80% interval; dashed rings: if the November internal model ships (case a).' : 'Diamonds: each family’s next release, with its 80% interval.') + ((A_ && A_.now.released.model) ? ' The newest released point and the fan’s start, ' + num(A_.now.released.value) + ', are ' + A_.now.released.model + '.' : '') + (A_ ? ' In backtests the internal fan ran low (about 1, 3 and 10 points at 3, 6 and 12 months).' : '')
-      : 'Public ECI is Epoch’s index, re-fitted on every update. The band is backtested to ' + (valid ? fmtM(valid) : 'the marked line') + '; beyond it, it is a scenario projection from stated priors.' +
+      : 'Public ECI is Epoch’s index, re-fitted on every update. The band is backtested to ' + (valid ? fmtM(valid) : 'the marked line') + '; beyond it, it is a scenario projection from stated priors. It shows where the frontier may sit on Epoch’s current scale, so it can dip below today’s record; the scored predictions further down cannot.' +
         (S.internal.length ? ' Dashed double rings: Anthropic’s internal models mapped to public ECI through the bridge, with 80% bars, at internal dates; they inform the next-model forecast but are not released and not in the frontier.' : '');
     if (S.V) cav = 'What-if, not the published forecast: Anthropic’s internal models left out, so each next model is the trend method alone. The dotted line and dashed diamonds are the published medians (internal models in); the signed numbers are the shift. Never graded. ' + cav;
     if (state.weighting !== 'central' && !S.V) cav += S.sens.length ? ' Squares: the ' + wName(state.weighting).toLowerCase() + ' weighting (median, 80%); the band stays on the central one.' : ' The alternative weightings are published for public ECI only.';
@@ -1400,15 +1400,15 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
     const op = D.open_predictions || [], nameOf = {}; (H.families || []).forEach(f => { nameOf[f.entity] = short(f.name); });
     op.forEach(o => { if (o.quantity === 'anthropic_frontier_eci') nameOf[o.id] = 'Anthropic frontier, ' + fmtS(o.target_date); });
     const qName = o => o.quantity === 'eci_public' ? 'Public ECI' : o.quantity === 'anthropic_frontier_eci' ? 'Public ECI, best released Anthropic model' : (titleOf[o.quantity] || pretty(o.quantity));
-    const opRow = o => { const d = Math.abs(o.median) >= 1000 ? 0 : 1; return [{ v: famDot(o.family) + esc(nameOf[o.id] || nameOf[o.entity] || FAM_NAME[o.entity] || o.entity), cls: 'l' }, { v: esc(qName(o)) + (o.conditional ? ' <span class="chip warn">conditional</span>' : '') + (o.unit ? '<br><small>' + esc(o.unit) + '</small>' : ''), cls: 'l' }, num(o.median, d), rng(o.lo80, o.hi80, d), { v: esc(o.resolution || '') + (o.conditional && typeof o.conditional === 'string' ? ' ' + esc(o.conditional) : ''), cls: 'l wrap' }, { v: esc(fmtS(o.expires)), cls: 'num' }]; };
+    const opRow = o => { const d = Math.abs(o.median) >= 1000 ? 0 : 1; return [{ v: famDot(o.family) + esc(nameOf[o.id] || nameOf[o.entity] || FAM_NAME[o.entity] || o.entity), cls: 'l' }, { v: esc(qName(o)) + (o.conditional ? ' <span class="chip warn">conditional</span>' : '') + (o.unit ? '<br><small>' + esc(o.unit) + '</small>' : ''), cls: 'l' }, num(o.median, d), rng(o.lo80, o.hi80, d), { v: (ok(o.p_record_stands) && o.p_record_stands >= 0.005 ? '<b>' + pct(o.p_record_stands) + ' chance that today’s record, ' + num(o.prior_record.eci) + ', still stands.</b> ' : '') + esc(o.resolution || '') + (o.conditional && typeof o.conditional === 'string' ? ' ' + esc(o.conditional) : ''), cls: 'l wrap' }, { v: esc(fmtS(o.expires)), cls: 'num' }]; };
     const head = ['Model', { h: 'Quantity', l: true }, 'Median', '80% interval', { h: 'How it resolves', l: true }, 'Expires'];
     const isIndex = o => o.quantity === 'eci_public' || o.quantity === 'anthropic_frontier_eci';
     table('open-table', head, op.filter(isIndex).map(opRow));
     table('openb-table', head, op.filter(o => !isIndex(o)).map(opRow));
     $('btn-openb').textContent = 'Benchmark predictions (' + op.filter(o => !isIndex(o)).length + ')';
     const issued = op.length ? op[0].issued : M.as_of;
-    setText('open-lede', op.length + ' predictions issued ' + fmtD(issued) + ' by ' + CV() + '. Its next Opus and next Sonnet are the models after Opus 5.6 and Sonnet 5.6. Each next-model prediction is scored when its model ships and Epoch publishes a number (the first release of its family after the issue date); each frontier prediction a month after its date, from the first public scores of every Claude release up to it.');
-    $('open-v22').innerHTML = 'Still on the record: cap-v2.3’s 10 predictions of December 6, 2026 (<a href="' + REPO + 'capability/history/predictions_2026-12-06_cap-v2.3.json">file</a>) and cap-v2.2’s 12 of November 16 (<a href="' + REPO + 'capability/history/predictions_2026-11-16_cap-v2.1.json">file</a>). The next Opus and next Sonnet public-ECI predictions in both are scored below; the rest stay open and are graded under the version that made them. cap-v2.2’s four AECI own-card predictions (next Opus 177.9, Sonnet 177.3, Haiku 179.4, Fable/Mythos 182.5) are superseded by aeci-v3.1 and will still be graded under their original rule (<a href="' + REPO + 'capability/history/supersessions.json">supersession record</a>). The AECI model’s own predictions are graded in <code>capability/aeci/</code>.';
+    setText('open-lede', op.length + ' predictions issued ' + fmtD(issued) + ' by ' + CV() + '. Its next Opus and next Sonnet are the models after Opus 5.6 and Sonnet 5.6. Each next-model prediction is scored when its model ships and Epoch publishes a number (the first release of its family after the issue date); each frontier prediction a month after its date, as the larger of today’s record and the first public scores of every later Claude release. So a frontier prediction cannot fall below the record; the chart’s range can.');
+    $('open-v22').innerHTML = 'Still on the record: cap-v2.4’s 8 predictions of December 23, 2026 (<a href="' + REPO + 'capability/history/predictions_2026-12-23_cap-v2.4.json">file</a>), cap-v2.3’s 10 predictions of December 6, 2026 (<a href="' + REPO + 'capability/history/predictions_2026-12-06_cap-v2.3.json">file</a>) and cap-v2.2’s 12 of November 16 (<a href="' + REPO + 'capability/history/predictions_2026-11-16_cap-v2.1.json">file</a>). The next Opus and next Sonnet public-ECI predictions of cap-v2.3 and cap-v2.2 are scored below; the rest stay open and are graded under the version that made them. cap-v2.2’s four AECI own-card predictions (next Opus 177.9, Sonnet 177.3, Haiku 179.4, Fable/Mythos 182.5) are superseded by aeci-v3.1 and will still be graded under their original rule (<a href="' + REPO + 'capability/history/supersessions.json">supersession record</a>). The AECI model’s own predictions are graded in <code>capability/aeci/</code>.';
 
     // method and limits
     const cav = (M.caveats || []).slice(), want = [/small sample/i, /AECI|re-estimated/i, /scenario projection|stated priors/i, /under-predict/i, /backtest evidence stops|beyond it/i, /no longer identifies|benchmark basket/i];

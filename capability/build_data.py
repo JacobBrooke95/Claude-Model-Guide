@@ -308,6 +308,11 @@ META = [
      "Artificial Analysis v5.0.1, strongest config per release"),
     ("vals_index", "Vals Index v2.2", "bounded", 0, 100, "% accuracy", "other", "vals",
      "Vals Index v2.2 overall, best config per model"),
+    # new versions are new benchmarks, never spliced onto the old series (cap-v2.5)
+    ("aa_index_v51", "AA Intelligence Index v5.1", "bounded", 0, 100, "index", "other", "aa",
+     "Artificial Analysis v5.1.1, strongest config per release"),
+    ("vals_index_v23", "Vals Index v2.3", "bounded", 0, 100, "% accuracy", "other", "vals",
+     "Vals Index v2.3 overall, best config per model"),
 ]
 HUB = {  # key -> (hub benchmark name, multiplier to native units)
     "rli": ("Remote Labor Index", 100.0), "arc_agi_2": ("ARC-AGI-2", 100.0),
@@ -380,11 +385,13 @@ def build_benchmarks(models):
     g = pd.read_csv(RAW / "aa_elo_gdpval_briefcase.csv")
     add_best("gdpval_aa", g[g.benchmark == "GDPval-AA"], "release", "elo", "aa", 1.0, "max over configs")
     aa = pd.read_csv(RAW / "aa_index.csv")
-    aa = aa[(aa.index_name == "AA Intelligence Index") & (aa.index_version == "v5.0.1")]
-    add_best("aa_index", aa, "release", "value", "aa", 1.0, "max over configs")
+    aa = aa[aa.index_name == "AA Intelligence Index"]
+    add_best("aa_index", aa[aa.index_version == "v5.0.1"], "release", "value", "aa", 1.0, "max over configs")
+    add_best("aa_index_v51", aa[aa.index_version == "v5.1.1"], "release", "value", "aa", 1.0, "max over configs")
     v = pd.read_csv(RAW / "vals_index.csv")
-    v = v[(v["index"] == "Vals Index") & (v.index_version.astype(str) == "2.2") & (v.task_key == "overall")]
-    add_best("vals_index", v, "model_key", "accuracy_pct", "vals", 1.0, "best config")
+    v = v[(v["index"] == "Vals Index") & (v.task_key == "overall")]
+    add_best("vals_index", v[v.index_version.astype(str) == "2.2"], "model_key", "accuracy_pct", "vals", 1.0, "best config")
+    add_best("vals_index_v23", v[v.index_version.astype(str) == "2.3"], "model_key", "accuracy_pct", "vals", 1.0, "best config")
     lm = pd.read_csv(RAW / "lmarena_text.csv", low_memory=False)
     lm = lm[(lm.category == "overall") & (lm.leaderboard_publish_date >= "2025-07-23")]
     lm = lm.sort_values("leaderboard_publish_date").groupby("model_name").tail(1)

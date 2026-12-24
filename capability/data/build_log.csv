@@ -11,22 +11,26 @@ models,Claude Mythos 5.1,added_from_repo,Claude release with no public ECI row
 models,Claude Mythos 5.2,added_from_repo,Claude release with no public ECI row
 models,Claude Instant,family_legacy,"in Epoch ECI, not in repo models.json"
 models,Internal Model (unreleased),internal_date_unmatched,no model row (unreleased internal model)
-bench:rli,hub,merged,9 models added; 0 distinct names unmatched to any model row (not in public ECI): e.g. []
-bench:arc_agi_2,hub,merged,"78 models added; 5 distinct names unmatched to any model row (not in public ECI): e.g. ['Gemini 3 Deep Think', 'Magistral Medium 1.1', 'Magistral Small 1.0', 'codex-mini-2025-05-16', 'tiny-recursion-model']"
-bench:vending_bench_2,hub,merged,"48 models added; 4 distinct names unmatched to any model row (not in public ECI): e.g. ['GPT-5.3 Codex', 'Grok 4.1 Fast', 'MiniMax-M2', 'Qwen3.5-27B']"
-bench:gpqa_diamond,hub,merged,"186 models added; 43 distinct names unmatched to any model row (not in public ECI): e.g. ['DBRX', 'DeepSeek LLM 67B', 'DeepSeek-R1-Distill-Llama-70B', 'DeepSeek-R1-Distill-Qwen-1.5B', 'DeepSeek-R1-Distill-Qwen-14B', 'DeepSeek-R1-Distill-Qwen-32B']"
-bench:frontiermath_t13,hub,merged,91 models added; 1 distinct names unmatched to any model row (not in public ECI): e.g. ['GPT-5.5 Instant']
+bench:rli,hub,merged,13 models added; 0 distinct names unmatched to any model row (not in public ECI): e.g. []
+bench:arc_agi_2,hub,merged,"85 models added; 5 distinct names unmatched to any model row (not in public ECI): e.g. ['Gemini 3 Deep Think', 'Magistral Medium 1.1', 'Magistral Small 1.0', 'codex-mini-2025-05-16', 'tiny-recursion-model']"
+bench:vending_bench_2,hub,merged,"50 models added; 4 distinct names unmatched to any model row (not in public ECI): e.g. ['GPT-5.3 Codex', 'Grok 4.1 Fast', 'MiniMax-M2', 'Qwen3.5-27B']"
+bench:gpqa_diamond,hub,merged,"207 models added; 45 distinct names unmatched to any model row (not in public ECI): e.g. ['DBRX', 'DeepSeek LLM 67B', 'DeepSeek-R1-Distill-Llama-70B', 'DeepSeek-R1-Distill-Qwen-1.5B', 'DeepSeek-R1-Distill-Qwen-14B', 'DeepSeek-R1-Distill-Qwen-32B']"
+bench:frontiermath_t13,hub,merged,112 models added; 1 distinct names unmatched to any model row (not in public ECI): e.g. ['GPT-5.5 Instant']
 bench:terminal_bench_2,hub,merged,"33 models added; 12 distinct names unmatched to any model row (not in public ECI): e.g. ['GLM-4.6', 'GPT-5-Codex', 'GPT-5.1-Codex', 'GPT-5.1-Codex-Max', 'GPT-5.1-Codex-mini', 'GPT-5.2 Codex']"
 bench:webdev_arena,hub,merged,"81 models added; 24 distinct names unmatched to any model row (not in public ECI): e.g. ['GLM-4.6', 'GPT-5.1-Codex', 'GPT-5.1-Codex-mini', 'GPT-5.2 Codex', 'GPT-5.3 Codex', 'Grok 4.1']"
-bench:gdpval_aa,aa,merged,"34 models added; 80 distinct names unmatched to any model row (not in public ECI): e.g. ['A.X-K2', 'Agnes 2.5 Pro Beta', 'Agnes 2.5 Pro Theta', 'Apodex 1.1', 'Celeris-1', 'Command A+']"
+bench:gdpval_aa,aa,merged,"84 models added; 117 distinct names unmatched to any model row (not in public ECI): e.g. ['A.X-K2', 'Agnes 2.5 Pro Beta', 'Agnes 2.5 Pro Theta', 'Apodex 1.1', 'Celeris-1', 'Command A+']"
 bench:aa_index,aa,merged,"36 models added; 25 distinct names unmatched to any model row (not in public ECI): e.g. ['Agnes 2.5 Pro Theta', 'Apodex 1.1', 'Command A+', 'Gemma 4 31B', 'Granite 4.2 3B', 'Granite 4.2 8B']"
-bench:vals_index,vals,merged,"28 models added; 10 distinct names unmatched to any model row (not in public ECI): e.g. ['alibaba/qwen3.8-max-internal', 'baseten/nemotron-3.5-super-vl-120b-a12b', 'inception/mercury-3', 'meta/muse-wonder-full', 'minimax/MiniMax-M3.1-flash', 'mistralai/mistral-large-4-oss']"
+bench:aa_index_v51,aa,merged,"27 models added; 16 distinct names unmatched to any model row (not in public ECI): e.g. ['Command A+', 'DeepSeek V4.1 Flash 1214', 'ERNIE 5.5 Flash Preview', 'Kimi K3.2 Flash', 'Ling 3.2 Flash', 'MiMo-V2.6-Pro']"
+bench:vals_index,vals,merged,"35 models added; 12 distinct names unmatched to any model row (not in public ECI): e.g. ['amazon/ergo-1.0', 'baseten/nemotron-3.5-super-vl-120b-a12b', 'inception/mercury-3', 'meta/muse-wonder-full', 'minimax/MiniMax-M3.1-flash', 'minimax/MiniMax-M4']"
+bench:vals_index_v23,vals,merged,"29 models added; 12 distinct names unmatched to any model row (not in public ECI): e.g. ['amazon/ergo-1.0', 'amazon/ergo-1.0-2026-12-11', 'baseten/nemotron-3.5-super-vl-120b-a12b', 'deepseek/deepseek-v4.1-flash-1214', 'inception/mercury-3', 'meta/muse-glimmer-1.5-30b']"
 bench:lmarena_text,lmarena,merged,"107 models added; 669 distinct names unmatched to any model row (not in public ECI): e.g. ['Alpaca 13B', 'Amazon Nova 2 Lite', 'Amazon Nova Lite 1.0', 'Amazon Nova Micro 1.0', 'Amazon Nova Pro 1.0', 'Athene 70B (0725)']"
 bench:metr_h50,gpt_5_1_codex_max,dropped,no model match
 bench:metr_h50,gpt_5_3_codex,dropped,no model match
 name_match,Claude 3.5 Sonnet (20240620),merged,-> 'Claude 3.5 Sonnet' (alias)
 name_match,Claude 3.5 Sonnet (20241022),merged,-> 'Claude 3.5 Sonnet (October 2024)' (alias)
+name_match,Claude 4 Sonnet,merged,-> 'Claude Sonnet 4' (org prefix stripped)
 name_match,Claude 4.5 Haiku,merged,-> 'Claude Haiku 4.5' (org prefix stripped)
+name_match,Claude 4.5 Sonnet,merged,-> 'Claude Sonnet 4.5' (org prefix stripped)
 name_match,Claude Fable 5 (High),merged,-> 'Claude Fable 5' (config suffix dropped)
 name_match,Claude Fable 5.1 (Max),merged,-> 'Claude Fable 5.1' (config suffix dropped)
 name_match,Claude Haiku 5.5 (High),merged,-> 'Claude Haiku 5.5' (config suffix dropped)
@@ -81,11 +85,14 @@ name_match,Muse Spark 1.2 (xHigh),merged,-> 'Muse Spark 1.2' (config suffix drop
 name_match,Muse Spark 1.3 (Max),merged,-> 'Muse Spark 1.3' (config suffix dropped)
 name_match,Muse Wonder (Max),merged,-> 'Muse Wonder' (config suffix dropped)
 name_match,Qwen3-235B-A22B (Non-Thinking),merged,-> 'Qwen3-235B-A22B' (config suffix dropped)
+name_match,alibaba/qwen3.8-max-0902,merged,-> 'Qwen3.8 Max (0902)' (org prefix stripped)
 name_match,alibaba/qwen4-max,merged,-> 'Qwen4-Max' (org prefix stripped)
 name_match,anthropic/claude-fable-5-2,merged,-> 'Claude Fable 5.2' (org prefix stripped)
 name_match,anthropic/claude-haiku-5-5,merged,-> 'Claude Haiku 5.5' (org prefix stripped)
 name_match,anthropic/claude-opus-5-5,merged,-> 'Claude Opus 5.5' (org prefix stripped)
+name_match,anthropic/claude-opus-5-6,merged,-> 'Claude Opus 5.6' (org prefix stripped)
 name_match,anthropic/claude-sonnet-5-5,merged,-> 'Claude Sonnet 5.5' (org prefix stripped)
+name_match,anthropic/claude-sonnet-5-6,merged,-> 'Claude Sonnet 5.6' (org prefix stripped)
 name_match,claude-3-5-haiku-20241022,merged,-> 'Claude 3.5 Haiku' (api date dropped)
 name_match,claude-3-5-sonnet-20240620,merged,-> 'Claude 3.5 Sonnet' (alias)
 name_match,claude-3-5-sonnet-20241022,merged,-> 'Claude 3.5 Sonnet (October 2024)' (alias)
@@ -107,10 +114,13 @@ name_match,google/gemini-3.8-flash,merged,-> 'Gemini 3.8 Flash' (org prefix stri
 name_match,google/gemini-4-argon,merged,-> 'Gemini 4 Argon' (org prefix stripped)
 name_match,google/gemini-4-carbon,merged,-> 'Gemini 4 Carbon' (org prefix stripped)
 name_match,google/gemini-4-hydrogen,merged,-> 'Gemini 4 Hydrogen' (org prefix stripped)
+name_match,google/gemini-4-neon,merged,-> 'Gemini 4 Neon' (org prefix stripped)
+name_match,google/gemini-helium,merged,-> 'Gemini Helium' (org prefix stripped)
 name_match,grok/grok-4.7,merged,-> 'Grok 4.7' (org prefix stripped)
 name_match,kimi/kimi-k3,merged,-> 'Kimi K3' (org prefix stripped)
 name_match,kimi/kimi-k3.1-pro,merged,-> 'Kimi K3.1 Pro' (org prefix stripped)
 name_match,meta/muse-ember,merged,-> 'Muse Ember' (org prefix stripped)
+name_match,meta/muse-ember-1-1,merged,-> 'Muse Ember 1.1' (org prefix stripped)
 name_match,meta/muse-spark-open,merged,-> 'Muse Spark Open' (org prefix stripped)
 name_match,meta/muse-wonder,merged,-> 'Muse Wonder' (org prefix stripped)
 name_match,muse-spark-1.2 (xHigh),merged,-> 'Muse Spark 1.2' (config suffix dropped)
@@ -119,9 +129,14 @@ name_match,openai/gpt-6-astra,merged,-> 'GPT-6 Astra' (org prefix stripped)
 name_match,openai/gpt-6-luna,merged,-> 'GPT-6 Luna' (org prefix stripped)
 name_match,openai/gpt-6.1-sol,merged,-> 'GPT-6.1 Sol' (org prefix stripped)
 name_match,openai/gpt-6.1-terra,merged,-> 'GPT-6.1 Terra' (org prefix stripped)
+name_match,openai/gpt-6.2-astra,merged,-> 'GPT-6.2 Astra' (org prefix stripped)
+name_match,openai/gpt-6.2-sol,merged,-> 'GPT-6.2 Sol' (org prefix stripped)
+name_match,openai/gpt-6.3-astra,merged,-> 'GPT-6.3 Astra' (org prefix stripped)
 name_match,reflection/Beam-1.0,merged,-> 'Beam 1.0' (org prefix stripped)
 name_match,thinkingmachines/inkling,merged,-> 'Inkling' (org prefix stripped)
+name_match,thinkingmachines/inkling-2-mini,merged,-> 'Inkling 2 Mini' (org prefix stripped)
 name_match,thinkingmachines/inkling-2-small,merged,-> 'Inkling 2 Small' (org prefix stripped)
 name_match,thinkingmachines/inkling-small,merged,-> 'Inkling-Small' (org prefix stripped)
 name_match,zai/glm-5.3,merged,-> 'GLM-5.3' (org prefix stripped)
 name_match,zai/glm-5.3-flash,merged,-> 'GLM-5.3-Flash' (org prefix stripped)
+name_match,zai/glm-5.4,merged,-> 'GLM-5.4' (org prefix stripped)

@@ -16,7 +16,7 @@ def input_hash() -> str:
         REPO / "data" / "models.json", REPO / "data" / "benchmarks.json", REPO / "forecast" / "output" / "forecast.json"]
     files += [ROOT / "data" / "irt_vintages.csv.gz"]       # committed vintage IRT refits (rebuilt by run.py --full)
     files += sorted((ROOT / "capmodel").glob("*.py")) + [ROOT / "build_data.py", ROOT / "run.py"]
-    # cap-v2.4 reads aeci-v3.2 as an input: its output, its backtest folds and the two tables the bridge is fitted on
+    # cap-v2.5 reads aeci-v3.2 as an input: its output, its backtest folds and the two tables the bridge is fitted on
     files += [ROOT / "aeci" / "output" / "aeci_forecast.json", ROOT / "aeci" / "output" / "backtest_next_release.csv",
               ROOT / "aeci" / "data" / "models.csv", ROOT / "aeci" / "data" / "public_eci.csv"]
     h = hashlib.sha256()
@@ -125,10 +125,12 @@ def build_json(R, plots):
             as_of=AS_OF, model_version=MODEL_VERSION, seed=SEED, input_hash=input_hash(), runtime_seconds=R["_runtime_seconds"],
             generated_by="python3 capability/run.py",
             prediction_version=PREDICTION_VERSION,
-            supersedes=dict(version="cap-v2.3", status="superseded by cap-v2.4 (same method, new inputs); its predictions stay graded",
-                            archive="capability/history/capability_forecast_v2.3_superseded.json",
+            supersedes=dict(version="cap-v2.4", status="superseded by cap-v2.5 (METHODS section 17); its predictions stay graded",
+                            archive="capability/history/capability_forecast_v2.4_superseded.json",
                             record="capability/history/supersessions.json"),
-            earlier_versions=[dict(version="cap-v2.3", status="superseded (same method, new inputs; predictions still graded)",
+            earlier_versions=[dict(version="cap-v2.4", status="superseded (METHODS section 17; predictions still graded)",
+                                   archive="capability/history/capability_forecast_v2.4_superseded.json"),
+                              dict(version="cap-v2.3", status="superseded (same method, new inputs; predictions still graded)",
                                    archive="capability/history/capability_forecast_v2.3_superseded.json",
                                    review="capability/research/06-independent-review-v2.3.md"),
                               dict(version="cap-v2.2", status="superseded (AECI layer replaced by aeci-v3.1; predictions still graded)",
@@ -143,7 +145,7 @@ def build_json(R, plots):
             scales=dict(
                 eci_public="Epoch Capabilities Index, public, Bayesian fit as downloaded on 2026-12-23 (Claude 3.5 Sonnet = 130, GPT-5 = 150). Modelling scale.",
                 aeci_post="AECI on the single fit in Anthropic's 4 December 2026 post. The AECI view: aeci-v3.2's numbers, read as an input; "
-                          "cap-v2.4 forecasts none of its own.",
+                          "cap-v2.5 forecasts none of its own.",
                 bridge="AECI_post -> public ECI: a straight line fitted on 13 released models (section 16); used to carry aeci-v3.2's "
                        "next-release distributions, and with them the internal models, onto public ECI."),
             interval_convention="median with central 50%, 80% and 95% intervals (lo50/hi50, lo80/hi80, lo95/hi95); null where undefined",
@@ -164,7 +166,7 @@ def build_json(R, plots):
             ],
             plots=plots),
         headline=R["headline"], history=history(R), scale=R["scale"], trend=R["trend"], families=R["families"], aeci=R["aeci"],
-        links=R["links"], next_models=R["next_models"], projection=R["projection"], v23=R["v23"],
+        links=R["links"], next_models=R["next_models"], projection=R["projection"], v23=R["v23"], v25=R["v25"],
         backtest=dict(machine=R["machine_backtest"], release=R["release_backtest"], irt_refit_check=R["irt_refit_check"],
                       benchmarks=dict(design=R["links"]["backtest_design"], by_benchmark={r["benchmark"]: r["backtest"] for r in R["links"]["table"]},
                                       calibration_pooled=R["links"]["calibration_pooled"]),
@@ -205,6 +207,57 @@ def _iv(s, nd=1, lv="80"):
     return f"{s['median']:.{nd}f} ({s['lo' + lv]:.{nd}f} to {s['hi' + lv]:.{nd}f})"
 
 
+def section_17(J, A):
+    from .prereg_v25 import PREREGISTRATION
+    v, sl = J["v25"], J["v23"]["selection"]
+    c1, fr = v["change_1"], v["issued_frontier"]
+    lab = {"A": "A: trend (unchanged)", "B_old": "B, cap-v2.4", "B": "B, cap-v2.5", "P_old": "P, cap-v2.4", "P": "P, cap-v2.5 (published)"}
+    A("## 17. cap-v2.5's changes\n\n### 17.1 Pre-registration\n\n" + PREREGISTRATION + "\n")
+    rg = c1["regressions"]
+    A("### 17.2 Change 1: the backtest\n\n" + _tab([dict(m=lab[k], **c1["summary"][k]) for k in lab],
+        ["m", "n", "bias", "mae", "rmse", "crps", "cov50", "cov80", "cov95"],
+        ["Method", "n", "Bias", "MAE", "RMSE", "CRPS", "Cov 50%", "Cov 80%", "Cov 95%"]) + "\n\n" +
+      _tab(c1["paired"], ["a", "b", "n_folds", "n_targets", "diff", "lo90", "hi90", "a_better_in"],
+           ["New", "Old", "Folds", "Targets", "Mean CRPS difference", "90% low", "90% high", "Folds new better"]) +
+      f"\n\n**Result: {c1['verdict']}.** {c1['rule']} The change therefore rests on the two halves of the pool making the same assumption, "
+      "not on proven skill. The folds are few and overlap in time, and share the hindsight limits of section 16.3.\n\n"
+      f"Releases below their predecessor in the {rg['n_folds']} folds that have one: {rg['observed']} observed; expected {rg['expected']['P_old']} under "
+      f"cap-v2.4's pool and {rg['expected']['P']} under cap-v2.5's (A {rg['expected']['A']}, B {rg['expected']['B_old']} -> {rg['expected']['B']}). "
+      "That no release has ever scored lower is the same fact the condition assumes, so this is not independent support.\n\n"
+      "Diagnostic, not used: correlation of successive within-family bridge residuals, " +
+      "; ".join(f"{k} {r['correlation']} (n = {r['n_pairs']} pairs)" for k, r in c1["residual_carry_over"].items()) + ".\n\n" +
+      _tab([dict(t=f["target"], l=f["lead_months"], y=f["y"], q=f["prev_eci"], k=f["share_keeping_order"], o=f["P_old"]["err"], n=f["P"]["err"],
+                 co=f["P_old"]["crps"], cn=f["P"]["crps"], po=f["p_below_predecessor"]["P_old"], pn=f["p_below_predecessor"]["P"]) for f in sl["folds"]],
+           ["t", "l", "y", "q", "k", "o", "n", "co", "cn", "po", "pn"],
+           ["Target", "Lead (mo)", "Actual", "Predecessor", "Share of B draws kept", "Error, v2.4", "Error, v2.5", "CRPS, v2.4", "CRPS, v2.5",
+            "P(below), v2.4", "P(below), v2.5"]) + "\n\nChance that the next model scores below its predecessor, live:\n\n" +
+      _tab([dict(e=r["entity"], **r["p_regression"], a=J["next_models"]["entities"][r["entity"]]["eci_components"]["p_regression"]["trend_A"],
+                 b0=J["next_models"]["entities"][r["entity"]]["eci_components"]["p_regression"]["bridged_B_unconditioned"],
+                 b=J["next_models"]["entities"][r["entity"]]["eci_components"]["p_regression"]["bridged_B"]) for r in v["change_table"]["next_models"]],
+           ["e", "v24", "new_inputs", "v25", "a", "b0", "b"],
+           ["Family", "cap-v2.4", "New inputs only", "cap-v2.5", "Trend half", "Bridged half, before", "Bridged half, after"],
+           {k: (lambda x: f"{x:.1%}") for k in ("v24", "new_inputs", "v25", "a", "b0", "b")}) + "\n")
+    A("### 17.3 Change 2: the scenario check\n\n" +
+      _tab([dict(s=k, p=r["phase_in_years"], w=" to ".join(r["window"]), g=r["gain_median"], b=r["pre_break_median"], sh=r["share_below_pre_break"])
+            for k, r in v["phase_in_check"].items()], ["s", "p", "w", "g", "b", "sh"],
+           ["Scenario", "Phase-in (years)", "Window", "Median gain", "Pre-break pace", "Share of paths below it"], {"sh": lambda x: f"{x:.1%}"}) +
+      "\n\nThe test asks for more than 70% of slowdown paths. Reversion is reported, not tested. The scenarios themselves did not change.\n")
+    A("### 17.4 Change 4: what the frontier predictions predict\n\n" + fr["note"] + "\n\n" +
+      _tab([dict(d=r["date"], p=r["p_record_stands"], i=_iv(r["eci"], 2), i95=f"{r['eci']['lo95']} to {r['eci']['hi95']}", q=_iv(r["path"], 2)) for r in fr["rows"]],
+           ["d", "p", "i", "i95", "q"], ["Date", "Chance the record stands", "Issued prediction (80%)", "95%", "Path on today's scale (80%)"],
+           {"p": lambda x: f"{x:.1%}"}) +
+      "\n\n**Next-model predictions, checked.** Their rule is the first public ECI Epoch publishes for the model, with no frozen record in it, so "
+      "they have no such mismatch. Epoch's refits do shift the scale a little before the model is scored (the 256 models in both of the last two "
+      "downloads moved by -0.35 on average, sd 0.78); the forecast has no separate term for that.\n")
+    ct = v["change_table"]
+    A("### 17.5 What moved, cap-v2.4 -> cap-v2.5\n\n" + ct["note"] + "\n\n" +
+      _tab([dict(q="Next " + r["entity"], a=_iv(r["v24"]), b=_iv(r["new_inputs"]), c=_iv(r["v25"]), d="same") for r in ct["next_models"]] +
+           [dict(q="Anthropic frontier, " + r["date"], a=_iv(r["v24"]), b=_iv(r["new_inputs"]), c=_iv(r["v25_path"]),
+                 d=_iv(r["v25_issued"]) if r["v25_issued"] else "none issued") for r in ct["frontier"]],
+           ["q", "a", "b", "c", "d"], ["Quantity", "cap-v2.4", "New inputs and date", "+ change 1 = cap-v2.5", "Issued (change 4)"]) + "\n\n" +
+      "\n".join(f"- {c}" for c in J["headline"]["changes_since_previous"]) + "\n")
+
+
 def write_methods(J):
     md = []
     A = md.append
@@ -213,9 +266,12 @@ def write_methods(J):
     lp = tr["level_process"]
     A(f"# Capability model: methods\n\nModel version `{MODEL_VERSION}`, as of {AS_OF}. Every number here is written by "
       "`python3 capability/run.py` from `capability/output/capability_forecast.json`; do not edit by hand.\n\n"
-      "**cap-v2.4 (2026-12-23)** is cap-v2.3's method, unchanged, on new inputs: Epoch's index refitted with 36 more models (Opus 5.6 and "
-      "Sonnet 5.6 among them), today's release forecast and aeci-v3.2. Section 16.8 lists what moved; cap-v2.3's output is archived at "
-      "`history/capability_forecast_v2.3_superseded.json`.\n\n"
+      "**cap-v2.5 (2026-12-24)** makes four changes to cap-v2.4: the bridged half of the next-model forecast learns the predecessor's public "
+      "ECI; the slowdown scenario is checked after its phase-in, not over calendar 2027; the hub, Artificial Analysis and Vals scores are "
+      "refreshed; and the frozen frontier predictions follow their own grading rule. Section 17 has the pre-registration, the backtest and what "
+      "moved; cap-v2.4's output is archived at `history/capability_forecast_v2.4_superseded.json`.\n\n"
+      "**cap-v2.4 (2026-12-23)** was cap-v2.3's method, unchanged, on new inputs: Epoch's index refitted with 36 more models (Opus 5.6 and "
+      "Sonnet 5.6 among them), that day's release forecast and aeci-v3.2.\n\n"
       "**cap-v2.3 (2026-12-06)** replaced cap-v2.2's AECI layer with aeci-v3.1 (`capability/aeci/`, read as an input) and brought "
       "Anthropic's internal-model evidence into the public-ECI forecast through a bridge (leave-one-out-checked in range, extrapolated above 179.4). What changed and why is in section 16; "
       "cap-v2.2's output is archived at `history/capability_forecast_v2.2_superseded.json` and its predictions are still graded.\n\n"
@@ -369,10 +425,10 @@ def write_methods(J):
     A("## 10. Projection to 2030\n\n" + P["validation_statement"] + "\n\n### Scenarios\n\n" +
       _tab([dict(s=r["scenario"], d=r["definition"], p27=f"{r['pace_anthropic_2027']['median']} ({r['pace_anthropic_2027']['lo80']} to {r['pace_anthropic_2027']['hi80']})",
                  u27=r["pace_anthropic_2027_without_correction_median"], p28=r["pace_anthropic_2028"]["median"], p30=r["pace_anthropic_2030"]["median"],
-                 b27=r["share_below_pre_break_2027"], e30=r["end_2030_anthropic_frontier_median"]) for r in P["scenarios"]],
+                 b27=(f"{r['after_phase_in']['share_below_pre_break']:.0%} ({r['after_phase_in']['window'][0]} to {r['after_phase_in']['window'][1]})" if "after_phase_in" in r else "-"), e30=r["end_2030_anthropic_frontier_median"]) for r in P["scenarios"]],
            ["s", "d", "p27", "u27", "p28", "p30", "b27", "e30"],
            ["Scenario", "Definition", "Record-line gain in 2027, correction included (80%)", "Same, without correction", "2028", "2030",
-            "Share of paths below pre-break pace, 2027", "Frontier, end-2030 (median)"]) +
+            "Share of paths below pre-break pace in the year after the phase-in (cap-v2.5)", "Frontier, end-2030 (median)"]) +
       f"\n\nMixture: {P['mixture_pace_2027']['realised_gain_2027_median']} ECI gained in 2027 ({P['mixture_pace_2027']['without_correction_median']} without "
       f"the correction); pre-break pace {P['mixture_pace_2027']['pre_break_slope_median']}, recent pace {P['mixture_pace_2027']['recent_slope_median']}." +
       "\n\n### Weights\n\n" + P["weights_are"] + "\n\n" +
@@ -445,8 +501,8 @@ def write_methods(J):
       "`history/capability_forecast_v2.2_superseded.json` and its method text in this file's git history (cap-v2.2, section 15).\n")
     from .prereg_v23 import PREREGISTRATION
     sl = v3["selection"]
-    nm_ = {"A": "A: trend (cap-v2.2's method)", "B": "B: aeci-v3.2 through the bridge", "P": "P: equal pool of A and B", "two_line": "Two-line rule"}
-    A("## 16. The internal-model layer (cap-v2.3, unchanged in cap-v2.4)\n\n" + v3["what"] + "\n\n### 16.1 Pre-registration\n\n" + PREREGISTRATION + "\n")
+    nm_ = {"A": "A: trend (cap-v2.2's method)", "B": "B: aeci-v3.2 through the bridge, conditioned on the predecessor (section 17)", "P": "P: equal pool of A and B", "two_line": "Two-line rule"}
+    A("## 16. The internal-model layer (cap-v2.3; B is conditioned since cap-v2.5, section 17)\n\n" + v3["what"] + "\n\n### 16.1 Pre-registration\n\n" + PREREGISTRATION + "\n")
     A("### 16.2 The bridge\n\n" + v3["bridge_note"] + "\n\n"
       f"Fit: public ECI = {bd['a']} + {bd['b']} x AECI_post (se of b {bd['se_b']}); n = {bd['n']}; in-sample RMSE {bd['rmse_in_sample']}, residual sd "
       f"{bd['residual_sd']}, leave-one-out RMSE {bd['loo_rmse']} (largest leave-one-out miss {bd['loo_max_abs']}); largest residual "
@@ -481,21 +537,21 @@ def write_methods(J):
       ". " + sl["internal_evidence_folds"]["note"] + "\n")
     rt = v3["release_backtest"]
     A("### 16.4 Next release, every cap-v2.2 fold, at 0/1/3/6/12 months\n\n"
-      "Release date given. cap-v2.4 differs from cap-v2.2 only on folds where a bridged aeci-v3.2 distribution exists (the shared folds above); "
+      "Release date given. cap-v2.5 differs from cap-v2.2 only on folds where a bridged aeci-v3.2 distribution exists (the shared folds above); "
       "everywhere else it is the same forecast, and the count of folds where they differ is shown.\n\n" +
       _tab([dict(l=r["lead_months"], n=(r["cap_v2_2"] or {}).get("n"), r2=(r["cap_v2_2"] or {}).get("rmse"), b2=(r["cap_v2_2"] or {}).get("bias"),
                  c2=(r["cap_v2_2"] or {}).get("crps"), r3=(r["cap_v2_3"] or {}).get("rmse"), b3=(r["cap_v2_3"] or {}).get("bias"),
                  c3=(r["cap_v2_3"] or {}).get("crps"), dd=(r["cap_v2_3"] or {}).get("n_folds_differing_from_v2_2"),
                  rt=(r["two_line"] or {}).get("rmse"), bt_=(r["two_line"] or {}).get("bias")) for r in rt],
            ["l", "n", "r2", "b2", "c2", "r3", "b3", "c3", "dd", "rt", "bt_"],
-           ["Lead (mo)", "Folds", "RMSE cap-v2.2", "Bias cap-v2.2", "CRPS cap-v2.2", "RMSE cap-v2.4", "Bias cap-v2.4", "CRPS cap-v2.4",
+           ["Lead (mo)", "Folds", "RMSE cap-v2.2", "Bias cap-v2.2", "CRPS cap-v2.2", "RMSE cap-v2.5", "Bias cap-v2.5", "CRPS cap-v2.5",
             "Folds where they differ", "RMSE two-line", "Bias two-line"]) + "\n")
     fb = v3["frontier_backtest"]
     A("### 16.5 Frontier, at 0/3/6/12 months\n\n" + fb["design"] + " " + fb["zero_months"] + " " + fb["cap_v2_3_note"] + " " + fb["coverage_note"] + "\n\n" +
       _tab([dict(h=r["horizon_months"], n=r["n"], k=r["n_distinct_outcomes"], b2=r["cap_v2_2"]["bias"], r2=r["cap_v2_2"]["rmse"], c2=r["cap_v2_2"]["crps"],
                  v2=r["cap_v2_2"]["cov80"], bt_=r["two_line"]["bias"], rt=r["two_line"]["rmse"]) for r in fb["table"]],
            ["h", "n", "k", "b2", "r2", "c2", "v2", "bt_", "rt"],
-           ["Horizon (mo)", "Folds", "Distinct outcomes", "Bias cap-v2.2 = cap-v2.4", "RMSE", "CRPS", "Cov 80%", "Bias two-line", "RMSE two-line"]) + "\n")
+           ["Horizon (mo)", "Folds", "Distinct outcomes", "Bias cap-v2.2 = cap-v2.5", "RMSE", "CRPS", "Cov 80%", "Bias two-line", "RMSE two-line"]) + "\n")
     vo = v3["internal_models_out"]
     A("### 16.6a The 'Internal models: in / out' control\n\n" + vo["description"] + " The page's control switches every public-ECI "
       "number it shows (next-model cards, chart, frontier bands) between the two; 'out' is labelled a what-if and is never graded. "
@@ -507,18 +563,18 @@ def write_methods(J):
             for r in sv["rows"]], ["v", "o", "s", "f", "f26", "f27a", "f27"],
            ["Variant", "Next Opus", "Next Sonnet", "Next Fable/Mythos", "Frontier 2026-12-31", "2027-06-30", "2027-12-31"]) + "\n")
     rc = v3["reconciliation"]
-    A("### 16.7 How cap-v2.4 and aeci-v3.2 reconcile\n\n" + rc["how"] + "\n\n" +
+    A("### 16.7 How cap-v2.5 and aeci-v3.2 reconcile\n\n" + rc["how"] + "\n\n" +
       _tab([dict(e=r["entity"], am=_iv(r["aeci_mixture"]), ca=f"{r['aeci_case_a']} -> {r['case_a_bridged']['median']:.1f}", b=_iv(r["bridged_B"]),
                  a=_iv(r["trend_A"]), p=_iv(r["published"]), back=r["published_median_on_aeci_scale"], ok="yes" if r["consistent"] else "no")
             for r in rc["next_release"]], ["e", "am", "ca", "b", "a", "p", "back", "ok"],
            ["Family", "aeci-v3.2 graded mixture, AECI (80%)", "Case (a) -> public ECI", "Bridged, public ECI (80%)", "Trend A (80%)",
-            "cap-v2.4 published (80%)", "cap-v2.4 median on the AECI scale", "Consistent"]) + "\n\n" +
+            "cap-v2.5 published (80%)", "cap-v2.5 median on the AECI scale", "Consistent"]) + "\n\n" +
       "\n".join(f"- {r['entity']}: {r['reading']}" for r in rc["next_release"]) + "\n\nReleased frontier:\n\n" +
       _tab([dict(d=r["date"], a=_iv(r["aeci_released_frontier"]), b=_iv(r["bridged"]), c=_iv(r["cap_v2_3_anthropic_frontier"]),
                  x=r["difference_of_medians"], ok="yes" if r["bridged_median_inside_cap_80"] else "no") for r in rc["released_frontier"]],
            ["d", "a", "b", "c", "x", "ok"], ["Date", "aeci-v3.2 released frontier, AECI (80%)", "Bridged to public ECI (80%)",
-                                             "cap-v2.4 Anthropic frontier (80%)", "cap-v2.4 minus bridged (medians)", "Bridged median inside cap-v2.4 80%"]) +
-      f"\n\nEnd-2027 (aeci-v3.2 scenario): bridged {_iv(rc['end_2027_scenario']['bridged'])} against cap-v2.4 "
+                                             "cap-v2.5 Anthropic frontier (80%)", "cap-v2.5 minus bridged (medians)", "Bridged median inside cap-v2.5 80%"]) +
+      f"\n\nEnd-2027 (aeci-v3.2 scenario): bridged {_iv(rc['end_2027_scenario']['bridged'])} against cap-v2.5 "
       f"{_iv(rc['end_2027_scenario']['cap_v2_3'])}. " + rc["end_2027_scenario"]["note"] +
       f"\n\nToday: the best known Anthropic model ({rc['internal_frontier_now']['model']}, AECI {rc['internal_frontier_now']['aeci']}) bridges to "
       f"public ECI {rc['internal_frontier_now']['bridged']['eci_mean']} (80% {rc['internal_frontier_now']['bridged']['lo80']} to "
@@ -529,16 +585,18 @@ def write_methods(J):
       "forecast; the AECI view is aeci-v3.2's, and the public-ECI view uses the internal models through the bridge, so the two views are "
       "consistent by construction to the extent the table above shows. cap-v2.2's own-card predictions are superseded, not edited: they "
       "stay frozen and are graded under their original rules, recorded as cap-v2.2 with `superseded_by` aeci-v3.1 in the scorecard.\n")
-    A("### 16.8 What moved, cap-v2.3 -> cap-v2.4\n\n" + "\n".join(f"- {c}" for c in J["headline"]["changes_since_previous"]) + "\n\n"
+    A("### 16.8 What moved\n\nSee section 17.5 for cap-v2.4 -> cap-v2.5. The move from cap-v2.3 to cap-v2.4 is in `CHANGELOG.md`.\n\n"
       "### 16.9 Grading\n\n"
-      "- cap-v2.4's frozen predictions: `history/predictions_2026-12-23_cap-v2.4.json` (public ECI of the next model in each family, the "
+      "- cap-v2.5's frozen predictions: `history/predictions_2026-12-24_cap-v2.5.json` (public ECI of the next model in each family, the "
       "graded benchmark, and Anthropic's released frontier on public ECI at 2026-12-31 and 2027-12-31), each with its resolution rule and "
       "expiry. `run.py` never overwrites a frozen snapshot.\n"
       "- Graded on 2026-12-23: the next Opus and next Sonnet public-ECI predictions of cap-v2.2 and cap-v2.3, against Opus 5.6 (174.70) and "
       "Sonnet 5.6 (168.94). All four values fell inside the 80% intervals; both Sonnet medians were 4 to 5 points too high (`scorecard.csv`). "
       "These are two outcomes, not four.\n"
+      "- cap-v2.4's predictions (`history/predictions_2026-12-23_cap-v2.4.json`) stay open and are graded as cap-v2.4.\n"
       "- cap-v2.3's other predictions (`history/predictions_2026-12-06_cap-v2.3.json`) stay open and are graded as cap-v2.3.\n"
       "- cap-v2.2's other predictions (`history/predictions_2026-11-16_cap-v2.1.json`) stay open and are graded under their own rules, recorded "
       "as `graded_as` cap-v2.2; the four own-card AECI rows also carry `superseded_by` aeci-v3.1 (`history/supersessions.json`).\n"
       "- The AECI model's predictions (aeci-v3.1 and aeci-v3.2) are graded by `capability/aeci/grade.py`, not here.\n")
+    section_17(J, A)
     (ROOT / "METHODS.md").write_text("\n".join(md))

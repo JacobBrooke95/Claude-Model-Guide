@@ -246,7 +246,9 @@ def release_folds(d, B, mfolds, abilities_by_date=None, with_bench=True, variant
         preds = {"model": model}
         if keep is not None:
             keep[(tgt.model_id, round(float(lead), 4))] = dict(samples=np.asarray(model, float).copy(), y=float(tgt.eci) if ab is None else None,
-                                                              t0=float(t0), t=float(tgt.t), family=tgt.family, first_of_family=prev is None)
+                                                              t0=float(t0), t=float(tgt.t), family=tgt.family, first_of_family=prev is None,
+                                                              prev_model_id=None if prev is None else hf.model_id.iloc[-1],
+                                                              prev_eci=None if prev is None else prev[1], meas_sd=lp.meas_sd)
         if Ts is not None:
             preds["model_date_unknown"] = predict(Ts)[0]
         if variants:

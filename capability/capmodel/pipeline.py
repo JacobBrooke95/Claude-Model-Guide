@@ -7,7 +7,7 @@ import pandas as pd
 
 from .common import rng as mkrng, yr, from_yr, AS_OF, MODEL_VERSION, PREDICTION_VERSION, RAW, summarize, widen, wsummary, wquantile
 from .data import D
-from .level import (LevelProcess, WEIGHTS, SCENARIOS, SCENARIO_DEFS, COMPUTE, KAPPA_MEAN, KAPPA_SD, HAIRCUT, BIAS_H_CAP, DT,
+from .level import (LevelProcess, PHASE_IN, WEIGHTS, SCENARIOS, SCENARIO_DEFS, COMPUTE, KAPPA_MEAN, KAPPA_SD, HAIRCUT, BIAS_H_CAP, DT,
                     bias_beta, bias_beta_se, crossing_date, date_summary, bias_shape, block_betas, pooled_beta, TREND_SCENARIOS)
 from .trend import break_analysis, records, NU
 from . import backtest as bt
@@ -165,13 +165,13 @@ def run(full=False):
     keep_bt = {}
     rel, benchbt = bt.release_folds(d, B_BT, mf, keep=keep_bt)
     rel2, _ = bt.release_folds(d, B_BT, mf, with_bench=False, variants=False, seed_tag="-mc")     # Monte Carlo noise check
-    # cap-v2.4: the same method at leads of 1 and 12 months (same per-fold seeds), for the pre-registered comparison
+    # cap-v2.5: the same method at leads of 1 and 12 months (same per-fold seeds), for the pre-registered comparison
     rel_x, _ = bt.release_folds(d, B_BT, mf, with_bench=False, variants=False, leads=(round(1 / 12, 4), 1.0), keep=keep_bt)
     bpairs = br.load_pairs()
-    sel = v23.selection_backtest(keep_bt, pd.concat([rel, rel_x], ignore_index=True), bpairs)
+    sel = v23.selection_backtest(keep_bt, pd.concat([rel, rel_x], ignore_index=True), bpairs, d.draws)
     rtab = v23.release_table(rel, rel_x, sel)
     frb = v23.frontier_backtest(d, mf)
-    log(f"cap-v2.4 selection: {sel['chosen']} on {len(sel['folds'])} shared folds ({len(sel['skipped'])} aeci-v3.2 folds not shared)", t_start)
+    log(f"cap-v2.5 selection: {sel['chosen']} on {len(sel['folds'])} shared folds ({len(sel['skipped'])} aeci-v3.2 folds not shared)", t_start)
     meths = ["model", "model_date_unknown", "prev_plus_slope", "prev_plus_slope_date_unknown", "prev_in_family", "family_mean_step",
              "trailing_12m_linear", "all_history_linear"] + sorted(m for m in rel.method.unique() if m.startswith("variant"))
     by_lead = bt.summary_by_lead(rel, meths)
@@ -471,7 +471,7 @@ def run(full=False):
 
     # ------------------------------------------------------------- 7. next models (same paths)
     rd = pr.ReleaseDates()
-    # cap-v2.4: aeci-v3.2's published next-release distributions through the pre-registered bridge
+    # cap-v2.5: aeci-v3.2's published next-release distributions through the pre-registered bridge
     AJ = v23.load_aeci()
     BR = br.Bridge(bpairs, T_NOW + 1e-6)
     CHOSEN = sel["chosen"]
@@ -501,12 +501,15 @@ def run(full=False):
         LT = lpA.at(PA, T)
         gain = LT - PA["L0"] + PA["b_post"] * (T_NOW - last.t)
         theta = fam.predict_step(float(last.eci), gain, c_g, s_g, lpA.meas_sd, rr)
-        theta_A, theta_B, aeci_d = theta, None, None
+        theta_A, theta_B, theta_B0, theta_old, aeci_d, kept = theta, None, None, theta, None, None
         if ent in v23.ENT_TO_AECI:                      # Haiku: aeci-v3.2 publishes no number, so trend only
             rv = mkrng("v23-next-" + ent)              # its own stream: the trend draws are untouched
             aeci_d = v23.aeci_next_draws(AJ["next_release"][v23.ENT_TO_AECI[ent]], N_PATHS, rv)
-            theta_B = BR.sample_eci(aeci_d, rv)
-            theta = {"A": theta_A, "B": theta_B}.get(CHOSEN) if CHOSEN in ("A", "B") else v23.pool(theta_A, theta_B, v23.W_POOL, rv)
+            theta_B0 = BR.sample_eci(aeci_d, rv)
+            # cap-v2.5, change 1: B learns the predecessor's public ECI (its own stream; the old draws are untouched)
+            theta_B, kept = v23.condition_on_predecessor(theta_B0, d.draws.loc[last.model_id].to_numpy(), lpA.meas_sd, mkrng("v25-order-" + ent))
+            from_b = rv.random(N_PATHS) < {"A": 0.0, "B": 1.0, "P": v23.W_POOL}[CHOSEN]
+            theta, theta_old = np.where(from_b, theta_B, theta_A), np.where(from_b, theta_B0, theta_A)
         names = rd.names(f) if ent != "fable_mythos" else {k.replace("Claude Fable", "Claude Fable / Mythos"): v for k, v in rd.names("fable").items()}
         top_name = max(names, key=names.get)
         eci_s = widen(theta, f_ability)
@@ -561,8 +564,15 @@ def run(full=False):
             eci_components=dict(
                 rule=CHOSEN if ent in v23.ENT_TO_AECI else "A",
                 trend_A=summarize(theta_A), bridged_aeci_B=None if theta_B is None else summarize(theta_B),
+                bridged_aeci_B_unconditioned=None if theta_B0 is None else summarize(theta_B0),
+                share_of_B_draws_keeping_the_order=None if kept is None else round(kept, 3),
+                p_regression=dict(trend_A=round(float((theta_A < last.eci).mean()), 4),
+                                  bridged_B=None if theta_B is None else round(float((theta_B < last.eci).mean()), 4),
+                                  bridged_B_unconditioned=None if theta_B0 is None else round(float((theta_B0 < last.eci).mean()), 4),
+                                  published_without_change_1=round(float((theta_old < last.eci).mean()), 4)),
                 weight_on_B=(v23.W_POOL if CHOSEN == "P" else 1.0 if CHOSEN == "B" else 0.0) if ent in v23.ENT_TO_AECI else 0.0,
-                note=("A = cap-v2.2's trend method; B = aeci-v3.2's next-release mixture through the bridge; the pre-registered rule "
+                note=("A = cap-v2.2's trend method; B = aeci-v3.2's next-release mixture through the bridge, given that the next "
+                      "model's ability is above its predecessor's (cap-v2.5); the pre-registered rule "
                       "picked %s." % CHOSEN) if ent in v23.ENT_TO_AECI else "Haiku: trend only (aeci-v3.2 publishes no Haiku number)."),
             aeci_view=v23.aeci_view_entry(AJ, ent),
             eci_given_release_date=cond, eci_given_release_date_note="trend component (A) only", benchmarks=benches,
@@ -572,7 +582,7 @@ def run(full=False):
             components=dict(line_gain=summarize(gain), step=summarize(theta - last.eci)),
             scale_labels=dict(eci="Fable label (Epoch scores Fable)" if ent == "fable_mythos" else "public ECI",
                               aeci="Mythos label (Anthropic prints AECI for Mythos)" if ent == "fable_mythos" else "AECI"))
-        keep[ent] = dict(theta=theta, T=T, A=theta_A, B=theta_B, aeci=aeci_d, bench=bsamp)
+        keep[ent] = dict(theta=theta, T=T, A=theta_A, B=theta_B, theta_old=theta_old, aeci=aeci_d, bench=bsamp)
         base = f"{AS_OF}:{PREDICTION_VERSION}:{ent}:next"
         gfam = "fable" if ent == "fable_mythos" else f
         common = dict(entity=ent, issued=AS_OF, expires=expires, release_rule=f"first {gfam} release after {AS_OF} in data/models.json")
@@ -592,8 +602,9 @@ def run(full=False):
         note="Each draw takes a release date from the release forecaster. For Opus, Sonnet and Fable/Mythos the public ECI is the "
              "pre-registered combination of two components: A, cap-v2.2's trend method (record-line gain from the shared level paths, "
              "scenario mixture, central weights, bias term included, a positive step and measurement noise), and B, aeci-v3.2's "
-             "next-release distribution (which carries Anthropic's internal models) pushed through the AECI-to-public-ECI bridge. "
-             "Haiku is A alone. AECI numbers are aeci-v3.2's own (aeci_view); cap-v2.4 issues none.",
+             "next-release distribution (which carries Anthropic's internal models) pushed through the AECI-to-public-ECI bridge and, since "
+             "cap-v2.5, conditioned on the predecessor's public ECI (section 17). "
+             "Haiku is A alone. AECI numbers are aeci-v3.2's own (aeci_view); cap-v2.5 issues none.",
         monte_carlo="%d draws; medians are stable to about 0.05 ECI and interval ends to about 0.2 across seeds." % N_PATHS)
     R["open_predictions"] = open_preds
     log("next-model predictions done", t_start)
@@ -619,14 +630,15 @@ def run(full=False):
         line[:, j] = lpA.at(PA, tq - age) + lpA.S * rp.standard_t(NU, N_PATHS) / np.sqrt(NU / (NU - 2))
     both = np.maximum(keep["opus"]["T"], keep["fable_mythos"]["T"])[:, None] <= TQ[None, :]
 
-    def anthropic_frontier(thetas):
-        """Released Anthropic frontier from a set of next-model draws (same dates, same line): cap-v2.4 uses it for the
-        published frontier and for the with/without-internal-evidence sensitivity."""
+    def anthropic_frontier(thetas, f0=None):
+        """Released Anthropic frontier from a set of next-model draws (same dates, same line): cap-v2.5 uses it for the
+        published frontier and for the with/without-internal-evidence sensitivity. f0: the standing record, by default drawn
+        from Epoch's posterior (current-scale uncertainty); the issued predictions pass the frozen record instead."""
         rb = np.full((N_PATHS, len(TQ)), -np.inf)
         for e_ in ENTITIES:
             shipped = keep[e_]["T"][:, None] <= TQ[None, :]
             rb = np.maximum(rb, np.where(shipped, thetas[e_][:, None], -np.inf))
-        no = np.maximum(f0A[:, None], rb)
+        no = np.maximum(f0A[:, None] if f0 is None else f0, rb)
         return np.maximum.accumulate(np.where(both, np.maximum(no, line), no), axis=1), no
     FA, next_only = anthropic_frontier({e_: keep[e_]["theta"] for e_ in ENTITIES})
     FO = frontier(lpL, PL, f0L)                          # other labs, fitted on their own records, no correction
@@ -690,6 +702,13 @@ def run(full=False):
             row[f"pace_all_lab_{y}_median"] = round(float(np.median(pl)), 1)
             row[f"x_pre_break_{y}_median"] = round(float(np.median(pc / PA["b_pre"][mk])), 2)
             row[f"share_below_pre_break_{y}"] = round(float(np.mean(pc < PA["b_pre"][mk])), 2)
+        if s in PHASE_IN:                                         # cap-v2.5, change 2: the first full year after the phase-in completes
+            i0 = int(round(PHASE_IN[s] / DT))
+            i1 = i0 + int(round(1.0 / DT))
+            pw = PA["level"][mk][:, i1] - PA["level"][mk][:, i0]
+            row["after_phase_in"] = dict(phase_in_years=PHASE_IN[s], window=[from_yr(tm[i0]).isoformat(), from_yr(tm[i1]).isoformat()],
+                                         gain_median=round(float(np.median(pw)), 1), pre_break_median=round(float(np.median(PA["b_pre"][mk])), 1),
+                                         share_below_pre_break=round(float(np.mean(pw < PA["b_pre"][mk])), 3))
         row["realised_gain_2027"] = row["pace_anthropic_2027"]
         row["end_2030_anthropic_frontier_median"] = round(wquantile(FA[:, -1], one[s], [0.5])[0], 1)
         row["weights"] = {wn: W[wn][s] for wn in W}
@@ -872,6 +891,7 @@ def run(full=False):
                 th[e_] = v23.pool(k_["A"], k_["B"], float(kind.split(":")[1]), rs)
         return th
     sens_specs = [("published", "Published: the pre-registered rule's choice (%s)" % CHOSEN, {e_: keep[e_]["theta"] for e_ in ENTITIES}),
+                  ("unconditioned", "cap-v2.4's method on these inputs: B not told the predecessor's public ECI", {e_: keep[e_]["theta_old"] for e_ in ENTITIES}),
                   ("without", "Without the internal evidence: A alone (cap-v2.2's method, re-run today)", variant_thetas("without")),
                   ("B", "B alone: aeci-v3.2 through the bridge", variant_thetas("B")),
                   ("no_case_a", "Equal pool, with aeci-v3.2's case (a) weight set to 0 (it is already 0 in aeci-v3.2: same as published, redrawn)", variant_thetas("no_case_a")),
@@ -909,14 +929,24 @@ def run(full=False):
     recon = v23.reconcile(AJ, BR, nxt, proj["series"]["anthropic_frontier_eci"])
     rec_model = str(hist.loc[(hist.eci - lpA.F0).abs().idxmin(), "model_id"])
     recon["internal_frontier_now"]["released_public_record"] = dict(model=rec_model, eci=float(lpA.F0))
-    # frozen frontier predictions (new in cap-v2.3): Anthropic's released frontier on public ECI at two dates
+    # frozen frontier predictions (new in cap-v2.3): Anthropic's released frontier on public ECI at two dates. Since cap-v2.5
+    # they are the distribution of what the rule grades, max(record frozen at issue, first values of later releases): the
+    # record is a constant, and every calibrated quantile is floored at it. The path in proj["series"] is not.
+    FR, _ = anthropic_frontier({e_: keep[e_]["theta"] for e_ in ENTITIES}, f0=float(lpA.F0))
+    issued = {b_["date"]: {k: (max(v, float(lpA.F0)) if k in ("median", "lo50", "hi50", "lo80", "hi80", "lo95", "hi95") else v) for k, v in b_.items()}
+              for b_ in _bands(FR, wc, calA, nd=2)}
+    issued_info = []
     for q_ in ("2026-12-31", "2027-12-31"):
-        b_ = proj["series"]["anthropic_frontier_eci"][qi[q_]]
+        b_ = issued[q_]
+        p_rec = round(float(np.sum(wc * (FR[:, qi[q_]] <= float(lpA.F0)))), 3)
+        issued_info.append(dict(date=q_, eci=trio(b_), record=dict(model=rec_model, eci=float(lpA.F0)), p_record_stands=p_rec,
+                                path=trio(proj["series"]["anthropic_frontier_eci"][qi[q_]])))
         exp_ = (pd.Timestamp(q_) + pd.DateOffset(months=6)).date().isoformat()
         open_preds.append(dict(
             id=f"{AS_OF}:{PREDICTION_VERSION}:anthropic_frontier:{q_}", family="anthropic", entity="anthropic_frontier",
             quantity="anthropic_frontier_eci", unit="ECI points", issued=AS_OF, target_date=q_, expires=exp_,
-            prior_record=dict(model=rec_model, eci=float(lpA.F0)),
+            prior_record=dict(model=rec_model, eci=float(lpA.F0)), p_record_stands=p_rec,
+            distribution="Of the graded quantity itself: it cannot be below the frozen record; p_record_stands is the chance nothing beats it.",
             release_rule=f"every Claude release dated after {AS_OF} and on or before {q_} in data/models.json",
             **{k: b_[k] for k in ("median", "lo50", "hi50", "lo80", "hi80", "lo95", "hi95")},
             resolution_source="capability/data/raw/eci_public.csv, rows for those models",
@@ -927,7 +957,7 @@ def run(full=False):
                        f"expires unresolved on {exp_} if one still has none. Internal models never count."))
     bpv = bpairs.set_index("model_id")[["aeci_post", "eci"]]
     R["v23"] = dict(
-        what="cap-v2.4 = cap-v2.3's method on new inputs: cap-v2.2's public-ECI trend engine re-run as of %s, plus Anthropic's internal-model evidence brought in through "
+        what="cap-v2.5 = cap-v2.3's structure with the changes in section 17: cap-v2.2's public-ECI trend engine re-run as of %s, plus Anthropic's internal-model evidence brought in through "
              "aeci-v3.2's next-release distributions and an AECI-to-public-ECI bridge (leave-one-out-checked in range, extrapolated above 179.4); the AECI view is aeci-v3.2, by reference." % AS_OF,
         preregistration=dict(text_in="capmodel/prereg_v23.py (METHODS section 16.1)", written_on="2026-12-06"),
         bridge=BR.describe(), internal_models=[dict(name=r_.name, internal_date=r_.internal_date, **BR.summary_at(r_.aeci))
@@ -939,6 +969,9 @@ def run(full=False):
                     "bridge's coefficient uncertainty." % (*[v_ for m_ in ("Claude Opus 4.6", "Claude Opus 5.5", "Claude Fable 5.2")
                                                            for v_ in bpv.loc[m_]], BR.coef[1], 186.3 - BR.x_range[1]),
         selection=sel, release_backtest=rtab, frontier_backtest=frb,
+        issued_frontier=dict(rows=issued_info, note="Issued predictions follow the grading rule: the larger of the record frozen at issue and the first "
+                             "public ECI of later Claude releases, so they cannot fall below the record. The path (chart, headline table) also carries "
+                             "the uncertainty of the record itself on today's scale, because Epoch refits every model; its range can start below the record."),
         sensitivity=dict(rows=sens_rows, note="Same release dates, same record line, same weights; only the next-model draws change. "
                                               "'Without' is the forecast cap-v2.2's method gives today; the published row minus it is the "
                                               "whole effect of the internal-model evidence, which no backtest supports."),
@@ -949,38 +982,47 @@ def run(full=False):
                  "made at past origins. Their effect on the published numbers is a disclosed judgement (sensitivity)." % (
                      sel["internal_evidence_folds"]["n"], len(sel["folds"])))
     R["aeci"] = v23.aeci_reference(AJ, len(d.eci_models))
-    changes = []
-    try:
-        old = __import__("json").loads((RAW.parents[1] / "history" / "capability_forecast_v2.3_superseded.json").read_text())
-        of = {f_["date"]: f_ for f_ in old["headline"]["frontier"]}
-        hd = {h_["date"]: h_ for h_ in head}
-        changes.append("Version: cap-v2.3 (as of %s) -> cap-v2.4 (as of %s). Same method, priors, weights, seed and backtest design; the "
-                       "pre-registered rule, re-applied, picks %s again. What is new is the input: Epoch's index refitted with 36 more models, "
-                       "Opus 5.6 and Sonnet 5.6 among them, today's release forecast, and aeci-v3.2 in place of aeci-v3.1."
-                       % (old["metadata"]["as_of"], AS_OF, CHOSEN))
-        for dq in ("2026-12-31", "2027-12-31", "2028-12-31", "2030-12-31"):
-            changes.append("Anthropic frontier, %s median: %.1f -> %.1f (80%%: %.1f-%.1f -> %.1f-%.1f)." % (
-                dq, of[dq]["eci"]["median"], hd[dq]["anthropic_eci"]["median"], of[dq]["eci"]["lo80"], of[dq]["eci"]["hi80"],
-                hd[dq]["anthropic_eci"]["lo80"], hd[dq]["anthropic_eci"]["hi80"]))
-        oldn = old["next_models"]["entities"]
-        for f_ in old["headline"]["families"]:
-            nv, na = nxt[f_["entity"]]["eci"], nm_out[f_["entity"]]["eci"]
-            op_, np_ = oldn[f_["entity"]]["previous_model"].split(" / ")[0], nxt[f_["entity"]]["previous_model"].split(" / ")[0]
-            changes.append("Next %s public ECI median: %.1f -> %.1f (80%%: %.1f-%.1f -> %.1f-%.1f)%s; trend alone %.1f." % (
-                {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "fable_mythos": "Fable/Mythos"}[f_["entity"]],
-                f_["eci"]["median"], nv["median"], f_["eci"]["lo80"], f_["eci"]["hi80"], nv["lo80"], nv["hi80"],
-                "" if op_ == np_ else ", a different event: then the release after %s, now the one after %s" % (
-                    op_.replace("Claude ", ""), np_.replace("Claude ", "")), na["median"]))
-        changes += [
-            "The November internal model no longer counts as a possible release: aeci-v3.2 gives that case weight 0, because Anthropic says it "
-            "does not plan to deploy it, and this model reads the weight from aeci-v3.2's output.",
-            "New frozen predictions: public ECI of the next Opus, Sonnet, Haiku and Fable/Mythos, Humanity's Last Exam for Haiku and "
-            "Fable/Mythos, and Anthropic's released frontier at 2026-12-31 and 2027-12-31. There is no Humanity's Last Exam prediction for "
-            "Opus and Sonnet: the 5.6 system card reports HLE-Diamond instead, so there is no last score to start from.",
-            "cap-v2.3's and cap-v2.2's other predictions stay open and are graded under their own rules.",
-        ]
-    except FileNotFoundError:
-        pass
+    old = __import__("json").loads((RAW.parents[1] / "history" / "capability_forecast_v2.4_superseded.json").read_text())
+    of = {f_["date"]: f_ for f_ in old["headline"]["frontier"]}
+    hd = {h_["date"]: h_ for h_ in head}
+    lab = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "fable_mythos": "Fable/Mythos"}
+    un = next(r_ for r_ in sens_rows if r_["variant"] == "unconditioned")
+    olds = {p_["id"].split(":", 2)[2]: p_ for p_ in old["open_predictions"]}
+    change_table = dict(note="The same quantity at each step: cap-v2.4 as published; cap-v2.4's method on today's inputs and date; plus change 1 "
+                             "(the bridged half learns the predecessor's public ECI); plus change 4 (issued frontier predictions follow the grading rule).",
+                        next_models=[], frontier=[])
+    un_path = _bands(anthropic_frontier({e_: keep[e_]["theta_old"] for e_ in ENTITIES})[0], wc, calA, nd=2)
+    for e_ in ENTITIES:
+        change_table["next_models"].append(dict(
+            entity=e_, v24=trio(old["next_models"]["entities"][e_]["eci"]), new_inputs=trio(widen(keep[e_]["theta_old"], f_ability)), v25=trio(nxt[e_]["eci"]),
+            p_regression=dict(v24=old["next_models"]["entities"][e_]["p_regression_below_predecessor"],
+                              new_inputs=nxt[e_]["eci_components"]["p_regression"]["published_without_change_1"], v25=nxt[e_]["p_regression_below_predecessor"])))
+    for dq in ("2026-12-31", "2027-12-31", "2028-12-31", "2030-12-31"):
+        iss = next((x["eci"] for x in issued_info if x["date"] == dq), None)
+        change_table["frontier"].append(dict(date=dq, v24=trio(of[dq]["eci"]), new_inputs=trio(un_path[qi[dq]]), v25_path=trio(hd[dq]["anthropic_eci"]),
+                                             v25_issued=iss, v24_issued=trio(olds["anthropic_frontier:" + dq]) if iss else None))
+    iv = lambda s_: "%.1f (%.1f-%.1f)" % (s_["median"], s_["lo80"], s_["hi80"])
+    changes = [
+        "Version: cap-v2.4 (as of %s) -> cap-v2.5 (as of %s). Four changes; priors, scenario weights, seed, bridge and correction are the same. "
+        "The pre-registered rule picks %s again." % (old["metadata"]["as_of"], AS_OF, CHOSEN),
+        "The half of the forecast that carries the internal models now knows the previous model's public ECI. Chance that the next model "
+        "scores below its predecessor: " + ", ".join("%s %.1f%% -> %.1f%%" % (lab[r_["entity"]], 100 * r_["p_regression"]["v24"], 100 * r_["p_regression"]["v25"])
+                                                   for r_ in change_table["next_models"]) + ".",
+        "The frozen frontier predictions now follow their own grading rule, so they cannot fall below the record (%s, %.2f). End of 2026: %s, was %s. "
+        "The chart's path still can, because Epoch re-scores every model." % (rec_model, lpA.F0, iv(issued_info[0]["eci"]), iv(olds["anthropic_frontier:2026-12-31"])),
+        "The slowdown scenario is checked over the year after it has fully set in (%s to %s), not over calendar 2027." % tuple(
+            next(r_ for r_ in scn_tab if r_["scenario"] == "slowdown")["after_phase_in"]["window"]),
+        "Benchmark scores from Epoch's hub, Artificial Analysis and Vals were refreshed on 2026-12-24; LMArena could not be read and is still from "
+        "November 2026. New index versions are separate benchmarks. Epoch's ECI files had not changed since cap-v2.4.",
+    ]
+    for r_ in change_table["next_models"]:
+        changes.append("Next %s public ECI: %s -> %s; with new inputs only, %.1f." % (lab[r_["entity"]], iv(r_["v24"]), iv(r_["v25"]), r_["new_inputs"]["median"]))
+    for r_ in change_table["frontier"]:
+        changes.append("Anthropic frontier path, %s: %s -> %s; with new inputs only, %.1f." % (r_["date"], iv(r_["v24"]), iv(r_["v25_path"]), r_["new_inputs"]["median"]))
+    changes.append("cap-v2.4's, cap-v2.3's and cap-v2.2's other predictions stay open and are graded under their own rules.")
+    R["v25"] = dict(preregistration=dict(text_in="capmodel/prereg_v25.py (METHODS section 17.1)", written_on="2026-12-24"), change_1=sel["change_1"],
+                    phase_in_check={r_["scenario"]: r_["after_phase_in"] for r_ in scn_tab if "after_phase_in" in r_},
+                    issued_frontier=R["v23"]["issued_frontier"], change_table=change_table)
     R["headline"] = dict(
         families=hl_f,
         frontier=[dict(date=h["date"], eci=trio(h["anthropic_eci"]), all_lab_eci=trio(h["all_lab_eci"]), non_anthropic_eci=trio(h["non_anthropic_eci"]),

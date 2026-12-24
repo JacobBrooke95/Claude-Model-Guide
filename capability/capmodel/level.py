@@ -49,6 +49,7 @@ SCENARIO_DEFS = {
     "explosive": "Bounded explosive tail: the multiplier doubles every 3-6 months to a peak of 8-30x, holds 1-2 years, then "
                  "settles at 3-6x; same 60-100% realisation haircut.",
 }
+PHASE_IN = {"slowdown": 1.0, "reversion": 0.5}      # years from the issue date until the multiplier has fallen all the way (SCENARIO_DEFS)
 WEIGHTS = {   # priors, not estimates; METHODS section 10
     "central":         {"slowdown": 0.12, "reversion": 0.28, "hold": 0.38, "compounding": 0.16, "explosive": 0.06},
     "sceptic":         {"slowdown": 0.25, "reversion": 0.42, "hold": 0.26, "compounding": 0.06, "explosive": 0.01},
@@ -137,11 +138,11 @@ class LevelProcess:
         u = lambda a, b: r.uniform(a, b, n)
         i = scn == 0                                               # slowdown
         m_end = np.minimum(u(0.4, 0.9), m_post)
-        m[i] = (m_post[:, None] + (m_end - m_post)[:, None] * np.clip(h / 1.0, 0, 1))[i]
+        m[i] = (m_post[:, None] + (m_end - m_post)[:, None] * np.clip(h / PHASE_IN["slowdown"], 0, 1))[i]
         cpath[i] = "low"
         i = scn == 1                                               # reversion
         m_end = np.maximum((u(0.85, 1.15) * b_pre - c5) / a0, 0.2)
-        m[i] = (m_post[:, None] + (m_end - m_post)[:, None] * np.clip(h / 0.5, 0, 1))[i]
+        m[i] = (m_post[:, None] + (m_end - m_post)[:, None] * np.clip(h / PHASE_IN["reversion"], 0, 1))[i]
         phi = u(*HAIRCUT)
         hi_path = r.random(n) < 0.5
         i = scn == 3                                               # compounding

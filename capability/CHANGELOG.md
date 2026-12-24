@@ -1,5 +1,51 @@
 # Capability forecast: changes
 
+## cap-v2.5, 2026-12-24 (DRAFT: awaiting the owner's approval; not published)
+
+Four fixes to what cap-v2.4 noted and left. The design of the method changes was written down and committed before any output (`capmodel/prereg_v25.py`). Priors, scenario weights, seed, folds, bridge and aeci-v3.2 are unchanged.
+
+**1. The bridged half learns the predecessor's public ECI.** The trend half always assumed the next model's true ability is above its predecessor's; the bridged half was never told the predecessor's score. It is now conditioned on the same event, using Epoch's posterior for the predecessor and the usual measurement noise. Same rule for Opus, Sonnet and Fable/Mythos (Haiku has no bridged half).
+
+| 14 shared folds | Bias | CRPS | In 50% | In 80% |
+|---|---|---|---|---|
+| Trend half (unchanged) | +0.95 | 1.308 | 0.50 | 1.00 |
+| Bridged half, v2.4 | +0.84 | 1.271 | 0.86 | 1.00 |
+| Bridged half, v2.5 | -0.18 | 1.078 | 0.71 | 1.00 |
+| Published mix, v2.4 | +0.91 | 1.163 | 0.86 | 1.00 |
+| Published mix, v2.5 | +0.47 | 1.101 | 0.71 | 1.00 |
+
+The mix's CRPS changes by -0.062 (90% -0.139 to +0.021): no detectable difference by the pre-registered rule. The change rests on consistency between the halves, not on proven skill. P(next model below predecessor): Opus 11.8% to 6.7%, Sonnet 5.8% to 3.6%, Fable/Mythos 7.1% to 3.8%, Haiku 0.4% (unchanged). The condition nearly ensures that the regression check passes, so passing it is not evidence.
+
+**2. The slowdown check follows the scenario's own clock.** It measured calendar 2027, part of which is still phase-in, so the share fell as the issue date moved. It now covers the year after the one-year phase-in completes (2027-12-24 to 2028-12-24): 97.5% of slowdown paths are below the pre-break pace. The limit is still 70%, the scenarios did not change, and the page never showed the old share. Reversion, reported only: 54.9%.
+
+**3. Benchmark inputs refreshed** with `refresh_inputs.py`: Epoch's hub, the Artificial Analysis index (v5.1.1), GDPval-AA, AA-Briefcase, AA-Omniscience, and the Vals Index (2.2 and 2.3).
+
+- New index versions are new benchmarks (`aa_index_v51`, `vals_index_v23`), never joined to the old ones. Both pass the existing admission rules and are indicative, not graded.
+- That gives 18 benchmark predictions, up from 10. The refresh of the old series alone would have left 10, so the count check passes because of the two new versions.
+- Not refreshed: LMArena (it refuses automated reads) and the Vals Finance, Legal and Science pages (they no longer show every score the file holds; the model does not use them). Both are still the 2026-11-16 pull.
+- Epoch's four ECI files are identical to the 2026-12-23 download, so they were not replaced.
+
+**4. Frontier predictions match their grading rule.** The rule takes the larger of the record at issue (Opus 5.6, 174.70) and later first values. The frozen predictions are now the distribution of that. End-2026: 174.7 at every point of the 80% range, with a 96.7% chance that the record stands. The path on the chart still describes today's scale and can fall below the record. Next-model predictions were checked: their rule has no frozen part, so they have no such mismatch.
+
+**Numbers (public ECI, median and 80%)**
+
+| | cap-v2.4 | New inputs only | cap-v2.5 |
+|---|---|---|---|
+| Next Opus | 179.3 (174.3-186.1) | 179.3 | 179.9 (175.4-186.6) |
+| Next Sonnet | 176.2 (170.0-185.0) | 176.3 | 176.7 (170.6-185.2) |
+| Next Haiku | 175.4 (165.4-199.8) | 175.5 | 175.5 (165.4-200.0) |
+| Next Fable/Mythos | 177.3 (172.7-184.3) | 177.3 | 177.8 (173.5-184.7) |
+| Anthropic frontier path, end-2026 | 174.8 (171.1-178.8) | 174.8 | 174.8 (171.1-178.8) |
+| Anthropic frontier path, end-2027 | 194.8 (184.7-214.7) | 194.8 | 194.8 (184.8-214.7) |
+| Anthropic frontier path, end-2028 | 212.8 (194.7-262.0) | 212.8 | 212.8 (194.7-261.9) |
+| Anthropic frontier path, end-2030 | 245.7 (211.7-363.8) | 245.7 | 245.7 (211.7-363.7) |
+
+Issued frontier predictions: end-2026 174.7 (174.7-174.7), end-2027 194.8 (184.8-214.7). Anthropic leads all labs in 22% of paths at end-2026, 66% at end-2027 and 52% at end-2030 (cap-v2.4: 22%, 66%, 52%).
+
+**Records.** cap-v2.4's output is archived unedited at `history/capability_forecast_v2.4_superseded.json`; its 8 predictions stay open and are graded as cap-v2.4. New: `history/predictions_2026-12-24_cap-v2.5.json` (8). No supersession is recorded.
+
+**Still open.** `capability/aeci/tests` still fails `test_normalise_equals_disk`, and aeci-v3.2's input hash is out of date, until aeci is next re-run.
+
 ## cap-v2.4, 2026-12-23 (approved by the owner the same day)
 
 A re-run of cap-v2.3 on new inputs. Method, priors, weights, seed and backtest design are unchanged; the pre-registered rule, re-applied, picks the equal mix again.

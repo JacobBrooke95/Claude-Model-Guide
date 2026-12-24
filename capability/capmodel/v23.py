@@ -1,4 +1,4 @@
-"""cap-v2.3's layer, unchanged in cap-v2.4: internal-model evidence in the public-ECI forecast, by consuming aeci-v3.2's published
+"""cap-v2.3's layer, unchanged in cap-v2.5: internal-model evidence in the public-ECI forecast, by consuming aeci-v3.2's published
 next-release distributions through the pre-registered bridge (capmodel/prereg_v23.py).
 
 Nothing of aeci-v3.2 is re-implemented here: its output JSON and its backtest CSV are read as inputs.
@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from .common import ROOT, load_json, yr, summarize, rng as mkrng
+from .common import ROOT, AS_OF, load_json, yr, summarize, rng as mkrng
 from .trend import crps_sample
 from . import bridge as br
 
@@ -16,6 +16,7 @@ AECI_JSON = ROOT / "aeci" / "output" / "aeci_forecast.json"
 AECI_BT = ROOT / "aeci" / "output" / "backtest_next_release.csv"
 AECI_HISTORY = "capability/aeci/history/predictions_2026-12-21_aeci-v3.2.json"
 ENT_TO_AECI = {"opus": "opus", "sonnet": "sonnet", "fable_mythos": "fable"}   # Haiku: aeci-v3.2 publishes no number
+T_NOW = yr(AS_OF)
 W_POOL = 0.5                                                                    # pre-registered: equal-weight linear pool
 LEAD_OF_MONTHS = {1: round(1 / 12, 4), 3: 0.25}
 QK = (("lo95", 0.025), ("lo80", 0.10), ("lo50", 0.25), ("median", 0.5), ("hi50", 0.75), ("hi80", 0.90), ("hi95", 0.975))
@@ -53,6 +54,18 @@ def pool(a, b, w_b, rng):
     return np.where(rng.random(a.size) < w_b, b, a)
 
 
+def condition_on_predecessor(y, prev_draws, meas_sd, rng):
+    """cap-v2.5 (capmodel/prereg_v25.py, change 1): draws of the next model's published ECI, given that its true ability
+    is above its predecessor's. The predecessor's ability is a draw from Epoch's posterior for it; the next model's is its
+    published score plus measurement noise. Draws that break the order are replaced by draws that keep it. Returns
+    (conditioned draws, share of the original draws that kept the order)."""
+    y = np.asarray(y, float)
+    ok = y + meas_sd * rng.standard_normal(y.size) > rng.choice(np.asarray(prev_draws, float), y.size)
+    out = y.copy()
+    out[~ok] = y[rng.choice(np.flatnonzero(ok), int((~ok).sum()))]
+    return out, float(ok.mean())
+
+
 # ------------------------------------------------------------------ the pre-registered selection backtest
 def _stats(s, y):
     s = np.asarray(s, float)
@@ -88,8 +101,30 @@ def _paired(rows, a, b, rng, nboot=4000):
                 a_better_in=int((allv < 0).sum()))
 
 
-def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4000):
-    """Pre-registration section 4. Folds = aeci-v3.2's next-release folds that cap-v2.2's method also has."""
+def change_1(rows, summ, pairs):
+    """cap-v2.5's pre-registered judgement of change 1: new (B, P) against old (B_old, P_old) on the same folds and draws."""
+    r = mkrng("v25-paired")
+    pp, pbb = _paired(rows, "P", "P_old", r), _paired(rows, "B", "B_old", r)
+    verdict = "hurts" if pp["lo90"] > 0 else "helps" if pp["hi90"] < 0 else "no detectable difference"
+    # diagnostic only: successive within-family residuals of the live bridge
+    out = {}
+    for lab, b in (("all history", br.Bridge(pairs, T_NOW, window=100.0)), ("last 24 months, the live bridge", br.Bridge(pairs, T_NOW))):
+        g = b.sample.assign(res=b.res)
+        e = [(p, q) for _, f in g.groupby("family") for p, q in zip(f.res[:-1], f.res[1:])]
+        out[lab] = dict(n_pairs=len(e), correlation=None if len(e) < 3 else round(float(np.corrcoef(np.array(e).T)[0, 1]), 2))
+    with_prev = [x for x in rows if x["prev_eci"] is not None]
+    return dict(paired=[pp, pbb], verdict=verdict,
+                summary={k: summ["pooled"][k] for k in ("A", "B_old", "B", "P_old", "P")},
+                regressions=dict(n_folds=len(with_prev), observed=int(sum(x["y"] < x["prev_eci"] for x in with_prev)),
+                                 expected={k: round(float(sum(x["p_below"][k] for x in with_prev)), 2) for k in ("A", "B_old", "B", "P_old", "P")}),
+                residual_carry_over=out,
+                rule="Pre-registered: 'hurts' if the 90% interval of CRPS(P) - CRPS(P_old) is entirely above zero, 'helps' if entirely below, "
+                     "otherwise no detectable difference.")
+
+
+def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, draws: pd.DataFrame, n_b=4000):
+    """B is conditioned on the predecessor (cap-v2.5); B_old and P_old are cap-v2.4's, on the same draws.
+    Pre-registration section 4. Folds = aeci-v3.2's next-release folds that cap-v2.2's method also has."""
     abt = pd.read_csv(AECI_BT)
     name_to_id = dict(zip(pairs.post_name, pairs.model_id))
     two = rel[rel.method == "prev_plus_slope"].set_index("fold")["median"]
@@ -115,22 +150,30 @@ def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4
         A = k["samples"][:n_b]
         sd_a = float(f.width80) / (2 * stats.norm.ppf(0.9))
         aeci_draws = f.structural_median + sd_a * r.standard_normal(A.size)
-        B = bri.sample_eci(aeci_draws, r)
-        P = pool(A, B, W_POOL, r)
+        B0 = bri.sample_eci(aeci_draws, r)
+        from_b = r.random(A.size) < W_POOL                       # the pool's A/B choices, shared by the old and new pools
+        B, kept = B0, 1.0
+        if not k["first_of_family"]:
+            B, kept = condition_on_predecessor(B0, draws.loc[k["prev_model_id"]].to_numpy(), k["meas_sd"], mkrng(f"v25-sel-{mid}-{lead}"))
+        P0, P = np.where(from_b, B0, A), np.where(from_b, B, A)
+        below = lambda s: None if k["first_of_family"] else round(float((s < k["prev_eci"]).mean()), 4)
         fid = f"{mid}|{lead}"
         rows.append(dict(target=f.target, model_id=mid, family=f.family, lead_months=int(f.lead_m), origin=f.origin, y=y,
                          aeci_actual=float(f.actual), aeci_structural_median=float(f.structural_median), aeci_width80=float(f.width80),
                          internal_known=float(f.internal_known), released_frontier=float(f.released_frontier),
                          internal_evidence=bool(f.internal_known > f.released_frontier + 1e-9),
                          bridge_n=bri.n, bridge_b=round(float(bri.coef[1]), 4),
-                         A=_stats(A, y), B=_stats(B, y), P=_stats(P, y),
+                         prev_model=k["prev_model_id"], prev_eci=k["prev_eci"], share_keeping_order=round(kept, 3),
+                         p_below=dict(A=below(A), B_old=below(B0), B=below(B), P_old=below(P0), P=below(P)),
+                         A=_stats(A, y), B=_stats(B, y), P=_stats(P, y), B_old=_stats(B0, y), P_old=_stats(P0, y),
                          two_line=dict(median=float(two[fid]), err=float(y - two[fid])) if fid in two.index else None))
     rp = mkrng("v23-paired")
     summ = {}
     for lab, sub in (("pooled", rows), ("1 month", [r for r in rows if r["lead_months"] == 1]), ("3 months", [r for r in rows if r["lead_months"] == 3])):
-        summ[lab] = {k: _score(sub, k) for k in ("A", "B", "P", "two_line")}
+        summ[lab] = {k: _score(sub, k) for k in ("A", "B", "P", "two_line", "B_old", "P_old")}
     pa = _paired(rows, "A", "P", rp)
     pb = _paired(rows, "B", "P", rp)
+    change = change_1(rows, summ, pairs)
     qual = [x for x in (pa, pb) if x["hi90"] < 0]
     if not qual:
         chosen = "P"
@@ -155,9 +198,12 @@ def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4
                     A=dict(median=round(r["A"]["median"], 2), err=round(r["A"]["err"], 2), crps=round(r["A"]["crps"], 3), in80=r["A"]["in80"]),
                     B=dict(median=round(r["B"]["median"], 2), err=round(r["B"]["err"], 2), crps=round(r["B"]["crps"], 3), in80=r["B"]["in80"]),
                     P=dict(median=round(r["P"]["median"], 2), err=round(r["P"]["err"], 2), crps=round(r["P"]["crps"], 3), in80=r["P"]["in80"]),
+                    prev_model=r["prev_model"], prev_eci=r["prev_eci"], share_keeping_order=r["share_keeping_order"], p_below_predecessor=r["p_below"],
+                    B_old=dict(median=round(r["B_old"]["median"], 2), err=round(r["B_old"]["err"], 2), crps=round(r["B_old"]["crps"], 3), in80=r["B_old"]["in80"]),
+                    P_old=dict(median=round(r["P_old"]["median"], 2), err=round(r["P_old"]["err"], 2), crps=round(r["P_old"]["crps"], 3), in80=r["P_old"]["in80"]),
                     two_line=None if r["two_line"] is None else dict(median=round(r["two_line"]["median"], 2), err=round(r["two_line"]["err"], 2)))
                for r in rows],
-        skipped=skipped, summary=summ, paired=[pa, pb], chosen=chosen, decision=why,
+        skipped=skipped, summary=summ, paired=[pa, pb], chosen=chosen, decision=why, change_1=change,
         internal_evidence_folds=dict(
             n=len(ie), targets=sorted({r["target"] + " (%d mo)" % r["lead_months"] for r in ie}),
             scores={k: _score(ie, k) for k in ("A", "B", "P", "two_line")},
@@ -174,7 +220,7 @@ def selection_backtest(keep: dict, rel: pd.DataFrame, pairs: pd.DataFrame, n_b=4
 
 # ------------------------------------------------------------------ next-release table at 0/1/3/6/12 months
 def release_table(rel: pd.DataFrame, rel_extra: pd.DataFrame, sel: dict):
-    """cap-v2.2 vs the two-line rule vs cap-v2.4 on every cap-v2.2 release fold. cap-v2.4 differs from cap-v2.2 only on
+    """cap-v2.2 vs the two-line rule vs cap-v2.5 on every cap-v2.2 release fold. cap-v2.5 differs from cap-v2.2 only on
     folds where the selection backtest has a bridged aeci-v3.2 distribution; there it takes the selected candidate."""
     allr = pd.concat([rel, rel_extra[~rel_extra.fold.isin(rel.fold)]], ignore_index=True)
     chosen = sel["chosen"]
@@ -253,7 +299,7 @@ def frontier_backtest(d, mf, B=30, n=1500):
         zero_months="At 0 months the frontier is the standing record itself, observed; every method has zero error by construction.",
         coverage_note="80%% coverage is %s at 3/6/12 months: the frontier bands look too wide on these overlapping folds (while the medians ran low)."
                       % " / ".join("%.2f" % r["cap_v2_2"]["cov80"] for r in out),
-        cap_v2_3_note="cap-v2.4 equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, "
+        cap_v2_3_note="cap-v2.5's frontier path equals cap-v2.2 on every frontier fold: the internal models were published on 2026-12-04, after every origin, "
                       "and aeci-v3.2 publishes no forecasts made at past origins, so the near-term frontier with internal evidence has no "
                       "backtest at all.",
         design="Monthly origins from 2025-01, horizons 3, 6 and 12 months, scored on the running maximum of Anthropic's public ECI. The "
@@ -286,10 +332,10 @@ def aeci_view_entry(AJ, ent):
 def aeci_reference(AJ, n_models):
     m, h, disp = AJ["metadata"], AJ["headline"], AJ["display"]
     return dict(
-        view="aeci-v3.2", note="cap-v2.4 does not forecast AECI. Its AECI view is aeci-v3.2 (capability/aeci/), read from "
+        view="aeci-v3.2", note="cap-v2.5 does not forecast AECI. Its AECI view is aeci-v3.2 (capability/aeci/), read from "
                                "capability/aeci/output/aeci_forecast.json as an input and graded by capability/aeci/grade.py.",
-        primary_scale="Public ECI is the modelling scale of cap-v2.4 (%d models, four years, posterior draws, refittable inputs). AECI "
-                      "numbers are aeci-v3.2's, on the single fit in Anthropic's 4 December 2026 post; cap-v2.4 issues none." % n_models,
+        primary_scale="Public ECI is the modelling scale of cap-v2.5 (%d models, four years, posterior draws, refittable inputs). AECI "
+                      "numbers are aeci-v3.2's, on the single fit in Anthropic's 4 December 2026 post; cap-v2.5 issues none." % n_models,
         source="capability/aeci/output/aeci_forecast.json", version=m["model_version"], as_of=m["as_of"], scale=m["scale"],
         internal_frontier_now=h["internal_frontier_now"], released_frontier_now=h["released_frontier_now"],
         internal_frontier=h["internal_frontier"], released_frontier=h["released_frontier"], scenario_end_2027=h["scenario_end_2027"],
@@ -309,7 +355,7 @@ def reconcile(AJ, BR, nxt, series, n=40000):
         e = AJ["next_release"][fam]
         mix = e["mixture"]["aeci"]
         v = nxt[ent]
-        pub, B, A = v["eci"], v["eci_components"]["bridged_aeci_B"], v["eci_components"]["trend_A"]
+        pub, B, A = v["eci"], v["eci_components"]["bridged_aeci_B_unconditioned"], v["eci_components"]["trend_A"]
         back = float(BR.inverse_mean(pub["median"]))
         a_in = bool(mix["lo80"] <= back <= mix["hi80"])
         b_in = bool(pub["lo80"] <= B["median"] <= pub["hi80"])
@@ -320,11 +366,11 @@ def reconcile(AJ, BR, nxt, series, n=40000):
             bridged_B=_q(B), trend_A=_q(A), published=_q(pub),
             published_median_on_aeci_scale=round(back, 2), inside_aeci_v3_1_80=a_in, bridged_median_inside_published_80=b_in,
             consistent=a_in and b_in,
-            reading=("Consistent: cap-v2.4's median maps back to AECI %.1f, inside aeci-v3.2's 80%% interval (%.1f to %.1f); the bridged "
-                     "aeci-v3.2 median (%.1f public ECI) is inside cap-v2.4's 80%% interval." % (back, mix["lo80"], mix["hi80"], B["median"]))
+            reading=("Consistent: cap-v2.5's median maps back to AECI %.1f, inside aeci-v3.2's 80%% interval (%.1f to %.1f); the bridged "
+                     "aeci-v3.2 median (%.1f public ECI) is inside cap-v2.5's 80%% interval." % (back, mix["lo80"], mix["hi80"], B["median"]))
             if (a_in and b_in) else
-            ("Not fully consistent: cap-v2.4's median maps back to AECI %.1f against aeci-v3.2's 80%% interval %.1f to %.1f, and the bridged "
-             "aeci-v3.2 median is %.1f against cap-v2.4's 80%% interval %.1f to %.1f. The gap comes from the trend component (A, median "
+            ("Not fully consistent: cap-v2.5's median maps back to AECI %.1f against aeci-v3.2's 80%% interval %.1f to %.1f, and the bridged "
+             "aeci-v3.2 median is %.1f against cap-v2.5's 80%% interval %.1f to %.1f. The gap comes from the trend component (A, median "
              "%.1f), which carries half the weight and knows nothing of the internal models."
              % (back, mix["lo80"], mix["hi80"], B["median"], pub["lo80"], pub["hi80"], A["median"]))))
     fr = []
@@ -352,9 +398,9 @@ def reconcile(AJ, BR, nxt, series, n=40000):
                                     "bridge's highest model, so this row is shown, not relied on." % (sc["median"] - BR.x_range[1])),
         internal_frontier_now=dict(model=AJ["headline"]["internal_frontier_now"]["model"], aeci=AJ["headline"]["internal_frontier_now"]["value"],
                                    bridged=now),
-        how="Every aeci-v3.2 number is pushed through the same bridge (with its error) and set beside cap-v2.4's public-ECI number for "
-            "the same thing; cap-v2.4's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' "
-            "means cap-v2.4's median, mapped back, is inside aeci-v3.2's 80% interval and the bridged aeci-v3.2 median is inside "
-            "cap-v2.4's 80% interval. This check is partly circular: half of cap-v2.4's next-release draws are aeci-v3.2 through this "
+        how="Every aeci-v3.2 number is pushed through the same bridge (with its error) and set beside cap-v2.5's public-ECI number for "
+            "the same thing; cap-v2.5's medians are also mapped back to the post's AECI scale by the bridge's mean line. 'Consistent' "
+            "means cap-v2.5's median, mapped back, is inside aeci-v3.2's 80% interval and the bridged aeci-v3.2 median is inside "
+            "cap-v2.5's 80% interval. This check is partly circular: half of cap-v2.5's next-release draws are aeci-v3.2 through this "
             "same bridge, so 'consistent' is close to guaranteed; it shows the trend half does not pull the forecast outside aeci-v3.2's "
             "band, not that either model is right.")

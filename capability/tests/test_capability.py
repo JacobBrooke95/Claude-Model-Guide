@@ -18,7 +18,11 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from scipy.stats import norm  # noqa: E402
+
+from capmodel import v23  # noqa: E402
 from capmodel.common import rng, yr, AS_OF  # noqa: E402
+from capmodel.level import PHASE_IN  # noqa: E402
 from capmodel.data import D  # noqa: E402
 
 def _cap_grade():
@@ -226,7 +230,12 @@ class Outputs(unittest.TestCase):
         sc = {r["scenario"]: r for r in P["scenarios"]}
         pre = P["mixture_pace_2027"]["pre_break_slope_median"]
         self.assertLess(sc["slowdown"]["realised_gain_2027"]["median"], pre)
-        self.assertGreater(sc["slowdown"]["share_below_pre_break_2027"], 0.7)
+        # since cap-v2.5 the share is measured over the year after the phase-in completes (prereg_v25, change 2); the limit is unchanged
+        w = sc["slowdown"]["after_phase_in"]
+        self.assertEqual(w["phase_in_years"], PHASE_IN["slowdown"])
+        self.assertAlmostEqual(yr(w["window"][0]), yr(AS_OF) + PHASE_IN["slowdown"], delta=0.01)
+        self.assertAlmostEqual(yr(w["window"][1]) - yr(w["window"][0]), 1.0, delta=0.01)
+        self.assertGreater(w["share_below_pre_break"], 0.7)
         for k in ("slowdown", "reversion"):
             self.assertFalse(sc[k]["carries_correction"])
             self.assertAlmostEqual(sc[k]["realised_gain_2027"]["median"], sc[k]["pace_anthropic_2027_without_correction_median"], places=1)
@@ -389,6 +398,49 @@ class V23(unittest.TestCase):
             self.assertTrue(r["reading"])
         self.assertTrue(rc["released_frontier"])
 
+    def test_order_condition(self):
+        """cap-v2.5, change 1: only draws of B are kept, lower scores stay possible, and it does nothing when there is nothing to learn."""
+        r = rng("t-order")
+        y = r.normal(173.0, 3.0, 40000)
+        prev = r.normal(174.7, 2.5, 500)
+        z, kept = v23.condition_on_predecessor(y, prev, 2.5, rng("t-order-1"))
+        self.assertEqual(z.size, y.size)
+        self.assertTrue(np.isin(z, y).all())
+        self.assertGreater(z.mean(), y.mean())
+        self.assertGreater((z < 174.7).mean(), 0.05)                              # no cut-off at the predecessor
+        g = np.linspace(150, 200, 4001)                                           # against the closed form
+        w = norm.pdf(g, 173, 3) * norm.cdf((g - prev[:, None]) / 2.5).mean(0)
+        self.assertAlmostEqual(z.mean(), float((g * w).sum() / w.sum()), delta=0.06)
+        far, k2 = v23.condition_on_predecessor(y, prev - 60, 2.5, rng("t-order-2"))
+        self.assertTrue(np.array_equal(far, y) and k2 == 1.0)
+        for f in self.V["selection"]["folds"]:                                    # a first-of-family fold has no predecessor
+            if f["prev_eci"] is None:
+                self.assertEqual(f["B"], f["B_old"])
+
+    def test_issued_frontier_follows_its_rule(self):
+        """cap-v2.5, change 4: an issued frontier prediction is a prediction of max(frozen record, later first values)."""
+        ops = [p for p in self.J["open_predictions"] if p["quantity"] == "anthropic_frontier_eci"]
+        self.assertEqual(len(ops), 2)
+        path = {h["date"]: h["eci"] for h in self.J["headline"]["frontier"]}
+        for p in ops:
+            rec = p["prior_record"]["eci"]
+            for k in ("lo95", "lo80", "lo50", "median", "hi50", "hi80", "hi95"):
+                self.assertGreaterEqual(p[k], rec, p["id"])
+            self.assertEqual(p["median"] == rec, p["p_record_stands"] >= 0.5)
+        self.assertLess(path["2026-12-31"]["lo80"], ops[0]["prior_record"]["eci"])   # the path keeps today's-scale uncertainty
+
+    def test_index_versions_are_not_spliced(self):
+        raw = ROOT / "data" / "raw"
+        aa, va = pd.read_csv(raw / "aa_index.csv"), pd.read_csv(raw / "vals_index.csv")
+        aa, va = aa[aa.index_name == "AA Intelligence Index"], va[(va["index"] == "Vals Index") & (va.task_key == "overall")]
+        b = pd.read_csv(ROOT / "data" / "benchmark_scores.csv")
+        for key, vals in (("aa_index", aa[aa.index_version == "v5.0.1"].value), ("aa_index_v51", aa[aa.index_version == "v5.1.1"].value),
+                          ("vals_index", va[va.index_version.astype(float) == 2.2].accuracy_pct),
+                          ("vals_index_v23", va[va.index_version.astype(float) == 2.3].accuracy_pct)):
+            got = b[(b.benchmark == key)].value.round(4)
+            self.assertGreater(len(got), 8)
+            self.assertTrue(set(got) <= set(vals.round(4)), key)
+
     def test_sensitivity_without_internal_evidence_is_trend_only(self):
         rows = {r["variant"]: r for r in self.V["sensitivity"]["rows"]}
         nm = self.J["next_models"]["entities"]
@@ -449,11 +501,14 @@ class Supersession(unittest.TestCase):
         J = strict(ROOT / "output" / "capability_forecast.json")
         v23 = strict(ROOT / "history" / "predictions_2026-12-06_cap-v2.3.json")
         arch = strict(ROOT / "history" / "capability_forecast_v2.3_superseded.json")
-        now = strict(ROOT / "history" / "predictions_2026-12-23_cap-v2.4.json")
-        self.assertTrue(v23["frozen"] and now["frozen"])
+        v24 = strict(ROOT / "history" / "predictions_2026-12-23_cap-v2.4.json")
+        arch24 = strict(ROOT / "history" / "capability_forecast_v2.4_superseded.json")
+        now = strict(ROOT / "history" / "predictions_2026-12-24_cap-v2.5.json")
+        self.assertTrue(v23["frozen"] and v24["frozen"] and now["frozen"])
+        self.assertEqual(v24["open_predictions"], arch24["open_predictions"])     # what cap-v2.4 published
         self.assertEqual(v23["open_predictions"], arch["open_predictions"])       # what cap-v2.3 published
         self.assertEqual(now["open_predictions"], J["open_predictions"])
-        ids = [p["id"] for S in (strict(self.F), v23, now) for p in S["open_predictions"]]
+        ids = [p["id"] for S in (strict(self.F), v23, v24, now) for p in S["open_predictions"]]
         self.assertEqual(len(ids), len(set(ids)))                                 # no version reuses another's ids
 
     def test_first_graded_rows_are_the_frozen_predictions(self):
@@ -502,6 +557,7 @@ class Supersession(unittest.TestCase):
         self.assertIn("2026-11-16:cap-v2.1:opus:next:eci [cap-v2.2]: predicted 173.86", out)
         self.assertIn("2026-12-06:cap-v2.3:opus:next:eci [cap-v2.3]", out)
         self.assertIn("2026-12-23:cap-v2.4:opus:next:eci [cap-v2.4]", out)
+        self.assertIn("2026-12-24:cap-v2.5:opus:next:eci [cap-v2.5]", out)
 
     def test_frontier_grading_rule(self):
         grade = _cap_grade()
