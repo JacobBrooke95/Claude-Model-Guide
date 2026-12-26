@@ -586,7 +586,7 @@ def git_read(kind, url, date, timeout=90):
     directory (SWEEP_TMP, or the system temp dir; never the repo), deleted afterwards. No API, no token."""
     import shutil
     import tempfile
-    from datetime import date as _d, timedelta
+    from datetime import date as _d, datetime as _dt, timedelta, timezone as _tz
     repo, _, path = url.partition("#")
     if kind == "git_heads":
         r = _git(["ls-remote", "--heads", repo], None, timeout)
@@ -602,6 +602,12 @@ def git_read(kind, url, date, timeout=90):
         if r.returncode != 0:
             if "no commits selected" in r.stderr:               # a quiet repo: a real null
                 return 200, repo, ""
+            if "error processing shallow info" in r.stderr:     # some servers say this when the window is empty: check
+                r1 = _git(["fetch", "-q", "--filter=blob:none", "--depth=1", repo, "HEAD"], tmp, timeout)
+                if r1.returncode == 0:
+                    newest = _git(["log", "-1", "--format=%cI", "FETCH_HEAD"], tmp, 60).stdout.strip()
+                    if newest and _dt.fromisoformat(newest).astimezone(_tz.utc).date() < _d.fromisoformat(since):
+                        return 200, repo, ""                    # newest commit is older than the window: a real null
             return 0, repo, ("git fetch failed: " + r.stderr.strip())[:200]
         r = _git(["log", "--format=%cI%x09%h%x09%s", "FETCH_HEAD"] + (["--", path] if path else []), tmp, 60)
         return (200, repo, r.stdout) if r.returncode == 0 else (0, repo, r.stderr.strip()[:200])
