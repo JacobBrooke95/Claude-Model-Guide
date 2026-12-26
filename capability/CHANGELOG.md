@@ -1,6 +1,6 @@
 # Capability forecast: changes
 
-## cap-v2.5, 2026-12-24 (DRAFT: awaiting the owner's approval; not published)
+## cap-v2.5, 2026-12-24 (approved by the owner and published 2026-12-26)
 
 Four fixes to what cap-v2.4 noted and left. The design of the method changes was written down and committed before any output (`capmodel/prereg_v25.py`). Priors, scenario weights, seed, folds, bridge and aeci-v3.2 are unchanged.
 

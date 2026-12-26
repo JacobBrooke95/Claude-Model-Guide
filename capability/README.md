@@ -1,6 +1,6 @@
 # Capability model
 
-**Current version: cap-v2.5** (as of 2026-12-24; a draft until the owner approves it, see CHANGELOG.md). One capability forecast with two views:
+**Current version: cap-v2.5** (as of 2026-12-24). One capability forecast with two views:
 
 - **Public ECI (default): cap-v2.5.** Epoch's public Capabilities Index for the next Opus, Sonnet, Haiku and Fable/Mythos, Anthropic's released frontier through 2030 (scenarios), and the benchmarks the site charts. Since v2.3 it also uses Anthropic's internal models (the three in the 2026-12-04 post), through a bridge (leave-one-out-checked in range, extrapolated above 179.4) from the post's AECI fit to public ECI. The page has an 'Internal models: in / out' control; 'in' is published and graded, 'out' (the trend method alone) is a display-only what-if (`v23.internal_models_out`).
 - **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.2, as of 2026-12-21.** It is its own module with its own grading (`aeci/README.md`). cap-v2.5 forecasts no AECI of its own; it reads aeci-v3.2 as an input.
