@@ -323,8 +323,25 @@ Still open from the 2026-11-10 note: proposal 5 (the SWE-bench Pro table lives i
 
 ## Log (newest first; rejected ideas stay here so they are not retried)
 
-### 2026-12-27 — E19b. Pre-adoption check of E19 on the current data — `pre-registered`
+### 2026-12-27 — E19b. Pre-adoption check of E19 on the current data — `passed` (check only; not an adoption)
 **Pre-registration (written before the run).** E19 is approved for adoption on 2026-12-28 (owner rulings, 2026-12-21) and is **not adopted today**. No backlog entry is `ready`, so today's one experiment is this check. The live configuration has not changed since E19 ran (v3f), so the rulings do not require a re-run; what has changed is the data: Opus 5.6 and Sonnet 5.6 shipped on 12-21, their signal rows were resolved, and the forward log went from 139 to 341 resolved primary rows. Same flag, same value, one run: `python3 tools/experiment.py --name E19b-ewma-fm-precheck --set ewma_fm=True --layer fm`. It adds no selection evidence (the holdout is the same one E19 passed on) and **can only veto**: if any rule-10, rule-2 or rule-5 check now fails, tomorrow's run is told not to adopt before Jacob has seen the result; if all pass, the 12-28 adoption stands as approved.
+
+| Period | Group | Horizon | Rows | Blocks | Base | Variant | Diff | Blocks better / worse |
+|---|---|---|---|---|---|---|---|---|
+| tune | opus/sonnet/haiku | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | +0.0000 | 0 / 0 |
+| tune | all five | 7 / 30 / 90 d | 171 | 6 | 0.0336 / 0.1250 / 0.2673 | 0.0336 / 0.1250 / 0.2673 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 7 d | 207 | 16 | 0.0529 | 0.0529 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 30 d | 207 | 16 | 0.1682 | 0.1682 | +0.0000 | 0 / 0 |
+| lock | opus/sonnet/haiku | 90 d | 192 | 14 | 0.1716 | 0.1716 | +0.0000 | 0 / 0 |
+| lock | fable/mythos | 7 d | 49 | 9 | 0.0553 | 0.0509 | -0.0044 | 5 / 1 |
+| lock | fable/mythos | 30 d | 49 | 9 | 0.1875 | 0.1655 | -0.0220 | 5 / 1 |
+| lock | fable/mythos | 90 d | 39 | 7 | 0.1964 | 0.1498 | -0.0466 | 4 / 0 |
+| lock | all five | 7 d | 256 | 16 | 0.0534 | 0.0525 | -0.0008 | 5 / 1 |
+| lock | all five | 30 d | 256 | 16 | 0.1719 | 0.1677 | -0.0042 | 5 / 1 |
+| lock | all five | 90 d | 231 | 14 | 0.1758 | 0.1679 | -0.0079 | 4 / 0 |
+| forward | primary questions | ≤ 92 d | 341 | 5 | 0.0473 | 0.0499 | +0.0026 | |
+
+Verdict: PASS on all twelve checks; no veto. The 30-day gain is smaller than on 12-21 (-0.0220 against -0.0320) and one block is now worse, because holdout questions still open then have since resolved. The forward log is again worse by 0.0026 (limit 0.005). Nothing was adopted or changed; E19 stands as approved for 2026-12-28, unless that is a release day or the day after one.
 
 ### 2026-12-21 — E17b: E17 re-run under rule 11 — FAIL
 `python3 tools/experiment.py --name E17b-changepoint2-rule11 --set trend=changepoint2 --layer post`, one run against v3f, as pre-registered below. Selection: holdout O/S/H 30-day −0.0028 against the 0.004 needed (10 blocks better, 5 worse); every other check passed, including no-harm (tuning O/S/H 30-day −0.0004; holdout Fable/Mythos 30-day +0.0002; forward +0.0041, inside the 0.005 veto). Same numbers as the rule-10 run, as expected. Learned: the second slope helps Opus/Sonnet/Haiku consistently but by less than the margin; the 90-day gains (O/S/H −0.0044, Fable/Mythos −0.0213) are larger, and the forward snapshots go the other way. Not adopted. To reopen: forward evidence that the live model is late on O/S/H at 30 days after v3g, not another margin. `trend` stays `changepoint` live.

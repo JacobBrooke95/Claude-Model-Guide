@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-27",
  "generated_by": "tools/scorecard.py",
  "primary_max_lead_days": 92,
  "unit": "block = one family within one inter-release interval; n_blocks is the sample size",
@@ -256,9 +256,9 @@
   }
  ],
  "voice": {
-  "n_logged_rows": 456,
-  "n_snapshots": 38,
-  "n_open_rows": 456,
+  "n_logged_rows": 468,
+  "n_snapshots": 39,
+  "n_open_rows": 468,
   "n_resolved_rows": 0,
   "first_checkpoint": "2026-12-31",
   "resolutions": {

@@ -179,6 +179,8 @@ VOICE_SOURCES += [
     ("voice_sdk_typescript_api", "voice_lines", _RAW + "anthropic-sdk-typescript/main/api.md"),
     ("voice_job_ids", "voice_job_ids", "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true"),
     # Bedrock model cards, markdown form. Add the card of each new Opus, Sonnet or Fable when it ships.
+    ("voice_bedrock_opus_5_6", "voice_bedrock", _BED + "claude-opus-5-6.md"),
+    ("voice_bedrock_sonnet_5_6", "voice_bedrock", _BED + "claude-sonnet-5-6.md"),
     ("voice_bedrock_opus_5_5", "voice_bedrock", _BED + "claude-opus-5-5.md"),
     ("voice_bedrock_sonnet_5_5", "voice_bedrock", _BED + "claude-sonnet-5-5.md"),
     ("voice_bedrock_fable_5_2", "voice_bedrock", _BED + "claude-fable-5-2.md"),
