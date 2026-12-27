@@ -407,7 +407,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   </div>
 
   <div class="footer">
-    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Thu 12•24•26</p>
+    <p>Built with Claude <a href="https://claude.ai" class="clawd-link" title="Clawd" target="_blank" rel="noopener">🦀</a> Sun 12•27•26</p>
     <p>Index data from <a href="https://epoch.ai/benchmarks/eci" target="_blank" rel="noopener">Epoch AI</a> and <a href="https://www.anthropic.com/system-cards" target="_blank" rel="noopener">Anthropic system cards</a></p>
   </div>
 </div>
@@ -420,9 +420,9 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
   'use strict';
   // >>> generated:aeci-forecast from capability/aeci/output/aeci_forecast.json by scripts/build-site-data.py. Do not edit here.
   const aeciForecast = {
-      version: 'aeci-v3.2',
-      asOf: '2026-12-21',
-      dataCutoff: '2026-12-21',
+      version: 'aeci-v3.3',
+      asOf: '2026-12-27',
+      dataCutoff: '2026-12-27',
       caveats: [
           'All values are on the single AECI fit in Anthropic\'s 4 December 2026 post; later system cards refit the scale, so their numbers are not directly comparable. Today\'s released value, 183.6, is an early version of Opus 5.6 (Model 6), read off an Anthropic figure (about ±0.2); the released model has no separate value, and Sonnet 5.6 has none.',
           'In backtests the internal-frontier forecast ran low: by about 1 point at 3 months, 3 at 6 and 10 at 12, the 12-month misses all from one episode (2025–26).',
@@ -437,32 +437,32 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
       now: { internal: { value: 186.3, model: 'Internal model Nov 2026', date: '2026-11-10' }, released: { value: 183.6, model: 'Opus 5.6, early version (Model 6); released model not separately valued', date: '2026-12-21' } },
       fan: {
           internal: [
-              { date: '2026-12-31', lo95: 186.3, lo80: 186.3, lo50: 186.43, median: 188.73, hi50: 190.73, hi80: 192.38, hi95: 194.68 },
-              { date: '2027-01-31', lo95: 186.3, lo80: 186.45, lo50: 189.16, median: 191.54, hi50: 193.72, hi80: 195.75, hi95: 198.36 },
-              { date: '2027-02-28', lo95: 186.3, lo80: 188.35, lo50: 191.32, median: 193.98, hi50: 196.46, hi80: 198.75, hi95: 202.04 },
-              { date: '2027-03-31', lo95: 186.3, lo80: 190.33, lo50: 193.66, median: 196.7, hi50: 199.43, hi80: 202.2, hi95: 205.9 },
-              { date: '2027-04-30', lo95: 188.2, lo80: 192.1, lo50: 196.01, median: 199.32, hi50: 202.38, hi80: 205.48, hi95: 209.37 },
-              { date: '2027-05-31', lo95: 189.52, lo80: 194.1, lo50: 198.35, median: 202.05, hi50: 205.44, hi80: 209.1, hi95: 213.5 },
-              { date: '2027-06-30', lo95: 190.8, lo80: 196.0, lo50: 200.56, median: 204.66, hi50: 208.38, hi80: 212.74, hi95: 217.6 }
+              { date: '2026-12-31', lo95: 186.3, lo80: 186.3, lo50: 186.3, median: 188.71, hi50: 190.73, hi80: 192.45, hi95: 194.58 },
+              { date: '2027-01-31', lo95: 186.3, lo80: 186.3, lo50: 189.11, median: 191.52, hi50: 193.7, hi80: 195.73, hi95: 198.29 },
+              { date: '2027-02-28', lo95: 186.3, lo80: 188.2, lo50: 191.3, median: 194.0, hi50: 196.41, hi80: 198.74, hi95: 201.65 },
+              { date: '2027-03-31', lo95: 186.3, lo80: 190.2, lo50: 193.74, median: 196.7, hi50: 199.4, hi80: 202.15, hi95: 205.4 },
+              { date: '2027-04-30', lo95: 187.9, lo80: 192.0, lo50: 196.01, median: 199.3, hi50: 202.36, hi80: 205.48, hi95: 209.35 },
+              { date: '2027-05-31', lo95: 189.17, lo80: 194.0, lo50: 198.31, median: 201.98, hi50: 205.31, hi80: 209.07, hi95: 213.19 },
+              { date: '2027-06-30', lo95: 190.8, lo80: 195.86, lo50: 200.61, median: 204.56, hi50: 208.22, hi80: 212.63, hi95: 217.16 }
           ],
           released: [
-              { date: '2026-12-31', lo95: 183.6, lo80: 183.6, lo50: 183.6, median: 183.6, hi50: 183.6, hi80: 185.84, hi95: 188.42 },
-              { date: '2027-01-31', lo95: 183.6, lo80: 183.6, lo50: 183.6, median: 183.76, hi50: 187.16, hi80: 189.99, hi95: 193.14 },
-              { date: '2027-02-28', lo95: 183.6, lo80: 183.6, lo50: 183.6, median: 187.04, hi50: 190.35, hi80: 193.09, hi95: 196.28 },
-              { date: '2027-03-31', lo95: 183.6, lo80: 183.6, lo50: 186.3, median: 190.22, hi50: 193.61, hi80: 196.51, hi95: 200.1 },
-              { date: '2027-04-30', lo95: 183.6, lo80: 184.56, lo50: 188.57, median: 192.64, hi50: 196.34, hi80: 199.38, hi95: 203.42 },
-              { date: '2027-05-31', lo95: 183.6, lo80: 186.3, lo50: 190.59, median: 195.14, hi50: 199.08, hi80: 202.33, hi95: 206.93 },
-              { date: '2027-06-30', lo95: 183.6, lo80: 187.71, lo50: 192.5, median: 197.53, hi50: 201.86, hi80: 205.6, hi95: 210.66 }
+              { date: '2026-12-31', lo95: 183.6, lo80: 183.6, lo50: 183.6, median: 183.6, hi50: 183.6, hi80: 185.69, hi95: 188.32 },
+              { date: '2027-01-31', lo95: 183.6, lo80: 183.6, lo50: 183.6, median: 183.6, hi50: 187.09, hi80: 189.8, hi95: 192.64 },
+              { date: '2027-02-28', lo95: 183.6, lo80: 183.6, lo50: 183.6, median: 186.97, hi50: 190.26, hi80: 192.95, hi95: 195.81 },
+              { date: '2027-03-31', lo95: 183.6, lo80: 183.6, lo50: 186.21, median: 190.11, hi50: 193.39, hi80: 196.3, hi95: 199.52 },
+              { date: '2027-04-30', lo95: 183.6, lo80: 184.49, lo50: 188.38, median: 192.58, hi50: 196.12, hi80: 199.27, hi95: 203.11 },
+              { date: '2027-05-31', lo95: 183.6, lo80: 186.24, lo50: 190.39, median: 195.0, hi50: 198.95, hi80: 202.29, hi95: 206.97 },
+              { date: '2027-06-30', lo95: 183.6, lo80: 187.68, lo50: 192.42, median: 197.37, hi50: 201.62, hi80: 205.36, hi95: 210.41 }
           ]
       },
-      headline: { internal: { '2026-12-31': { median: 188.73, lo80: 186.3, hi80: 192.38 }, '2027-03-31': { median: 196.7, lo80: 190.33, hi80: 202.2 }, '2027-06-30': { median: 204.66, lo80: 196.0, hi80: 212.74 } }, released: { '2026-12-31': { median: 183.6, lo80: 183.6, hi80: 185.84 }, '2027-03-31': { median: 190.22, lo80: 183.6, hi80: 196.51 }, '2027-06-30': { median: 197.53, lo80: 187.71, hi80: 205.6 } } },
-      scenario: { date: '2027-12-31', internal: { median: 220.28, lo80: 206.79, hi80: 235.0 }, released: { median: 211.88, lo80: 196.97, hi80: 225.83 } },
+      headline: { internal: { '2026-12-31': { median: 188.71, lo80: 186.3, hi80: 192.45 }, '2027-03-31': { median: 196.7, lo80: 190.2, hi80: 202.15 }, '2027-06-30': { median: 204.56, lo80: 195.86, hi80: 212.63 } }, released: { '2026-12-31': { median: 183.6, lo80: 183.6, hi80: 185.69 }, '2027-03-31': { median: 190.11, lo80: 183.6, hi80: 196.3 }, '2027-06-30': { median: 197.37, lo80: 187.68, hi80: 205.36 } } },
+      scenario: { date: '2027-12-31', internal: { median: 219.92, lo80: 206.68, hi80: 235.82 }, released: { median: 211.64, lo80: 196.89, hi80: 225.65 } },
       next: [
-          { family: 'opus', label: 'Opus', date: '2027-03-11', dateQ10: '2027-01-28', dateQ90: '2027-05-02', caseA: 186.3, caseAWeight: 0.0, prev: 'Opus 5.6, early version', prevAeci: 183.6, caseB: { median: 191.22, lo80: 184.25, hi80: 199.12 }, headline: 'case b (modelled; case a ruled out)', lowConfidence: false },
-          { family: 'fable', label: 'Fable / Mythos', date: '2027-02-02', dateQ10: '2027-01-05', dateQ90: '2027-04-11', caseA: 186.3, caseAWeight: 0.0, prev: 'Fable 5.2', prevAeci: 179.4, caseB: { median: 188.26, lo80: 182.32, hi80: 196.09 }, headline: 'case b (modelled; case a ruled out)', lowConfidence: false },
-          { family: 'sonnet', label: 'Sonnet', date: '2027-03-24', dateQ10: '2027-02-03', dateQ90: '2027-05-26', caseA: 186.3, caseAWeight: 0.0, prev: 'Sonnet 5.6', prevAeci: null, caseB: { median: 190.13, lo80: 180.33, hi80: 199.66 }, headline: 'case b (low confidence: rests on three 2026 offsets)', lowConfidence: true }
+          { family: 'opus', label: 'Opus', date: '2027-03-10', dateQ10: '2027-01-28', dateQ90: '2027-04-30', caseA: 186.3, caseAWeight: 0.0, prev: 'Opus 5.6, early version', prevAeci: 183.6, caseB: { median: 191.15, lo80: 184.34, hi80: 199.03 }, headline: 'case b (modelled; case a ruled out)', lowConfidence: false },
+          { family: 'fable', label: 'Fable / Mythos', date: '2027-02-04', dateQ10: '2027-01-06', dateQ90: '2027-04-14', caseA: 186.3, caseAWeight: 0.0, prev: 'Fable 5.2', prevAeci: 179.4, caseB: { median: 188.35, lo80: 182.4, hi80: 196.63 }, headline: 'case b (modelled; case a ruled out)', lowConfidence: false },
+          { family: 'sonnet', label: 'Sonnet', date: '2027-03-25', dateQ10: '2027-02-04', dateQ90: '2027-05-28', caseA: 186.3, caseAWeight: 0.0, prev: 'Sonnet 5.6', prevAeci: null, caseB: { median: 189.89, lo80: 180.46, hi80: 199.61 }, headline: 'case b (low confidence: rests on three 2026 offsets)', lowConfidence: true }
       ],
-      haiku: { family: 'haiku', label: 'Haiku', date: '2027-07-10', offset: { median: 10.01, lo80: 1.64, hi80: 16.0 }, nObserved: 2 },
+      haiku: { family: 'haiku', label: 'Haiku', date: '2027-07-10', offset: { median: 10.35, lo80: 3.04, hi80: 16.13 }, nObserved: 2 },
       history: [
           { name: 'Claude 2', family: 'legacy', kind: 'released', series: 'top', date: '2023-07-11', internalDate: '2023-07-11', aeci: 117.0 },
           { name: 'Claude 3 Opus', family: 'opus', kind: 'released', series: 'top', date: '2024-03-04', internalDate: '2024-02-29', aeci: 124.2 },
@@ -1498,7 +1498,7 @@ body.cf { margin: 0; background: linear-gradient(135deg, var(--ground-a) 0%, var
           [{ v: lab, cls: 'l' }].concat(dates.map(d => iv(h[d])), [{ v: '<i>' + iv(sc) + '</i>', cls: 'num' }])));
       setText('aeci-head-note', 'Values above ' + A.cap + ' are shown as published; on the chart the fans are cut at ' + A.cap + ', because above about ' + A.cap + ' the index itself is not well defined. End-2027 is a scenario, not a tested forecast.');
       $('aeci-caveats').innerHTML = A.caveats.map(c => '<li>' + esc(c) + '</li>').join('');
-      $('aeci-src').innerHTML = 'Source: <code>capability/aeci/output/aeci_forecast.json</code> (' + esc(A.version) + ', data to ' + esc(fmtD(A.dataCutoff)) + '). The method was reviewed twice as aeci-v3 (“publish with caveats”); the December 21 update has not been. Method, backtests and frozen predictions: <a href="' + REPO + 'capability/aeci/README.md">capability/aeci/README.md</a>.';
+      $('aeci-src').innerHTML = 'Source: <code>capability/aeci/output/aeci_forecast.json</code> (' + esc(A.version) + ', data to ' + esc(fmtD(A.dataCutoff)) + '). The method was reviewed twice as aeci-v3 (“publish with caveats”); the updates of December 21 and 27 have not been. Method, backtests and frozen predictions: <a href="' + REPO + 'capability/aeci/README.md">capability/aeci/README.md</a>.';
     }
     // reconciliation
     const rc = V3.reconciliation || {};

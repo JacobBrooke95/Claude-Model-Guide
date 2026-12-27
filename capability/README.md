@@ -3,7 +3,7 @@
 **Current version: cap-v2.5** (as of 2026-12-24). One capability forecast with two views:
 
 - **Public ECI (default): cap-v2.5.** Epoch's public Capabilities Index for the next Opus, Sonnet, Haiku and Fable/Mythos, Anthropic's released frontier through 2030 (scenarios), and the benchmarks the site charts. Since v2.3 it also uses Anthropic's internal models (the three in the 2026-12-04 post), through a bridge (leave-one-out-checked in range, extrapolated above 179.4) from the post's AECI fit to public ECI. The page has an 'Internal models: in / out' control; 'in' is published and graded, 'out' (the trend method alone) is a display-only what-if (`v23.internal_models_out`).
-- **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.2, as of 2026-12-21.** It is its own module with its own grading (`aeci/README.md`). cap-v2.5 forecasts no AECI of its own; it reads aeci-v3.2 as an input.
+- **AECI (Anthropic's internal index, Dec 4 post fit): aeci-v3.3, as of 2026-12-27.** (cap-v2.5 was built on aeci-v3.2.) It is its own module with its own grading (`aeci/README.md`). cap-v2.5 forecasts no AECI of its own; it reads aeci-v3.2 as an input.
 
 cap-v2.5 changes four things in cap-v2.4: the bridged half of the next-model forecast is conditioned on the predecessor's public ECI; the slowdown scenario is checked over the year after its phase-in; the Epoch hub, Artificial Analysis and Vals scores are refreshed (`refresh_inputs.py`; LMArena is not); and the frozen frontier predictions are distributions of the quantity their rule grades. Epoch's ECI files are the 2026-12-23 download, unchanged on 2026-12-24. Priors, weights, seed and folds are unchanged.
 
@@ -61,7 +61,7 @@ The internal models were published on 2026-12-04, after every backtest origin, s
 | `history/supersessions.json` | append-only record of superseded predictions (still graded under their own rules) |
 | `history/first_values.csv` | first published value seen for each graded quantity (grades never move with later refits) |
 | `scorecard.csv` | graded predictions (appended by `grade.py`), with `graded_as` and `superseded_by` |
-| `aeci/` | aeci-v3.2, the AECI view: its own README, METHODS, run, grade, tests |
+| `aeci/` | aeci-v3.3, the AECI view: its own README, METHODS, run, grade, tests |
 
 `data/raw/downloads/` (raw pages, 236 MB) is not committed. The one file the model needs from downloads, Epoch's posterior draws, is committed as `data/raw/eci_posterior_draws.csv.gz`.
 
@@ -71,7 +71,7 @@ The internal models were published on 2026-12-04, after every backtest origin, s
 - `history/predictions_2026-12-23_cap-v2.4.json`: cap-v2.4's predictions, all open, graded as cap-v2.4.
 - `history/predictions_2026-12-06_cap-v2.3.json`: cap-v2.3's predictions. The next Opus and next Sonnet public-ECI rows were graded on 2026-12-23 (`scorecard.csv`); the rest stay open and are graded as cap-v2.3.
 - `history/predictions_2026-11-16_cap-v2.1.json`: cap-v2.2's predictions (issued under the id prefix cap-v2.1), graded as cap-v2.2. The same two rows are graded; the rest stay open. Its four own-card AECI rows are superseded by aeci-v3.1 (`history/supersessions.json`) and are graded under their original rule all the same; the scorecard marks them.
-- aeci-v3.1's and aeci-v3.2's predictions are graded by `python3 capability/aeci/grade.py`.
+- aeci-v3.1's, aeci-v3.2's and aeci-v3.3's predictions are graded by `python3 capability/aeci/grade.py`.
 
 ## When a new model ships
 

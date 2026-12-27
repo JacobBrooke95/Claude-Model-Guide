@@ -1,5 +1,19 @@
 # Capability forecast: changes
 
+## aeci-v3.3, 2026-12-27 (the AECI view only; cap-v2.5 not re-run)
+
+An input refresh, no method change. Epoch refitted its public ECI, so the AECI model's copy was out of date and one of its tests (`test_normalise_equals_disk`) failed. It now passes. The run also uses the release forecast of 2026-12-27.
+
+| Median (80%) | aeci-v3.2 | aeci-v3.3 |
+|---|---|---|
+| Next Opus | 191.2 (184.3-199.1) | 191.2 (184.3-199.0) |
+| Next Sonnet, low confidence | 190.1 (180.3-199.7) | 189.9 (180.5-199.6) |
+| Next Fable / Mythos | 188.3 (182.3-196.1) | 188.4 (182.4-196.6) |
+| Released frontier, 2027-06-30 | 197.5 (187.7-205.6) | 197.4 (187.7-205.4) |
+| Internal frontier, 2027-06-30 | 204.7 (196.0-212.7) | 204.6 (195.9-212.6) |
+
+Predictions are frozen in `aeci/history/predictions_2026-12-27_aeci-v3.3.json`; the v3.1 and v3.2 files stay open. cap-v2.5 was built on v3.2, so `capability/run.py --check` and two tests in `capability/tests` report the mismatch until cap is next re-run. The page says which version each number uses.
+
 ## cap-v2.5, 2026-12-24 (approved by the owner and published 2026-12-26)
 
 Four fixes to what cap-v2.4 noted and left. The design of the method changes was written down and committed before any output (`capmodel/prereg_v25.py`). Priors, scenario weights, seed, folds, bridge and aeci-v3.2 are unchanged.
