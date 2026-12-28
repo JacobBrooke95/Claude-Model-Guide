@@ -70,7 +70,8 @@ def live_config():
     err, trend, w, hl = best.split("|")
     base = Config(err=err, trend=trend, w_wave=float(w[1:]), half_life=None if hl == "hlNone" else float(hl[2:]))
     return replace(base, signals=True, absence=False, w_ewma=0.3, n_seeds=1, sig_recent=True, same_day=False,
-                   sig_exist=True, sig_exist_k=3.0)   # v3f (E16, 2026-12-21)
+                   sig_exist=True, sig_exist_k=3.0,   # v3f (E16, 2026-12-21)
+                   ewma_fm=True)                      # v3g (E19, 2026-12-28)
 
 
 def parse_sets(sets):

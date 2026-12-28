@@ -34,9 +34,11 @@ BASE = Config(err=err, trend=trend, w_wave=float(w[1:]), half_life=None if hl ==
 # sighting per class, and live runs count sightings first seen on the run date
 # v3f (2026-12-21, E16; made permanent by Jacob 2026-12-21, rule-4 revert waived): existence term for a family with a
 # grade A/B infra/client sighting under 75 days old, its weight q shrunk by n/(n + 3)
+# v3g (2026-12-28, E19, approved by Jacob 2026-12-21, provisional under EXPERIMENTS.md rules 4 and 10): the 30% EWMA
+# pool also covers Fable and Mythos
 FULL = replace(BASE, signals=True, absence=False, w_ewma=0.3, n_seeds=4, sig_recent=True, same_day=True,
-               sig_exist=True, sig_exist_k=3.0)
-MODEL_VERSION = "v3f"  # v3e + existence term with case-count shrinkage (E16, 2026-12-21, permanent by owner ruling)
+               sig_exist=True, sig_exist_k=3.0, ewma_fm=True)
+MODEL_VERSION = "v3g"  # v3f + the EWMA pool also covers Fable and Mythos (E19, 2026-12-28, provisional)
 
 variants = {"cadence": replace(BASE, n_seeds=4), "with_signals": FULL}
 res = {}
