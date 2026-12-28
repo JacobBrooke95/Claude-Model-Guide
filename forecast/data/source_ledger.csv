@@ -39,19 +39,19 @@ type_x_grade,RED_TEAM_CODENAME grade B,4,4,0,0,1.0,0,7.5,4,32,2026-06-03,
 type_x_grade,RED_TEAM_CODENAME grade C,1,1,0,0,1.0,0,27.0,27,27,2026-05-01,
 type_x_grade,TIPSTER grade B,8,7,1,0,0.88,1,14.0,1,49,2026-10-17,
 type_x_grade,TIPSTER grade C,14,10,3,1,0.77,5,16.0,0,88,2026-12-05,
-named_source,"Anthropic first-party pages (anthropic.com, docs, support)",20,19,1,0,0.95,4,19.0,3,124,2026-12-18,2026-12-27
-named_source,TestingCatalog,25,22,2,1,0.92,1,8.0,0,32,2026-12-15,2026-12-27
-named_source,The Information,4,4,0,0,1.0,0,9.5,2,20,2026-10-20,2026-12-27
-named_source,Reuters / Bloomberg / FT / Fortune / TechCrunch / Verge,8,8,0,0,1.0,0,12.0,3,332,2026-09-19,2026-12-27
-named_source,Devin CLI model list,4,3,1,0,0.75,0,15.0,2,25,2026-11-07,2026-12-27
-named_source,"Cursor (picker, forum)",3,2,0,1,1.0,0,8.0,0,16,2026-12-10,2026-12-27
-named_source,GitHub Copilot,1,0,1,0,0.0,0,,,,2026-09-21,2026-12-27
-named_source,Claude Code / SDK / npm,12,9,2,1,0.82,1,17.0,2,42,2026-12-15,2026-12-27
-named_source,LiteLLM / Azure Foundry catalog,3,3,0,0,1.0,1,27.0,26,28,2026-11-23,2026-12-27
-named_source,Google Vertex,5,5,0,0,1.0,1,10.0,1,149,2026-07-14,2026-12-27
-named_source,AWS Bedrock,1,1,0,0,1.0,0,0.0,0,0,2025-02-24,2026-12-27
-named_source,OpenRouter,2,1,1,0,0.5,0,28.0,28,28,2026-11-23,2026-12-27
-named_source,LiveBench / Artificial Analysis / benchmark trackers,7,6,0,1,1.0,0,8.0,0,25,2026-12-10,2026-12-27
+named_source,"Anthropic first-party pages (anthropic.com, docs, support)",20,19,1,0,0.95,4,19.0,3,124,2026-12-18,2026-12-28
+named_source,TestingCatalog,25,22,2,1,0.92,1,8.0,0,32,2026-12-15,2026-12-28
+named_source,The Information,4,4,0,0,1.0,0,9.5,2,20,2026-10-20,2026-12-28
+named_source,Reuters / Bloomberg / FT / Fortune / TechCrunch / Verge,8,8,0,0,1.0,0,12.0,3,332,2026-09-19,2026-12-28
+named_source,Devin CLI model list,4,3,1,0,0.75,0,15.0,2,25,2026-11-07,2026-12-28
+named_source,"Cursor (picker, forum)",3,2,0,1,1.0,0,8.0,0,16,2026-12-10,2026-12-28
+named_source,GitHub Copilot,1,0,1,0,0.0,0,,,,2026-09-21,2026-12-28
+named_source,Claude Code / SDK / npm,12,9,2,1,0.82,1,17.0,2,42,2026-12-15,2026-12-28
+named_source,LiteLLM / Azure Foundry catalog,3,3,0,0,1.0,1,27.0,26,28,2026-11-23,2026-12-28
+named_source,Google Vertex,5,5,0,0,1.0,1,10.0,1,149,2026-07-14,2026-12-28
+named_source,AWS Bedrock,1,1,0,0,1.0,0,0.0,0,0,2025-02-24,2026-12-28
+named_source,OpenRouter,2,1,1,0,0.5,0,28.0,28,28,2026-11-23,2026-12-28
+named_source,LiveBench / Artificial Analysis / benchmark trackers,7,6,0,1,1.0,0,8.0,0,25,2026-12-10,2026-12-28
 named_source,Polymarket,3,3,0,0,1.0,1,16.0,3,26,2026-12-18,
 named_source,Manifold,5,5,0,0,1.0,0,10.0,2,47,2026-10-17,
 named_source,Kalshi,2,1,1,0,0.5,0,28.0,28,28,2026-11-23,
