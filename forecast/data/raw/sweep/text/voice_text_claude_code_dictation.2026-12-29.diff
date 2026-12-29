@@ -1,0 +1,13 @@
+--- before
++++ after (2026-12-29)
+@@ -203,6 +203,6 @@
+ * **`text kept · enter to send` or `dictation stopped` in the terminal's footer**:
+-your tap-mode recording stopped without a second tap.
+-Words still in the prompt haven't been sent.
+-Press `Enter` to send them, or [add to them](#resume-a-recording-that-stopped-by-itself).
+-Before v2.1.332, recordings stopped after 15 seconds with no recognized words or after two minutes, and Claude Code then sent a transcript of three or more words.
++words still in the prompt haven't been sent.
++Press `Enter` to send them.
++To add more words in tap mode, see [how to resume a recording](#resume-a-recording-that-stopped-by-itself).
++Before v2.1.332, tap-mode recordings stopped after 15 seconds with no recognized words or after two minutes, and Claude Code then sent a transcript of three or more words.
+ * **`Dictation stopped:

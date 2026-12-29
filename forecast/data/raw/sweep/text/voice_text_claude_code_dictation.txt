@@ -201,10 +201,10 @@ Claude Code kept recording, the hold-mode footer still showed `listening…`, an
 audio reached the transcription service but no words were recognized.
 Speak closer to the microphone, reduce background noise, and confirm your [dictation language](#change-the-dictation-language) matches the language you are speaking.
 * **`text kept · enter to send` or `dictation stopped` in the terminal's footer**:
-your tap-mode recording stopped without a second tap.
-Words still in the prompt haven't been sent.
-Press `Enter` to send them, or [add to them](#resume-a-recording-that-stopped-by-itself).
-Before v2.1.332, recordings stopped after 15 seconds with no recognized words or after two minutes, and Claude Code then sent a transcript of three or more words.
+words still in the prompt haven't been sent.
+Press `Enter` to send them.
+To add more words in tap mode, see [how to resume a recording](#resume-a-recording-that-stopped-by-itself).
+Before v2.1.332, tap-mode recordings stopped after 15 seconds with no recognized words or after two minutes, and Claude Code then sent a transcript of three or more words.
 * **`Dictation stopped:
 no speech recognized for 60 seconds`, `Dictation stopped at its 10-minute limit`, or `Dictation stopped:
 this panel was hidden`**:

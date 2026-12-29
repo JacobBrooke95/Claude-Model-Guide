@@ -2,7 +2,7 @@
  "_about": "Internal model watch: every mention of Anthropic's 'Model 8'. Kept at the owner's request; Model 8 is unassigned (no family, no version). No probability, not shown on any page, and it never feeds the family forecast, the AECI fit or the signal log. Upkeep: DAILY_RUNBOOK.md section 14. `mentions` is append-only; `current` is rewritten when a new mention changes it.",
  "added": "2026-12-22",
  "added_by": "owner's request, 2026-12-22 (\"Leave Model 8 unassigned but keep track of mentions of it\")",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "current": {
   "model": "Model 8",
   "family": null,
