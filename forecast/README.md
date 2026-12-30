@@ -36,6 +36,7 @@ A scheduled task starts a fresh session every day and has it follow [`DAILY_RUNB
 |---|---|---|
 | [`LEARNINGS.md`](LEARNINGS.md) | Dated lessons and release post-mortems, with the evidence | hand, on release days and when a run learns something |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | The prioritized backlog of model changes, the adoption rules, and the log of everything tried, including rejections | hand, one entry per experiment |
+| `version_pairs.csv` | What v3g and v3f each said on the same day for Fable and Mythos; decides whether v3g stays | `tools/version_check.py`, every full run |
 | [`SCORECARD.md`](SCORECARD.md), `output/scorecard.json` | Forward Brier and log score against the market, the old EWMA model and the base rate; calibration; name calls | `tools/scorecard.py`, every run |
 | `data/source_ledger.csv` | Hits, false alarms, lead times and last-checked date per signal type and per named source | `tools/build_ledger.py`, every run |
 | `data/raw/sweep_log.csv`, `data/raw/sweep/state.json` | Every source check with its result, nulls included; the model names last seen on each page | `tools/sweep.py` |
@@ -114,7 +115,7 @@ Adopted through the experiment protocol (`EXPERIMENTS.md`, E16; signal-layer rul
 
 ## v3g (2026-12-28) — provisional
 
-Adopted through the experiment protocol (`EXPERIMENTS.md`, E19; rule 10) and approved by Jacob on 2026-12-21 for the first day rule 8 allowed. It is **provisional** (rule 4): it is reverted if the forward scorecard for v3g is worse than v3f's after two further resolved blocks. Jacob can veto it at any time (set `ewma_fm` back to False in `live.py` and `tools/experiment.py`, bump the version, log why).
+Adopted through the experiment protocol (`EXPERIMENTS.md`, E19; rule 10) and approved by Jacob on 2026-12-21 for the first day rule 8 allowed. It is **provisional** (rule 4): it is reverted if it scores worse than v3f on the same days, for Fable and Mythos only, after two further Fable/Mythos launches (Jacob, 2026-12-30; `tools/version_check.py`; until then the rule compared each version's own days). Jacob can veto it at any time (set `ewma_fm` back to False in `live.py` and `tools/experiment.py`, bump the version, log why).
 
 **What changed.** The 30% EWMA pool, until now for Opus, Sonnet and Haiku only, also covers Fable and Mythos at the same weight (`ewma_fm=True`). Fable stands for the shared Fable/Mythos clock in the "any" and "frontier" totals, as it does in the signal step. Nothing else changed.
 

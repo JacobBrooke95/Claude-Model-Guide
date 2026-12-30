@@ -132,6 +132,11 @@ def main(argv):
     step("forecast + snapshot")
     made = W.forecast_and_snapshot(origin)
 
+    step("version check (v3f beside v3g on the same day, Fable and Mythos; tools/version_check.py)")
+    ok, _ = soft([sys.executable, "tools/version_check.py", "record", origin], "version check record")
+    if not ok:
+        gaps.append("version check: v3f's same-day numbers were not recorded for this origin")
+
     step("voice model (first-of-kind question; separate snapshot and log, see voice.py)")
     # Soft step: the family forecast above is already frozen, and nothing below depends on this.
     # Origin is the run date itself: a text-model release does not move it.
@@ -155,6 +160,7 @@ def main(argv):
 
     step("source ledger")
     import build_ledger
+    import version_check
     build_ledger.main()
 
     step("checks")
@@ -234,7 +240,8 @@ def main(argv):
             L.append(f"| {o['label']} (`{oid}`, ×{o['form']['multiplier']:g} hazard) | {t['by'][C1]:.0%} → {c['by'][C1]:.0%} | {t['by'][C2]:.0%} → {c['by'][C2]:.0%} | "
                      f"{t['median']} → {c['median']} | {c['q10']} – {c['q90']} |")
     n = {k: sum(1 for r in sweep_rows if r["result"] == k) for k in ("changed", "signal", "release", "nothing", "baseline", "error", "skipped")}
-    L += ["", f"**Scorecard.** {scorecard.headline(sc)} Blocks are the sample size; see `SCORECARD.md`.", "",
+    L += ["", f"**Scorecard.** {scorecard.headline(sc)} Blocks are the sample size; see `SCORECARD.md`."
+          + (f" {version_check.line(sc['version_check'])}" if sc.get("version_check") else ""), "",
           f"**Sweep.** {len(sweep_rows)} checks logged today: {n['changed']} changed, {n['signal']} signal, {n['release']} release, "
           f"{n['nothing'] + n['baseline']} nothing, {n['error']} failed, {n['skipped']} skipped."]
     L += [f"- `{r['source_id']}`: {r['result']}. {r['detail']}" for r in sweep_rows if r["result"] in ("changed", "signal", "release", "error")]

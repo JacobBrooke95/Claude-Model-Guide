@@ -324,6 +324,13 @@ def main(as_of):
             sc["overlays"] = ob
     except Exception as e:      # an overlay must never break the model scorecard
         sc["overlays_error"] = f"{type(e).__name__}: {e}"
+    try:
+        import version_check
+        vc = version_check.compare(as_of)
+        if vc:
+            sc["version_check"] = vc
+    except Exception as e:      # must never break the model scorecard
+        sc["version_check_error"] = f"{type(e).__name__}: {e}"
     sc["name_calls"] = name_calls(rel)
     try:
         v = voice_block(as_of)
@@ -405,6 +412,9 @@ def render(sc):
         L.append(f"| lead {k} | {x['n_blocks']} | {x['n_rows']} | {_f(x['brier_model'])} | {_f(x['brier_market'])} | {_f(x['brier_clim'])} |")
     for k, x in sc["by_version"].items():
         L.append(f"| {k} | {x['n_blocks']} | {x['n_rows']} | {_f(x['brier_model'])} | | |")
+    if sc.get("version_check"):
+        import version_check
+        L += ["", f"**Keep or reverse v3g.** {version_check.line(sc['version_check'])} Only this same-day comparison decides (Jacob, 2026-12-30); the version rows above cover different days."]
     ld = sc["long_dated"]
     L += ["", f"Long-dated rows (not in the headline): {ld['n_rows']} rows, {ld['n_blocks']} blocks, model Brier {_f(ld['brier_model'])}.", ""]
     L += ["## Name calls", ""]

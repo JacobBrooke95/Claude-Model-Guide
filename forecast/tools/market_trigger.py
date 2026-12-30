@@ -9,10 +9,16 @@ snapshot can cross the line on noise. Owner's decision, 2026-12-08: use a 24-hou
     python3 tools/market_trigger.py                 # compare with the newest snapshot in history/
     python3 tools/market_trigger.py 2026-12-07      # compare with a given snapshot date
 
+A 10+ move counts only if the rung has $1,000 traded in total and $100 since the last snapshot
+(snapshot volume: data/raw/markets_<date>.csv). Otherwise it is printed as "not counted".
+
+    python3 tools/market_trigger.py --selftest
+
 Read-only: writes nothing. Prints one line per rung and a final TRIGGER / NO TRIGGER line.
 Kalshi is not used here (its public API often returns markets without prices); the daily
 note reports Kalshi as context only.
 """
+import csv
 import datetime as dt
 import glob
 import json
@@ -24,6 +30,10 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THRESHOLD = 10.0
+# Owner's decision, 2026-12-30: a move counts only with real trading behind it. An untraded rung's price is
+# the midpoint of whatever quotes are resting (12-30: Opus 5.7+ by Jan 31 "moved" +9.0 with no trade ever made).
+MIN_VOLUME = 1000        # dollars traded on the rung in total
+MIN_NEW_VOLUME = 100     # dollars traded on it since the last snapshot
 WINDOW_H = 24
 # Polymarket words the families differently: "Next Claude Opus (5.6+) ..." but "Next Fable Model (5.3+) ...".
 # Until 2026-12-14 this pattern required "Claude", so Fable and Mythos were never checked.
@@ -38,7 +48,7 @@ def get(url):
 
 
 def rungs(now):
-    """{family: [(end_date, question, yes_token)]} for open 'released by <date>' rungs."""
+    """{family: [(end_date, question, yes_token, volume)]} for open 'released by <date>' rungs."""
     out, seen = {}, set()
     for q in QUERIES:
         j = get("https://gamma-api.polymarket.com/public-search?limit_per_type=50&events_status=active&q=" + urllib.parse.quote(q))
@@ -56,7 +66,7 @@ def rungs(now):
                 if end < now.date():
                     continue
                 seen.add(qn)
-                out.setdefault(mm.group(1), []).append((end, qn, tok))
+                out.setdefault(mm.group(1), []).append((end, qn, tok, float(m.get("volume") or 0)))
     return out
 
 
@@ -94,14 +104,48 @@ def last_snapshot(arg):
     return os.path.basename(files[-1])[len("forecast_"):-len(".json")]
 
 
+def snapshot_volumes(snap):
+    """{question: volume} from the snapshot's markets file, or None if there is no such file."""
+    p = os.path.join(HERE, "..", "data", "raw", f"markets_{snap}.csv")
+    if not os.path.exists(p):
+        return None
+    return {r["question"]: float(r["volume"] or 0) for r in csv.DictReader(open(p)) if r["platform"] == "Polymarket"}
+
+
+def traded(vol, before):
+    """(counts?, why not). `before` is the rung's volume at the snapshot; None = unknown, so only the total is tested."""
+    if vol < MIN_VOLUME:
+        return False, f"only ${vol:,.0f} traded in total"
+    if before is not None and vol - before < MIN_NEW_VOLUME:
+        return False, f"only ${max(vol - before, 0):,.0f} traded since the snapshot"
+    return True, ""
+
+
+def selftest():
+    assert not traded(0, 0)[0] and not traded(198, 189)[0]          # never traded; Mythos Jan 31, early December
+    assert not traded(3609, 3609)[0]                                # busy once, no trade since the snapshot
+    assert traded(2237, 1184)[0]                                    # Mythos Jan 31, 12-27 to 12-28: a real, traded move
+    assert traded(5000, None)[0] and not traded(500, None)[0]
+    print("market_trigger selftest passed")
+
+
 def main(argv):
+    if argv == ["--selftest"]:
+        selftest()
+        return 0
     snap = last_snapshot(argv[0] if argv else None)
     now = dt.datetime.now(dt.timezone.utc)
     base_ts = int(dt.datetime.fromisoformat(snap + "T12:00:00+00:00").timestamp())
     now_ts = int(now.timestamp())
     fired = []
     print(f"24h average now vs 24h average ending {snap} 12:00 UTC (threshold {THRESHOLD:.0f} points)")
-    for fam, rs in sorted(rungs(now).items()):
+    vols, found = snapshot_volumes(snap), rungs(now)
+    if vols is None:
+        print(f"  no markets file for {snap}: testing total volume only")
+    blind = bool(found) and not any(r[3] for rs in found.values() for r in rs)
+    if blind:
+        print("  WARNING: Polymarket returned no volume for any rung (API change?): the trading test is off, every move counts")
+    for fam, rs in sorted(found.items()):
         rs.sort()
         # "Nearest" rung: the first one at least a week out (daily rungs a day or two away sit near 0)
         near = [r for r in rs if (r[0] - now.date()).days >= 7] or rs
@@ -109,16 +153,18 @@ def main(argv):
         for r in rs:
             if r[0].month == 12 and r[0].day == 31:
                 picks[r[1]] = r
-        for end, qn, tok in picks.values():
+        for end, qn, tok, vol in picks.values():
             a, na = twap(tok, now_ts)
             b, nb = twap(tok, base_ts)
             if a is None or b is None:
                 print(f"  {fam:7s} {end}  unreadable (points now {na}, at snapshot {nb})")
                 continue
             d = a - b
-            flag = "  <-- 10+" if abs(d) >= THRESHOLD else ""
-            print(f"  {fam:7s} {end}  {b:5.1f} -> {a:5.1f}  ({d:+.1f}){flag}")
-            if flag:
+            big = abs(d) >= THRESHOLD
+            ok, why = (True, "") if blind else traded(vol, None if vols is None else vols.get(qn, 0.0))
+            flag = "" if not big else "  <-- 10+" if ok else f"  10+ but not counted: {why}"
+            print(f"  {fam:7s} {end}  {b:5.1f} -> {a:5.1f}  ({d:+.1f})  ${vol:,.0f} traded{flag}")
+            if big and ok:
                 fired.append(f"{fam} {end}")
     print("TRIGGER: " + ", ".join(fired) if fired else "NO TRIGGER")
     return 0
